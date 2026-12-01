@@ -12,22 +12,22 @@ const wEnd = (k, word) => { const base = word.toLowerCase().replace(/[.!]$/, '')
   const p = await ctx.newPage(); await open(p, 4);
   await p.addStyleTag({ content: '.tdot{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid rgba(0,0,0,.25);pointer-events:none;z-index:99999;transition:opacity .25s,transform .25s}' });
   await p.evaluate(() => { document.addEventListener('pointerdown', e => { const d = document.createElement('div'); d.className = 'tdot'; d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px'; document.body.appendChild(d); setTimeout(() => { d.style.opacity = '0'; d.style.transform = 'scale(1.4)'; }, 180); setTimeout(() => d.remove(), 500); }, true); });
-  await p.getByText('Kart Dağıtım Oyunu').first().click(); await p.waitForTimeout(800);
-  await p.getByText('Kart dağıtım, sincap ve zar atma').click(); await p.waitForTimeout(900);
+  await p.getByText('Kart Dağıtım Oyunu').first().click(); await p.mouse.move(-40, -40); await p.waitForTimeout(800);
+  await p.getByText('Kart dağıtım, sincap ve zar atma').click(); await p.mouse.move(-40, -40); await p.waitForTimeout(900);
   const cdp = await ctx.newCDPSession(p); const frames = []; const ev = []; const lines = {}; let t0;
   const now = () => Date.now() / 1000 - t0; const at = async (t) => { const d = t - now(); if (d > 0) await p.waitForTimeout(d * 1000); };
   const mark = (n) => ev.push([+now().toFixed(3), n]);
   cdp.on('Page.screencastFrame', f => { frames.push(f.metadata.timestamp); fs.writeFileSync(`${OUT}/f/${String(frames.length - 1).padStart(5, '0')}.jpg`, Buffer.from(f.data, 'base64')); cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {}); });
-  t0 = Date.now() / 1000; await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1170, maxHeight: 2079 });
+  await p.mouse.move(-40, -40); t0 = Date.now() / 1000; await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1170, maxHeight: 2079 });
   const say = (k, t) => { lines[k] = +t.toFixed(3); return t; };
   const state = async () => { const L = (await p.innerText('body')).split('\n').map(x => x.trim()).filter(Boolean); const ai = L.findIndex(x => /^Aşama \d \/ 3$/.test(x)); const fall = L.some(x => /Sincap Göle Düştü/.test(x)); const jump = L.some(x => /Yaprağa Atlıyor/.test(x)); return { stage: ai < 0 ? 0 : +L[ai].match(/\d/)[0], word: ai < 0 ? null : L[ai + 1], fall, jump }; };
   const waitStage = async (stage, word) => { for (let i = 0; i < 100; i++) { const s = await state(); if (s.stage === stage && !s.jump && !s.fall && (!word || s.word === word)) return now(); await p.waitForTimeout(100); } throw new Error('stage timeout ' + stage + ' ' + word); };
-  const tap = async (t, name, label) => { await at(t); mark('tap:' + label); await p.getByRole('button', { name, exact: true }).click({ timeout: 5000 }); return now(); };
+  const tap = async (t, name, label) => { await at(t); mark('tap:' + label); await p.getByRole('button', { name, exact: true }).click({ timeout: 5000 }); await p.mouse.move(-40, -40); return now(); };
   let c;
   // giriş
   const s1 = say('p01', 0.3);
-  await tap(s1 + 3.3, /Sincap ve Yapraklar/, 'sincap').catch(async () => { await p.getByText('Sincap ve Yapraklar').last().click(); });
-  await at(s1 + 5.9); mark('tap:intermediate'); await p.getByText('Intermediate').click();
+  await tap(s1 + 3.3, /Sincap ve Yapraklar/, 'sincap').catch(async () => { await p.getByText('Sincap ve Yapraklar').last().click(); await p.mouse.move(-40, -40); });
+  await at(s1 + 5.9); mark('tap:intermediate'); await p.getByText('Intermediate').click(); await p.mouse.move(-40, -40);
   await p.waitForTimeout(700); mark('scroll');
   await p.evaluate(async () => { const el = document.scrollingElement; const max = el.scrollHeight - el.clientHeight; const st = el.scrollTop; for (let i = 1; i <= 24; i++) { el.scrollTop = st + (max - st) * (1 - Math.pow(1 - i / 24, 3)); await new Promise(r => setTimeout(r, 22)); } });
   c = s1 + dur.p01 + 0.25;

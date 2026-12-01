@@ -1,6 +1,6 @@
 [
  [
-  2.003,
+  2,
   "tap:sincap"
  ],
  [
@@ -8,47 +8,47 @@
   "tap:advanced"
  ],
  [
-  5.126,
+  5.134,
   "scroll"
  ],
  [
-  10.692,
+  10.691,
   "tap:expedite1"
  ],
  [
-  13.518,
+  13.533,
   "tap:expedite2"
  ],
  [
-  16.661,
+  16.684,
   "tap:expedite3"
  ],
  [
-  22.082,
+  22.106,
   "tap:crucial1"
  ],
  [
-  23.371,
+  23.388,
   "tap:crucial2"
  ],
  [
-  24.894,
+  24.908,
   "tap:crucial3"
  ],
  [
-  34.219,
+  34.235,
   "tap:corroborate1"
  ],
  [
-  38.074,
+  38.084,
   "tap:corroborate2"
  ],
  [
-  43.358,
+  43.391,
   "tap:corroborate3"
  ],
  [
-  52.259,
+  52.88,
   "end"
  ]
 ]
