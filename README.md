@@ -15,3 +15,4 @@
 - `oyun-part2/` — "Vocabigo ile kelime ezberliyoruz • Part 2": Sincap ve Yapraklar oyununun gerçek oynanışı (59,7 sn), sincabın suya düşüp kurtarıldığı bölüm. Yapı Part 1 ile aynı (`tools/record_gameplay.js`, `tools/make_mix.py`, `tools/make_captions.py`).
   - Hazır video: `oyun-part2/vocabigo-part2.mp4`
 - Oyun videolarının sonunda 3,2 sn'lik kapanış kartı var (`assets/endcard/`): logo, Vocabigo yazısı, App Store ve Google Play rozetleri. Rozet dosyalarını değiştirmek için `assets/endcard/appstore.svg` ve `assets/endcard/googleplay.png` dosyalarını resmî yeni sürümleriyle değiştirip yeniden render etmek yeterli.
+- `oyun-part3/` — "Vocabigo ile kelime ezberliyoruz • Part 3": Sincap ve Yapraklar, Advanced (C1–C2) seviye; sincap bu kez düşmüyor (55,6 sn). Hazır video: `oyun-part3/vocabigo-part3.mp4`
