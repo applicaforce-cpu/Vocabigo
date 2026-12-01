@@ -12,3 +12,5 @@
 - `oyun-part1/` — "Vocabigo ile İngilizce kelime ezberliyorum • Part 1": Kart Dağıtım Oyunu'nun gerçek oynanış kaydı (40 sn, 1080x1920), ElevenLabs seslendirmesi (yapay ses) ve kelime kelime altyazı.
   - Hazır video: `oyun-part1/vocabigo-part1.mp4`
   - Oynanış kaydı: `oyun-part1/tools/record_gameplay.js`, ses karışımı: `tools/make_mix.py`, altyazı: `tools/make_captions.py`
+- `oyun-part2/` — "Vocabigo ile İngilizce kelime ezberliyorum • Part 2": Sincap ve Yapraklar oyununun gerçek oynanışı (59,7 sn), sincabın suya düşüp kurtarıldığı bölüm. Yapı Part 1 ile aynı (`tools/record_gameplay.js`, `tools/make_mix.py`, `tools/make_captions.py`).
+  - Hazır video: `oyun-part2/vocabigo-part2.mp4`
