@@ -19,6 +19,7 @@ run = lambda *a: subprocess.run(a, check=True, stdin=subprocess.DEVNULL)
 # 1) kareler -> 30 fps 1080x1920 video (her kare kendi süresi kadar gösterilir)
 fr = json.load(open(os.path.join(rec, "frames.json")))
 end = json.load(open(os.path.join(rec, "events.json")))[-1][0]
+fr = [t for t in fr if t < end]  # bitişten sonraki kareleri at (son satır kısaltıldıysa)
 lst = os.path.join(rec, "list.txt")
 with open(lst, "w") as f:
     for i, t in enumerate(fr):
