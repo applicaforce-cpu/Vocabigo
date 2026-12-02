@@ -35,3 +35,13 @@ Bölümler tek konuya yığılmaz; dört konu sırayla döner, her konu kendi i�
 | Oyun | 1–3, 7, 11… | Kart (1), Sincap (2–3) → Zar (7) → … |
 
 Her bölüm farklı görsel tarz ve akışla yapılır; sonunda yalnızca "Part N'de görüşürüz" denir.
+
+## Seslendirme sesleri
+
+| Bölüm | Ses | ElevenLabs ses kimliği |
+|---|---|---|
+| Part 1–5 | Will (premade) | `bIHbv24MWmeRgasZH58o` |
+| Part 6 | Cavit (kütüphane, Türkçe, öğretmen tarzı metin) | `lxZLq5dcyw12UangGJgN` |
+| Part 7 | Doğan (kütüphane, Türkçe) | kimlik bekleniyor (ses sayfası bağlantısı) |
+
+Kütüphane sesleri ElevenLabs ücretli planı gerektirir.
