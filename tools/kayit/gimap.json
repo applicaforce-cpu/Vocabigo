@@ -1,0 +1,1954 @@
+[
+ {
+  "id": 1,
+  "verb": "enjoy",
+  "type": "ing",
+  "note": "enjoy her zaman V-ing alır.",
+  "ex": [
+   {
+    "en": "They enjoy *playing* football after school.",
+    "tr": "Okuldan sonra futbol oynamaktan hoşlanırlar."
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "verb": "avoid",
+  "type": "ing",
+  "note": "avoid arkasına V-ing gelir.",
+  "ex": [
+   {
+    "en": "She avoided *talking* to him after the argument.",
+    "tr": "Tartışmadan sonra onunla konuşmaktan kaçındı."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "verb": "suggest",
+  "type": "ing",
+  "note": "suggest + V-ing (ya da that + yalın fiil).",
+  "ex": [
+   {
+    "en": "He suggested *taking* a taxi to the airport.",
+    "tr": "Havalimanına taksiyle gitmeyi önerdi."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "verb": "admit",
+  "type": "ing",
+  "note": "admit + V-ing; geçmiş olayı anlatır.",
+  "ex": [
+   {
+    "en": "The man admitted *stealing* the money.",
+    "tr": "Adam parayı çaldığını itiraf etti."
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "verb": "deny",
+  "type": "ing",
+  "note": "deny + V-ing.",
+  "ex": [
+   {
+    "en": "She denied *breaking* the window.",
+    "tr": "Camı kırdığını inkâr etti."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "verb": "consider",
+  "type": "ing",
+  "note": "consider + V-ing.",
+  "ex": [
+   {
+    "en": "We are considering *moving* to a bigger city.",
+    "tr": "Daha büyük bir şehre taşınmayı düşünüyoruz."
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "verb": "postpone",
+  "type": "ing",
+  "note": "postpone ve put off V-ing alır.",
+  "ex": [
+   {
+    "en": "They postponed *holding* the meeting until Monday.",
+    "tr": "Toplantıyı yapmayı pazartesiye ertelediler."
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "verb": "delay",
+  "type": "ing",
+  "note": "delay + V-ing.",
+  "ex": [
+   {
+    "en": "The company delayed *making* a decision.",
+    "tr": "Şirket karar vermeyi geciktirdi."
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "verb": "risk",
+  "type": "ing",
+  "note": "risk + V-ing.",
+  "ex": [
+   {
+    "en": "He would not risk *losing* his job.",
+    "tr": "İşini kaybetmeyi göze almazdı."
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "verb": "finish",
+  "type": "ing",
+  "note": "finish + V-ing.",
+  "ex": [
+   {
+    "en": "I finished *writing* the report at noon.",
+    "tr": "Raporu öğlen yazmayı bitirdim."
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "verb": "mind",
+  "type": "ing",
+  "note": "Genelde soru ve olumsuzda kullanılır.",
+  "ex": [
+   {
+    "en": "Do you mind *opening* the window?",
+    "tr": "Pencereyi açmanın sakıncası var mı?"
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "verb": "practise",
+  "type": "ing",
+  "note": "practise + V-ing.",
+  "ex": [
+   {
+    "en": "You should practise *speaking* English every day.",
+    "tr": "Her gün İngilizce konuşma pratiği yapmalısın."
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "verb": "imagine",
+  "type": "ing",
+  "note": "imagine + V-ing.",
+  "ex": [
+   {
+    "en": "Can you imagine *living* on the moon?",
+    "tr": "Ay'da yaşamayı hayal edebiliyor musun?"
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "verb": "miss",
+  "type": "ing",
+  "note": "miss + V-ing.",
+  "ex": [
+   {
+    "en": "I miss *seeing* my old friends.",
+    "tr": "Eski arkadaşlarımı görmeyi özlüyorum."
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "verb": "escape",
+  "type": "ing",
+  "note": "escape + V-ing.",
+  "ex": [
+   {
+    "en": "He narrowly escaped *getting* caught.",
+    "tr": "Yakalanmaktan kıl payı kurtuldu."
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "verb": "resist",
+  "type": "ing",
+  "note": "resist + V-ing.",
+  "ex": [
+   {
+    "en": "I could not resist *buying* the dress.",
+    "tr": "Elbiseyi almaktan kendimi alamadım."
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "verb": "appreciate",
+  "type": "ing",
+  "note": "appreciate + V-ing.",
+  "ex": [
+   {
+    "en": "We appreciate *receiving* your quick reply.",
+    "tr": "Hızlı yanıtınızı aldığımız için minnettarız."
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "verb": "recommend",
+  "type": "ing",
+  "note": "recommend + V-ing.",
+  "ex": [
+   {
+    "en": "The guide recommended *visiting* the museum early.",
+    "tr": "Rehber müzeyi erken ziyaret etmeyi tavsiye etti."
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "verb": "involve",
+  "type": "ing",
+  "note": "involve + V-ing.",
+  "ex": [
+   {
+    "en": "The job involves *travelling* abroad.",
+    "tr": "Bu iş yurt dışına seyahat etmeyi gerektiriyor."
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "verb": "mention",
+  "type": "ing",
+  "note": "mention + V-ing.",
+  "ex": [
+   {
+    "en": "She mentioned *seeing* him at the station.",
+    "tr": "Onu istasyonda gördüğünden söz etti."
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "verb": "keep",
+  "type": "ing",
+  "note": "keep (on) + V-ing.",
+  "ex": [
+   {
+    "en": "He kept *asking* the same question.",
+    "tr": "Aynı soruyu sormaya devam etti."
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "verb": "give up",
+  "type": "ing",
+  "note": "give up + V-ing.",
+  "ex": [
+   {
+    "en": "My father gave up *smoking* last year.",
+    "tr": "Babam geçen yıl sigarayı bıraktı."
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "verb": "put off",
+  "type": "ing",
+  "note": "put off + V-ing.",
+  "ex": [
+   {
+    "en": "Stop putting off *calling* the dentist.",
+    "tr": "Dişçiyi aramayı ertelemeyi bırak."
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "verb": "carry on",
+  "type": "ing",
+  "note": "carry on + V-ing.",
+  "ex": [
+   {
+    "en": "They carried on *working* despite the noise.",
+    "tr": "Gürültüye rağmen çalışmaya devam ettiler."
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "verb": "can't help",
+  "type": "ing",
+  "note": "can't help + V-ing.",
+  "ex": [
+   {
+    "en": "I couldn't help *laughing* at his joke.",
+    "tr": "Esprisine gülmekten kendimi alamadım."
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "verb": "look forward to",
+  "type": "ing",
+  "note": "Buradaki to bir edattır, arkasına V-ing gelir.",
+  "ex": [
+   {
+    "en": "I look forward to *hearing* from you.",
+    "tr": "Senden haber almayı sabırsızlıkla bekliyorum."
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "verb": "object to",
+  "type": "ing",
+  "note": "object to edat içerir: V-ing.",
+  "ex": [
+   {
+    "en": "Many people object to *working* on weekends.",
+    "tr": "Birçok kişi hafta sonu çalışmaya itiraz ediyor."
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "verb": "be used to",
+  "type": "ing",
+  "note": "be used to + V-ing (alışkınlık).",
+  "ex": [
+   {
+    "en": "She is used to *getting* up early.",
+    "tr": "Erken kalkmaya alışkın."
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "verb": "get used to",
+  "type": "ing",
+  "note": "get used to + V-ing (alışma süreci).",
+  "ex": [
+   {
+    "en": "I'm getting used to *driving* on the left.",
+    "tr": "Solda araba kullanmaya alışıyorum."
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "verb": "be committed to",
+  "type": "ing",
+  "note": "Buradaki to bir edattır.",
+  "ex": [
+   {
+    "en": "The school is committed to *improving* education.",
+    "tr": "Okul eğitimi geliştirmeye kendini adamıştır."
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "verb": "be accustomed to",
+  "type": "ing",
+  "note": "be accustomed to + V-ing.",
+  "ex": [
+   {
+    "en": "He is accustomed to *working* long hours.",
+    "tr": "Uzun saatler çalışmaya alışkındır."
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "verb": "be devoted to",
+  "type": "ing",
+  "note": "be devoted to + V-ing.",
+  "ex": [
+   {
+    "en": "She is devoted to *helping* the poor.",
+    "tr": "Kendini yoksullara yardım etmeye adamıştır."
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "verb": "insist on",
+  "type": "ing",
+  "note": "insist on + V-ing.",
+  "ex": [
+   {
+    "en": "He insisted on *paying* for dinner.",
+    "tr": "Akşam yemeğinin parasını ödemekte ısrar etti."
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "verb": "succeed in",
+  "type": "ing",
+  "note": "succeed in + V-ing.",
+  "ex": [
+   {
+    "en": "She succeeded in *finding* a new job.",
+    "tr": "Yeni bir iş bulmayı başardı."
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "verb": "apologize for",
+  "type": "ing",
+  "note": "apologize for + V-ing.",
+  "ex": [
+   {
+    "en": "He apologized for *being* late.",
+    "tr": "Geç kaldığı için özür diledi."
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "verb": "dream of",
+  "type": "ing",
+  "note": "dream of + V-ing.",
+  "ex": [
+   {
+    "en": "She dreams of *becoming* a doctor.",
+    "tr": "Doktor olmayı hayal ediyor."
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "verb": "be interested in",
+  "type": "ing",
+  "note": "be interested in + V-ing.",
+  "ex": [
+   {
+    "en": "I am interested in *learning* Spanish.",
+    "tr": "İspanyolca öğrenmekle ilgileniyorum."
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "verb": "be capable of",
+  "type": "ing",
+  "note": "be capable of + V-ing.",
+  "ex": [
+   {
+    "en": "The system is capable of *solving* complex problems.",
+    "tr": "Sistem karmaşık sorunları çözebilecek durumda."
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "verb": "prevent from",
+  "type": "ing",
+  "note": "prevent + kişi + from + V-ing.",
+  "ex": [
+   {
+    "en": "The guard prevented them from *entering* the building.",
+    "tr": "Muhafız onların binaya girmesini engelledi."
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "verb": "spend time",
+  "type": "ing",
+  "note": "spend time/money + V-ing.",
+  "ex": [
+   {
+    "en": "She spends hours *reading* novels.",
+    "tr": "Saatlerini roman okuyarak geçirir."
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "verb": "waste time",
+  "type": "ing",
+  "note": "waste time + V-ing.",
+  "ex": [
+   {
+    "en": "Let's not waste time *arguing*.",
+    "tr": "Tartışarak zaman kaybetmeyelim."
+   }
+  ]
+ },
+ {
+  "id": 42,
+  "verb": "be worth",
+  "type": "ing",
+  "note": "be worth + V-ing.",
+  "ex": [
+   {
+    "en": "The old castle is worth *visiting*.",
+    "tr": "Eski kale görmeye değer."
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "verb": "it's no use",
+  "type": "ing",
+  "note": "It's no use / no good + V-ing.",
+  "ex": [
+   {
+    "en": "It's no use *crying* over spilt milk.",
+    "tr": "Olan olmuş, ağlamanın faydası yok."
+   }
+  ]
+ },
+ {
+  "id": 44,
+  "verb": "there's no point in",
+  "type": "ing",
+  "note": "There's no point in + V-ing.",
+  "ex": [
+   {
+    "en": "There's no point in *waiting* any longer.",
+    "tr": "Daha fazla beklemenin anlamı yok."
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "verb": "have difficulty",
+  "type": "ing",
+  "note": "have difficulty (in) + V-ing.",
+  "ex": [
+   {
+    "en": "He has difficulty *understanding* fast speech.",
+    "tr": "Hızlı konuşmayı anlamakta zorlanıyor."
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "verb": "feel like",
+  "type": "ing",
+  "note": "feel like + V-ing.",
+  "ex": [
+   {
+    "en": "I feel like *having* a cup of tea.",
+    "tr": "Bir fincan çay içmek istiyorum."
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "verb": "be busy",
+  "type": "ing",
+  "note": "be busy + V-ing.",
+  "ex": [
+   {
+    "en": "She is busy *cooking* dinner.",
+    "tr": "Akşam yemeği hazırlamakla meşgul."
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "verb": "tolerate",
+  "type": "ing",
+  "note": "tolerate + V-ing.",
+  "ex": [
+   {
+    "en": "I cannot tolerate *waiting* in long queues.",
+    "tr": "Uzun kuyruklarda beklemeye tahammül edemem."
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "verb": "anticipate",
+  "type": "ing",
+  "note": "anticipate + V-ing.",
+  "ex": [
+   {
+    "en": "The firm anticipates *facing* serious competition.",
+    "tr": "Şirket ciddi bir rekabetle karşılaşmayı bekliyor."
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "verb": "contemplate",
+  "type": "ing",
+  "note": "contemplate + V-ing.",
+  "ex": [
+   {
+    "en": "He is contemplating *leaving* the company.",
+    "tr": "Şirketten ayrılmayı düşünüyor."
+   }
+  ]
+ },
+ {
+  "id": 51,
+  "verb": "justify",
+  "type": "ing",
+  "note": "justify + V-ing.",
+  "ex": [
+   {
+    "en": "Nothing can justify *spending* so much money.",
+    "tr": "Hiçbir şey bu kadar para harcamayı haklı çıkaramaz."
+   }
+  ]
+ },
+ {
+  "id": 52,
+  "verb": "advocate",
+  "type": "ing",
+  "note": "advocate + V-ing.",
+  "ex": [
+   {
+    "en": "Some experts advocate *raising* taxes.",
+    "tr": "Bazı uzmanlar vergileri artırmayı savunuyor."
+   }
+  ]
+ },
+ {
+  "id": 53,
+  "verb": "resent",
+  "type": "ing",
+  "note": "resent + V-ing.",
+  "ex": [
+   {
+    "en": "She resented *being* treated like a child.",
+    "tr": "Çocuk gibi muamele görmesine içerledi."
+   }
+  ]
+ },
+ {
+  "id": 54,
+  "verb": "entail",
+  "type": "ing",
+  "note": "entail + V-ing.",
+  "ex": [
+   {
+    "en": "The plan entails *making* big changes.",
+    "tr": "Plan büyük değişiklikler yapmayı gerektiriyor."
+   }
+  ]
+ },
+ {
+  "id": 55,
+  "verb": "dislike",
+  "type": "ing",
+  "note": "dislike + V-ing.",
+  "ex": [
+   {
+    "en": "He dislikes *waiting* for buses.",
+    "tr": "Otobüs beklemekten hoşlanmaz."
+   }
+  ]
+ },
+ {
+  "id": 56,
+  "verb": "quit",
+  "type": "ing",
+  "note": "quit + V-ing.",
+  "ex": [
+   {
+    "en": "She quit *smoking* two years ago.",
+    "tr": "İki yıl önce sigarayı bıraktı."
+   }
+  ]
+ },
+ {
+  "id": 57,
+  "verb": "detest",
+  "type": "ing",
+  "note": "detest + V-ing.",
+  "ex": [
+   {
+    "en": "I detest *getting* up early.",
+    "tr": "Erken kalkmaktan nefret ederim."
+   }
+  ]
+ },
+ {
+  "id": 58,
+  "verb": "fancy",
+  "type": "ing",
+  "note": "fancy + V-ing.",
+  "ex": [
+   {
+    "en": "Do you fancy *going* out tonight?",
+    "tr": "Bu akşam dışarı çıkmak ister misin?"
+   }
+  ]
+ },
+ {
+  "id": 59,
+  "verb": "discuss",
+  "type": "ing",
+  "note": "discuss + V-ing (arkasına to gelmez).",
+  "ex": [
+   {
+    "en": "They discussed *building* a new bridge.",
+    "tr": "Yeni bir köprü yapmayı görüştüler."
+   }
+  ]
+ },
+ {
+  "id": 60,
+  "verb": "decide",
+  "type": "to",
+  "note": "decide + to V.",
+  "ex": [
+   {
+    "en": "She decided *to study* medicine.",
+    "tr": "Tıp okumaya karar verdi."
+   }
+  ]
+ },
+ {
+  "id": 61,
+  "verb": "hope",
+  "type": "to",
+  "note": "hope + to V.",
+  "ex": [
+   {
+    "en": "I hope *to see* you soon.",
+    "tr": "Seni yakında görmeyi umuyorum."
+   }
+  ]
+ },
+ {
+  "id": 62,
+  "verb": "plan",
+  "type": "to",
+  "note": "plan + to V.",
+  "ex": [
+   {
+    "en": "We plan *to visit* Rome next summer.",
+    "tr": "Gelecek yaz Roma'yı ziyaret etmeyi planlıyoruz."
+   }
+  ]
+ },
+ {
+  "id": 63,
+  "verb": "refuse",
+  "type": "to",
+  "note": "refuse + to V.",
+  "ex": [
+   {
+    "en": "He refused *to answer* the question.",
+    "tr": "Soruyu yanıtlamayı reddetti."
+   }
+  ]
+ },
+ {
+  "id": 64,
+  "verb": "manage",
+  "type": "to",
+  "note": "manage + to V (başarıyla yapmak).",
+  "ex": [
+   {
+    "en": "She managed *to finish* the exam on time.",
+    "tr": "Sınavı zamanında bitirmeyi başardı."
+   }
+  ]
+ },
+ {
+  "id": 65,
+  "verb": "afford",
+  "type": "to",
+  "note": "afford + to V.",
+  "ex": [
+   {
+    "en": "They cannot afford *to buy* a new car.",
+    "tr": "Yeni araba almaya güçleri yetmiyor."
+   }
+  ]
+ },
+ {
+  "id": 66,
+  "verb": "promise",
+  "type": "to",
+  "note": "promise + to V.",
+  "ex": [
+   {
+    "en": "He promised *to call* me tonight.",
+    "tr": "Bu akşam beni aramaya söz verdi."
+   }
+  ]
+ },
+ {
+  "id": 67,
+  "verb": "fail",
+  "type": "to",
+  "note": "fail + to V.",
+  "ex": [
+   {
+    "en": "She failed *to notice* the mistake.",
+    "tr": "Hatayı fark edemedi."
+   }
+  ]
+ },
+ {
+  "id": 68,
+  "verb": "want",
+  "type": "to",
+  "note": "want + to V.",
+  "ex": [
+   {
+    "en": "I want *to go* home now.",
+    "tr": "Şimdi eve gitmek istiyorum."
+   }
+  ]
+ },
+ {
+  "id": 69,
+  "verb": "expect",
+  "type": "to",
+  "note": "expect + to V.",
+  "ex": [
+   {
+    "en": "Nobody expected *to win* the prize.",
+    "tr": "Kimse ödülü kazanmayı beklemiyordu."
+   }
+  ]
+ },
+ {
+  "id": 70,
+  "verb": "agree",
+  "type": "to",
+  "note": "agree + to V.",
+  "ex": [
+   {
+    "en": "He agreed *to help* us move.",
+    "tr": "Taşınmamıza yardım etmeyi kabul etti."
+   }
+  ]
+ },
+ {
+  "id": 71,
+  "verb": "offer",
+  "type": "to",
+  "note": "offer + to V.",
+  "ex": [
+   {
+    "en": "She offered *to pay* for the tickets.",
+    "tr": "Biletlerin parasını ödemeyi teklif etti."
+   }
+  ]
+ },
+ {
+  "id": 72,
+  "verb": "learn",
+  "type": "to",
+  "note": "learn + to V.",
+  "ex": [
+   {
+    "en": "Children learn *to swim* quickly.",
+    "tr": "Çocuklar yüzmeyi çabuk öğrenir."
+   }
+  ]
+ },
+ {
+  "id": 73,
+  "verb": "wish",
+  "type": "to",
+  "note": "wish + to V (resmî).",
+  "ex": [
+   {
+    "en": "I wish *to speak* to the manager.",
+    "tr": "Müdürle konuşmak istiyorum."
+   }
+  ]
+ },
+ {
+  "id": 74,
+  "verb": "pretend",
+  "type": "to",
+  "note": "pretend + to V.",
+  "ex": [
+   {
+    "en": "The boy pretended *to be* asleep.",
+    "tr": "Çocuk uyuyormuş gibi yaptı."
+   }
+  ]
+ },
+ {
+  "id": 75,
+  "verb": "threaten",
+  "type": "to",
+  "note": "threaten + to V.",
+  "ex": [
+   {
+    "en": "The company threatened *to sue* the newspaper.",
+    "tr": "Şirket gazeteyi dava etmekle tehdit etti."
+   }
+  ]
+ },
+ {
+  "id": 76,
+  "verb": "tend",
+  "type": "to",
+  "note": "tend + to V.",
+  "ex": [
+   {
+    "en": "Older people tend *to forget* names.",
+    "tr": "Yaşlı insanlar isimleri unutmaya eğilimlidir."
+   }
+  ]
+ },
+ {
+  "id": 77,
+  "verb": "seem",
+  "type": "to",
+  "note": "seem + to V.",
+  "ex": [
+   {
+    "en": "He seems *to know* the answer.",
+    "tr": "Cevabı biliyor gibi görünüyor."
+   }
+  ]
+ },
+ {
+  "id": 78,
+  "verb": "appear",
+  "type": "to",
+  "note": "appear + to V.",
+  "ex": [
+   {
+    "en": "The ship appears *to be* sinking.",
+    "tr": "Gemi batıyor gibi görünüyor."
+   }
+  ]
+ },
+ {
+  "id": 79,
+  "verb": "arrange",
+  "type": "to",
+  "note": "arrange + to V.",
+  "ex": [
+   {
+    "en": "We arranged *to meet* at noon.",
+    "tr": "Öğlen buluşmayı ayarladık."
+   }
+  ]
+ },
+ {
+  "id": 80,
+  "verb": "attempt",
+  "type": "to",
+  "note": "attempt + to V.",
+  "ex": [
+   {
+    "en": "They attempted *to climb* the mountain.",
+    "tr": "Dağa tırmanmaya girişti."
+   }
+  ]
+ },
+ {
+  "id": 81,
+  "verb": "choose",
+  "type": "to",
+  "note": "choose + to V.",
+  "ex": [
+   {
+    "en": "She chose *to stay* at home.",
+    "tr": "Evde kalmayı seçti."
+   }
+  ]
+ },
+ {
+  "id": 82,
+  "verb": "demand",
+  "type": "to",
+  "note": "demand + to V.",
+  "ex": [
+   {
+    "en": "He demanded *to see* the manager.",
+    "tr": "Müdürü görmek istediğini talep etti."
+   }
+  ]
+ },
+ {
+  "id": 83,
+  "verb": "deserve",
+  "type": "to",
+  "note": "deserve + to V.",
+  "ex": [
+   {
+    "en": "You deserve *to win* this award.",
+    "tr": "Bu ödülü kazanmayı hak ediyorsun."
+   }
+  ]
+ },
+ {
+  "id": 84,
+  "verb": "determine",
+  "type": "to",
+  "note": "determine + to V.",
+  "ex": [
+   {
+    "en": "She was determined *to succeed*.",
+    "tr": "Başarmaya kararlıydı."
+   }
+  ]
+ },
+ {
+  "id": 85,
+  "verb": "hesitate",
+  "type": "to",
+  "note": "hesitate + to V.",
+  "ex": [
+   {
+    "en": "Don't hesitate *to ask* if you need help.",
+    "tr": "Yardıma ihtiyacın olursa sormaktan çekinme."
+   }
+  ]
+ },
+ {
+  "id": 86,
+  "verb": "prepare",
+  "type": "to",
+  "note": "prepare + to V.",
+  "ex": [
+   {
+    "en": "They prepared *to leave* early.",
+    "tr": "Erken ayrılmaya hazırlandılar."
+   }
+  ]
+ },
+ {
+  "id": 87,
+  "verb": "struggle",
+  "type": "to",
+  "note": "struggle + to V.",
+  "ex": [
+   {
+    "en": "Small shops struggle *to survive*.",
+    "tr": "Küçük dükkânlar ayakta kalmak için çabalıyor."
+   }
+  ]
+ },
+ {
+  "id": 88,
+  "verb": "volunteer",
+  "type": "to",
+  "note": "volunteer + to V.",
+  "ex": [
+   {
+    "en": "She volunteered *to help* at the school.",
+    "tr": "Okulda yardım etmek için gönüllü oldu."
+   }
+  ]
+ },
+ {
+  "id": 89,
+  "verb": "claim",
+  "type": "to",
+  "note": "claim + to V.",
+  "ex": [
+   {
+    "en": "He claims *to know* the president.",
+    "tr": "Cumhurbaşkanını tanıdığını iddia ediyor."
+   }
+  ]
+ },
+ {
+  "id": 90,
+  "verb": "aim",
+  "type": "to",
+  "note": "aim + to V.",
+  "ex": [
+   {
+    "en": "The project aims *to reduce* costs.",
+    "tr": "Proje maliyetleri düşürmeyi amaçlıyor."
+   }
+  ]
+ },
+ {
+  "id": 91,
+  "verb": "ask",
+  "type": "to",
+  "note": "ask + (kişi) + to V.",
+  "ex": [
+   {
+    "en": "She asked him *to help* her.",
+    "tr": "Ondan kendisine yardım etmesini istedi."
+   }
+  ]
+ },
+ {
+  "id": 92,
+  "verb": "beg",
+  "type": "to",
+  "note": "beg + (kişi) + to V.",
+  "ex": [
+   {
+    "en": "They begged him *to stay*.",
+    "tr": "Ona kalması için yalvardılar."
+   }
+  ]
+ },
+ {
+  "id": 93,
+  "verb": "happen",
+  "type": "to",
+  "note": "happen + to V.",
+  "ex": [
+   {
+    "en": "I happened *to see* her at the market.",
+    "tr": "Onu tesadüfen pazarda gördüm."
+   }
+  ]
+ },
+ {
+  "id": 94,
+  "verb": "long",
+  "type": "to",
+  "note": "long + to V.",
+  "ex": [
+   {
+    "en": "He longs *to return* to his village.",
+    "tr": "Köyüne dönmeye can atıyor."
+   }
+  ]
+ },
+ {
+  "id": 95,
+  "verb": "swear",
+  "type": "to",
+  "note": "swear + to V.",
+  "ex": [
+   {
+    "en": "She swore *to tell* the truth.",
+    "tr": "Doğruyu söylemeye yemin etti."
+   }
+  ]
+ },
+ {
+  "id": 96,
+  "verb": "strive",
+  "type": "to",
+  "note": "strive + to V.",
+  "ex": [
+   {
+    "en": "They strive *to achieve* excellence.",
+    "tr": "Mükemmelliğe ulaşmak için çabalıyorlar."
+   }
+  ]
+ },
+ {
+  "id": 97,
+  "verb": "resolve",
+  "type": "to",
+  "note": "resolve + to V.",
+  "ex": [
+   {
+    "en": "He resolved *to quit* his job.",
+    "tr": "İşinden ayrılmaya karar verdi."
+   }
+  ]
+ },
+ {
+  "id": 98,
+  "verb": "undertake",
+  "type": "to",
+  "note": "undertake + to V.",
+  "ex": [
+   {
+    "en": "The firm undertook *to complete* the work by May.",
+    "tr": "Firma işi mayısa kadar bitirmeyi üstlendi."
+   }
+  ]
+ },
+ {
+  "id": 99,
+  "verb": "can't wait",
+  "type": "to",
+  "note": "can't wait + to V.",
+  "ex": [
+   {
+    "en": "I can't wait *to see* you!",
+    "tr": "Seni görmek için sabırsızlanıyorum!"
+   }
+  ]
+ },
+ {
+  "id": 100,
+  "verb": "would like",
+  "type": "to",
+  "note": "would like + to V.",
+  "ex": [
+   {
+    "en": "I would like *to order* a coffee.",
+    "tr": "Bir kahve sipariş etmek istiyorum."
+   }
+  ]
+ },
+ {
+  "id": 101,
+  "verb": "be able",
+  "type": "to",
+  "note": "be able + to V.",
+  "ex": [
+   {
+    "en": "She is able *to swim* very fast.",
+    "tr": "Çok hızlı yüzebiliyor."
+   }
+  ]
+ },
+ {
+  "id": 102,
+  "verb": "be about",
+  "type": "to",
+  "note": "be about + to V.",
+  "ex": [
+   {
+    "en": "The film is about *to start*.",
+    "tr": "Film başlamak üzere."
+   }
+  ]
+ },
+ {
+  "id": 103,
+  "verb": "be supposed",
+  "type": "to",
+  "note": "be supposed + to V.",
+  "ex": [
+   {
+    "en": "The train is supposed *to arrive* at six.",
+    "tr": "Trenin altıda gelmesi gerekiyor."
+   }
+  ]
+ },
+ {
+  "id": 104,
+  "verb": "be willing",
+  "type": "to",
+  "note": "be willing + to V.",
+  "ex": [
+   {
+    "en": "They are willing *to pay* more.",
+    "tr": "Daha fazla ödemeye istekliler."
+   }
+  ]
+ },
+ {
+  "id": 105,
+  "verb": "be likely",
+  "type": "to",
+  "note": "be likely + to V.",
+  "ex": [
+   {
+    "en": "It is likely *to rain* tomorrow.",
+    "tr": "Yarın yağmur yağması muhtemel."
+   }
+  ]
+ },
+ {
+  "id": 106,
+  "verb": "be eager",
+  "type": "to",
+  "note": "be eager + to V.",
+  "ex": [
+   {
+    "en": "He is eager *to learn* new skills.",
+    "tr": "Yeni beceriler öğrenmeye hevesli."
+   }
+  ]
+ },
+ {
+  "id": 107,
+  "verb": "allow",
+  "type": "to",
+  "note": "allow + kişi + to V; kişi yoksa allow + V-ing.",
+  "ex": [
+   {
+    "en": "The teacher allowed us *to leave* early.",
+    "tr": "Öğretmen erken çıkmamıza izin verdi."
+   }
+  ]
+ },
+ {
+  "id": 108,
+  "verb": "advise",
+  "type": "to",
+  "note": "advise + kişi + to V; kişi yoksa advise + V-ing.",
+  "ex": [
+   {
+    "en": "The doctor advised him *to see* a specialist.",
+    "tr": "Doktor ona bir uzmana görünmesini tavsiye etti."
+   }
+  ]
+ },
+ {
+  "id": 109,
+  "verb": "encourage",
+  "type": "to",
+  "note": "encourage + kişi + to V.",
+  "ex": [
+   {
+    "en": "My parents encouraged me *to try* again.",
+    "tr": "Ailem tekrar denememi teşvik etti."
+   }
+  ]
+ },
+ {
+  "id": 110,
+  "verb": "force",
+  "type": "to",
+  "note": "force + kişi + to V.",
+  "ex": [
+   {
+    "en": "The storm forced them *to leave* the island.",
+    "tr": "Fırtına onları adayı terk etmeye zorladı."
+   }
+  ]
+ },
+ {
+  "id": 111,
+  "verb": "persuade",
+  "type": "to",
+  "note": "persuade + kişi + to V.",
+  "ex": [
+   {
+    "en": "She persuaded him *to buy* a new coat.",
+    "tr": "Onu yeni bir palto almaya ikna etti."
+   }
+  ]
+ },
+ {
+  "id": 112,
+  "verb": "convince",
+  "type": "to",
+  "note": "convince + kişi + to V.",
+  "ex": [
+   {
+    "en": "They convinced me *to join* the team.",
+    "tr": "Beni takıma katılmaya ikna ettiler."
+   }
+  ]
+ },
+ {
+  "id": 113,
+  "verb": "invite",
+  "type": "to",
+  "note": "invite + kişi + to V.",
+  "ex": [
+   {
+    "en": "They invited us *to attend* the wedding.",
+    "tr": "Bizi düğüne katılmaya davet ettiler."
+   }
+  ]
+ },
+ {
+  "id": 114,
+  "verb": "require",
+  "type": "to",
+  "note": "require + kişi + to V.",
+  "ex": [
+   {
+    "en": "Employees are required *to wear* a uniform.",
+    "tr": "Çalışanların üniforma giymesi gerekiyor."
+   }
+  ]
+ },
+ {
+  "id": 115,
+  "verb": "remind",
+  "type": "to",
+  "note": "remind + kişi + to V.",
+  "ex": [
+   {
+    "en": "Please remind me *to lock* the door.",
+    "tr": "Lütfen bana kapıyı kilitlemeyi hatırlat."
+   }
+  ]
+ },
+ {
+  "id": 116,
+  "verb": "warn",
+  "type": "to",
+  "note": "warn + kişi + to V.",
+  "ex": [
+   {
+    "en": "The police warned drivers *to avoid* the area.",
+    "tr": "Polis sürücüleri bölgeden uzak durmaları konusunda uyardı."
+   }
+  ]
+ },
+ {
+  "id": 117,
+  "verb": "enable",
+  "type": "to",
+  "note": "enable + kişi + to V.",
+  "ex": [
+   {
+    "en": "The software enables users *to work* offline.",
+    "tr": "Yazılım kullanıcıların çevrimdışı çalışmasını sağlar."
+   }
+  ]
+ },
+ {
+  "id": 118,
+  "verb": "urge",
+  "type": "to",
+  "note": "urge + kişi + to V.",
+  "ex": [
+   {
+    "en": "Experts urged the government *to act* quickly.",
+    "tr": "Uzmanlar hükümeti hızlı davranmaya çağırdı."
+   }
+  ]
+ },
+ {
+  "id": 119,
+  "verb": "oblige",
+  "type": "to",
+  "note": "oblige + kişi + to V.",
+  "ex": [
+   {
+    "en": "The law obliges companies *to pay* fair wages.",
+    "tr": "Yasa şirketleri adil ücret ödemeye zorunlu kılar."
+   }
+  ]
+ },
+ {
+  "id": 120,
+  "verb": "permit",
+  "type": "to",
+  "note": "permit + kişi + to V; kişi yoksa permit + V-ing.",
+  "ex": [
+   {
+    "en": "The guard permitted them *to enter*.",
+    "tr": "Muhafız içeri girmelerine izin verdi."
+   }
+  ]
+ },
+ {
+  "id": 121,
+  "verb": "order",
+  "type": "to",
+  "note": "order + kişi + to V.",
+  "ex": [
+   {
+    "en": "The officer ordered them *to leave*.",
+    "tr": "Subay onlara ayrılmalarını emretti."
+   }
+  ]
+ },
+ {
+  "id": 122,
+  "verb": "tell",
+  "type": "to",
+  "note": "tell + kişi + to V.",
+  "ex": [
+   {
+    "en": "She told me *to wait* outside.",
+    "tr": "Bana dışarıda beklememi söyledi."
+   }
+  ]
+ },
+ {
+  "id": 123,
+  "verb": "teach",
+  "type": "to",
+  "note": "teach + kişi + to V.",
+  "ex": [
+   {
+    "en": "He taught his son *to read*.",
+    "tr": "Oğluna okumayı öğretti."
+   }
+  ]
+ },
+ {
+  "id": 124,
+  "verb": "forbid",
+  "type": "to",
+  "note": "forbid + kişi + to V.",
+  "ex": [
+   {
+    "en": "The law forbids children *to enter* the bar.",
+    "tr": "Yasa çocukların bara girmesini yasaklar."
+   }
+  ]
+ },
+ {
+  "id": 125,
+  "verb": "instruct",
+  "type": "to",
+  "note": "instruct + kişi + to V.",
+  "ex": [
+   {
+    "en": "The teacher instructed us *to fill* in the form.",
+    "tr": "Öğretmen bize formu doldurmamızı söyledi."
+   }
+  ]
+ },
+ {
+  "id": 126,
+  "verb": "compel",
+  "type": "to",
+  "note": "compel + kişi + to V.",
+  "ex": [
+   {
+    "en": "The evidence compelled him *to act*.",
+    "tr": "Deliller onu harekete geçmeye zorladı."
+   }
+  ]
+ },
+ {
+  "id": 127,
+  "verb": "make",
+  "type": "bare",
+  "note": "make + kişi + yalın fiil (to almaz).",
+  "ex": [
+   {
+    "en": "The film made me *cry*.",
+    "tr": "Film beni ağlattı."
+   }
+  ]
+ },
+ {
+  "id": 128,
+  "verb": "let",
+  "type": "bare",
+  "note": "let + kişi + yalın fiil.",
+  "ex": [
+   {
+    "en": "Her parents let her *go* to the party.",
+    "tr": "Ailesi partiye gitmesine izin verdi."
+   }
+  ]
+ },
+ {
+  "id": 129,
+  "verb": "have",
+  "type": "bare",
+  "note": "have + kişi + yalın fiil.",
+  "ex": [
+   {
+    "en": "I had the mechanic *check* the brakes.",
+    "tr": "Tamirciye frenleri kontrol ettirdim."
+   }
+  ]
+ },
+ {
+  "id": 130,
+  "verb": "help",
+  "type": "bare",
+  "note": "help + (kişi) + to V ya da yalın fiil; ikisi de doğru.",
+  "ex": [
+   {
+    "en": "She helped me *carry* the boxes.",
+    "tr": "Kutuları taşımama yardım etti."
+   },
+   {
+    "en": "She helped me *to carry* the boxes.",
+    "tr": "Kutuları taşımama yardım etti."
+   }
+  ]
+ },
+ {
+  "id": 131,
+  "verb": "would rather",
+  "type": "bare",
+  "note": "would rather + yalın fiil.",
+  "ex": [
+   {
+    "en": "I would rather *stay* at home tonight.",
+    "tr": "Bu akşam evde kalmayı tercih ederim."
+   }
+  ]
+ },
+ {
+  "id": 132,
+  "verb": "had better",
+  "type": "bare",
+  "note": "had better + yalın fiil.",
+  "ex": [
+   {
+    "en": "You had better *leave* now.",
+    "tr": "Şimdi çıksan iyi olur."
+   }
+  ]
+ },
+ {
+  "id": 133,
+  "verb": "begin",
+  "type": "both",
+  "note": "Anlam aynı; ikisi de doğru.",
+  "ex": [
+   {
+    "en": "It began *raining* an hour ago.",
+    "tr": "Bir saat önce yağmur yağmaya başladı."
+   },
+   {
+    "en": "It began *to rain* an hour ago.",
+    "tr": "Bir saat önce yağmur yağmaya başladı."
+   }
+  ]
+ },
+ {
+  "id": 134,
+  "verb": "start",
+  "type": "both",
+  "note": "Anlam aynı; ikisi de doğru.",
+  "ex": [
+   {
+    "en": "She started *learning* French last year.",
+    "tr": "Geçen yıl Fransızca öğrenmeye başladı."
+   },
+   {
+    "en": "She started *to learn* French last year.",
+    "tr": "Geçen yıl Fransızca öğrenmeye başladı."
+   }
+  ]
+ },
+ {
+  "id": 135,
+  "verb": "continue",
+  "type": "both",
+  "note": "Anlam aynı; ikisi de doğru.",
+  "ex": [
+   {
+    "en": "They continued *working* after dinner.",
+    "tr": "Akşam yemeğinden sonra çalışmaya devam ettiler."
+   },
+   {
+    "en": "They continued *to work* after dinner.",
+    "tr": "Akşam yemeğinden sonra çalışmaya devam ettiler."
+   }
+  ]
+ },
+ {
+  "id": 136,
+  "verb": "like",
+  "type": "both",
+  "note": "like + V-ing zevk; like + to V alışkanlık/tercih.",
+  "ex": [
+   {
+    "en": "I like *swimming* in the sea.",
+    "tr": "Denizde yüzmeyi severim."
+   },
+   {
+    "en": "I like *to swim* before breakfast.",
+    "tr": "Kahvaltıdan önce yüzmeyi tercih ederim."
+   }
+  ]
+ },
+ {
+  "id": 137,
+  "verb": "love",
+  "type": "both",
+  "note": "love + V-ing ya da to V.",
+  "ex": [
+   {
+    "en": "She loves *dancing* with her friends.",
+    "tr": "Arkadaşlarıyla dans etmeyi çok sever."
+   },
+   {
+    "en": "She loves *to dance* with her friends.",
+    "tr": "Arkadaşlarıyla dans etmeyi çok sever."
+   }
+  ]
+ },
+ {
+  "id": 138,
+  "verb": "hate",
+  "type": "both",
+  "note": "hate + V-ing ya da to V.",
+  "ex": [
+   {
+    "en": "He hates *waiting* in traffic.",
+    "tr": "Trafikte beklemekten nefret eder."
+   },
+   {
+    "en": "He hates *to wait* in traffic.",
+    "tr": "Trafikte beklemekten nefret eder."
+   }
+  ]
+ },
+ {
+  "id": 139,
+  "verb": "prefer",
+  "type": "both",
+  "note": "prefer + V-ing ya da to V.",
+  "ex": [
+   {
+    "en": "I prefer *walking* to driving.",
+    "tr": "Yürümeyi araba kullanmaya tercih ederim."
+   },
+   {
+    "en": "I prefer *to walk* in the morning.",
+    "tr": "Sabahları yürümeyi tercih ederim."
+   }
+  ]
+ },
+ {
+  "id": 140,
+  "verb": "can't bear",
+  "type": "both",
+  "note": "can't bear + V-ing ya da to V.",
+  "ex": [
+   {
+    "en": "I can't bear *seeing* animals in pain.",
+    "tr": "Hayvanların acı çekmesine dayanamam."
+   },
+   {
+    "en": "I can't bear *to see* animals in pain.",
+    "tr": "Hayvanların acı çekmesine dayanamam."
+   }
+  ]
+ },
+ {
+  "id": 141,
+  "verb": "bother",
+  "type": "both",
+  "note": "bother + V-ing ya da to V.",
+  "ex": [
+   {
+    "en": "He didn't bother *asking* for permission.",
+    "tr": "İzin istemeye zahmet etmedi."
+   },
+   {
+    "en": "He didn't bother *to ask* for permission.",
+    "tr": "İzin istemeye zahmet etmedi."
+   }
+  ]
+ },
+ {
+  "id": 142,
+  "verb": "cease",
+  "type": "both",
+  "note": "cease + V-ing ya da to V.",
+  "ex": [
+   {
+    "en": "The factory ceased *operating* in 2020.",
+    "tr": "Fabrika 2020'de çalışmayı durdurdu."
+   },
+   {
+    "en": "The factory ceased *to operate* in 2020.",
+    "tr": "Fabrika 2020'de çalışmayı durdurdu."
+   }
+  ]
+ },
+ {
+  "id": 143,
+  "verb": "intend",
+  "type": "to",
+  "note": "intend + to V (V-ing de görülür ama sınavda to V beklenir).",
+  "ex": [
+   {
+    "en": "They intend *to buy* a house soon.",
+    "tr": "Yakında bir ev almayı düşünüyorlar."
+   }
+  ]
+ },
+ {
+  "id": 144,
+  "verb": "stop",
+  "type": "change",
+  "note": "stop + V-ing: bırakmak; stop + to V: yapmak için durmak.",
+  "ex": [
+   {
+    "en": "He stopped *smoking* last year.",
+    "tr": "Geçen yıl sigarayı bıraktı."
+   },
+   {
+    "en": "He stopped *to smoke* a cigarette.",
+    "tr": "Sigara içmek için durdu."
+   }
+  ]
+ },
+ {
+  "id": 145,
+  "verb": "remember",
+  "type": "change",
+  "note": "remember + V-ing: yapılmış olanı hatırlamak; remember + to V: yapılacak işi hatırlamak.",
+  "ex": [
+   {
+    "en": "I remember *locking* the door.",
+    "tr": "Kapıyı kilitlediğimi hatırlıyorum."
+   },
+   {
+    "en": "Remember *to lock* the door.",
+    "tr": "Kapıyı kilitlemeyi unutma."
+   }
+  ]
+ },
+ {
+  "id": 146,
+  "verb": "forget",
+  "type": "change",
+  "note": "forget + V-ing: yapılmış olanı unutmak; forget + to V: yapmayı unutmak.",
+  "ex": [
+   {
+    "en": "I'll never forget *meeting* the queen.",
+    "tr": "Kraliçeyle tanıştığımı asla unutmayacağım."
+   },
+   {
+    "en": "Don't forget *to meet* her at six.",
+    "tr": "Altıda onunla buluşmayı unutma."
+   }
+  ]
+ },
+ {
+  "id": 147,
+  "verb": "try",
+  "type": "change",
+  "note": "try + V-ing: bir şeyi denemek; try + to V: yapmaya çalışmak.",
+  "ex": [
+   {
+    "en": "I tried *taking* an aspirin, but my headache didn't go away.",
+    "tr": "Bir aspirin almayı denedim ama baş ağrım geçmedi."
+   },
+   {
+    "en": "I'm trying *to find* my keys.",
+    "tr": "Anahtarlarımı bulmaya çalışıyorum."
+   }
+  ]
+ },
+ {
+  "id": 148,
+  "verb": "regret",
+  "type": "change",
+  "note": "regret + V-ing: yaptığına pişman olmak; regret + to V: üzülerek bildirmek.",
+  "ex": [
+   {
+    "en": "I regret *saying* those words.",
+    "tr": "O sözleri söylediğime pişmanım."
+   },
+   {
+    "en": "We regret *to say* the flight is cancelled.",
+    "tr": "Üzülerek söylüyoruz, uçuş iptal edildi."
+   }
+  ]
+ },
+ {
+  "id": 149,
+  "verb": "go on",
+  "type": "change",
+  "note": "go on + V-ing: aynı işe devam etmek; go on + to V: sonra başka bir şeye geçmek.",
+  "ex": [
+   {
+    "en": "She went on *talking* for an hour.",
+    "tr": "Bir saat konuşmaya devam etti."
+   },
+   {
+    "en": "He went on *to become* a famous actor.",
+    "tr": "Sonra ünlü bir oyuncu oldu."
+   }
+  ]
+ },
+ {
+  "id": 150,
+  "verb": "mean",
+  "type": "change",
+  "note": "mean + V-ing: anlamına gelmek; mean + to V: niyetinde olmak.",
+  "ex": [
+   {
+    "en": "This means *missing* the last bus.",
+    "tr": "Bu, son otobüsü kaçırmak demek."
+   },
+   {
+    "en": "I didn't mean *to hurt* you.",
+    "tr": "Seni incitmek istemedim."
+   }
+  ]
+ },
+ {
+  "id": 151,
+  "verb": "propose",
+  "type": "change",
+  "note": "propose + V-ing: önermek; propose + to V: niyet etmek.",
+  "ex": [
+   {
+    "en": "She proposed *changing* the schedule.",
+    "tr": "Programı değiştirmeyi önerdi."
+   },
+   {
+    "en": "He proposes *to change* the schedule.",
+    "tr": "Programı değiştirmeyi planlıyor."
+   }
+  ]
+ },
+ {
+  "id": 152,
+  "verb": "need",
+  "type": "change",
+  "note": "need + to V: kişi yapar; need + V-ing: nesne yapılmaya ihtiyaç duyar (edilgen).",
+  "ex": [
+   {
+    "en": "The car needs *fixing*.",
+    "tr": "Arabanın tamir edilmesi gerekiyor."
+   },
+   {
+    "en": "I need *to fix* the car.",
+    "tr": "Arabayı tamir etmem gerekiyor."
+   }
+  ]
+ },
+ {
+  "id": 153,
+  "verb": "see",
+  "type": "change",
+  "note": "see + nesne + yalın fiil: olayın tamamı; see + nesne + V-ing: olayın bir anı.",
+  "ex": [
+   {
+    "en": "I saw him *cross* the road.",
+    "tr": "Onun yolun karşısına geçtiğini (baştan sona) gördüm."
+   },
+   {
+    "en": "I saw him *crossing* the road.",
+    "tr": "Onu yolun karşısına geçerken gördüm."
+   }
+  ]
+ },
+ {
+  "id": 154,
+  "verb": "hear",
+  "type": "change",
+  "note": "hear + nesne + yalın fiil: olayın tamamı; hear + nesne + V-ing: devam eden olay.",
+  "ex": [
+   {
+    "en": "I heard her *sing* the whole song.",
+    "tr": "Şarkının tamamını söylediğini duydum."
+   },
+   {
+    "en": "I heard her *singing* in the shower.",
+    "tr": "Duşta şarkı söylediğini duydum."
+   }
+  ]
+ },
+ {
+  "id": 155,
+  "verb": "used to",
+  "type": "change",
+  "note": "used to + yalın fiil: eskiden; be used to + V-ing: alışkın olmak.",
+  "ex": [
+   {
+    "en": "I used to *live* in Izmir.",
+    "tr": "Eskiden İzmir'de yaşardım."
+   },
+   {
+    "en": "I am used to *living* in Izmir.",
+    "tr": "İzmir'de yaşamaya alışkınım."
+   }
+  ]
+ }
+]
