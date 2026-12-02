@@ -7,7 +7,7 @@ import os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 # ekranda farklı yazılacak kelimeler (seslendirmede okunuşu için yazıyla yazıldı)
-DISPLAY = {"iki'de": "2'de"}
+DISPLAY = {"iki'de": "2'de", "Şaynimiş...": "Shiny'ymiş..."}
 place = json.load(open(os.path.join(ROOT, "data", "place.json")))
 
 chunks = []
