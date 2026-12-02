@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <style>
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF;
+      }
+      :root { --font: "Plus Jakarta Sans", sans-serif; --hl: #ffe14d; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #faf6f0; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: #faf6f0; }
+      .clip { position: absolute; inset: 0; }
+      #cam { position: absolute; inset: 0; transform-origin: 50% 70%; }
+      #cam video { width: 1080px; height: 1920px; display: block; object-fit: cover; }
+
+      /* Giriş: soldan kayan skor tabelası stili (Part 6) */
+      .title { position: absolute; left: 120px; top: 600px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+      .title span { display: inline-block; background: #111; color: #fff; font-size: 62px; font-weight: 800; line-height: 1.12; padding: 12px 28px; border-radius: 14px; letter-spacing: -0.015em; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+      .title .part { background: #c6ff3d; color: #111; font-size: 70px; }
+      .title .topic { background: #fff; color: #111; font-size: 44px; border: 4px solid #111; }
+
+      /* Altyazı: lime kutu, siyah yazı; konuşulan kelime siyah zemin beyaz yazı */
+      #caps { position: absolute; left: 90px; right: 150px; top: 300px; height: 240px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; }
+      .cap .box { display: inline-block; background: #c6ff3d; color: #111; font-size: 58px; font-weight: 800; line-height: 1.25; letter-spacing: -0.015em; padding: 10px 18px 12px; border-radius: 18px; border: 4px solid #111; box-shadow: 0 8px 0 #111; }
+      .cap .w { display: inline-block; margin: 0 2px; padding: 0 10px; border-radius: 10px; }
+
+      /* Yarış göstergesi: kronometre + doğru/yanlış */
+      #hud { position: absolute; left: 0; right: 0; top: 1340px; display: flex; justify-content: center; gap: 18px; opacity: 0; }
+      #hud .pill { background: #111; color: #fff; font-size: 40px; font-weight: 800; padding: 14px 30px; border-radius: 999px; font-variant-numeric: tabular-nums; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+      #hud .ok, #hud .bad { display: inline-block; }
+      #hud .ok { color: #c6ff3d; }
+      #hud .bad { color: #ff6b6b; }
+      .sticker { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+      .sticker span { display: inline-block; background: #111; color: #fff; font-size: 58px; font-weight: 800; padding: 14px 32px; border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+      #last { top: 760px; }
+      #rankup { top: 1070px; }
+      #rankup span { background: #c6ff3d; color: #111; font-size: 70px; border: 5px solid #111; box-shadow: 0 10px 0 #111; }
+
+      /* Kapanış kartı (Part 6 düzeni: üstten inen beyaz kart, rozetler koyu zeminde) */
+      #endcard .bg { position: absolute; inset: 0; background: #111 url(assets/endcard/lastframe_blur.jpg) center/cover; }
+      #endcard .dim { position: absolute; inset: 0; background: rgba(12,12,12,.72); }
+      #endcard .next { position: absolute; top: 1380px; left: 0; right: 0; text-align: center; }
+      #endcard .next span { display: inline-block; background: #c6ff3d; color: #111; font-size: 62px; font-weight: 800; padding: 14px 34px; border-radius: 18px; border: 4px solid #111; }
+      #endcard .sheet { position: absolute; left: 60px; right: 60px; top: 470px; background: #fff; border-radius: 48px; padding: 60px 56px 56px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+      #endcard .row { display: flex; align-items: center; gap: 36px; }
+      #endcard .icon { width: 170px; height: 170px; border-radius: 50px; background: #202327 url(assets/endcard/icon.png) center/cover no-repeat; flex: none; }
+      #endcard h1 { font-size: 104px; font-weight: 800; letter-spacing: -0.045em; color: #1e1a17; line-height: 1; }
+      #endcard h1 b { color: #ff6a1a; font-weight: 800; }
+      #endcard p { margin-top: 12px; font-size: 32px; font-weight: 600; color: #6b625b; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 1050px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60.4" data-width="1080" data-height="1920">
+      <div id="cam">
+        <video id="game" src="assets/gameplay.mp4" muted playsinline data-start="0" data-duration="57.2" data-track-index="0"></video>
+      </div>
+
+      <div id="title" class="clip" data-start="0" data-duration="3.4" data-track-index="1">
+        <div class="title">
+          <span>Vocabigo ile</span>
+          <span>kelime ezberliyoruz</span>
+          <span class="part">Part 6</span>
+          <span class="topic">🏆 Lig yarışı</span>
+        </div>
+      </div>
+
+      <div id="capwrap" class="clip" data-start="0" data-duration="57.2" data-track-index="2">
+        <div class="sticker" id="last"><span>😬 Sonuncuyum</span></div>
+        <div id="hud" data-layout-allow-safe-zone><div class="pill">⏱ <span id="clock">0.0</span> sn</div><div class="pill"><span class="ok">✓ <span id="okn">0</span></span> &nbsp;<span class="bad">✗ <span id="badn">0</span></span></div></div>
+        <div class="sticker" id="rankup"><span>#11 → #5 🚀</span></div>
+        <div id="caps"></div>
+      </div>
+
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="57.2" data-track-index="3" data-volume="1"></audio>
+
+      <div id="endcard" class="clip" data-start="57.2" data-duration="3.2" data-track-index="4">
+        <div class="bg"></div>
+        <div class="dim"></div>
+        <div class="sheet">
+          <div class="row">
+            <div class="icon"></div>
+            <div><h1>Voca<b>bigo</b></h1><p>Easy to Learn. Fast to Grow. Fun to Play.</p></div>
+          </div>
+        </div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="next"><span>Part 7'de görüşürüz 👋</span></div>
+      </div>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="57.45" data-duration="0.8" data-track-index="5" data-volume="0.8"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Giriş: satırlar soldan kayar
+      tl.from("#title .title span", { x: -700, duration: 0.35, ease: "power3.out", stagger: 0.1 }, 0.05);
+      tl.to("#title .title", { opacity: 0, x: -40, duration: 0.25, ease: "power2.in" }, 3.1);
+
+      // Sıralamada sonuncu olduğumuz an
+      tl.fromTo("#last", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 5.04);
+      tl.to("#last", { opacity: 0, duration: 0.2 }, 6.84);
+
+      // Yarış göstergesi: kronometre teste başlarken çalışır, son cevapta durur
+      tl.to("#hud", { opacity: 1, duration: 0.25 }, 9.08);
+      const clk = { v: 0 }, clockEl = document.getElementById("clock");
+      tl.to(clk, { v: 38.38, duration: 38.38, ease: "none", onUpdate: () => { clockEl.textContent = clk.v.toFixed(1); } }, 8.681);
+      [11.035,14.294,18.126,30.282,33.079,35.668,38.913,41.864,47.063].forEach((t, i) => {
+        tl.call(() => { document.getElementById("okn").textContent = String(i + 1); }, null, t + 0.1);
+        tl.call(() => { document.getElementById("okn").textContent = String(i); }, null, t + 0.099);
+        tl.fromTo("#hud .ok", { scale: 1.5 }, { scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t + 0.1);
+      });
+      tl.call(() => { document.getElementById("badn").textContent = "1"; }, null, 24.093);
+      tl.call(() => { document.getElementById("badn").textContent = "0"; }, null, 24.092);
+      tl.fromTo("#hud .bad", { scale: 1.6 }, { scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 24.093);
+      tl.to("#cam", { x: 7, duration: 0.05, yoyo: true, repeat: 5, ease: "none" }, 23.993);
+      tl.to("#hud", { opacity: 0, duration: 0.25 }, 48.26);
+
+      // Sıralama: 11'den 5'e
+      tl.set("#caps", { top: 1240 }, 51.40);
+      tl.fromTo("#rankup", { opacity: 0, scale: 0.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.35, ease: "back.out(2.2)" }, 52.30);
+
+      // Altyazılar
+      const capsEl = document.getElementById("caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap";
+        el.id = "cap" + i;
+        const box = document.createElement("div");
+        box.className = "box";
+        c.words.forEach((w, j) => {
+          const s = document.createElement("span");
+          s.className = "w";
+          s.id = `cap${i}w${j}`;
+          s.textContent = w.t;
+          box.appendChild(s);
+        });
+        el.appendChild(box);
+        capsEl.appendChild(el);
+        tl.fromTo(el, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, c.start);
+        c.words.forEach((w, j) => {
+          tl.to(`#cap${i}w${j}`, { backgroundColor: "#111", color: "#fff", duration: 0.05 }, w.s);
+          tl.to(`#cap${i}w${j}`, { backgroundColor: "rgba(17,17,17,0)", color: "#111", duration: 0.05 }, Math.max(w.e, w.s + 0.06));
+        });
+        tl.to(el, { opacity: 0, duration: 0.08 }, c.end);
+      });
+
+      // Kapanış kartı
+      tl.fromTo("#endcard .bg, #endcard .dim", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out" }, 57.2);
+      tl.fromTo("#endcard .sheet", { y: -900 }, { y: 0, duration: 0.55, ease: "back.out(1.2)" }, 57.40);
+      tl.fromTo("#endcard .next span", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 57.75);
+      tl.fromTo("#endcard .as, #endcard .gp", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out", stagger: 0.12 }, 57.90);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
