@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <style>
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF;
+      }
+      :root { --font: "Plus Jakarta Sans", sans-serif; --or: #ff6a1a; --ink: #1e1a17; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff1e3; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: #fff1e3; }
+      .clip { position: absolute; inset: 0; }
+
+      /* Ekran kaydı modunda görünen zemin */
+      #bg { position: absolute; inset: 0; background: radial-gradient(circle at 20% 15%, #fff8ef 0, #ffe2c7 55%, #ffc99c 100%); }
+      #bg::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,106,26,.16) 3px, transparent 3.5px); background-size: 44px 44px; }
+
+      /* Sunucu: tam ekran ↔ yuvarlak yüz kamerası */
+      #av { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; border-radius: 0; border: 0 solid #fff; box-shadow: 0 0 0 rgba(0,0,0,0); }
+      #av video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transform-origin: 50% 24%; }
+
+      #lock { position: absolute; left: 0; right: 0; top: 1520px; display: flex; justify-content: center; align-items: center; gap: 16px; opacity: 0; }
+      #lock .ic { width: 76px; height: 76px; border-radius: 22px; background: #202327 url(assets/endcard/icon.png) center/cover no-repeat; }
+      #lock b { font-size: 54px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+      #lock b em { font-style: normal; color: #d24e08; }
+
+      /* Telefon çerçevesi ve uygulama kayıtları */
+      #phone { position: absolute; left: 44px; top: 290px; width: 606px; height: 1077px; border-radius: 46px; border: 10px solid var(--ink); background: #faf6f0; overflow: hidden; box-shadow: 0 30px 70px rgba(80,30,0,.35); opacity: 0; }
+      #phone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+      /* Özellik listesi (sağ sütun) */
+      #feats { position: absolute; left: 668px; top: 300px; width: 236px; display: flex; flex-direction: column; gap: 12px; opacity: 0; }
+      .f { display: flex; align-items: center; gap: 12px; background: #fff; color: var(--ink); font-size: 28px; font-weight: 800; letter-spacing: -0.01em; padding: 11px 12px; white-space: nowrap; border-radius: 22px; box-shadow: 0 8px 20px rgba(80,30,0,.14); opacity: 0; }
+      .f i { font-style: normal; font-size: 28px; width: 34px; text-align: center; }
+      .f.on { background: #d24e08; color: #fff; }
+
+      /* Üst yazılar */
+      .top { position: absolute; left: 0; right: 0; top: 320px; display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0; }
+      .top span { display: inline-block; font-size: 58px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; padding: 10px 26px; border-radius: 18px; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+      #hook span { background: #fff; color: var(--ink); }
+      #hook span.pk { background: #ff3d8b; color: #fff; transform: rotate(-2deg); }
+      #hook span.yl { background: #ffe14d; color: var(--ink); transform: rotate(1.5deg); }
+      #brand .card { display: flex; align-items: center; gap: 18px; background: #fff; border-radius: 28px; padding: 14px 30px 14px 14px; box-shadow: 0 14px 34px rgba(0,0,0,.25); }
+      #brand .ic { width: 84px; height: 84px; border-radius: 24px; background: #202327 url(assets/endcard/icon.png) center/cover no-repeat; }
+      #brand i { font-style: normal; font-size: 46px; font-weight: 800; color: var(--ink); background: #ffe14d; padding: 6px 16px; border-radius: 14px; }
+      #brand b { font-size: 58px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+      #brand b em { font-style: normal; color: var(--or); }
+            #secret span { background: var(--ink); color: #fff; }
+      #secret span.yl { background: #ffe14d; color: var(--ink); transform: rotate(-1.5deg); }
+      #daily span { background: #fff; color: var(--ink); }
+      #daily span b { color: var(--or); }
+      #cta span { background: #d24e08; color: #fff; font-size: 66px; padding: 18px 42px; border-radius: 999px; box-shadow: 0 10px 0 #b8430a, 0 20px 40px rgba(0,0,0,.25); }
+
+      /* Altyazı: beyaz, kalın siyah kontur; konuşulan kelime sarı */
+      #caps { position: absolute; left: 60px; right: 170px; top: 1040px; height: 100px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; }
+      .cap .w { display: inline-block; margin: 0 6px; font-size: 64px; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em; color: #fff; -webkit-text-stroke: 14px #111; paint-order: stroke fill; text-shadow: 0 6px 14px rgba(0,0,0,.35); }
+
+      /* Kapanış kartı */
+      #endcard .bg { position: absolute; inset: 0; background: #111 url(assets/endcard/lastframe_blur.jpg) center/cover; }
+      #endcard .dim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,106,26,.82), rgba(120,40,0,.88)); }
+      #endcard .sheet { position: absolute; left: 80px; right: 120px; top: 400px; background: #fff; border-radius: 48px; padding: 60px 56px 56px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+      #endcard .row { display: flex; align-items: center; gap: 36px; }
+      #endcard .icon { width: 170px; height: 170px; border-radius: 50px; background: #202327 url(assets/endcard/icon.png) center/cover no-repeat; flex: none; }
+      #endcard h1 { font-size: 104px; font-weight: 800; letter-spacing: -0.045em; color: var(--ink); line-height: 1; }
+      #endcard h1 b { color: #d24e08; font-weight: 800; }
+      #endcard p { margin-top: 12px; white-space: nowrap; font-size: 28px; font-weight: 600; color: #6b625b; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 880px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .next { position: absolute; top: 1100px; left: 0; right: 0; text-align: center; }
+      #endcard .next span { display: inline-block; background: #fff; color: var(--ink); font-size: 60px; font-weight: 800; padding: 14px 36px; border-radius: 999px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="34.35" data-width="1080" data-height="1920">
+      <div id="bg"></div>
+
+      <div id="phone">
+        <video id="c1" src="assets/video/c1.mp4" muted playsinline data-start="7.3" data-duration="1.75" data-track-index="1"></video>
+        <video id="c2" src="assets/video/c2.mp4" muted playsinline data-start="9.05" data-duration="2.05" data-track-index="2"></video>
+        <video id="c3" src="assets/video/c3.mp4" muted playsinline data-start="11.1" data-duration="2.0" data-track-index="1"></video>
+        <video id="c4" src="assets/video/c4.mp4" muted playsinline data-start="13.1" data-duration="2.9" data-track-index="2"></video>
+        <video id="c5" src="assets/video/c5.mp4" muted playsinline data-start="16.0" data-duration="1.4" data-track-index="1"></video>
+        <video id="c6" src="assets/video/c6.mp4" muted playsinline data-start="17.4" data-duration="1.95" data-track-index="2"></video>
+        <video id="c7" src="assets/video/c7.mp4" muted playsinline data-start="19.35" data-duration="1.9" data-track-index="1"></video>
+        <video id="c8" src="assets/video/c8.mp4" muted playsinline data-start="22.3" data-duration="2.5" data-track-index="2"></video>
+        <video id="c9" src="assets/video/c9.mp4" muted playsinline data-start="24.8" data-duration="3.2" data-track-index="1"></video>
+      </div>
+
+      <div id="feats">
+        <div class="f" id="f0"><i>📝</i>Test çöz</div>
+        <div class="f" id="f1"><i>📱</i>Kaydır</div>
+        <div class="f" id="f2"><i>⚔️</i>Düello</div>
+        <div class="f" id="f3"><i>🏆</i>Ligler</div>
+        <div class="f" id="f4"><i>🎓</i>YDS</div>
+        <div class="f" id="f5"><i>🔁</i>Gerund</div>
+        <div class="f" id="f6"><i>📊</i>A1 – C2</div>
+        <div class="f" id="f7"><i>📒</i>Defterim</div>
+      </div>
+
+      <div id="lock" data-layout-ignore><div class="ic"></div><b>Voca<em>bigo</em></b></div>
+
+      <div id="av">
+        <video id="avatar" data-layout-ignore src="assets/video/avatar_src.mp4" muted playsinline data-start="0" data-duration="30.95" data-track-index="0"></video>
+      </div>
+
+      <div id="tops" class="clip" data-start="0" data-duration="30.95" data-track-index="3">
+        <div class="top" id="hook"><span class="pk">Kelimeleri 2 gün sonra</span><span class="yl">unutuyor musun? 😩</span></div>
+        <div class="top" id="brand"><div class="card"><div class="ic"></div><b>Voca<em>bigo</em></b><i>tam sana göre ✅</i></div></div>
+        <div class="top" id="secret"><span>Sırrı: TEKRAR 🔁</span><span class="yl">ama sıkılmadan 😎</span></div>
+        <div class="top" id="daily"><span>⏱ Günde <b>10 dk</b></span></div>
+        <div class="top" id="cta"><span>📲 İndir, hemen dene!</span></div>
+        <div id="caps"></div>
+      </div>
+
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="34.35" data-track-index="4" data-volume="1"></audio>
+
+      <div id="endcard" class="clip" data-start="30.95" data-duration="3.4" data-track-index="5">
+        <div class="bg"></div>
+        <div class="dim"></div>
+        <div class="sheet">
+          <div class="row">
+            <div class="icon"></div>
+            <div><h1>Voca<b>bigo</b></h1><p>Easy to Learn. Fast to Grow. Fun to Play.</p></div>
+          </div>
+        </div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="next"><span>Hemen indir 👆</span></div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Sunucu: tam ekran → yüz kamerası → tam ekran → yüz kamerası → tam ekran
+      const PIP = { left: 640, top: 1125, width: 290, height: 290, borderRadius: 145, borderWidth: 8, boxShadow: "0 18px 40px rgba(80,30,0,.35)" };
+      const FULL = { left: 0, top: 0, width: 1080, height: 1920, borderRadius: 0, borderWidth: 0, boxShadow: "0 0 0 rgba(0,0,0,0)" };
+      [[7.2, 21.0], [22.3, 27.75]].forEach(([a, b]) => {
+        tl.fromTo("#av", FULL, { ...PIP, duration: 0.35, ease: "power3.inOut", immediateRender: false }, a);
+        tl.fromTo("#avatar", { scale: 1 }, { scale: 1.7, duration: 0.35, ease: "power3.inOut", immediateRender: false }, a);
+        tl.fromTo("#phone", { opacity: 0, y: 60, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out", immediateRender: false }, a + 0.1);
+        tl.fromTo(["#feats", "#lock"], { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, a + 0.1);
+        tl.fromTo("#av", PIP, { ...FULL, duration: 0.35, ease: "power3.inOut", immediateRender: false }, b);
+        tl.fromTo("#avatar", { scale: 1.7 }, { scale: 1, duration: 0.35, ease: "power3.inOut", immediateRender: false }, b);
+        tl.to("#phone", { opacity: 0, duration: 0.2 }, b);
+        tl.to(["#feats", "#lock"], { opacity: 0, duration: 0.2 }, b);
+      });
+
+      // Özellik listesi: her yeni ekranla bir madde eklenir, o an konuşulan turuncu yanar
+      const FT = [7.6, 9.1, 11.15, 13.15, 16.05, 17.45, 19.4, 22.6];
+      FT.forEach((t, i) => {
+        tl.fromTo("#f" + i, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t);
+        tl.call(() => { document.querySelectorAll(".f").forEach((el, j) => el.classList.toggle("on", j === i)); }, null, t + 0.001);
+        tl.call(() => { document.querySelectorAll(".f").forEach((el, j) => el.classList.toggle("on", j === i - 1)); }, null, t);
+      });
+      // Defter bölümünde önceki maddeler soluk görünsün
+      tl.set(["#f0", "#f1", "#f2", "#f3", "#f4", "#f5", "#f6"], { opacity: 0.45 }, 22.3);
+
+      // Üst yazılar
+      const pop = (sel, a, b) => {
+        tl.fromTo(sel, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)", immediateRender: false }, a);
+        tl.to(sel, { opacity: 0, scale: 0.9, duration: 0.18, ease: "power2.in" }, b);
+      };
+      tl.from("#hook span", { y: -40, opacity: 0, duration: 0.25, stagger: 0.18, ease: "back.out(2)" }, 0.1);
+      tl.set("#hook", { opacity: 1 }, 0);
+      tl.to("#hook", { opacity: 0, duration: 0.18 }, 2.5);
+      pop("#brand", 2.66, 4.05);
+      pop("#secret", 4.26, 7.05);
+      tl.fromTo("#secret .yl", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 6.42);
+      pop("#daily", 27.75, 28.95);
+      pop("#cta", 29.02, 30.8);
+      tl.to("#cta span", { scale: 1.08, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 29.4);
+
+      // Altyazılar
+      const capsEl = document.getElementById("caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap";
+        el.id = "cap" + i;
+        c.words.forEach((w, j) => {
+          const s = document.createElement("span");
+          s.className = "w";
+          s.id = `cap${i}w${j}`;
+          s.textContent = w.t;
+          el.appendChild(s);
+        });
+        capsEl.appendChild(el);
+        tl.fromTo(el, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, c.start);
+        tl.set(el, { opacity: 0 }, Math.min(c.end, i + 1 < window.CAPTIONS.length ? window.CAPTIONS[i + 1].start : c.end));
+        c.words.forEach((w, j) => {
+          tl.set(`#cap${i}w${j}`, { color: "#ffe14d" }, w.s);
+          if (j < c.words.length - 1) tl.set(`#cap${i}w${j}`, { color: "#ffffff" }, c.words[j + 1].s);
+        });
+      });
+
+      // Kapanış kartı
+      tl.from("#endcard .sheet", { y: -500, opacity: 0, duration: 0.45, ease: "back.out(1.4)" }, 31.0);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.1, ease: "power3.out" }, 31.25);
+      tl.from("#endcard .next", { scale: 0.6, opacity: 0, duration: 0.3, ease: "back.out(2)" }, 31.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>

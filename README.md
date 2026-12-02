@@ -45,3 +45,10 @@ Her bölüm farklı görsel tarz ve akışla yapılır; sonunda yalnızca "Part 
 | Part 7 | Doğan (kütüphane, Türkçe) | kimlik bekleniyor (ses sayfası bağlantısı) |
 
 Kütüphane sesleri ElevenLabs ücretli planı gerektirir.
+
+## Tanıtım: avatar sunuculu video (`promo-avatar/`)
+Seriden bağımsız, gerçekçi yapay zekâ sunuculu (HeyGen, "Blue-shirted coffee drinker") tanıtım videosu. Sunucu tam ekran ↔ yuvarlak yüz kamerası olarak değişir; konuşulan özelliğe göre telefonda uygulama kaydı oynar, sağda özellik listesi dolar.
+- Kaynak: `assets/video/avatar_src.mp4` (HeyGen, 720p ücretsiz plan, HeyGen filigranı korunur)
+- `tools/record_broll.js`: Seviye listeleri, Kelime Kaydır, Öğrenilmedi → Defterim → Testi Çöz kaydı (tam uygulama derlemesi gerekir; `uygulama-build` içinde WordListScreen parçası eksik)
+- `tools/build_assets.py`: klipleri keser, altyazıları üretir (kelime zamanları whisper ile); `tools/make_mix.py`: ses
+- Yüklerken platformlarda "yapay zekâ ile oluşturuldu" etiketini aç (YouTube: altered/synthetic content, TikTok: AI-generated content)
