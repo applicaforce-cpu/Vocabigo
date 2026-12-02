@@ -22,3 +22,16 @@
 - Bölüm sonları yalnızca "Part N'de görüşürüz" der; sonraki bölümün içeriği söylenmez.
 - Seri notu: platformların tekrarlayan/şablon içerik kurallarına takılmamak için her bölüm farklı oyun, farklı akış ve farklı görsel düzenle yapılır.
 - `tools/rebuild_part.py` — yeni bir oynanış kaydından bir bölümü yeniden derler (video, ses karışımı, altyazı, kapanış kartı, süreler).
+
+## Seri planı (konu dönüşümü)
+
+Bölümler tek konuya yığılmaz; dört konu sırayla döner, her konu kendi içinde kolaydan zora ilerler. Part numarası tüm seride ortaktır. YouTube'da her konu için ayrı oynatma listesi açılır.
+
+| Konu | Bölümler | Konu içi sıra |
+|---|---|---|
+| YDS kelimeleri | 4, 8, 12… | karışık test, sonra farklı test modları |
+| Gramer (Gerund / Infinitive) | 5, 9, 13… | anlamı değişenler (5) → sadece -ing alanlar → sadece to V alanlar → ikisi de / yalın fiil |
+| Yarışma | 6, 10, 14… | Lig (6) → Düello → … |
+| Oyun | 1–3, 7, 11… | Kart (1), Sincap (2–3) → Zar (7) → … |
+
+Her bölüm farklı görsel tarz ve akışla yapılır; sonunda yalnızca "Part N'de görüşürüz" denir.
