@@ -9,7 +9,8 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 # ekranda farklı yazılacak kelimeler (seslendirmede okunuşu için yazıyla yazıldı)
 DISPLAY = {"beş'te": "5'te"}
 # yalnızca belirli satırlarda uygulanan eşleme (boş metin = kelimeyi gösterme)
-DISPLAY_BY_LINE = {"r01": {"dört!": "4!", "Bin": "1881", "sekiz": "", "yüz": "", "seksen": "", "bir": ""}}
+DISPLAY_BY_LINE = {"r01": {"Ye": "YDS", "De": "", "Se": "", "Bin": "1881", "sekiz": "", "yüz": "", "seksen": "", "bir": ""}}
+DISPLAY["dört"] = "4"  # "Part dört geldi!" -> "Part 4 geldi!"
 place = json.load(open(os.path.join(ROOT, "data", "place.json")))
 
 chunks = []

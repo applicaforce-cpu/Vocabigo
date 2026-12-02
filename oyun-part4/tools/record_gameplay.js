@@ -25,9 +25,9 @@ const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const tapOpt = async (t, txt, label) => { await at(t); mark('tap:' + label); await p.locator('button').filter({ hasText: new RegExp('^[A-D]\\s*' + esc(txt) + '\\s*$') }).first().click({ timeout: 5000 }); await p.mouse.move(-40, -40); return now(); };
   // giriş
   const s1 = say('r01', 0.3);
-  await at(s1 + 2.3); mark('tap:yds_tab'); await p.getByText('YDS', { exact: true }).first().click(); await p.mouse.move(-40, -40);
-  await at(s1 + 6.1); mark('tap:yds_list'); await p.getByRole('button', { name: /YDS \/ YÖKDİL/ }).click(); await p.mouse.move(-40, -40);
-  await at(s1 + 7.0); mark('tap:shuffle'); await p.getByRole('button', { name: 'Kelimeleri Karıştır' }).click(); await p.mouse.move(-40, -40);
+  await at(s1 + wEnd('r01', 'se') + 0.15); mark('tap:yds_tab'); await p.getByText('YDS', { exact: true }).first().click(); await p.mouse.move(-40, -40);
+  await at(s1 + wEnd('r01', 'var') + 0.1); mark('tap:yds_list'); await p.getByRole('button', { name: /YDS \/ YÖKDİL/ }).click(); await p.mouse.move(-40, -40);
+  await at(s1 + wEnd('r01', 'karıştırıp')); mark('tap:shuffle'); await p.getByRole('button', { name: 'Kelimeleri Karıştır' }).click(); await p.mouse.move(-40, -40);
   let c = s1 + dur.r01 + 0.25;
   // Doğru cevapta uygulama ~1 sn sonra kendisi ilerler; yanlışta da ilerler, oyuncu "Önceki Kelime" ile geri dönüp bakar.
   const plan = [

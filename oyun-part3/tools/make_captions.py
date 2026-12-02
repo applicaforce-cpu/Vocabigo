@@ -7,7 +7,7 @@ import os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 # ekranda farklı yazılacak kelimeler (seslendirmede okunuşu için yazıyla yazıldı)
-DISPLAY = {"üç!": "3!", "dört'te": "4'te"}
+DISPLAY = {"üç!": "3!", "dört'te": "4'te", "Ye": "YDS", "De": "", "Se": ""}
 place = json.load(open(os.path.join(ROOT, "data", "place.json")))
 
 chunks = []
@@ -17,6 +17,8 @@ for k in sorted(place):
     cur = []
     for i, w in enumerate(words):
         txt = DISPLAY.get(w["text"].strip(), w["text"].strip())
+        if txt == "":
+            continue
         cur.append({"t": txt, "s": round(at + w["start"], 3), "e": round(at + w["end"], 3)})
         brk = txt.endswith((".", "!", "?", ",", "…")) or len(cur) >= 3
         if brk or i == len(words) - 1:
