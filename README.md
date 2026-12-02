@@ -16,5 +16,5 @@
   - Hazır video: `oyun-part2/vocabigo-part2.mp4`
 - Oyun videolarının sonunda 3,2 sn'lik kapanış kartı var (`assets/endcard/`): logo, Vocabigo yazısı, App Store ve Google Play rozetleri. Rozet dosyalarını değiştirmek için `assets/endcard/appstore.svg` ve `assets/endcard/googleplay.png` dosyalarını resmî yeni sürümleriyle değiştirip yeniden render etmek yeterli.
 - `oyun-part3/` — "Vocabigo ile kelime ezberliyoruz • Part 3": Sincap ve Yapraklar, Advanced (C1–C2) seviye; sincap bu kez düşmüyor (55,6 sn). Hazır video: `oyun-part3/vocabigo-part3.mp4`
-- `oyun-part4/` — "Vocabigo ile kelime ezberliyoruz • Part 4": YDS / YÖKDİL kelime testi (1881 kelime, karıştırılmış), altı kelimede beş doğru.
+- `oyun-part4/` — "Vocabigo ile kelime ezberliyoruz • Part 4": YDS / YÖKDİL kelime testi (1881 kelime, karıştırılmış), altı kelimede beş doğru (69 sn). Seslendirmede "YDS" Türkçe okunsun diye "Ye De Se" yazılır.
 - `tools/rebuild_part.py` — yeni bir oynanış kaydından bir bölümü yeniden derler (video, ses karışımı, altyazı, kapanış kartı, süreler).
