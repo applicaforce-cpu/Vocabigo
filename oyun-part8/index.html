@@ -56,7 +56,7 @@
       .row.no .n { background: var(--red); color: #fff; }
 
       /* Kanca: telefonun altında, arayüzü kapatmaz */
-      .title { position: absolute; left: 40px; width: 590px; top: 1345px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+      .title { position: absolute; left: 40px; width: 540px; top: 1345px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
       .title > span { display: inline-block; }
       .title .series { background: #fff; color: var(--navy); font-size: 26px; font-weight: 800; padding: 8px 18px; border-radius: 999px; }
       .hook { font-size: 52px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #fff; -webkit-text-stroke: 11px #05080f; paint-order: stroke fill; }
@@ -64,16 +64,15 @@
       .hook .hw.y { color: var(--orange); }
 
       /* Altyazı: telefonun altında, avatarın solunda */
-      #caps { position: absolute; left: 40px; width: 590px; top: 1360px; height: 150px; }
+      #caps { position: absolute; left: 30px; width: 556px; top: 1360px; height: 150px; }
       .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; }
       .cap .w { display: inline-block; margin: 0 6px; font-size: 60px; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em; color: #fff; -webkit-text-stroke: 13px #05080f; paint-order: stroke fill; }
 
       /* Avatar: sağ alt köşe, ağız seslendirmeyle senkron */
-      #av { position: absolute; left: 652px; top: 1340px; width: 290px; height: 290px; border-radius: 50%; overflow: hidden; border: 8px solid var(--orange); background: #172447; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
-      #av .face { position: absolute; inset: -6%; }
+      #av { position: absolute; left: 596px; top: 1236px; width: 440px; height: 572px; border-radius: 64px; overflow: hidden; border: 7px solid #e6ecf8; background: #172447; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+      #av .face { position: absolute; left: -66px; top: 0; width: 572px; height: 572px; transform-origin: 50% 90%; }
       #av img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
       #av img.m0 { opacity: 1; }
-      #av .live { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); background: var(--orange); color: #fff; font-size: 18px; font-weight: 800; padding: 3px 12px; border-radius: 999px; }
 
       /* Kapanış kartı */
       #endcard { background: radial-gradient(ellipse at 50% 30%, #23365f 0, var(--navy) 55%, var(--navy2) 100%); }
@@ -86,18 +85,18 @@
       #endcard .badges { position: absolute; left: 0; right: 0; top: 880px; display: flex; gap: 22px; justify-content: center; }
       #endcard .as { width: 440px; height: 146px; display: block; }
       #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
-      #endcard .next { position: absolute; top: 1090px; left: 0; right: 0; text-align: center; }
-      #endcard .next span { display: inline-block; background: var(--orange); color: #fff; font-size: 52px; font-weight: 800; padding: 14px 36px; border-radius: 26px; }
+      #endcard .next { position: absolute; top: 1090px; left: 60px; right: 140px; text-align: center; }
+      #endcard .next span { display: inline-block; background: var(--orange); color: #fff; font-size: 44px; font-weight: 800; padding: 14px 36px; border-radius: 26px; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="37.19" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.55" data-width="1080" data-height="1920">
       <div id="bg"></div>
       <div id="phone">
-        <video id="game" src="assets/gameplay.mp4" muted playsinline data-start="0" data-duration="34.99" data-track-index="0"></video>
+        <video id="game" src="assets/gameplay.mp4" muted playsinline data-start="0" data-duration="35.01" data-track-index="0"></video>
       </div>
 
-      <div id="sidewrap" class="clip" data-start="0" data-duration="34.99" data-track-index="1">
+      <div id="sidewrap" class="clip" data-start="0" data-duration="35.01" data-track-index="1">
         <div id="side">
           <div class="brand"><i></i><b>Voca<em>bigo</em></b></div>
           <div class="pill">YDS / YÖKDİL</div>
@@ -114,9 +113,9 @@
         </div>
       </div>
 
-      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="37.19" data-track-index="3" data-volume="1"></audio>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="37.55" data-track-index="3" data-volume="1"></audio>
 
-      <div id="endcard" class="clip" data-start="34.99" data-duration="2.2" data-track-index="4">
+      <div id="endcard" class="clip" data-start="35.01" data-duration="2.54" data-track-index="4">
         <div class="sheet">
           <div class="rw">
             <div class="icon"></div>
@@ -124,11 +123,11 @@
           </div>
         </div>
         <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
-        <div class="next"><span>Part 9'da görüşürüz 👋</span></div>
+        <div class="next"><span>Bir sonraki bölümde görüşürüz 👋</span></div>
       </div>
-      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="35.19" data-duration="0.8" data-track-index="5" data-volume="0.8"></audio>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="35.21" data-duration="0.8" data-track-index="5" data-volume="0.8"></audio>
 
-      <div id="avwrap" class="clip" data-start="0" data-duration="37.19" data-track-index="6" data-layout-allow-safe-zone>
+      <div id="avwrap" class="clip" data-start="0" data-duration="37.55" data-track-index="6" data-layout-allow-safe-zone>
         <div id="av">
           <div class="face" id="face">
             <img class="m0" src="assets/avatar/m0.jpg" alt="" /><img class="m1" src="assets/avatar/m1.jpg" alt="" /><img class="m2" src="assets/avatar/m2.jpg" alt="" /><img class="m3" src="assets/avatar/m3.jpg" alt="" />
@@ -208,11 +207,11 @@
         if (t === 0) return;
         imgs.forEach((sel, k) => tl.set(sel, { opacity: k === v ? 1 : 0 }, t));
       });
-      tl.fromTo("#av", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 0.1);
+      tl.fromTo("#av", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 0.1);
       const bobs = Math.floor(T.end / 1.4);
       for (let k = 0; k < bobs; k++) tl.to("#face", { rotation: k % 2 ? -1.5 : 1.5, y: k % 2 ? 2 : -4, duration: 1.4, ease: "sine.inOut" }, k * 1.4);
 
-      // Kapanış kartı: "Part 9'da görüşürüz" söylenirken açılır
+      // Kapanış kartı: "Bir sonraki bölümde görüşmek üzere" söylenirken açılır
       tl.from("#endcard .sheet", { y: -400, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, T.end + 0.05);
       tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, T.end + 0.2);
       tl.from("#endcard .next", { scale: 0.6, opacity: 0, duration: 0.3, ease: "back.out(2)" }, T.end + 0.1);

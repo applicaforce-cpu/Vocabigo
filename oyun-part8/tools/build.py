@@ -32,7 +32,7 @@ cards = []
 for i, (w, m) in enumerate(CARDS):
     sw = next((t, n) for t, n in ev if n.startswith("swipe:") and n.endswith(":" + w))
     cards.append({"w": w, "m": m, "listen": E["tap:listen:" + w], "swipe": sw[0], "ok": sw[1].startswith("swipe:right")})
-e1 = al("e01"); cs = round(pl["e01"] + next(w["start"] for w in e1 if w["text"].startswith("Part")) - 0.05, 3)
+e1 = al("e01"); cs = round(pl["e01"] + next(w["start"] for w in e1 if w["text"].startswith("Bir")) - 0.05, 3)
 root = round(max(cs + 2.2, end + 0.3), 2)
 
 # dudak senkronu: yalnız anlatıcı (h01, c*, e01) sesinin şiddeti -> 0 kapalı .. 3 tam açık, 30 fps
@@ -56,13 +56,13 @@ T = {"hook": [[w["text"], round(pl["h01"] + w["start"], 3)] for w in hw], "hookE
      "deck": E["deck"], "cards": cards, "end": cs, "mouth": mouth}
 open("data/timing.js", "w").write("window.T = " + json.dumps(T, ensure_ascii=False) + ";\n")
 
-# --- altyazı (kanca ekranda büyük yazı; "Part 9'da görüşürüz" kapanış kartında)
+# --- altyazı (kanca ekranda büyük yazı; "Bir sonraki bölümde görüşürüz" kapanış kartında)
 DISPLAY = {"sekiz!": "8!", "Vokabigo'da": "Vocabigo'da"}
 chunks = []
 for k in sorted(pl):
     at = pl[k]; words = al(k)
     if k == "h01": continue  # kanca ve "Part 8" ekranda büyük yazı/etiket olarak var
-    if k == "e01": words = words[:next(i for i, w in enumerate(words) if w["text"].startswith("Part"))]
+    if k == "e01": words = words[:next(i for i, w in enumerate(words) if w["text"].startswith("Bir"))]
     if k.startswith("p"):  # uygulamanın telaffuzu: tek parça
         chunks.append([{"t": "🔊 " + " ".join(w["text"] for w in words), "s": round(at, 3), "e": round(at + words[-1]["end"], 3)}]); continue
     cur = []

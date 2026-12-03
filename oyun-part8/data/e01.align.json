@@ -3,32 +3,42 @@
 {
 "text": "Sen",
 "start": 0.0,
-"end": 0.355
+"end": 0.36
 },
 {
 "text": "kaçını",
-"start": 0.355,
-"end": 0.71
+"start": 0.36,
+"end": 0.72
 },
 {
 "text": "biliyordun?",
-"start": 0.71,
-"end": 1.065
+"start": 0.72,
+"end": 1.08
 },
 {
-"text": "Part",
-"start": 1.065,
-"end": 1.42
+"text": "Bir",
+"start": 1.08,
+"end": 1.44
 },
 {
-"text": "dokuzda",
-"start": 1.42,
-"end": 1.9
+"text": "sonraki",
+"start": 1.44,
+"end": 1.8
 },
 {
-"text": "görüşürüz!",
-"start": 1.9,
-"end": 2.4
+"text": "bölümde",
+"start": 1.8,
+"end": 2.16
+},
+{
+"text": "görüşmek",
+"start": 2.16,
+"end": 2.52
+},
+{
+"text": "üzere!",
+"start": 2.52,
+"end": 2.88
 }
 ]
 }

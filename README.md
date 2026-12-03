@@ -20,10 +20,10 @@
 - `oyun-part5/` — "Vocabigo ile kelime ezberliyoruz • Part 5": Gerund / Infinitive, anlamı değişen fiiller (remember, forget, try, stop…). Farklı tarz: "Sen de dene" 3-2-1 sayacı, kutulu altyazı, eğik çıkartma başlık, sonuçta konfeti, ortalanmış koyu kapanış kartı. 10 soruda 9 doğru (78 sn).
 - `oyun-part6/` — "Vocabigo ile kelime ezberliyoruz • Part 6": Lig turnuvası (Bilgi Yarışması, 10 kelime). Bronz ligde 11. sıradan (sonuncu) başlayıp 9 doğruyla 5. sıraya çıkış. Farklı tarz: yarış göstergesi (kronometre, doğru/yanlış sayacı), lime altyazı kutusu, soldan kayan başlık, "#11 → #5" çıkartması, üstten inen kapanış kartı (60 sn). Rakipler uygulamada "Bot" etiketli; seslendirmede gerçek kişi gibi anlatılmaz.
 - `oyun-part7/` — "Vocabigo ile kelime ezberliyoruz • Part 7": Zar Atma Oyunu (Tam Zar, A1–C2). Zarlar Bağlaç · B2 getirir, "whereas" için 5 aşama (anlam, eş anlam, zıt anlam, sesli söyleme, yazma) 5/5 (45 sn). Açılışta kanca: "Zar hangi kelimeyi seçerse, 5 aşamada ezberlemek zorundayım!" (seslendirmede Vocabigo da geçer). Yeni avatarsız tarz: yeşil oyun masası zemini, telefon çerçevesinde kayıt, sağda zarlar + aşama listesi + puan, beyaz konturlu altyazı. Ses: Google TTS Wavenet-E (`tools/tts_google.py`).
-- `oyun-part8/` — "Vocabigo ile kelime ezberliyoruz • Part 8": Kelime Kaydır → Sınava Göre Listeler → YDS / YÖKDİL. Uygulamadaki ilk 6 kart (subject to, adversely affect, arise, comprehensive, absorb, accordingly): her kartta 🔊 telaffuz butonu, sonra sağa (Öğrenildi) / sola (Öğrenilmedi) kaydırma (37 sn). Lacivert-turuncu tema, sağda YDS sayacı + kelime listesi, sağ altta ağzı seslendirmeyle senkron çizgi avatar (`assets/avatar/m0–m3`, `tools/make_mouths.py`; ağız durumu VO şiddetinden `tools/build.py`). Ses: Wavenet-E + SSML (rate 115%, pitch +1.5st; kancada +3st/120%).
+- `oyun-part8/` — "Vocabigo ile kelime ezberliyoruz • Part 8": Kelime Kaydır → Sınava Göre Listeler → YDS / YÖKDİL. Uygulamadaki ilk 6 kart (subject to, adversely affect, arise, comprehensive, absorb, accordingly): her kartta 🔊 telaffuz butonu, sonra sağa (Öğrenildi) / sola (Öğrenilmedi) kaydırma (37 sn). Lacivert-turuncu tema, sağda YDS sayacı + kelime listesi, sağ altta çerçeveli dikdörtgen kartta (telefonun köşesine binen) ağzı seslendirmeyle senkron çizgi avatar (`assets/avatar/m0–m3`, `tools/make_mouths.py`; ağız durumu VO şiddetinden `tools/build.py`). Ses: Wavenet-E + SSML (rate 115%, pitch +1.5st; kancada +3st/120%).
 - `uygulama-build-tam/` — uygulamanın tam derlemesi (Defterim, Oyunlar vb. tüm ekran parçaları var). Kayıtlar bunu `http://localhost:8767` üzerinden kullanır: `python3 -m http.server 8767 --directory uygulama-build-tam`.
 - `promo-avatar/` — Tanıtım videosu (seriden bağımsız): HeyGen yapay zekâ sunucu + uygulama kayıtları (34 sn). Hazır video: `promo-avatar/vocabigo-tanitim-avatar.mp4`. Ayrıntılar aşağıda.
-- Bölüm sonları yalnızca "Part N'de görüşürüz" der; sonraki bölümün içeriği söylenmez.
+- Bölüm sonları (Part 8 ve sonrası) yalnızca "Bir sonraki bölümde görüşmek üzere" der; bölüm numarası ve sonraki bölümün içeriği söylenmez (Part 1–7: "Part N'de görüşürüz").
 - Seri notu: platformların tekrarlayan/şablon içerik kurallarına takılmamak için her bölüm farklı oyun, farklı akış ve farklı görsel düzenle yapılır.
 - `tools/rebuild_part.py` — yeni bir oynanış kaydından bir bölümü yeniden derler (video, ses karışımı, altyazı, kapanış kartı, süreler).
 
@@ -38,7 +38,7 @@ Bölümler tek konuya yığılmaz; dört konu sırayla döner, her konu kendi i�
 | Yarışma | 6, 10, 14… | Lig (6) → Düello → … |
 | Oyun | 1–3, 7, 11… | Kart (1), Sincap (2–3) → Zar (7) → … |
 
-Her bölüm farklı görsel tarz ve akışla yapılır; sonunda yalnızca "Part N'de görüşürüz" denir.
+Her bölüm farklı görsel tarz ve akışla yapılır; sonunda yalnızca "Bir sonraki bölümde görüşmek üzere" denir.
 
 ## Part 7'den itibaren anlatım tarzı (avatarsız)
 
@@ -46,11 +46,11 @@ Tanıtım videosundaki (`promo-avatar/`) anlatım ve görsel dil kullanılır, a
 - Anlatıcı sesi (ElevenLabs) konuşur; ekranda sunucu yerine telefon çerçevesinde gerçek uygulama kaydı oynar.
 - Yanda o an yapılan adım/özellik listesi dolar (aktif madde turuncu yanar), altta logo.
 - Kelime kelime beyaz, kalın siyah konturlu altyazı (konuşulan kelime sarı), platform güvenli alanında.
-- Açılışta kısa merak uyandıran yazı, sonda App Store / Google Play rozetli kapanış kartı ve yalnızca "Part N'de görüşürüz".
+- Açılışta kısa merak uyandıran yazı, sonda App Store / Google Play rozetli kapanış kartı ve yalnızca "Bir sonraki bölümde görüşmek üzere".
 - İçerik: test çözme, Kelime Kaydır, lig/düello, oyunlar. Renkler ve yerleşim her bölümde değişir (tekrarlayan içerik kuralları).
 - Her bölüm ilk 2–4 sn'de merak uyandıran bir kanca cümlesiyle açılır (ekranda büyük yazı + seslendirme); seslendirmede "Vocabigo" adı geçer.
 - Kanca yazısı ve altyazılar telefonun **altında** durur (y≈1350–1580); telefon ekranının üstüne binmez.
-- Kapanış kısa: kapanış kartı "Part N'de görüşürüz" söylenirken açılır, ~2 sn sürer.
+- Kapanış kısa: kapanış kartı "Bir sonraki bölümde görüşmek üzere" söylenirken açılır, ~2 sn sürer.
 - Telaffuz gereken yerde uygulamanın kendi 🔊 telaffuz butonuna dokunulur; İngilizce okunuş (Google TTS en-US-Neural2-F) duyulur, sonra anlatıcı tekrar eder.
 
 ## Seslendirme sesleri

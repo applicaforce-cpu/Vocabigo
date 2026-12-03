@@ -23,6 +23,6 @@ def mouth(h):
     out = src.copy(); out.paste(m, (0, 0), Image.composite(m.getchannel("A"), Image.new("L", (1024, 1024), 0), mask.filter(ImageFilter.GaussianBlur(1))))
     return out
 for i, h in enumerate([0, 12, 22]):
-    mouth(h).convert("RGB").resize((512, 512), Image.LANCZOS).save(os.path.join(D, f"m{i}.jpg"), quality=92)
-src.convert("RGB").resize((512, 512), Image.LANCZOS).save(os.path.join(D, "m3.jpg"), quality=92)
+    mouth(h).convert("RGB").resize((800, 800), Image.LANCZOS).save(os.path.join(D, f"m{i}.jpg"), quality=92)
+src.convert("RGB").resize((800, 800), Image.LANCZOS).save(os.path.join(D, "m3.jpg"), quality=92)
 print("ok")
