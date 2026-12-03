@@ -1,0 +1,59 @@
+{
+"words": [
+{
+"text": "Part",
+"start": 0.0,
+"end": 0.25
+},
+{
+"text": "yedi!",
+"start": 0.25,
+"end": 0.5
+},
+{
+"text": "Bugün",
+"start": 0.74,
+"end": 1.02
+},
+{
+"text": "zar",
+"start": 1.02,
+"end": 1.3
+},
+{
+"text": "oyunu",
+"start": 1.3,
+"end": 1.58
+},
+{
+"text": "oynuyoruz.",
+"start": 1.58,
+"end": 2.12
+},
+{
+"text": "Seviye",
+"start": 2.12,
+"end": 2.66
+},
+{
+"text": "seçmiyorum,",
+"start": 2.66,
+"end": 3.2
+},
+{
+"text": "tam",
+"start": 3.2,
+"end": 3.74
+},
+{
+"text": "zar",
+"start": 3.74,
+"end": 4.05
+},
+{
+"text": "atıyorum!",
+"start": 4.05,
+"end": 4.36
+}
+]
+}

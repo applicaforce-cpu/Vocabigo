@@ -19,6 +19,8 @@
 - `oyun-part4/` — "Vocabigo ile kelime ezberliyoruz • Part 4": YDS / YÖKDİL kelime testi (1881 kelime, karıştırılmış), altı kelimede beş doğru (69 sn). Seslendirmede "YDS" Türkçe okunsun diye "Ye De Se" yazılır.
 - `oyun-part5/` — "Vocabigo ile kelime ezberliyoruz • Part 5": Gerund / Infinitive, anlamı değişen fiiller (remember, forget, try, stop…). Farklı tarz: "Sen de dene" 3-2-1 sayacı, kutulu altyazı, eğik çıkartma başlık, sonuçta konfeti, ortalanmış koyu kapanış kartı. 10 soruda 9 doğru (78 sn).
 - `oyun-part6/` — "Vocabigo ile kelime ezberliyoruz • Part 6": Lig turnuvası (Bilgi Yarışması, 10 kelime). Bronz ligde 11. sıradan (sonuncu) başlayıp 9 doğruyla 5. sıraya çıkış. Farklı tarz: yarış göstergesi (kronometre, doğru/yanlış sayacı), lime altyazı kutusu, soldan kayan başlık, "#11 → #5" çıkartması, üstten inen kapanış kartı (60 sn). Rakipler uygulamada "Bot" etiketli; seslendirmede gerçek kişi gibi anlatılmaz.
+- `oyun-part7/` — "Vocabigo ile kelime ezberliyoruz • Part 7": Zar Atma Oyunu (Tam Zar, A1–C2). Zarlar Bağlaç · B2 getirir, "whereas" için 5 aşama (anlam, eş anlam, zıt anlam, sesli söyleme, yazma) 5/5 (43 sn). Yeni avatarsız tarz: yeşil oyun masası zemini, telefon çerçevesinde kayıt, sağda zarlar + aşama listesi + puan, beyaz konturlu altyazı. Ses: Google TTS Wavenet-E (`tools/tts_google.py`).
+- `uygulama-build-tam/` — uygulamanın tam derlemesi (Defterim, Oyunlar vb. tüm ekran parçaları var). Kayıtlar bunu `http://localhost:8767` üzerinden kullanır: `python3 -m http.server 8767 --directory uygulama-build-tam`.
 - `promo-avatar/` — Tanıtım videosu (seriden bağımsız): HeyGen yapay zekâ sunucu + uygulama kayıtları (34 sn). Hazır video: `promo-avatar/vocabigo-tanitim-avatar.mp4`. Ayrıntılar aşağıda.
 - Bölüm sonları yalnızca "Part N'de görüşürüz" der; sonraki bölümün içeriği söylenmez.
 - Seri notu: platformların tekrarlayan/şablon içerik kurallarına takılmamak için her bölüm farklı oyun, farklı akış ve farklı görsel düzenle yapılır.
@@ -52,9 +54,9 @@ Tanıtım videosundaki (`promo-avatar/`) anlatım ve görsel dil kullanılır, a
 |---|---|---|
 | Part 1–5 | Will (premade) | `bIHbv24MWmeRgasZH58o` |
 | Part 6 | Cavit (kütüphane, Türkçe, öğretmen tarzı metin) | `lxZLq5dcyw12UangGJgN` |
-| Part 7 | Doğan (kütüphane, Türkçe) | kimlik bekleniyor (ses sayfası bağlantısı) |
+| Part 7 ve sonrası | Google Cloud TTS **tr-TR-Wavenet-E** (erkek, doğal Türkçe), hız 1.05 | Google Cloud TTS (`texttospeech.googleapis.com`, ortamda ağ gizli anahtarı) |
 
-Kütüphane sesleri ElevenLabs ücretli planı gerektirir.
+Kütüphane sesleri ElevenLabs ücretli planı gerektirir. Part 7'den itibaren ElevenLabs yerine Google Cloud TTS kullanılır (ücretsiz kota içinde). Kelime zamanları whisper ile çıkarılır.
 
 ## Tanıtım: avatar sunuculu video (`promo-avatar/`)
 Seriden bağımsız, gerçekçi yapay zekâ sunuculu (HeyGen, "Blue-shirted coffee drinker") tanıtım videosu. Sunucu tam ekran ↔ yuvarlak yüz kamerası olarak değişir; konuşulan özelliğe göre telefonda uygulama kaydı oynar, sağda özellik listesi dolar.

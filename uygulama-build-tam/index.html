@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>VocaBigo</title>
+<script>
+/* VocaBigo önizleme: yapıtta sunucu olmadığı için lig/giriş uçları tarayıcıda taklit edilir. Gerçek uygulamada sunucu kullanılır. */
+(function () {
+  var realFetch = window.fetch.bind(window);
+  var KEY = 'vb_demo_state_v1';
+  var mem = { points: 0, sessions: {}, userId: 'usr_demo', name: 'Sen', avatar: '🦊', correct: 0, quizzes: 0, seconds: 0 };
+  function load() { try { var r = localStorage.getItem(KEY); if (r) mem = Object.assign(mem, JSON.parse(r)); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} }
+  load();
+  function json(obj, status) { return Promise.resolve(new Response(JSON.stringify(obj), { status: status || 200, headers: { 'Content-Type': 'application/json' } })); }
+  function leagueOf(p) { return p >= 700 ? 'gold' : p >= 300 ? 'silver' : 'bronze'; }
+  var RULES = { bronze: [0, 299], silver: [300, 699], gold: [700, 99999] };
+  var BOTS = [['Elif K.', '🦉', 0.95], ['Mert A.', '🐯', 0.8], ['Zeynep T.', '🦄', 0.66], ['Can B.', '🐼', 0.52], ['Deniz S.', '🦋', 0.4], ['Ayşe Y.', '🐬', 0.3], ['Burak D.', '🦁', 0.22], ['Selin M.', '🐙', 0.15], ['Kaan E.', '🐺', 0.09], ['Ece N.', '🐝', 0.04]];
+  function periodText(period) {
+    var now = new Date();
+    if (period === 'daily') { var end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59); return Math.max(1, Math.round((end - now) / 3600000)) + ' saat kaldı'; }
+    if (period === 'weekly') { var d = now.getDay(); return Math.max(1, d === 0 ? 0 : 7 - d) + ' gün kaldı'; }
+    var last = new Date(now.getFullYear(), now.getMonth() + 1, 0); return Math.max(1, last.getDate() - now.getDate()) + ' gün kaldı';
+  }
+  function leaderboard(league, period) {
+    var r = RULES[league] || RULES.bronze, span = Math.min(r[1], r[0] + 600) - r[0];
+    var factor = period === 'daily' ? 0.3 : period === 'weekly' ? 0.7 : 1;
+    var entries = BOTS.map(function (b, i) {
+      var pts = Math.round((r[0] + span * b[2]) * factor);
+      return { rank: 0, userId: 'bot_' + i, userName: b[0], avatar: b[1], league: league, period: period, points: pts, correctCount: Math.round(pts / 10), durationSeconds: 60 + i * 7, isCurrentUser: false, isBot: true };
+    });
+    var mine = leagueOf(mem.points) === league;
+    if (mine) entries.push({ rank: 0, userId: mem.userId, userName: mem.name, avatar: mem.avatar, league: league, period: period, points: mem.points, correctCount: mem.correct, durationSeconds: mem.seconds, isCurrentUser: true, isBot: false });
+    entries.sort(function (a, b) { return b.points - a.points || b.correctCount - a.correctCount || a.durationSeconds - b.durationSeconds; });
+    var n = entries.length;
+    entries.forEach(function (e, i) { e.rank = i + 1; e.status = e.rank <= 3 && league !== 'gold' ? 'promote' : (n >= 5 && e.rank > n - 3 && league !== 'bronze' ? 'relegate' : 'safe'); });
+    var cur = entries.filter(function (e) { return e.isCurrentUser; })[0] || null, next = null, toNext = null;
+    if (cur && cur.rank > 1) { next = entries[cur.rank - 2]; toNext = Math.max(10, next.points - cur.points + 10); }
+    return { league: league, period: period, entries: entries, topThree: entries.slice(0, 3), currentUserRank: cur, pointsToNextRank: toNext, nextRankUser: next,
+      leagueRules: { minPoints: r[0], maxPoints: r[1], promotionThreshold: 3, relegationThreshold: Math.max(4, n - 2) }, periodEndsIn: periodText(period), userCurrentLeague: leagueOf(mem.points), userTotalPoints: mem.points };
+  }
+  function calc(c, t, d) { var p = c * 10, acc = t > 0 ? c / t * 100 : 0; if (acc === 100 && t >= 5) p += 20; else if (acc >= 80 && t >= 5) p += 10; if (d <= 35 && acc >= 80 && t >= 5) p += 5; return p; }
+  function profile() { return { id: mem.userId, name: mem.name, avatar: mem.avatar, currentLeague: leagueOf(mem.points), totalPoints: mem.points, quizzesCompleted: mem.quizzes, correctAnswers: mem.correct, totalDurationSeconds: mem.seconds, createdAt: new Date().toISOString(), lastActiveAt: new Date().toISOString(), isBot: false }; }
+  window.fetch = function (input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url) || '';
+    var m = url.match(/\/api\/(auth\/guest|leagues\/leaderboard|leagues\/score)/);
+    if (!m) return realFetch(input, init);
+    var body = {}; try { body = JSON.parse((init && init.body) || '{}'); } catch (e) {}
+    if (m[1] === 'auth/guest') {
+      if (body.name) mem.name = String(body.name).slice(0, 24); if (body.avatar) mem.avatar = body.avatar; save();
+      var now = new Date().toISOString();
+      return json({ success: true, sessionToken: 'demo-token', account: { userId: mem.userId, authType: 'guest', emailVerified: false, name: mem.name, avatar: mem.avatar, createdAt: now, updatedAt: now }, leagueProfile: profile() });
+    }
+    if (m[1] === 'leagues/leaderboard') {
+      var q = new URL(url, location.href).searchParams;
+      return json(leaderboard(q.get('league') || 'bronze', q.get('period') || 'weekly'));
+    }
+    var sid = String(body.sessionId || ''), c = body.correctCount | 0, t = body.totalQuestions | 0, d = +body.durationSeconds || 30;
+    if (!sid || t < 1 || t > 500 || c < 0 || c > t) return json({ error: 'Geçersiz skor.' }, 400);
+    var prev = mem.sessions[sid], before = leagueOf(mem.points);
+    if (prev && c <= prev.c) return json({ success: true, duplicate: true, pointsEarned: 0, user: profile() });
+    var full = calc(c, t, d), add = Math.max(0, full - (prev ? prev.p : 0));
+    mem.points += add; mem.correct += c - (prev ? prev.c : 0); mem.seconds += Math.round(d); if (!prev) mem.quizzes += 1;
+    mem.sessions[sid] = { c: c, p: full }; save();
+    var after = leagueOf(mem.points);
+    return json({ success: true, pointsEarned: add, totalPoints: mem.points, currentLeague: after, promoted: after !== before ? (after === 'silver' ? 'Gümüş Lig' : after === 'gold' ? 'Altın Lig' : null) : null, overtakenUser: null, newRank: 1, prevRank: 1, user: profile() });
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var b = document.createElement('div');
+    b.textContent = 'Önizleme: lig verisi örnektir';
+    b.setAttribute('style', 'position:fixed;top:env(safe-area-inset-top,0px);left:50%;transform:translateX(-50%);z-index:60;font:600 10px system-ui,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;background:#ff6a1a;color:#fff;pointer-events:none;opacity:.92');
+    document.body.appendChild(b);
+  });
+})();
+</script>
+<script>document.body.className="font-['Plus_Jakarta_Sans',system-ui,-apple-system,sans-serif] antialiased selection:bg-brand selection:text-on-brand notranslate";document.documentElement.lang="tr";</script>
+<link rel="stylesheet" href="assets/index-CdUEbKnp.css">
+<div id="root" translate="no" class="notranslate"></div>
+<script type="module" src="assets/index-BP3EU9HQ.js"></script>
+
+</body></html>
