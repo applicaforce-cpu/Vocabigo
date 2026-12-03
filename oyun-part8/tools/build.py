@@ -1,4 +1,4 @@
-"""Kayıttan Part 8'i derler: gameplay.mp4, data/timing.js (kanca, kartlar, dudak senkronu), data/captions.js,
+"""Kayıttan Part 8'i derler: gameplay.mp4, data/timing.js (kanca, kartlar, dudak senkronu, el hareketleri), data/captions.js,
 index.html süreleri, ses karışımı.
 Kullanım: python3 tools/build.py <kayıt klasörü>
 """
@@ -27,7 +27,7 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i
 # --- zamanlar
 CARDS = [("subject to", "tabi olmak"), ("adversely affect", "olumsuz etkilemek"), ("arise", "ortaya çıkmak"),
          ("comprehensive", "kapsamlı"), ("absorb", "emmek, özümsemek"), ("accordingly", "buna göre")]
-hw = al("h01"); hw = hw[:next(i for i, w in enumerate(hw) if w["text"].startswith("Part"))]
+hw = al("h01")
 cards = []
 for i, (w, m) in enumerate(CARDS):
     sw = next((t, n) for t, n in ev if n.startswith("swipe:") and n.endswith(":" + w))
@@ -35,25 +35,56 @@ for i, (w, m) in enumerate(CARDS):
 e1 = al("e01"); cs = round(pl["e01"] + next(w["start"] for w in e1 if w["text"].startswith("Bir")) - 0.05, 3)
 root = round(max(cs + 2.2, end + 0.3), 2)
 
-# dudak senkronu: yalnız anlatıcı (h01, c*, e01) sesinin şiddeti -> 0 kapalı .. 3 tam açık, 30 fps
-FPS = 30; SR = 44100; nf = int(root * FPS) + 1; env = np.zeros(nf)
+# dudak senkronu: yalnız anlatıcı (h01, c*, e01). Konuşma bandı (250-3500 Hz) enerjisi, her satır kendi içinde
+# normalize; heceler arası çukurlarda ağız kapanır; ağız sesten 1 kare önce açılır (doğal görünüm). 0 kapalı .. 3 tam açık
+FPS = 30; nf = int(root * FPS) + 2; lv = np.zeros(nf, dtype=int)
 def read(p):
     with wave.open(p) as w: a = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(float) / 32768; return a.reshape(-1, w.getnchannels()).mean(1), w.getframerate()
+def band_env(a, sr):
+    hop, win = sr / FPS, int(sr * 0.045); out = []
+    for j in range(int(len(a) / hop)):
+        c = int(j * hop + hop / 2); seg = a[max(0, c - win // 2): c + win // 2]
+        if len(seg) < 64: out.append(0.0); continue
+        sp = np.abs(np.fft.rfft(seg * np.hanning(len(seg)))); f = np.fft.rfftfreq(len(seg), 1 / sr)
+        out.append(float(np.sqrt(np.sum(sp[(f > 250) & (f < 3500)] ** 2))))
+    return np.array(out)
 for k, t in pl.items():
     if k.startswith("p"): continue
-    a, sr = read(f"assets/vo/{k}.wav"); hop = sr // FPS
-    for j in range(len(a) // hop):
-        fi = int(round(t * FPS)) + j
-        if fi < nf: env[fi] = max(env[fi], np.sqrt(np.mean(a[j * hop:(j + 1) * hop] ** 2)))
-pk = np.percentile(env[env > 0.01], 90) if (env > 0.01).any() else 1
-lv = np.digitize(env / pk, [0.12, 0.35, 0.7])  # 0..3
-for i in range(1, nf - 1):  # tek karelik kapanmaları yumuşat
-    if lv[i] == 0 and lv[i - 1] > 0 and lv[i + 1] > 0: lv[i] = 1
+    a, sr = read(f"assets/vo/{k}.wav"); e = band_env(a, sr)
+    e = np.convolve(e, [0.25, 0.5, 0.25], mode="same"); e = e / (np.percentile(e, 95) + 1e-9)
+    l = np.digitize(e, [0.10, 0.30, 0.62])
+    for i in range(len(e)):  # hece çukuru: iki yanındaki tepelerden belirgin düşükse ağız kapanmaya gider
+        lo, hi = e[max(0, i - 3):i], e[i + 1:i + 4]
+        if len(lo) and len(hi) and e[i] < 0.6 * min(lo.max(), hi.max()): l[i] = min(l[i], 1 if e[i] > 0.18 else 0)
+    for j, v in enumerate(l):
+        fi = int(round(t * FPS)) + j - 1
+        if 0 <= fi < nf: lv[fi] = max(lv[fi], v)
 mouth = []; prev = -1
 for i, v in enumerate(lv):
     if v != prev: mouth.append([round(i / FPS, 3), int(v)]); prev = v
+
+# el hareketleri: R = sağdaki el, L = soldaki el; aynı el için en az 1.15 sn ara
+def wt(k, w, d=0.0):
+    x = next((x for x in al(k) if x["text"].lower().startswith(w.lower())), None)
+    return None if x is None else round(pl[k] + x["start"] + d, 3)
+G = [(wt("h01", "TikTok", -0.3), "swipeR"), (wt("h01", "ezberliyorum", -0.1), "both")]
+for n in range(1, 7):
+    k = f"c{n}"; G.append((round(pl[k] + 0.02, 3), "beatL" if n % 2 else "beatR"))
+    for w, g in (("Eyvah", "both"), ("sağa", "swipeR"), ("geç", "swipeR"), ("tekrara", "swipeL")):
+        t = wt(k, w, -0.15)
+        if t is not None: G.append((t, g))
+G += [(wt("e01", "Sen", 0.0), "beatL"), (wt("e01", "görüşmek", -0.25), "wave")]
+G.sort(); gest = []; last = {"R": -9, "L": -9}
+for t, g in G:
+    hands = "RL" if g == "both" else ("L" if g.endswith("L") else "R")
+    if t is None or any(t - last[h] < 1.15 for h in hands):
+        # sonraki önemli hareket (kaydırma, eyvah, el sallama) önceliklidir: öncekini at
+        if g in ("beatL", "beatR"): continue
+        gest = [x for x in gest if not (x[1].startswith("beat") and t - x[0] < 1.15 and set(hands) & set("RL" if x[1] == "both" else x[1][-1]))]
+    gest.append([t, g])
+    for h in hands: last[h] = t
 T = {"hook": [[w["text"], round(pl["h01"] + w["start"], 3)] for w in hw], "hookEnd": round(pl["h01"] + hw[-1]["end"] + 0.15, 3),
-     "deck": E["deck"], "cards": cards, "end": cs, "mouth": mouth}
+     "deck": E["deck"], "cards": cards, "end": cs, "mouth": mouth, "gest": gest}
 open("data/timing.js", "w").write("window.T = " + json.dumps(T, ensure_ascii=False) + ";\n")
 
 # --- altyazı (kanca ekranda büyük yazı; "Bir sonraki bölümde görüşürüz" kapanış kartında)
@@ -61,7 +92,7 @@ DISPLAY = {"sekiz!": "8!", "Vokabigo'da": "Vocabigo'da"}
 chunks = []
 for k in sorted(pl):
     at = pl[k]; words = al(k)
-    if k == "h01": continue  # kanca ve "Part 8" ekranda büyük yazı/etiket olarak var
+    if k == "h01": continue  # kanca ekranda büyük yazı olarak var
     if k == "e01": words = words[:next(i for i, w in enumerate(words) if w["text"].startswith("Bir"))]
     if k.startswith("p"):  # uygulamanın telaffuzu: tek parça
         chunks.append([{"t": "🔊 " + " ".join(w["text"] for w in words), "s": round(at, 3), "e": round(at + words[-1]["end"], 3)}]); continue

@@ -3,31 +3,31 @@
 {
 "text": "Buna",
 "start": 0.0,
-"end": 0.443
+"end": 0.22
 },
 {
 "text": "göre,",
-"start": 0.443,
-"end": 0.887
+"start": 0.22,
+"end": 0.42
 },
 {
 "text": "uygun",
-"start": 0.887,
-"end": 1.33
+"start": 0.42,
+"end": 0.94
 },
 {
 "text": "şekilde.",
-"start": 1.33,
-"end": 1.773
+"start": 0.94,
+"end": 1.28
 },
 {
 "text": "Kolaymış,",
-"start": 1.773,
-"end": 2.217
+"start": 1.62,
+"end": 2.2
 },
 {
 "text": "sağa!",
-"start": 2.217,
+"start": 2.34,
 "end": 2.66
 }
 ]

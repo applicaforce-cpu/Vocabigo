@@ -3,46 +3,46 @@
 {
 "text": "Eyvah,",
 "start": 0.0,
-"end": 0.429
+"end": 0.38
 },
 {
 "text": "bunu",
-"start": 0.429,
-"end": 0.857
+"start": 0.38,
+"end": 0.64
 },
 {
 "text": "hep",
-"start": 0.857,
-"end": 1.286
+"start": 0.64,
+"end": 0.82
 },
 {
 "text": "karıştırıyorum!",
-"start": 1.286,
-"end": 1.714
+"start": 0.82,
+"end": 1.5
 },
 {
 "text": "Ortaya",
-"start": 1.714,
-"end": 2.143
+"start": 1.72,
+"end": 2.16
 },
 {
 "text": "çıkmak",
-"start": 2.143,
-"end": 2.571
+"start": 2.16,
+"end": 2.52
 },
 {
 "text": "demekmiş,",
-"start": 2.571,
+"start": 2.52,
 "end": 3.0
 },
 {
 "text": "tekrara",
 "start": 3.0,
-"end": 3.42
+"end": 3.32
 },
 {
 "text": "attım.",
-"start": 3.42,
+"start": 3.32,
 "end": 3.84
 }
 ]

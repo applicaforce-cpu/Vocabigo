@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280">
+  <!-- açık avuç, parmaklar yukarı; kol (kapüşonlu sweat kolu) aşağıdan gelir -->
+  <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/>
+  <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/>
+  <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/>
+  <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/>
+  <g fill="#feb995">
+    <rect x="44" y="40" width="21" height="80" rx="10.5"/>
+    <rect x="66" y="22" width="21" height="96" rx="10.5"/>
+    <rect x="88" y="30" width="21" height="90" rx="10.5"/>
+    <rect x="110" y="52" width="19" height="72" rx="9.5"/>
+    <rect x="40" y="82" width="92" height="96" rx="38"/>
+    <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/>
+  </g>
+  <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round">
+    <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/>
+    <path d="M60 150 Q86 164 116 146" opacity=".6"/>
+  </g>
+</svg>

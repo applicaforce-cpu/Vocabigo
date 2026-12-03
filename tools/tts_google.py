@@ -61,7 +61,10 @@ def align(text, wav):
     sm = difflib.SequenceMatcher(a=[norm(t) for t in toks], b=[norm(w.word) for w in hw], autojunk=False)
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
         if tag == "equal" or (tag == "replace"):
-            if j2 > j1:
+            if j2 - j1 == i2 - i1:  # aynı sayıda kelime: birebir eşle
+                for k in range(i2 - i1):
+                    times[i1 + k] = (hw[j1 + k].start, hw[j1 + k].end)
+            elif j2 > j1:
                 s0, e0 = hw[j1].start, hw[j2 - 1].end
                 n = i2 - i1
                 for k in range(n):  # eşleşen aralığı metin kelimelerine paylaştır
@@ -80,7 +83,8 @@ for line in open(lines_path, encoding="utf-8"):
         continue
     k, text = line.rstrip("\n").split("\t", 1)
     wav = os.path.join(out, k + ".wav")
-    synth(text, wav)
+    if not os.environ.get("TTS_ALIGN_ONLY"):
+        synth(text, wav)
     al = align(text, wav)
     json.dump(al, open(os.path.join(out, k + ".align.json"), "w"), ensure_ascii=False, indent=0)
     print(k, " ".join(f"{w['text']}[{w['start']:.2f}-{w['end']:.2f}]" for w in al["words"]))

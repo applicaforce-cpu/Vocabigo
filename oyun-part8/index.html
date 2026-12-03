@@ -25,7 +25,7 @@
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: var(--navy); }
       .clip { position: absolute; inset: 0; }
 
-      /* Part 8 düzeni: lacivert zemin + turuncu vurgu (avatarın renkleri), telefon solda, YDS sayacı sağda, avatar sağ altta */
+      /* Bölüm düzeni: lacivert zemin + turuncu vurgu (avatarın renkleri), telefon solda, YDS sayacı sağda, avatar sağ altta */
       #bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 25%, #23365f 0, var(--navy) 50%, var(--navy2) 100%); }
       #bg::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(255,255,255,.025) 0 22px, transparent 22px 44px); }
 
@@ -73,6 +73,12 @@
       #av .face { position: absolute; left: -66px; top: 0; width: 572px; height: 572px; transform-origin: 50% 90%; }
       #av img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
       #av img.m0 { opacity: 1; }
+      /* Eller: aşağıda bekler, konuşmaya göre kalkıp jest yapar */
+      .hand { position: absolute; width: 150px; height: 247px; transform: translateY(300px); transform-origin: 50% 85%; }
+      .hand svg { display: block; width: 100%; height: 100%; }
+      #hR { left: 262px; top: 318px; }
+      #hL { left: 28px; top: 330px; }
+      #hL svg { transform: scaleX(-1); }
 
       /* Kapanış kartı */
       #endcard { background: radial-gradient(ellipse at 50% 30%, #23365f 0, var(--navy) 55%, var(--navy2) 100%); }
@@ -90,13 +96,13 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="37.55" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.44" data-width="1080" data-height="1920">
       <div id="bg"></div>
       <div id="phone">
-        <video id="game" src="assets/gameplay.mp4" muted playsinline data-start="0" data-duration="35.01" data-track-index="0"></video>
+        <video id="game" src="assets/gameplay.mp4" muted playsinline data-start="0" data-duration="35.03" data-track-index="0"></video>
       </div>
 
-      <div id="sidewrap" class="clip" data-start="0" data-duration="35.01" data-track-index="1">
+      <div id="sidewrap" class="clip" data-start="0" data-duration="35.03" data-track-index="1">
         <div id="side">
           <div class="brand"><i></i><b>Voca<em>bigo</em></b></div>
           <div class="pill">YDS / YÖKDİL</div>
@@ -108,14 +114,14 @@
 
       <div id="title" class="clip" data-start="0" data-duration="4.6" data-track-index="2">
         <div class="title" data-layout-allow-safe-zone>
-          <span class="series">Vocabigo ile kelime ezberliyoruz · Part 8</span>
+          <span class="series">Vocabigo ile kelime ezberliyoruz</span>
           <div class="hook" id="hook"></div>
         </div>
       </div>
 
-      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="37.55" data-track-index="3" data-volume="1"></audio>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="37.44" data-track-index="3" data-volume="1"></audio>
 
-      <div id="endcard" class="clip" data-start="35.01" data-duration="2.54" data-track-index="4">
+      <div id="endcard" class="clip" data-start="35.03" data-duration="2.41" data-track-index="4">
         <div class="sheet">
           <div class="rw">
             <div class="icon"></div>
@@ -125,13 +131,15 @@
         <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
         <div class="next"><span>Bir sonraki bölümde görüşürüz 👋</span></div>
       </div>
-      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="35.21" data-duration="0.8" data-track-index="5" data-volume="0.8"></audio>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="35.23" data-duration="0.8" data-track-index="5" data-volume="0.8"></audio>
 
-      <div id="avwrap" class="clip" data-start="0" data-duration="37.55" data-track-index="6" data-layout-allow-safe-zone>
+      <div id="avwrap" class="clip" data-start="0" data-duration="37.44" data-track-index="6" data-layout-allow-safe-zone>
         <div id="av">
           <div class="face" id="face">
             <img class="m0" src="assets/avatar/m0.jpg" alt="" /><img class="m1" src="assets/avatar/m1.jpg" alt="" /><img class="m2" src="assets/avatar/m2.jpg" alt="" /><img class="m3" src="assets/avatar/m3.jpg" alt="" />
           </div>
+          <div class="hand" id="hL"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="150" height="247"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+          <div class="hand" id="hR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="150" height="247"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
         </div>
       </div>
     </div>
@@ -210,6 +218,37 @@
       tl.fromTo("#av", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 0.1);
       const bobs = Math.floor(T.end / 1.4);
       for (let k = 0; k < bobs; k++) tl.to("#face", { rotation: k % 2 ? -1.5 : 1.5, y: k % 2 ? 2 : -4, duration: 1.4, ease: "sine.inOut" }, k * 1.4);
+
+      // El hareketleri (data/timing.js -> T.gest): her jest başladığı yerde biter (aşağıda, görünmez)
+      const DOWN = 300;
+      const up = (h, t, o = {}) => tl.fromTo(h, { y: DOWN, x: 0, rotation: 0 }, { y: 40, x: 0, rotation: 0, duration: 0.2, ease: "power2.out", immediateRender: false, ...o }, t);
+      const down = (h, t) => tl.to(h, { y: DOWN, x: 0, rotation: 0, duration: 0.25, ease: "power2.in" }, t);
+      T.gest.forEach(([t, g]) => {
+        if (g === "beatL" || g === "beatR") {
+          const h = g === "beatL" ? "#hL" : "#hR", r = g === "beatL" ? -1 : 1;
+          up(h, t, { y: 70, rotation: 6 * r });
+          tl.to(h, { y: 95, rotation: -2 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.22);
+          tl.to(h, { y: 65, rotation: 5 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.4);
+          down(h, t + 0.6);
+        } else if (g === "swipeR" || g === "swipeL") {
+          const h = g === "swipeR" ? "#hR" : "#hL", r = g === "swipeR" ? 1 : -1;
+          up(h, t, { y: 50, x: -50 * r, rotation: -18 * r });
+          tl.to(h, { x: 55 * r, rotation: 24 * r, duration: 0.28, ease: "power2.inOut" }, t + 0.22);
+          down(h, t + 0.55);
+        } else if (g === "both") {
+          ["#hL", "#hR"].forEach((h, i) => {
+            const r = i ? 1 : -1;
+            up(h, t, { y: 25, rotation: 10 * r });
+            tl.to(h, { rotation: -6 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.2);
+            tl.to(h, { rotation: 8 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.32);
+            down(h, t + 0.62);
+          });
+        } else if (g === "wave") {
+          up("#hR", t, { y: 10, rotation: -12 });
+          for (let k = 0; k < 5; k++) tl.to("#hR", { rotation: k % 2 ? -14 : 16, duration: 0.16, ease: "sine.inOut" }, t + 0.2 + k * 0.16);
+          down("#hR", t + 1.05);
+        }
+      });
 
       // Kapanış kartı: "Bir sonraki bölümde görüşmek üzere" söylenirken açılır
       tl.from("#endcard .sheet", { y: -400, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, T.end + 0.05);
