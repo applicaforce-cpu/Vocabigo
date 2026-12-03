@@ -48,6 +48,9 @@ Tanıtım videosundaki (`promo-avatar/`) anlatım ve görsel dil kullanılır, a
 - Açılışta kısa merak uyandıran yazı, sonda App Store / Google Play rozetli kapanış kartı ve yalnızca "Part N'de görüşürüz".
 - İçerik: test çözme, Kelime Kaydır, lig/düello, oyunlar. Renkler ve yerleşim her bölümde değişir (tekrarlayan içerik kuralları).
 - Her bölüm ilk 2–4 sn'de merak uyandıran bir kanca cümlesiyle açılır (ekranda büyük yazı + seslendirme); seslendirmede "Vocabigo" adı geçer.
+- Kanca yazısı ve altyazılar telefonun **altında** durur (y≈1350–1580); telefon ekranının üstüne binmez.
+- Kapanış kısa: kapanış kartı "Part N'de görüşürüz" söylenirken açılır, ~2 sn sürer.
+- Telaffuz gereken yerde uygulamanın kendi 🔊 telaffuz butonuna dokunulur; İngilizce okunuş (Google TTS en-US-Neural2-F) duyulur, sonra anlatıcı tekrar eder.
 
 ## Seslendirme sesleri
 
