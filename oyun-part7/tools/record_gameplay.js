@@ -24,10 +24,11 @@ const wAt = (k, word, which = 'e') => { const base = word.toLowerCase(); const w
   t0 = Date.now() / 1000; await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1170, maxHeight: 2079 });
 
   const s1 = say('z01', 0.4);
-  await tap(s1 + wAt('z01', 'yedi'), 'nav', p.getByText('Yarışma', { exact: true }).last());
-  await tap(s1 + wAt('z01', 'oyunu'), 'games', p.getByText(/^Kelime Oyunları$/).first());
-  await tap(s1 + wAt('z01', 'oynuyoruz') + 0.15, 'zar', p.getByText('Zar Atma Oyunu', { exact: true }).first());
-  await glide(s1 + wAt('z01', 'seçmiyorum'), 'tamzar', p.getByText(/^Tam Zar/).first());
+  // kanca cümlesi sırasında oyuna gidilir (ekranda kanca yazısı var), "Part yedi"de zar ekranı görünür
+  await tap(s1 + wAt('z01', 'seçerse'), 'nav', p.getByText('Yarışma', { exact: true }).last());
+  await tap(s1 + wAt('z01', 'ezberlemek'), 'games', p.getByText(/^Kelime Oyunları$/).first());
+  await tap(s1 + wAt('z01', 'zorundayım') + 0.1, 'zar', p.getByText('Zar Atma Oyunu', { exact: true }).first());
+  await glide(s1 + wAt('z01', 'yedi'), 'tamzar', p.getByText(/^Tam Zar/).first());
   await tap(s1 + wAt('z01', 'atıyorum') + 0.1, 'roll', p.getByText(/^Tam Zar/).first());
   await p.getByText(/Aşama 1 \/ 5/).waitFor({ timeout: 8000 }); mark('rolled');
   let c = Math.max(s1 + dur.z01 + 0.35, now() + 0.6);

@@ -19,7 +19,7 @@
 - `oyun-part4/` — "Vocabigo ile kelime ezberliyoruz • Part 4": YDS / YÖKDİL kelime testi (1881 kelime, karıştırılmış), altı kelimede beş doğru (69 sn). Seslendirmede "YDS" Türkçe okunsun diye "Ye De Se" yazılır.
 - `oyun-part5/` — "Vocabigo ile kelime ezberliyoruz • Part 5": Gerund / Infinitive, anlamı değişen fiiller (remember, forget, try, stop…). Farklı tarz: "Sen de dene" 3-2-1 sayacı, kutulu altyazı, eğik çıkartma başlık, sonuçta konfeti, ortalanmış koyu kapanış kartı. 10 soruda 9 doğru (78 sn).
 - `oyun-part6/` — "Vocabigo ile kelime ezberliyoruz • Part 6": Lig turnuvası (Bilgi Yarışması, 10 kelime). Bronz ligde 11. sıradan (sonuncu) başlayıp 9 doğruyla 5. sıraya çıkış. Farklı tarz: yarış göstergesi (kronometre, doğru/yanlış sayacı), lime altyazı kutusu, soldan kayan başlık, "#11 → #5" çıkartması, üstten inen kapanış kartı (60 sn). Rakipler uygulamada "Bot" etiketli; seslendirmede gerçek kişi gibi anlatılmaz.
-- `oyun-part7/` — "Vocabigo ile kelime ezberliyoruz • Part 7": Zar Atma Oyunu (Tam Zar, A1–C2). Zarlar Bağlaç · B2 getirir, "whereas" için 5 aşama (anlam, eş anlam, zıt anlam, sesli söyleme, yazma) 5/5 (43 sn). Yeni avatarsız tarz: yeşil oyun masası zemini, telefon çerçevesinde kayıt, sağda zarlar + aşama listesi + puan, beyaz konturlu altyazı. Ses: Google TTS Wavenet-E (`tools/tts_google.py`).
+- `oyun-part7/` — "Vocabigo ile kelime ezberliyoruz • Part 7": Zar Atma Oyunu (Tam Zar, A1–C2). Zarlar Bağlaç · B2 getirir, "whereas" için 5 aşama (anlam, eş anlam, zıt anlam, sesli söyleme, yazma) 5/5 (45 sn). Açılışta kanca: "Zar hangi kelimeyi seçerse, 5 aşamada ezberlemek zorundayım!" (seslendirmede Vocabigo da geçer). Yeni avatarsız tarz: yeşil oyun masası zemini, telefon çerçevesinde kayıt, sağda zarlar + aşama listesi + puan, beyaz konturlu altyazı. Ses: Google TTS Wavenet-E (`tools/tts_google.py`).
 - `uygulama-build-tam/` — uygulamanın tam derlemesi (Defterim, Oyunlar vb. tüm ekran parçaları var). Kayıtlar bunu `http://localhost:8767` üzerinden kullanır: `python3 -m http.server 8767 --directory uygulama-build-tam`.
 - `promo-avatar/` — Tanıtım videosu (seriden bağımsız): HeyGen yapay zekâ sunucu + uygulama kayıtları (34 sn). Hazır video: `promo-avatar/vocabigo-tanitim-avatar.mp4`. Ayrıntılar aşağıda.
 - Bölüm sonları yalnızca "Part N'de görüşürüz" der; sonraki bölümün içeriği söylenmez.
@@ -47,6 +47,7 @@ Tanıtım videosundaki (`promo-avatar/`) anlatım ve görsel dil kullanılır, a
 - Kelime kelime beyaz, kalın siyah konturlu altyazı (konuşulan kelime sarı), platform güvenli alanında.
 - Açılışta kısa merak uyandıran yazı, sonda App Store / Google Play rozetli kapanış kartı ve yalnızca "Part N'de görüşürüz".
 - İçerik: test çözme, Kelime Kaydır, lig/düello, oyunlar. Renkler ve yerleşim her bölümde değişir (tekrarlayan içerik kuralları).
+- Her bölüm ilk 2–4 sn'de merak uyandıran bir kanca cümlesiyle açılır (ekranda büyük yazı + seslendirme); seslendirmede "Vocabigo" adı geçer.
 
 ## Seslendirme sesleri
 

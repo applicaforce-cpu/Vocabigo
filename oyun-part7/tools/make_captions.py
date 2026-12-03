@@ -4,8 +4,8 @@
 import json, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 # okunuş için yazıyla/Türkçe harflerle yazılanlar ekranda doğru yazımla gösterilir
-DISPLAY = {"yedi!": "7!", "verez.": "whereas.", "Verez...": "whereas...", "Verez!": "whereas!", "vayl!": "while!",
-           "simılırli!": "similarly!", "sekiz'de": "8'de"}
+DISPLAY = {"yedi!": "7!", "yedi,": "7,", "verez.": "whereas.", "Verez...": "whereas...", "Verez!": "whereas!", "vayl!": "while!",
+           "simılırli!": "similarly!", "sekiz'de": "8'de", "Vokabigo'da": "Vocabigo'da"}
 DISPLAY_BY_LINE = {"z02": {"Bi": "B2", "iki": ""},
                    "z07": {"Dabılyu,": "W", "eyç,": "H", "i,": "E", "ar,": "R", "ey,": "A", "es.": "S"},
                    "z08": {"Beşte": "5'te", "beş!": "5!", "Elli": "50"}}
@@ -16,6 +16,8 @@ for k in sorted(place):
     at = place[k]
     words = json.load(open(os.path.join(ROOT, "data", f"{k}.align.json")))["words"]
     cur = []
+    if k == "z01":  # kanca cümlesi ekranda büyük yazı olarak var; altyazı "Part"tan başlar
+        words = words[next(i for i, w in enumerate(words) if w["text"].startswith("Part")):]
     for i, w in enumerate(words):
         raw = w["text"].strip()
         txt = DISPLAY_BY_LINE.get(k, {}).get(raw, DISPLAY.get(raw, raw))

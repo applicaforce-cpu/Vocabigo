@@ -1,59 +1,74 @@
 {
 "words": [
 {
-"text": "Part",
+"text": "Zar",
 "start": 0.0,
-"end": 0.25
+"end": 0.38
 },
 {
-"text": "yedi!",
-"start": 0.25,
-"end": 0.5
+"text": "hangi",
+"start": 0.38,
+"end": 0.76
 },
 {
-"text": "Bugün",
-"start": 0.74,
-"end": 1.02
+"text": "kelimeyi",
+"start": 0.76,
+"end": 1.14
 },
 {
-"text": "zar",
-"start": 1.02,
-"end": 1.3
+"text": "seçerse,",
+"start": 1.14,
+"end": 1.52
 },
 {
-"text": "oyunu",
-"start": 1.3,
-"end": 1.58
+"text": "beş",
+"start": 1.78,
+"end": 2.07
 },
 {
-"text": "oynuyoruz.",
-"start": 1.58,
-"end": 2.12
+"text": "aşamada",
+"start": 2.07,
+"end": 2.36
 },
 {
-"text": "Seviye",
-"start": 2.12,
-"end": 2.66
+"text": "ezberlemek",
+"start": 2.36,
+"end": 2.88
 },
 {
-"text": "seçmiyorum,",
-"start": 2.66,
-"end": 3.2
+"text": "zorundayım!",
+"start": 2.88,
+"end": 3.4
 },
 {
-"text": "tam",
-"start": 3.2,
-"end": 3.74
-},
-{
-"text": "zar",
-"start": 3.74,
+"text": "Part",
+"start": 3.78,
 "end": 4.05
 },
 {
-"text": "atıyorum!",
+"text": "yedi,",
 "start": 4.05,
-"end": 4.36
+"end": 4.32
+},
+{
+"text": "Vokabigo'da",
+"start": 4.6,
+"end": 4.965
+},
+{
+"text": "tam",
+"start": 4.965,
+"end": 5.33
+},
+{
+"text": "zar",
+"start": 5.33,
+"end": 5.695
+},
+{
+"text": "atıyorum!",
+"start": 5.695,
+"end": 6.06
 }
 ]
 }
