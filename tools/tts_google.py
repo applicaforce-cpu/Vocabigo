@@ -5,6 +5,7 @@ whisper ile kelime zamanları -> metindeki kelimelerle eşleştirilmiş <id>.ali
 (ElevenLabs forced-alignment biçimi: {"words": [{"text", "start", "end"}]}).
 
 Kullanım: python3 tools/tts_google.py <lines.tsv> <çıktı klasörü> [ses adı] [hız]
+Satır metni "<speak>" ile başlarsa SSML olarak gönderilir (prosody/break kullanılabilir).
 Ağ: texttospeech.googleapis.com için ortamda ağ gizli anahtarı (x-goog-api-key) gerekir.
 """
 import base64
@@ -26,7 +27,7 @@ SR = 44100
 
 
 def synth(text, path):
-    body = {"input": {"text": text}, "voice": {"languageCode": voice[:5], "name": voice},
+    body = {"input": {"ssml": text} if text.startswith("<speak") else {"text": text}, "voice": {"languageCode": voice[:5], "name": voice},
             "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": SR, "speakingRate": rate}}
     req = urllib.request.Request("https://texttospeech.googleapis.com/v1/text:synthesize", json.dumps(body).encode(),
                                  {"Content-Type": "application/json", "x-goog-api-key": "proxy-injected"})
@@ -55,7 +56,7 @@ def align(text, wav):
     segs, _ = model.transcribe(a, language=voice[:2], word_timestamps=True)
     hw = [w for s in segs for w in s.words]
     dur = len(a) / 16000
-    toks = text.split()
+    toks = re.sub(r"<[^>]+>", " ", text).split()  # SSML etiketleri hizalamada yok sayılır
     times = [None] * len(toks)
     sm = difflib.SequenceMatcher(a=[norm(t) for t in toks], b=[norm(w.word) for w in hw], autojunk=False)
     for tag, i1, i2, j1, j2 in sm.get_opcodes():

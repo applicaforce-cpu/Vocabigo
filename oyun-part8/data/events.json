@@ -1,0 +1,70 @@
+[
+ [
+  0.962,
+  "tap:nav"
+ ],
+ [
+  2.081,
+  "tap:list"
+ ],
+ [
+  3.101,
+  "tap:open"
+ ],
+ [
+  3.186,
+  "deck"
+ ],
+ [
+  4.582,
+  "tap:listen:subject to"
+ ],
+ [
+  8.243,
+  "swipe:right:subject to"
+ ],
+ [
+  9.216,
+  "tap:listen:adversely affect"
+ ],
+ [
+  13.29,
+  "swipe:right:adversely affect"
+ ],
+ [
+  14.297,
+  "tap:listen:arise"
+ ],
+ [
+  19.168,
+  "swipe:left:arise"
+ ],
+ [
+  20.146,
+  "tap:listen:comprehensive"
+ ],
+ [
+  23.801,
+  "swipe:right:comprehensive"
+ ],
+ [
+  24.762,
+  "tap:listen:absorb"
+ ],
+ [
+  28.125,
+  "swipe:left:absorb"
+ ],
+ [
+  29.094,
+  "tap:listen:accordingly"
+ ],
+ [
+  33.014,
+  "swipe:right:accordingly"
+ ],
+ [
+  36.778,
+  "end"
+ ]
+]
