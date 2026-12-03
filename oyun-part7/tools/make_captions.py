@@ -5,10 +5,10 @@ import json, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 # okunuş için yazıyla/Türkçe harflerle yazılanlar ekranda doğru yazımla gösterilir
 DISPLAY = {"yedi!": "7!", "yedi,": "7,", "verez.": "whereas.", "Verez...": "whereas...", "Verez!": "whereas!", "vayl!": "while!",
-           "simılırli!": "similarly!", "sekiz'de": "8'de", "Vokabigo'da": "Vocabigo'da"}
+           "simılırli!": "similarly!", "sekiz'de": "8'de", "Vokabigo'da": "Vocabigo'da", "Vokabigo'dan": "Vocabigo'dan", "whereas": "🔊 whereas"}
 DISPLAY_BY_LINE = {"z02": {"Bi": "B2", "iki": ""},
                    "z07": {"Dabılyu,": "W", "eyç,": "H", "i,": "E", "ar,": "R", "ey,": "A", "es.": "S"},
-                   "z08": {"Beşte": "5'te", "beş!": "5!", "Elli": "50"}}
+                   "z08": {"Beşte": "5'te", "beş,": "5,"}}
 LETTERS = "z07"
 place = json.load(open(os.path.join(ROOT, "data", "place.json")))
 chunks = []
@@ -18,6 +18,8 @@ for k in sorted(place):
     cur = []
     if k == "z01":  # kanca cümlesi ekranda büyük yazı olarak var; altyazı "Part"tan başlar
         words = words[next(i for i, w in enumerate(words) if w["text"].startswith("Part")):]
+    if k == "z08":  # "Part 8'de görüşürüz" kapanış kartında yazıyor
+        words = words[:next(i for i, w in enumerate(words) if w["text"].startswith("Part"))]
     for i, w in enumerate(words):
         raw = w["text"].strip()
         txt = DISPLAY_BY_LINE.get(k, {}).get(raw, DISPLAY.get(raw, raw))
@@ -31,6 +33,7 @@ for k in sorted(place):
             brk = True
         if brk or i == len(words) - 1:
             chunks.append(cur); cur = []
+chunks.sort(key=lambda c: c[0]["s"])
 out = []
 for i, c in enumerate(chunks):
     start = c[0]["s"] - 0.05

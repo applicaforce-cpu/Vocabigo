@@ -16,14 +16,16 @@ open(R+'/list.txt','w').write("\n".join(L))
 pl=json.load(open('data/place.json')); E={n:t for t,n in ev}
 ok=[E[k] for k in ("tap:ok:oysaki, halbuki","tap:ok:while","tap:ok:similarly","tap:spoke","done")]
 hw=json.load(open("data/z01.align.json"))["words"]; hw=hw[:next(i for i,w in enumerate(hw) if w["text"].startswith("Part"))]
-T={"hook":[[w["text"],round(pl["z01"]+w["start"],3)] for w in hw],"hookEnd":round(pl["z01"]+hw[-1]["end"]+0.15,3),"rolled":E["rolled"],"roll":E["tap:roll"],"stages":[[pl[k],o] for k,o in zip(("z03","z04","z05","z06","z07"),ok)],"done":E["done"],"end":end}
+z8=json.load(open("data/z08.align.json"))["words"]; cs=round(pl["z08"]+next(w["start"] for w in z8 if w["text"].startswith("Part"))-0.05,3); root=max(cs+2.2,end+0.3)
+T={"hook":[[w["text"],round(pl["z01"]+w["start"],3)] for w in hw],"hookEnd":round(pl["z01"]+hw[-1]["end"]+0.15,3),"rolled":E["rolled"],"roll":E["tap:roll"],"stages":[[pl[k],o] for k,o in zip(("z03","z04","z05","z06","z07"),ok)],"done":E["done"],"end":cs}
 open('data/timing.js','w').write("window.T = "+json.dumps(T)+";\n")
 s=open('index.html').read(); f=lambda x:f"{x:.2f}".rstrip('0').rstrip('.')
-s=re.sub(r'(id="root"[^>]*data-duration=")[\d.]+',lambda m:m.group(1)+f(end+3.2),s)
-for i in ("game","sidewrap","mix"):
-    s=re.sub(r'(id="%s"[^>]*data-duration=")[\d.]+'%i,lambda m:m.group(1)+f(end),s)
-s=re.sub(r'(id="endcard"[^>]*data-start=")[\d.]+',lambda m:m.group(1)+f(end),s)
-s=re.sub(r'(id="endsfx"[^>]*data-start=")[\d.]+',lambda m:m.group(1)+f(end+0.25),s)
+s=re.sub(r'(id="root"[^>]*data-duration=")[\d.]+',lambda m:m.group(1)+f(root),s)
+for i in ("game","sidewrap"):
+    s=re.sub(r'(id="%s"[^>]*data-duration=")[\d.]+'%i,lambda m:m.group(1)+f(cs),s)
+s=re.sub(r'(id="mix"[^>]*data-duration=")[\d.]+',lambda m:m.group(1)+f(end),s)
+s=re.sub(r'(id="endcard"[^>]*data-start=")[\d.]+(" data-duration=")[\d.]+',lambda m:m.group(1)+f(cs)+m.group(2)+f(root-cs),s)
+s=re.sub(r'(id="endsfx"[^>]*data-start=")[\d.]+',lambda m:m.group(1)+f(cs+0.2),s)
 open('index.html','w').write(s); print("end",end)
 PY
 ffmpeg -v error -y -f concat -safe 0 -i "$R/list.txt" -vf "fps=30,scale=900:1600:flags=lanczos,format=yuv420p" -c:v libx264 -crf 17 -g 30 assets/gameplay.mp4

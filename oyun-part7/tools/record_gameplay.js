@@ -5,7 +5,7 @@ const { chromium } = require('playwright'); const open = require('./nav.js'); co
 const OUT = process.argv[2]; const VO = process.argv[3];
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT + '/f', { recursive: true });
 const dur = {}; const W = {};
-for (const f of fs.readdirSync(VO).filter(f => /^z\d\d\.align\.json$/.test(f))) { const k = f.slice(0, 3); const a = JSON.parse(fs.readFileSync(path.join(VO, f)));
+for (const f of fs.readdirSync(VO).filter(f => /^z\d\d[a-z]?\.align\.json$/.test(f))) { const k = f.split('.')[0]; const a = JSON.parse(fs.readFileSync(path.join(VO, f)));
   W[k] = a.words.map(w => ({ t: w.text.trim(), s: w.start, e: w.end })); dur[k] = +require('child_process').execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 ${path.join(VO, k + '.wav')}`).toString(); }
 const wAt = (k, word, which = 'e') => { const base = word.toLowerCase(); const ws = W[k].filter(w => w.t.toLowerCase().startsWith(base)); if (!ws.length) throw new Error(k + ' ' + word); return ws[0][which]; };
 (async () => {
@@ -42,10 +42,13 @@ const wAt = (k, word, which = 'e') => { const base = word.toLowerCase(); const w
     const tt = await tap(st + wAt(k, anchor) - 0.12, 'ok:' + pick, opt(pick));
     c = Math.max(st + dur[k] + 0.3, tt + 0.6);
   }
-  // 4. aşama: sesli söyleme
+  // 4. aşama: önce uygulamanın telaffuz butonu (🔊 İngilizce okunuş), sonra sesli söyleme
   const s6 = say('z06', c);
   await glide(s6 + 0.1, 'mic', p.getByText(/Mikrofona Dokun/).first());
-  await tap(s6 + dur.z06 + 0.15, 'spoke', p.getByRole('button', { name: /Sesli Söyledim/ }).first());
+  const tl = await tap(s6 + wAt('z06', 'dinliyorum', 's'), 'listen', p.getByText(/Önce Telaffuzu Dinle/).first());
+  say('z06p', Math.max(s6 + dur.z06 + 0.15, tl + 0.25));
+  const s6s = say('z06s', lines.z06p + dur.z06p + 0.35);
+  await tap(s6s + dur.z06s + 0.15, 'spoke', p.getByRole('button', { name: /Sesli Söyledim/ }).first());
   c = now() + 0.5;
   // 5. aşama: yazma (harfler seslendirmeyle birlikte)
   const s7 = say('z07', c);
@@ -57,7 +60,7 @@ const wAt = (k, word, which = 'e') => { const base = word.toLowerCase(); const w
   await p.getByText(/Ustası Oldun/).waitFor({ timeout: 6000 }); mark('done');
   await glide(now() + 0.3, 'result', p.getByText(/Ustası Oldun/).first());
   const s8 = say('z08', now() + 0.5);
-  const END = s8 + dur.z08 + 0.8; await at(END); mark('end');
+  const END = s8 + dur.z08 + 0.3; await at(END); mark('end');
   await cdp.send('Page.stopScreencast');
   fs.writeFileSync(`${OUT}/frames.json`, JSON.stringify(frames.map(x => x - t0))); fs.writeFileSync(`${OUT}/events.json`, JSON.stringify(ev, null, 1)); fs.writeFileSync(`${OUT}/place.json`, JSON.stringify(lines, null, 1));
   console.log(frames.length, 'frames, end', END.toFixed(2)); console.log(ev.map(e => e.join(' ')).join('\n')); console.log(JSON.stringify(lines));

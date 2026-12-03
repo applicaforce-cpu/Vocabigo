@@ -26,7 +26,7 @@ SR = 44100
 
 
 def synth(text, path):
-    body = {"input": {"text": text}, "voice": {"languageCode": "tr-TR", "name": voice},
+    body = {"input": {"text": text}, "voice": {"languageCode": voice[:5], "name": voice},
             "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": SR, "speakingRate": rate}}
     req = urllib.request.Request("https://texttospeech.googleapis.com/v1/text:synthesize", json.dumps(body).encode(),
                                  {"Content-Type": "application/json", "x-goog-api-key": "proxy-injected"})
@@ -52,7 +52,7 @@ model = WhisperModel("small", device="cpu", compute_type="int8")
 def align(text, wav):
     a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", wav, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                                      capture_output=True, check=True).stdout, np.float32)
-    segs, _ = model.transcribe(a, language="tr", word_timestamps=True)
+    segs, _ = model.transcribe(a, language=voice[:2], word_timestamps=True)
     hw = [w for s in segs for w in s.words]
     dur = len(a) / 16000
     toks = text.split()

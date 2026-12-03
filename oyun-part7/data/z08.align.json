@@ -3,77 +3,52 @@
 {
 "text": "Beşte",
 "start": 0.0,
-"end": 0.373
+"end": 0.27
 },
 {
-"text": "beş!",
-"start": 0.373,
-"end": 0.747
-},
-{
-"text": "Elli",
-"start": 0.747,
-"end": 1.12
-},
-{
-"text": "puan,",
-"start": 1.12,
-"end": 1.48
-},
-{
-"text": "bu",
-"start": 1.48,
-"end": 1.84
-},
-{
-"text": "kelimenin",
-"start": 1.84,
-"end": 2.32
+"text": "beş,",
+"start": 0.27,
+"end": 0.54
 },
 {
 "text": "ustası",
-"start": 2.32,
-"end": 2.729
+"start": 0.76,
+"end": 1.197
 },
 {
-"text": "olduk.",
-"start": 2.729,
-"end": 3.137
+"text": "olduk!",
+"start": 1.197,
+"end": 1.633
 },
 {
 "text": "Sen",
-"start": 3.137,
-"end": 3.546
+"start": 1.633,
+"end": 2.07
 },
 {
-"text": "kaç",
-"start": 3.546,
-"end": 3.954
-},
-{
-"text": "aşamayı",
-"start": 3.954,
-"end": 4.363
+"text": "kaçını",
+"start": 2.07,
+"end": 2.507
 },
 {
 "text": "bilirdin?",
-"start": 4.363,
-"end": 4.771
+"start": 2.507,
+"end": 2.943
 },
 {
 "text": "Part",
-"start": 4.771,
-"end": 5.18
+"start": 2.943,
+"end": 3.38
 },
 {
 "text": "sekiz'de",
-"start": 5.18,
-"end": 5.72
+"start": 3.38,
+"end": 3.9
 },
 {
 "text": "görüşürüz!",
-"start": 5.72,
-"end": 6.24
+"start": 3.9,
+"end": 4.42
 }
 ]
 }

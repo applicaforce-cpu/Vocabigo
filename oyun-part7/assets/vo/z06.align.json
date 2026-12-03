@@ -3,27 +3,42 @@
 {
 "text": "Dördüncü",
 "start": 0.0,
-"end": 0.16
+"end": 0.14
 },
 {
 "text": "aşama,",
 "start": 0.44,
-"end": 0.99
+"end": 0.989
 },
 {
 "text": "sesli",
-"start": 0.99,
-"end": 1.54
+"start": 0.989,
+"end": 1.537
 },
 {
 "text": "söyleme.",
-"start": 1.54,
-"end": 2.09
+"start": 1.537,
+"end": 2.086
 },
 {
-"text": "Verez!",
-"start": 2.09,
-"end": 2.64
+"text": "Önce",
+"start": 2.086,
+"end": 2.634
+},
+{
+"text": "Vokabigo'dan",
+"start": 2.634,
+"end": 3.183
+},
+{
+"text": "telaffuzu",
+"start": 3.183,
+"end": 3.731
+},
+{
+"text": "dinliyorum.",
+"start": 3.731,
+"end": 4.28
 }
 ]
 }

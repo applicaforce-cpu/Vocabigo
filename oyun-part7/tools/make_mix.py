@@ -38,6 +38,7 @@ for t, name in ev:
         add(sfx, tap(), t, 1.0)
         if name.startswith("tap:ok:"): add(sfx, choice_ok(), t + 0.05, 0.9)
         if name == "tap:roll": add(sfx, dice(), t + 0.1, 1.0)
+        if name == "tap:listen": add(sfx, tick(1200, 0.05), t + 0.05, 0.5)
         if name == "tap:spoke": add(sfx, choice_ok(), t + 0.05, 0.8)
     elif name.startswith("key:"): add(sfx, tick(1500, 0.04), t, 0.6)
     elif name == "rolled": add(sfx, tick(900, 0.12), t - 0.1, 0.7)
