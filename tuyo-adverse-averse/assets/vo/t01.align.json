@@ -1,0 +1,69 @@
+{
+"words": [
+{
+"text": "Sınavda",
+"start": 0.0,
+"end": 0.4
+},
+{
+"text": "şu",
+"start": 0.4,
+"end": 0.56
+},
+{
+"text": "iki",
+"start": 0.56,
+"end": 0.74
+},
+{
+"text": "kelimeyi",
+"start": 0.74,
+"end": 1.1
+},
+{
+"text": "karıştırıp",
+"start": 1.1,
+"end": 1.6
+},
+{
+"text": "duruyorsan,",
+"start": 1.6,
+"end": 2.2
+},
+{
+"text": "küçük",
+"start": 2.38,
+"end": 2.54
+},
+{
+"text": "bir",
+"start": 2.54,
+"end": 2.78
+},
+{
+"text": "tüyo",
+"start": 2.78,
+"end": 3.06
+},
+{
+"text": "vereyim:",
+"start": 3.06,
+"end": 3.36
+},
+{
+"text": "Edvörs",
+"start": 3.36,
+"end": 3.78
+},
+{
+"text": "ve",
+"start": 3.78,
+"end": 4.16
+},
+{
+"text": "Evörs.",
+"start": 4.16,
+"end": 4.44
+}
+]
+}

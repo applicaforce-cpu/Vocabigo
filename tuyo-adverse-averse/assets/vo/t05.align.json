@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "Yani",
+"start": 0.0,
+"end": 0.2
+},
+{
+"text": "ortada",
+"start": 0.2,
+"end": 0.7
+},
+{
+"text": "D",
+"start": 0.7,
+"end": 0.82
+},
+{
+"text": "varsa",
+"start": 0.82,
+"end": 1.18
+},
+{
+"text": "olumsuz",
+"start": 1.18,
+"end": 1.7
+},
+{
+"text": "bir",
+"start": 1.7,
+"end": 1.82
+},
+{
+"text": "durum,",
+"start": 1.82,
+"end": 2.04
+},
+{
+"text": "yoksa",
+"start": 2.04,
+"end": 2.6
+},
+{
+"text": "isteksizlik.",
+"start": 2.6,
+"end": 3.22
+}
+]
+}

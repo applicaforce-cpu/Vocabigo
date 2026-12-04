@@ -1,0 +1,6 @@
+t01	<speak><prosody rate="115%" pitch="+2.5st">Sınavda şu iki kelimeyi karıştırıp duruyorsan, küçük bir tüyo vereyim:</prosody><break time="150ms"/><prosody rate="105%" pitch="+1.5st">Edvörs ve Evörs.</prosody></speak>
+t02	<speak><prosody rate="112%" pitch="+1.5st">Bak, Edvörs kelimesinin içinde fazladan bir D harfi var. O D harfi sana <emphasis level="strong">Düşmanı</emphasis> hatırlatsın; yani olumsuz, zararlı bir şey.</prosody></speak>
+t03	<speak><prosody rate="112%" pitch="+1.5st">Mesela, edvörs uedır: olumsuz hava demek.</prosody></speak>
+t04	<speak><prosody rate="112%" pitch="+1.5st">Diğeri, Evörs ise isteksiz demek. Mesela, evörs tu risk: risk almaya isteksiz.</prosody></speak>
+t05	<speak><prosody rate="112%" pitch="+1.5st">Yani ortada D varsa olumsuz bir durum, yoksa isteksizlik.</prosody></speak>
+t06	<speak><prosody rate="115%" pitch="+2.5st">Unutmamak için kaydet, Vokabigo'da daha fazlası var!</prosody></speak>
