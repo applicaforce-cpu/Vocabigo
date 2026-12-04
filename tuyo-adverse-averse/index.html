@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF;
+      }
+      :root { --font: "Plus Jakarta Sans", sans-serif; --navy: #0e1a33; --navy2: #081022; --panel: #14223f; --ink: #1e1a17; --orange: #ff6a1a; --orange2: #e8550c; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: var(--navy); }
+      .clip { position: absolute; inset: 0; }
+
+      /* Zemin: lacivert + turuncu kıvrımlar (referans videodaki gibi) */
+      #bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #16264a 0, var(--navy) 55%, var(--navy2) 100%); overflow: hidden; }
+      .sw { position: absolute; border-radius: 50%; border-style: solid; border-color: transparent; filter: blur(2px); }
+      .sw1 { left: -620px; top: -380px; width: 1300px; height: 1300px; border-width: 120px; border-right-color: rgba(255,106,26,.85); border-bottom-color: rgba(255,106,26,.35); transform: rotate(18deg); }
+      .sw2 { left: 380px; top: 1020px; width: 1300px; height: 1300px; border-width: 150px; border-top-color: rgba(255,106,26,.8); border-left-color: rgba(232,85,12,.45); transform: rotate(-12deg); }
+      .glow { position: absolute; left: 640px; top: 120px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(255,106,26,.35), transparent 70%); }
+
+      /* Telefon */
+      #phone { position: absolute; left: 100px; top: 222px; width: 640px; height: 1126px; border-radius: 64px; border: 13px solid #05070d; background: var(--panel); overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 0 3px #2b3550; }
+      #phone .notch { position: absolute; left: 50%; top: 10px; width: 170px; height: 40px; margin-left: -85px; border-radius: 22px; background: #05070d; }
+      #phone .status { position: absolute; left: 44px; right: 44px; top: 16px; display: flex; justify-content: space-between; color: #fff; font-size: 24px; font-weight: 700; }
+      #phone .hdr { position: absolute; left: 30px; right: 30px; top: 80px; display: flex; align-items: center; gap: 16px; }
+      #phone .hdr i { width: 64px; height: 64px; border-radius: 18px; background: #202327 url(assets/endcard/icon.png) center/cover no-repeat; flex: none; }
+      #phone .hdr b { display: block; color: #fff; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+      #phone .hdr b em { font-style: normal; color: var(--orange); }
+      #phone .hdr small { display: block; color: #9fb0d0; font-size: 22px; font-weight: 600; }
+      #phone .tab { position: absolute; left: 30px; right: 30px; top: 170px; height: 4px; background: rgba(255,255,255,.08); border-radius: 2px; }
+      #phone .tab span { display: block; width: 150px; height: 4px; background: var(--orange); border-radius: 2px; }
+      #stage { position: absolute; left: 34px; right: 34px; top: 220px; height: 780px; }
+      .dots { position: absolute; left: 0; right: 0; bottom: 70px; display: flex; justify-content: center; gap: 12px; }
+      .dots span { width: 12px; height: 12px; border-radius: 6px; background: rgba(255,255,255,.25); }
+      .dots span.on { width: 34px; background: var(--orange); }
+
+      /* 1. Başlık */
+      #sTitle { position: absolute; left: 20px; right: 20px; top: 150px; padding: 50px 20px; text-align: center; color: #fff; }
+      .br { position: absolute; width: 56px; height: 56px; border: 7px solid var(--orange); }
+      .br.tl { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+      .br.brr { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+      #sTitle .l1 { font-size: 46px; font-weight: 700; line-height: 1.2; }
+      #sTitle .l2 { font-size: 46px; font-weight: 700; line-height: 1.2; }
+      #sTitle .pair { margin-top: 22px; font-size: 82px; font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; }
+      #sTitle .pair em { font-style: normal; color: var(--orange); }
+
+      /* 2-3. Turuncu kelime kartları */
+      .card { position: absolute; left: 0; right: 0; top: 20px; height: 720px; border-radius: 44px; background: linear-gradient(160deg, #f0600f, #e2540a 45%, #c84608); box-shadow: 0 30px 60px rgba(0,0,0,.45); padding: 56px 40px; color: #fff; opacity: 0; }
+      .card::before, .card::after { content: ""; position: absolute; inset: 0; border-radius: 44px; background: rgba(255,120,40,.35); z-index: -1; }
+      .card::before { transform: translate(14px, 16px) rotate(2.5deg); }
+      .card::after { transform: translate(-10px, 26px) rotate(-2deg); background: rgba(232,85,12,.3); }
+      .card .word { font-size: 104px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; text-align: center; }
+      .card .word .d { display: inline-block; position: relative; z-index: 0; }
+      .card .word .ring { position: absolute; left: 50%; top: 54%; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; border: 7px solid #fff; opacity: 0; z-index: -1; }
+      .card .tag { position: absolute; right: 30px; top: 30px; background: #fff; color: var(--orange2); font-size: 26px; font-weight: 800; padding: 6px 16px; border-radius: 14px; }
+      .chip { margin: 34px auto 0; display: table; background: rgba(255,255,255,.95); color: var(--ink); font-size: 34px; font-weight: 800; padding: 12px 24px; border-radius: 999px; opacity: 0; }
+      .chip b { display: inline-block; width: 50px; height: 50px; line-height: 44px; margin-right: 10px; text-align: center; border-radius: 50%; border: 4px solid var(--orange); color: var(--orange2); }
+      .card .mean { margin-top: 34px; text-align: center; font-size: 52px; font-weight: 800; opacity: 0; }
+      .ex { margin-top: 34px; background: rgba(120,30,0,.25); border: 3px solid rgba(255,255,255,.35); border-radius: 28px; padding: 24px 26px; text-align: center; opacity: 0; }
+      .ex .q { font-size: 36px; font-weight: 800; }
+      .ex .q small { font-weight: 600; opacity: .9; font-size: 30px; }
+      .ex .tr { margin-top: 6px; font-size: 32px; font-weight: 600; }
+      .ex .ico { font-size: 56px; line-height: 1; margin-bottom: 8px; }
+
+      /* 4. Kural kartı */
+      #cRule { position: absolute; left: 0; right: 0; top: 30px; opacity: 0; }
+      #cRule .rule { background: #fff; color: var(--ink); border-radius: 36px; padding: 40px 34px; font-size: 44px; font-weight: 800; line-height: 1.25; text-align: center; box-shadow: 0 0 0 6px var(--orange), 0 30px 60px rgba(0,0,0,.4); }
+      #cRule .rule em { font-style: normal; color: var(--orange2); }
+      #cRule .tiles { margin-top: 40px; display: flex; gap: 22px; }
+      #cRule .tile { flex: 1; background: #1c2c50; border: 3px solid #33466f; border-radius: 30px; padding: 30px 10px; text-align: center; color: #fff; opacity: 0; }
+      #cRule .tile .ico { font-size: 92px; line-height: 1.1; }
+      #cRule .tile b { display: block; margin-top: 10px; font-size: 34px; font-weight: 800; }
+      #cRule .tile small { display: block; margin-top: 4px; font-size: 24px; font-weight: 600; color: #b8c6e3; }
+      #cRule .tile.hot { border-color: var(--orange); background: #2a2340; }
+      #save { position: absolute; left: 0; right: 0; top: 650px; text-align: center; opacity: 0; }
+      #save span { display: inline-block; background: var(--orange); color: #fff; font-size: 40px; font-weight: 800; padding: 16px 34px; border-radius: 24px; box-shadow: 0 10px 0 #b8440a; }
+
+      /* Altyazı: telefonun altında, avatarın solunda */
+      #caps { position: absolute; left: 30px; width: 580px; top: 1378px; height: 150px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; }
+      .cap .w { display: inline-block; margin: 0 6px; font-size: 58px; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em; color: #fff; -webkit-text-stroke: 13px #05080f; paint-order: stroke fill; }
+
+      /* Avatar: beyaz kart, sağ alt (referanstaki gibi), ağız ve eller seslendirmeyle */
+      #av { position: absolute; left: 626px; top: 1190px; width: 420px; height: 520px; border-radius: 64px; overflow: hidden; border: 6px solid #ffe3d1; background: linear-gradient(180deg, #ffffff, #f3f5fa); box-shadow: 0 26px 60px rgba(0,0,0,.5); }
+      #av .face { position: absolute; left: -70px; top: 0; width: 560px; height: 560px; transform-origin: 50% 90%; }
+      #av img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+      #av img.m0 { opacity: 1; }
+      .hand { position: absolute; width: 142px; height: 234px; transform: translateY(300px); transform-origin: 50% 85%; }
+      .hand svg { display: block; width: 100%; height: 100%; }
+      #hR { left: 250px; top: 292px; }
+      #hL { left: 28px; top: 304px; }
+      #hL svg { transform: scaleX(-1); }
+
+      /* Kapanış kartı */
+      #endcard { background: radial-gradient(ellipse at 50% 30%, #16264a 0, var(--navy) 55%, var(--navy2) 100%); }
+      #endcard .sheet { position: absolute; left: 80px; right: 120px; top: 440px; background: #fff; border-radius: 48px; padding: 56px 52px; box-shadow: 0 14px 0 var(--orange), 0 30px 80px rgba(0,0,0,.45); }
+      #endcard .rw { display: flex; align-items: center; gap: 32px; }
+      #endcard .icon { width: 160px; height: 160px; border-radius: 46px; background: #202327 url(assets/endcard/icon.png) center/cover no-repeat; flex: none; }
+      #endcard h1 { font-size: 100px; font-weight: 800; letter-spacing: -0.045em; color: var(--ink); line-height: 1; }
+      #endcard h1 b { color: var(--orange); font-weight: 800; }
+      #endcard p { margin-top: 12px; white-space: nowrap; font-size: 28px; font-weight: 600; color: #6b625b; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 880px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .next { position: absolute; top: 1090px; left: 60px; right: 140px; text-align: center; }
+      #endcard .next span { display: inline-block; background: var(--orange2); color: #fff; font-size: 40px; font-weight: 800; padding: 14px 36px; border-radius: 26px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.4" data-width="1080" data-height="1920">
+      <div id="bg"><div class="sw sw1"></div><div class="sw sw2"></div><div class="glow"></div></div>
+
+      <div id="main-scene" class="clip" data-start="0" data-duration="28.4" data-track-index="0">
+        <div id="phone">
+          <div class="notch"></div>
+          <div class="status" data-layout-allow-safe-zone><span>9:41</span><span>●●● ▮</span></div>
+          <div class="hdr"><i></i><div><b>Voca<em>bigo</em></b><small>YDS Tüyosu · Karıştırılan kelimeler</small></div></div>
+          <div class="tab"><span></span></div>
+          <div id="stage">
+            <div id="sTitle">
+              <div class="br tl"></div><div class="br brr"></div>
+              <div class="l1">Sınavda</div>
+              <div class="l2">Karıştırılan İkili:</div>
+              <div class="pair">Adverse <em>&amp;</em><br />Averse</div>
+            </div>
+
+            <div class="card" id="cAdv">
+              <div class="word">A<span class="d">d<span class="ring"></span></span>verse</div>
+              <div class="chip" id="advChip"><b>D</b>= Düşman / Zararlı</div>
+              <div class="mean" id="advMean">Olumsuz / Zararlı</div>
+              <div class="ex" id="advEx"><div class="ico">⛈️</div><div class="q">Örnek: “Adverse weather”</div><div class="tr">(Olumsuz hava)</div></div>
+            </div>
+
+            <div class="card" id="cAve">
+              <div class="tag">+ TO</div>
+              <div class="word">Averse</div>
+              <div class="chip" id="aveChip"><b>✕</b>D yok</div>
+              <div class="mean" id="aveMean">İsteksiz / Karşı</div>
+              <div class="ex" id="aveEx"><div class="ico">🎲</div><div class="q">Örnek: “Averse to risk”</div><div class="tr">(Risk almaya isteksiz)</div></div>
+            </div>
+
+            <div id="cRule">
+              <div class="rule"><em>Kural:</em> Ortada <em>D</em> varsa olumsuz durum, <em>D</em> yoksa isteksizlik.</div>
+              <div class="tiles">
+                <div class="tile" id="tA"><div class="ico">⛈️</div><b>ADVERSE</b><small>olumsuz, zararlı</small></div>
+                <div class="tile" id="tB"><div class="ico">🙅</div><b>AVERSE TO</b><small>isteksiz</small></div>
+              </div>
+            </div>
+            <div id="save"><span>🔖 Kaydet, unutma!</span></div>
+          </div>
+          <div class="dots"><span id="d0" class="on"></span><span id="d1"></span><span id="d2"></span><span id="d3"></span></div>
+        </div>
+        <div id="caps" data-layout-allow-safe-zone></div>
+      </div>
+
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="30.4" data-track-index="1" data-volume="1"></audio>
+
+      <div id="endcard" class="clip" data-start="28.4" data-duration="2" data-track-index="2">
+        <div class="sheet">
+          <div class="rw">
+            <div class="icon"></div>
+            <div><h1>Voca<b>bigo</b></h1><p>Easy to Learn. Fast to Grow. Fun to Play.</p></div>
+          </div>
+        </div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="next"><span>Daha fazlası Vocabigo'da 🔖</span></div>
+      </div>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="28.6" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
+
+      <div id="avwrap" class="clip" data-start="0" data-duration="30.4" data-track-index="4" data-layout-allow-safe-zone>
+        <div id="av">
+          <div class="face" id="face">
+            <img class="m0" src="assets/avatar/m0.png" alt="" /><img class="m1" src="assets/avatar/m1.png" alt="" /><img class="m2" src="assets/avatar/m2.png" alt="" /><img class="m3" src="assets/avatar/m3.png" alt="" />
+          </div>
+          <div class="hand" id="hL"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+          <div class="hand" id="hR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const S = window.T.S;
+
+      // 1. Başlık
+      tl.from("#sTitle .br", { scale: 0.3, opacity: 0, duration: 0.35, ease: "back.out(2)" }, S.title);
+      tl.from("#sTitle .l1", { y: 30, opacity: 0, duration: 0.3, ease: "power3.out" }, S.title + 0.1);
+      tl.from("#sTitle .l2", { y: 30, opacity: 0, duration: 0.3, ease: "power3.out" }, S.title + 0.5);
+      tl.from("#sTitle .pair", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2.2)" }, S.pair);
+      tl.to("#sTitle", { scale: 0.85, opacity: 0, duration: 0.3, ease: "power2.in" }, S.adv - 0.3);
+
+      // 2. Adverse kartı: D halkası, D = Düşman, anlam, örnek
+      const cardIn = (sel, t) => tl.fromTo(sel, { opacity: 0, rotationY: -70, x: -80, transformPerspective: 1400 }, { opacity: 1, rotationY: 0, x: 0, duration: 0.5, ease: "back.out(1.4)", immediateRender: false }, t);
+      const cardOut = (sel, t) => tl.to(sel, { opacity: 0, rotationY: 70, x: 80, transformPerspective: 1400, duration: 0.35, ease: "power2.in" }, t);
+      const pop = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2.4)", immediateRender: false }, t);
+      cardIn("#cAdv", S.adv);
+      tl.fromTo("#cAdv .ring", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, S.dmark);
+      tl.fromTo("#cAdv .d", { color: "#ffffff" }, { color: "#14223f", duration: 0.2, immediateRender: false }, S.dmark);
+      tl.fromTo("#cAdv .ring", { backgroundColor: "rgba(255,255,255,0)" }, { backgroundColor: "rgba(255,255,255,1)", duration: 0.2, immediateRender: false }, S.dmark);
+      tl.fromTo("#cAdv .d", { scale: 1 }, { scale: 1.25, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, S.dusman);
+      pop("#advChip", S.dusman);
+      pop("#advMean", S.olumsuz);
+      pop("#advEx", S.advEx);
+      cardOut("#cAdv", S.ave - 0.3);
+
+      // 3. Averse kartı
+      cardIn("#cAve", S.ave);
+      pop("#aveChip", S.ave + 0.45);
+      pop("#aveMean", S.isteksiz);
+      pop("#aveEx", S.aveEx);
+      cardOut("#cAve", S.rule - 0.3);
+
+      // 4. Kural + kaydet
+      tl.fromTo("#cRule", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, S.rule);
+      pop("#tA", S.ruleD); tl.call(() => {}, null, S.ruleD);
+      tl.fromTo("#tA", { borderColor: "#33466f" }, { borderColor: "#ff6a1a", duration: 0.2, immediateRender: false }, S.ruleD);
+      pop("#tB", S.ruleNo);
+      tl.fromTo("#tB", { borderColor: "#33466f" }, { borderColor: "#ff6a1a", duration: 0.2, immediateRender: false }, S.ruleNo);
+      tl.fromTo("#save", { opacity: 0, y: 40, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false }, S.save);
+      tl.fromTo("#save span", { rotation: 0 }, { rotation: -4, duration: 0.12, yoyo: true, repeat: 3, immediateRender: false }, S.brand);
+
+      // ilerleme noktaları
+      [[S.adv, 1], [S.ave, 2], [S.rule, 3]].forEach(([t, i]) => {
+        tl.call(() => setDots(i), null, t + 0.001); tl.call(() => setDots(i - 1), null, t);
+      });
+      function setDots(i) { for (let k = 0; k < 4; k++) document.getElementById("d" + k).className = k === i ? "on" : ""; }
+
+      // Altyazılar
+      const capsEl = document.getElementById("caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        c.words.forEach((w, j) => { const s = document.createElement("span"); s.className = "w"; s.id = `cap${i}w${j}`; s.textContent = w.t; el.appendChild(s); });
+        capsEl.appendChild(el);
+        tl.fromTo(el, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, c.start);
+        tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, j) => {
+          tl.set(`#cap${i}w${j}`, { color: "#ff8a3d" }, w.s);
+          if (j < c.words.length - 1) tl.set(`#cap${i}w${j}`, { color: "#ffffff" }, c.words[j + 1].s);
+        });
+      });
+
+      // Avatar: ağız (T.mouth), baş sallanması, eller (T.gest)
+      const imgs = [0, 1, 2, 3].map((k) => "#av .m" + k);
+      window.T.mouth.forEach(([t, v]) => { if (t === 0) return; imgs.forEach((sel, k) => tl.set(sel, { opacity: k === v ? 1 : 0 }, t)); });
+      tl.fromTo("#av", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 0.05);
+      const bobs = Math.floor(S.end / 1.4);
+      for (let k = 0; k < bobs; k++) tl.to("#face", { rotation: k % 2 ? -1.5 : 1.5, y: k % 2 ? 2 : -4, duration: 1.4, ease: "sine.inOut" }, k * 1.4);
+      const DOWN = 300;
+      const up = (h, t, o = {}) => tl.fromTo(h, { y: DOWN, x: 0, rotation: 0 }, { y: 40, x: 0, rotation: 0, duration: 0.2, ease: "power2.out", immediateRender: false, ...o }, t);
+      const down = (h, t) => tl.to(h, { y: DOWN, x: 0, rotation: 0, duration: 0.25, ease: "power2.in" }, t);
+      window.T.gest.forEach(([t, g]) => {
+        if (g === "beatL" || g === "beatR") {
+          const h = g === "beatL" ? "#hL" : "#hR", r = g === "beatL" ? -1 : 1;
+          up(h, t, { y: 70, rotation: 6 * r });
+          tl.to(h, { y: 95, rotation: -2 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.22);
+          tl.to(h, { y: 65, rotation: 5 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.4);
+          down(h, t + 0.6);
+        } else if (g === "both") {
+          ["#hL", "#hR"].forEach((h, i) => {
+            const r = i ? 1 : -1;
+            up(h, t, { y: 25, rotation: 10 * r });
+            tl.to(h, { rotation: -6 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.2);
+            tl.to(h, { rotation: 8 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.32);
+            down(h, t + 0.62);
+          });
+        } else if (g === "wave") {
+          up("#hR", t, { y: 10, rotation: -12 });
+          for (let k = 0; k < 5; k++) tl.to("#hR", { rotation: k % 2 ? -14 : 16, duration: 0.16, ease: "sine.inOut" }, t + 0.2 + k * 0.16);
+          down("#hR", t + 1.05);
+        }
+      });
+
+      // Kapanış kartı
+      tl.from("#endcard .sheet", { y: -400, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, S.end + 0.05);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, S.end + 0.2);
+      tl.from("#endcard .next", { scale: 0.6, opacity: 0, duration: 0.3, ease: "back.out(2)" }, S.end + 0.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
