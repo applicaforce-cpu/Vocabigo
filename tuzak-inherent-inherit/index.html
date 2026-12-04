@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF;
+      }
+      :root { --font: "Plus Jakarta Sans", sans-serif; --paper: #f5f0e6; --ink: #1d2333; --red: #d62b2b; --green: #11803f; --hl: #ffe45c; --blue: #2f5fd0; --orange: #ff6a1a; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: var(--paper); color: var(--ink); }
+      .clip { position: absolute; inset: 0; }
+      #main-scene { position: absolute; inset: 0; }
+
+      /* Zemin: çizgili sınav kâğıdı, kırmızı kenar çizgisi */
+      #bg { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent 0 58px, rgba(47,95,208,.14) 58px 60px), var(--paper); }
+      #bg::before { content: ""; position: absolute; left: 34px; top: 0; bottom: 0; width: 3px; background: rgba(214,43,43,.45); }
+      #bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(120,90,40,.12) 100%); }
+
+      /* Telefon (gerçek uygulama kaydı) */
+      #phone { position: absolute; left: 56px; top: 300px; width: 566px; height: 1006px; border-radius: 48px; border: 11px solid #151821; background: #faf6f0; overflow: hidden; box-shadow: 0 30px 60px rgba(40,30,10,.35); opacity: 0; }
+      #phone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+      /* Yapışkan notlar */
+      #notes { position: absolute; left: 648px; top: 330px; width: 250px; }
+      .note { position: relative; padding: 22px 18px 20px; box-shadow: 0 12px 22px rgba(40,30,10,.25); opacity: 0; }
+      .note::before { content: ""; position: absolute; left: 50%; top: -14px; width: 90px; height: 30px; margin-left: -45px; background: rgba(255,255,255,.6); transform: rotate(-3deg); }
+      .note .w { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; }
+      .note .m { margin-top: 8px; font-size: 28px; font-weight: 800; line-height: 1.15; opacity: 0; }
+      .note .k { margin-top: 6px; font-size: 20px; font-weight: 700; opacity: .65; }
+      .note .sv { position: absolute; right: -14px; bottom: -16px; background: var(--orange); color: #fff; font-size: 20px; font-weight: 800; padding: 6px 12px; border-radius: 12px; transform: rotate(-6deg); opacity: 0; }
+      #nA { background: #ffe66d; transform: rotate(-3deg); }
+      #nB { background: #bfe0ff; transform: rotate(2.5deg); margin-top: 96px; }
+      #neq { position: absolute; left: 92px; top: 212px; width: 70px; height: 70px; border-radius: 50%; background: var(--red); color: #fff; font-size: 54px; font-weight: 800; line-height: 66px; text-align: center; opacity: 0; box-shadow: 0 8px 16px rgba(0,0,0,.2); z-index: 3; }
+
+      /* Örnek cümle: dizin kartı */
+      .ex { position: absolute; left: 70px; width: 540px; top: 1010px; z-index: 2; background: #fff; border-radius: 10px; padding: 22px 26px 22px; box-shadow: 0 14px 28px rgba(40,30,10,.25); opacity: 0;
+            background-image: linear-gradient(180deg, transparent 0 62px, rgba(214,43,43,.5) 62px 65px, transparent 65px), repeating-linear-gradient(180deg, transparent 0 44px, rgba(47,95,208,.18) 44px 46px); }
+      .ex .lb { font-size: 22px; font-weight: 800; color: var(--red); letter-spacing: .04em; }
+      .ex .en { margin-top: 18px; font-size: 38px; font-weight: 800; line-height: 1.15; }
+      .ex .en mark { background: var(--hl); color: inherit; padding: 0 6px; border-radius: 6px; }
+      .ex .tr { margin-top: 8px; font-size: 30px; font-weight: 600; color: #4a5168; }
+
+      /* Sınav sorusu */
+      #exam { position: absolute; left: 96px; right: 150px; top: 330px; height: 900px; background: #fffdf8; border-radius: 18px; box-shadow: 0 30px 60px rgba(40,30,10,.3); padding: 44px 48px; opacity: 0; }
+      #exam .top { display: flex; justify-content: space-between; align-items: center; font-size: 26px; font-weight: 800; color: #6b6f80; border-bottom: 3px solid #e6dfcf; padding-bottom: 18px; }
+      #exam .top b { background: var(--ink); color: #fff; padding: 6px 16px; border-radius: 10px; }
+      #exam .q { margin-top: 34px; font-size: 42px; font-weight: 700; line-height: 1.3; }
+      #exam .q u { text-decoration: none; display: inline-block; width: 170px; border-bottom: 5px solid var(--ink); }
+      #exam .ops { margin-top: 30px; display: flex; flex-direction: column; gap: 16px; }
+      .op { position: relative; display: flex; align-items: center; gap: 22px; font-size: 42px; font-weight: 700; padding: 6px 12px; border-radius: 14px; }
+      .op .bb { width: 56px; height: 56px; border-radius: 50%; border: 4px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; flex: none; }
+      .op.picked .bb { background: var(--ink); color: #fff; }
+      .op .hlb { position: absolute; left: 90px; top: 10px; height: 54px; width: 260px; background: var(--hl); opacity: .75; transform-origin: left center; transform: scaleX(0); z-index: -1; border-radius: 6px; }
+      .op .txt { position: relative; z-index: 1; }
+      .pen { position: absolute; left: -16px; top: -14px; width: 330px; height: 96px; overflow: visible; }
+      .pen path { fill: none; stroke-width: 7; stroke-linecap: round; }
+      #penA path { stroke: var(--red); }
+      #penB path { stroke: var(--green); }
+      .mark { position: absolute; left: 360px; top: -4px; font-size: 62px; font-weight: 800; opacity: 0; }
+      #xA { color: var(--red); }
+      #okB { color: var(--green); }
+      #stamp { position: absolute; right: 30px; top: 270px; border: 8px solid var(--red); color: var(--red); font-size: 76px; font-weight: 800; letter-spacing: .06em; padding: 6px 26px; border-radius: 16px; transform: rotate(-12deg); opacity: 0; background: rgba(255,253,248,.85); }
+      #stop { position: absolute; right: 40px; top: 640px; background: var(--ink); color: #fff; font-size: 50px; font-weight: 800; padding: 14px 26px; border-radius: 18px; transform: rotate(6deg); opacity: 0; }
+      #exam .note2 { position: absolute; left: 48px; bottom: 40px; font-size: 26px; font-weight: 600; color: #8a8e9c; }
+
+      /* Altyazı: fosforlu kalem; konuşulan kelime sarı zeminli */
+      #caps { position: absolute; left: 36px; width: 590px; top: 1352px; height: 160px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; }
+      .cap .w { display: inline-block; margin: 0 4px 8px; padding: 0 8px; font-size: 56px; font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; color: var(--ink); border-radius: 8px; background: rgba(255,255,255,.85); box-shadow: 0 4px 0 rgba(29,35,51,.12); }
+
+      /* Avatar: polaroid fotoğraf, sağ alt */
+      #pol { position: absolute; left: 650px; top: 1228px; width: 380px; height: 470px; background: #fff; padding: 16px 16px 0; box-shadow: 0 20px 40px rgba(40,30,10,.35); transform: rotate(3deg); }
+      #pol .ph { position: relative; width: 348px; height: 384px; overflow: hidden; background: linear-gradient(180deg, #e3ecf8, #cfdcef); }
+      #pol .cap2 { height: 70px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: var(--ink); }
+      #pol .cap2 em { font-style: normal; color: #c2470a; }
+      #av .face, #pol .face { position: absolute; left: -56px; top: 6px; width: 460px; height: 460px; transform-origin: 50% 90%; }
+      #pol img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+      #pol img.m0 { opacity: 1; }
+      .hand { position: absolute; width: 120px; height: 198px; transform: translateY(260px); transform-origin: 50% 85%; }
+      .hand svg { display: block; width: 100%; height: 100%; }
+      #hR { left: 214px; top: 214px; }
+      #hL { left: 16px; top: 224px; }
+      #hL svg { transform: scaleX(-1); }
+
+      /* Kapanış kartı */
+      #endcard { background: repeating-linear-gradient(180deg, transparent 0 58px, rgba(47,95,208,.14) 58px 60px), var(--paper); }
+      #endcard .sheet { position: absolute; left: 80px; right: 120px; top: 440px; background: #fff; border-radius: 28px; padding: 56px 52px; box-shadow: 0 14px 0 var(--ink), 0 30px 60px rgba(40,30,10,.3); }
+      #endcard .rw { display: flex; align-items: center; gap: 32px; }
+      #endcard .icon { width: 160px; height: 160px; border-radius: 46px; background: #202327 url(assets/endcard/icon.png) center/cover no-repeat; flex: none; }
+      #endcard h1 { font-size: 100px; font-weight: 800; letter-spacing: -0.045em; color: var(--ink); line-height: 1; }
+      #endcard h1 b { color: var(--orange); font-weight: 800; }
+      #endcard p { margin-top: 12px; white-space: nowrap; font-size: 28px; font-weight: 600; color: #6b625b; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 880px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .next { position: absolute; top: 1090px; left: 60px; right: 140px; text-align: center; }
+      #endcard .next span { display: inline-block; background: var(--hl); color: var(--ink); font-size: 40px; font-weight: 800; padding: 14px 32px; border-radius: 14px; transform: rotate(-2deg); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32.56" data-width="1080" data-height="1920">
+      <div id="bg"></div>
+
+      <div id="main-scene">
+        <div id="phone"><video id="game" src="assets/gameplay.mp4" muted playsinline data-start="0" data-duration="30.66" data-track-index="5"></video></div>
+
+        <div id="notes">
+          <div class="note" id="nA"><div class="w">inherit</div><div class="m" id="mA">miras almak 🏠</div><div class="k">verb · B2</div><div class="sv" id="svA">🔖 kaydedildi</div></div>
+          <div id="neq">≠</div>
+          <div class="note" id="nB"><div class="w">inherent</div><div class="m" id="mB">doğasında olan 🧬</div><div class="k">adjective · C1</div><div class="sv" id="svB">🔖 kaydedildi</div></div>
+        </div>
+
+        <div class="ex" id="ex1"><div class="lb">ÖRNEK · INHERIT</div><div class="en">“She <mark>inherited</mark> a fortune.”</div><div class="tr">Ona bir servet miras kaldı.</div></div>
+        <div class="ex" id="ex2"><div class="lb">ÖRNEK · INHERENT</div><div class="en">“Risk is <mark>inherent</mark> in investing.”</div><div class="tr">Yatırımda risk doğası gereği vardır.</div></div>
+
+        <div id="exam">
+          <div class="top"><span>YDS tarzı · Örnek soru</span><b>Soru 14</b></div>
+          <div class="q">Risk is <u></u> in investing; no strategy can remove it completely.</div>
+          <div class="ops">
+            <div class="op picked" id="oA"><span class="bb">A</span><span class="hlb" id="hlA"></span><span class="txt">inherited</span>
+              <svg class="pen" id="penA" viewBox="0 0 330 96"><path id="pA" d="M40 50 C 40 10, 300 8, 310 46 C 318 84, 60 92, 34 62 C 24 50, 40 30, 70 24" /></svg><span class="mark" id="xA">✗</span></div>
+            <div class="op" id="oB"><span class="bb">B</span><span class="hlb" id="hlB"></span><span class="txt">inherent</span>
+              <svg class="pen" id="penB" viewBox="0 0 330 96"><path id="pB" d="M40 50 C 40 10, 300 8, 310 46 C 318 84, 60 92, 34 62 C 24 50, 40 30, 70 24" /></svg><span class="mark" id="okB">✓</span></div>
+            <div class="op"><span class="bb">C</span><span class="txt">inhabited</span></div>
+            <div class="op"><span class="bb">D</span><span class="txt">inhibited</span></div>
+            <div class="op"><span class="bb">E</span><span class="txt">inherently</span></div>
+          </div>
+          <div id="stamp">TUZAK!</div>
+          <div id="stop">✋ Duraksama!</div>
+          <div class="note2">Bu soru video için hazırlanmış örnek bir sorudur.</div>
+        </div>
+
+        <div id="caps" data-layout-allow-safe-zone></div>
+      </div>
+
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="32.56" data-track-index="1" data-volume="1"></audio>
+
+      <div id="endcard" class="clip" data-start="30.66" data-duration="1.9" data-track-index="2">
+        <div class="sheet">
+          <div class="rw">
+            <div class="icon"></div>
+            <div><h1>Voca<b>bigo</b></h1><p>Easy to Learn. Fast to Grow. Fun to Play.</p></div>
+          </div>
+        </div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="next"><span>🔖 Kaydet · kendi hızında pekiştir</span></div>
+      </div>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="30.86" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
+
+      <div id="avwrap" class="clip" data-start="0" data-duration="32.56" data-track-index="4" data-layout-allow-safe-zone>
+        <div id="pol">
+          <div class="ph">
+            <div class="face" id="face">
+              <img class="m0" src="assets/avatar/m0.png" alt="" /><img class="m1" src="assets/avatar/m1.png" alt="" /><img class="m2" src="assets/avatar/m2.png" alt="" /><img class="m3" src="assets/avatar/m3.png" alt="" />
+            </div>
+            <div class="hand" id="hL"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="120" height="198"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+            <div class="hand" id="hR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="120" height="198"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+          </div>
+          <div class="cap2">Hata <em>Avcısı</em> 🎯</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const S = window.T.S;
+      const pop = (sel, t, o = {}) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)", immediateRender: false, ...o }, t);
+      const draw = (sel, t, d = 0.45) => { const p = document.querySelector(sel); const L = p.getTotalLength(); p.style.strokeDasharray = L; tl.fromTo(sel, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: "power1.inOut", immediateRender: false }, t); return L; };
+      document.querySelectorAll(".pen path").forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+
+      // 1. Yanlış işaretlenmiş soru + TUZAK damgası
+      tl.fromTo("#exam", { opacity: 0, y: 60, rotation: -2 }, { opacity: 1, y: 0, rotation: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, 0.05);
+      draw("#pA", 0.5); pop("#xA", 0.95);
+      tl.fromTo("#stamp", { opacity: 0, scale: 2.4, rotation: -30 }, { opacity: 1, scale: 1, rotation: -12, duration: 0.25, ease: "power4.in", immediateRender: false }, S.tuzak);
+      tl.fromTo("#exam", { x: 0 }, { x: 10, duration: 0.05, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, S.tuzak + 0.25);
+      tl.fromTo("#hlB", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, S.pair);
+      tl.fromTo("#hlA", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, S.pair + 0.35);
+      tl.to("#exam", { opacity: 0, y: -80, rotation: 3, duration: 0.35, ease: "power2.in" }, S.phone - 0.2);
+
+      // 2. Vocabigo'ya geçiş: telefon (gerçek kayıt) + notlar
+      tl.fromTo("#phone", { opacity: 0, x: -120, rotation: -4 }, { opacity: 1, x: 0, rotation: 0, duration: 0.45, ease: "back.out(1.4)", immediateRender: false }, S.phone);
+      tl.fromTo("#nA", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, S.notes);
+      tl.fromTo("#nB", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, S.notes + 0.25);
+      pop("#neq", S.neq, { rotation: 0 });
+      pop("#mA", S.p1); tl.fromTo("#nA", { scale: 1 }, { scale: 1.08, duration: 0.15, yoyo: true, repeat: 1, immediateRender: false }, S.p1);
+      pop("#mB", S.p2); tl.fromTo("#nB", { scale: 1 }, { scale: 1.08, duration: 0.15, yoyo: true, repeat: 1, immediateRender: false }, S.p2);
+      const exIn = (sel, a, b) => { tl.fromTo(sel, { opacity: 0, y: 50, rotation: -3 }, { opacity: 1, y: 0, rotation: -1, duration: 0.35, ease: "back.out(1.8)", immediateRender: false }, a); tl.to(sel, { opacity: 0, y: 30, duration: 0.25 }, b); };
+      exIn("#ex1", S.e1, S.e1End); exIn("#ex2", S.e2, S.e2End);
+
+      // 3. Soruya dönüş: doğru şık
+      tl.fromTo("#exam", { opacity: 0, y: 80, rotation: -3 }, { opacity: 1, y: 0, rotation: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, S.exam2);
+      tl.set("#stamp", { opacity: 0 }, S.exam2);
+      draw("#pB", S.ok); pop("#okB", S.ok + 0.4);
+      tl.fromTo("#oB", { backgroundColor: "rgba(17,128,63,0)" }, { backgroundColor: "rgba(17,128,63,.12)", duration: 0.3, immediateRender: false }, S.ok + 0.3);
+      tl.fromTo("#stop", { opacity: 0, scale: 0.5, rotation: -10 }, { opacity: 1, scale: 1, rotation: 6, duration: 0.3, ease: "back.out(2.4)", immediateRender: false }, S.dur);
+      tl.to("#exam", { opacity: 0, y: -80, duration: 0.35, ease: "power2.in" }, S.back);
+      tl.to(["#notes", "#phone"], { opacity: 0, duration: 0.2 }, S.exam2 - 0.15);
+      tl.set("#main-scene", { opacity: 0 }, S.end);
+      tl.to(["#notes", "#phone"], { opacity: 1, duration: 0.3 }, S.back);
+
+      // 4. Kaydet
+      pop("#svA", S.add1 + 0.15, { rotation: -6 }); pop("#svB", S.add2 + 0.15, { rotation: -6 });
+
+      // Altyazılar
+      const capsEl = document.getElementById("caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div"); el.className = "cap"; el.id = "cap" + i;
+        c.words.forEach((w, j) => { const s = document.createElement("span"); s.className = "w"; s.id = `cap${i}w${j}`; s.textContent = w.t; el.appendChild(s); });
+        capsEl.appendChild(el);
+        tl.fromTo(el, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, c.start);
+        tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, j) => {
+          tl.set(`#cap${i}w${j}`, { backgroundColor: "#ffe45c" }, w.s);
+          if (j < c.words.length - 1) tl.set(`#cap${i}w${j}`, { backgroundColor: "rgba(255,255,255,.85)" }, c.words[j + 1].s);
+        });
+      });
+
+      // Avatar: ağız (T.mouth), baş sallanması, eller (T.gest)
+      const imgs = [0, 1, 2, 3].map((k) => "#pol .m" + k);
+      window.T.mouth.forEach(([t, v]) => { if (t === 0) return; imgs.forEach((sel, k) => tl.set(sel, { opacity: k === v ? 1 : 0 }, t)); });
+      tl.fromTo("#pol", { y: 140, opacity: 0, rotation: 10 }, { y: 0, opacity: 1, rotation: 3, duration: 0.45, ease: "back.out(1.8)", immediateRender: false }, 0.05);
+      const bobs = Math.floor(S.end / 1.4);
+      for (let k = 0; k < bobs; k++) tl.to("#face", { rotation: k % 2 ? -1.5 : 1.5, y: k % 2 ? 8 : 2, duration: 1.4, ease: "sine.inOut" }, k * 1.4);
+      const DOWN = 260;
+      const up = (h, t, o = {}) => tl.fromTo(h, { y: DOWN, x: 0, rotation: 0 }, { y: 30, x: 0, rotation: 0, duration: 0.2, ease: "power2.out", immediateRender: false, ...o }, t);
+      const down = (h, t) => tl.to(h, { y: DOWN, x: 0, rotation: 0, duration: 0.25, ease: "power2.in" }, t);
+      window.T.gest.forEach(([t, g]) => {
+        if (g === "beatL" || g === "beatR") {
+          const h = g === "beatL" ? "#hL" : "#hR", r = g === "beatL" ? -1 : 1;
+          up(h, t, { y: 60, rotation: 6 * r });
+          tl.to(h, { y: 82, rotation: -2 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.22);
+          tl.to(h, { y: 55, rotation: 5 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.4);
+          down(h, t + 0.6);
+        } else if (g === "both") {
+          ["#hL", "#hR"].forEach((h, i) => {
+            const r = i ? 1 : -1;
+            up(h, t, { y: 18, rotation: 10 * r });
+            tl.to(h, { rotation: -6 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.2);
+            tl.to(h, { rotation: 8 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.32);
+            down(h, t + 0.62);
+          });
+        } else if (g === "wave") {
+          up("#hR", t, { y: 6, rotation: -12 });
+          for (let k = 0; k < 5; k++) tl.to("#hR", { rotation: k % 2 ? -14 : 16, duration: 0.16, ease: "sine.inOut" }, t + 0.2 + k * 0.16);
+          down("#hR", t + 1.05);
+        }
+      });
+
+      // Kapanış kartı
+      tl.from("#endcard .sheet", { y: -400, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, S.end + 0.05);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, S.end + 0.2);
+      tl.from("#endcard .next", { scale: 0.6, opacity: 0, duration: 0.3, ease: "back.out(2)" }, S.end + 0.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
