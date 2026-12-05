@@ -3,7 +3,7 @@ import os
 import numpy as np
 from PIL import Image, ImageFilter
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-P8 = os.path.join(ROOT, "..", "oyun-part8", "assets", "avatar")
+P8 = os.path.join(ROOT, "..", "10-part8-kelime-kaydir-yds", "assets", "avatar")
 from PIL import ImageDraw
 im = Image.open(os.path.join(P8, "src.png")).convert("RGB")
 ff = im.copy()

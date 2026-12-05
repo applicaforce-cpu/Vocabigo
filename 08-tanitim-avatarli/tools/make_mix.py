@@ -1,10 +1,10 @@
 """Tanıtım (avatar) videosu sesi: avatar konuşması + sakin lo-fi altlık (konuşmada kısılır) + geçiş efektleri.
-Enstrümanlar tanitim-videosu/tools/make_audio.py'den alınır. Çıktı: assets/audio/mix.wav
+Enstrümanlar 01-tanitim-videosu/tools/make_audio.py'den alınır. Çıktı: assets/audio/mix.wav
 """
 import os, subprocess, wave
 import numpy as np
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-src = open(os.path.join(os.path.dirname(R), "tanitim-videosu", "tools", "make_audio.py")).read().split("# ---------------- müzik")[0]
+src = open(os.path.join(os.path.dirname(R), "01-tanitim-videosu", "tools", "make_audio.py")).read().split("# ---------------- müzik")[0]
 g = {"__file__": "/dev/null/x"}; exec(src.replace("os.makedirs(OUT, exist_ok=True)", ""), g)
 SR, add, pad, pluck, bass, kick, hat, whoosh, pop, chime = (g[k] for k in "SR add pad pluck bass kick hat whoosh pop chime".split())
 DUR = 34.4; N = int(SR * DUR); BEAT = 60 / 92

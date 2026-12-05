@@ -5,11 +5,11 @@ import json, os, subprocess, wave
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, ".."); REPO = os.path.join(ROOT, "..")
 SR = 44100; rng = np.random.default_rng(7)
-src6 = open(os.path.join(REPO, "oyun-part6", "tools", "make_mix.py")).read()
+src6 = open(os.path.join(REPO, "07-part6-lig-turnuvasi", "tools", "make_mix.py")).read()
 g6 = {"SR": SR, "rng": rng, "np": np, "subprocess": subprocess}
 exec(src6[src6.index("def read_wav"):src6.index("voice = np.zeros")], g6)
 read_wav, tap, choice_ok, jump, tick, add = (g6[k] for k in "read_wav tap choice_ok jump tick add".split())
-srcm = open(os.path.join(REPO, "tanitim-videosu", "tools", "make_audio.py")).read().split("# ---------------- müzik")[0]
+srcm = open(os.path.join(REPO, "01-tanitim-videosu", "tools", "make_audio.py")).read().split("# ---------------- müzik")[0]
 gm = {"__file__": "/dev/null/x"}; exec(srcm.replace("os.makedirs(OUT, exist_ok=True)", ""), gm)
 pad, pluck, kick, hat = (gm[k] for k in "pad pluck kick hat".split())
 

@@ -1,12 +1,12 @@
 """Tanıtım (avatar) videosu: klipleri keser, altyazıları ve ses miksini üretir.
-Kullanım: python3 tools/build_assets.py   (promo-avatar klasöründen)
+Kullanım: python3 tools/build_assets.py   (08-tanitim-avatarli klasöründen)
 """
 import json, subprocess, os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = os.path.join(R, "assets", "video")
 root = os.path.dirname(R)
-SRC = {"p6": f"{root}/oyun-part6/assets/gameplay.mp4", "p4": f"{root}/oyun-part4/assets/gameplay.mp4",
-       "p5": f"{root}/oyun-part5/assets/gameplay.mp4", "br": f"{V}/broll_new.mp4"}
+SRC = {"p6": f"{root}/07-part6-lig-turnuvasi/assets/gameplay.mp4", "p4": f"{root}/05-part4-yds-kelime-testi/assets/gameplay.mp4",
+       "p5": f"{root}/06-part5-gerund-infinitive/assets/gameplay.mp4", "br": f"{V}/broll_new.mp4"}
 # (ad, kompozisyonda başlangıç, bitiş, kaynak, kaynakta başlangıç)
 CLIPS = [("c1", 7.50, 9.05, "p6", 9.75), ("c2", 9.05, 11.10, "br", 4.30), ("c3", 11.10, 13.10, "p6", 1.30),
          ("c4", 13.10, 16.00, "p6", 51.6), ("c5", 16.00, 17.40, "p4", 2.6), ("c6", 17.40, 19.35, "p5", 24.4),

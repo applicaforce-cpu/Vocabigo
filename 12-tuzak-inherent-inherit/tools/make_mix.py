@@ -1,21 +1,20 @@
-"""Part 8 ses karışımı: Google TTS seslendirme + uygulamanın İngilizce telaffuzları (p*.wav) + dokunma,
-kart kaydırma (vınlama; sağa: doğru sesi, sola: alçak ton) + hafif müzik altlığı (konuşmada kısılır).
-Oyun sesleri ve müzik enstrümanları önceki bölümlerin/tanıtımın betiklerinden alınır.
-Kullanım: python3 tools/make_mix.py <süre>   (çıktı: assets/audio/mix.wav)
+"""Tuzak videosu ses karışımı: seslendirme (Türkçe anlatım + İngilizce telaffuz/örnekler) + uygulamadaki dokunma ve
+klavye sesleri + sahne vurguları (TUZAK damgası, doğru şık, geçiş vınlaması) + gerilimli hafif müzik altlığı.
+Kullanım: python3 tools/make_mix.py <süre>  (çıktı: assets/audio/mix.wav)
 """
 import json, os, subprocess, wave
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, ".."); REPO = os.path.join(ROOT, "..")
 SR = 44100; rng = np.random.default_rng(7)
-src6 = open(os.path.join(REPO, "oyun-part6", "tools", "make_mix.py")).read()
+src6 = open(os.path.join(REPO, "07-part6-lig-turnuvasi", "tools", "make_mix.py")).read()
 g6 = {"SR": SR, "rng": rng, "np": np, "subprocess": subprocess}
 exec(src6[src6.index("def read_wav"):src6.index("voice = np.zeros")], g6)
 read_wav, tap, choice_ok, jump, tick, add = (g6[k] for k in "read_wav tap choice_ok jump tick add".split())
-srcm = open(os.path.join(REPO, "tanitim-videosu", "tools", "make_audio.py")).read().split("# ---------------- müzik")[0]
+srcm = open(os.path.join(REPO, "01-tanitim-videosu", "tools", "make_audio.py")).read().split("# ---------------- müzik")[0]
 gm = {"__file__": "/dev/null/x"}; exec(srcm.replace("os.makedirs(OUT, exist_ok=True)", ""), gm)
 pad, pluck, kick, hat = (gm[k] for k in "pad pluck kick hat".split())
 
-ev = json.load(open(os.path.join(ROOT, "data", "events.json")))
+ev = json.load(open(os.path.join(ROOT, "data", "sfx.json")))
 place = json.load(open(os.path.join(ROOT, "data", "place.json")))
 import sys
 DUR = float(sys.argv[1]) if len(sys.argv) > 1 else ev[-1][0] + 0.2; N = int(SR * DUR)
@@ -32,15 +31,28 @@ def whoosh(d=0.32):  # kart kaydırma: yükselip alçalan filtreli gürültü
 def low(d=0.22):  # "tekrara" tonu
     t = np.arange(int(SR * d)) / SR; return (np.sin(2 * np.pi * 330 * t) + 0.5 * np.sin(2 * np.pi * 247 * t)) * np.exp(-t / 0.08) * 0.35
 
+def stamp(d=0.35):  # damga: alçak gümleme + kısa gürültü
+    t = np.arange(int(SR * d)) / SR
+    return (np.sin(2 * np.pi * (90 - 40 * t) * t) * np.exp(-t / 0.09) + rng.uniform(-1, 1, len(t)) * np.exp(-t / 0.02) * 0.5) * 0.9
+
+def buzz(d=0.32):  # yanlış cevap sesi
+    t = np.arange(int(SR * d)) / SR
+    return np.sign(np.sin(2 * np.pi * 140 * t)) * 0.18 * np.exp(-t / 0.2)
+
 sfx = np.zeros(N)
 for t, name in ev:
     if name.startswith("tap:"): add(sfx, tap(), t, 1.0)
-    elif name.startswith("swipe:"):
-        add(sfx, whoosh(), t, 1.0)
-        add(sfx, choice_ok() if name.startswith("swipe:right") else low(), t + 0.25, 0.8)
+    elif name.startswith("key:"): add(sfx, tick(1500, 0.04), t, 0.6)
+    elif name == "fx:tuzak": add(sfx, stamp(), t, 1.0); add(sfx, buzz(), t + 0.05, 0.8)
+    elif name in ("fx:phone", "fx:back", "fx:exam2"): add(sfx, whoosh(), t - 0.1, 0.9)
+    elif name in ("fx:e1", "fx:e2"): add(sfx, whoosh(0.2), t, 0.5)
+    elif name == "fx:neq": add(sfx, low(), t, 0.8)
+    elif name == "fx:pair": add(sfx, tap(), t, 0.8)
+    elif name == "fx:ok": add(sfx, choice_ok(), t, 0.9)
+    elif name == "fx:dur": add(sfx, stamp(0.25), t, 0.6)
 
 # müzik altlığı: sakin, oyunsu (C - Am - F - G), konuşmada kısılır
-music = np.zeros(N); BEAT = 60 / 112; prog = [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]]
+music = np.zeros(N); BEAT = 60 / 104; prog = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]  # Am - F - C - G
 t0, bar = 0.0, 0
 while t0 < DUR:
     ch = prog[bar % 4]
