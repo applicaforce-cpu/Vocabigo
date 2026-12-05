@@ -4,18 +4,20 @@
 
 ## Klasörler
 
+Hazır videoların dosya adları üretim sırasına göre numaralıdır (01 Tanıtım, 02–08 Part 1–6 + avatarlı tanıtım, 09–10 Part 7–8, 11 Tüyo, 12 Hata Avcısı, 13 Kafa karıştıran kelimeler).
+
 - `uygulama-build/` — claude.ai artifact'ında yayınlanan uygulamanın derlenmiş (build) dosyaları. Kaynak kod değildir. Yerelde çalıştırmak için: `python3 -m http.server --directory uygulama-build` ve tarayıcıda `http://localhost:8000`.
   - Not: Yayınlanan sürümde Test, Defterim listesi, Oyunlar, Ligler, Arkadaşlar ve Tamamlama ekranlarının kod parçaları (`QuizScreen-CC_QBkmg.js` vb.) eksik; bu ekranlar açılmaz. `fonts/` klasörü sonradan eklendi (Plus Jakarta Sans, @fontsource).
 - `tanitim-videosu/` — [HyperFrames](https://hyperframes.heygen.com) ile hazırlanan dikey (1080x1920, 24 sn) Reels tanıtım videosu.
-  - Hazır video: `tanitim-videosu/vocabigo-reels.mp4`
-  - Yeniden render: `cd tanitim-videosu && npx hyperframes render -o vocabigo-reels.mp4`
+  - Hazır video: `tanitim-videosu/01 - Tanıtım videosu.mp4`
+  - Yeniden render: `cd tanitim-videosu && npx hyperframes render -o "01 - Tanıtım videosu.mp4"`
 - `oyun-part1/` — "Vocabigo ile kelime ezberliyoruz • Part 1": Kart Dağıtım Oyunu'nun gerçek oynanış kaydı (40 sn, 1080x1920), ElevenLabs seslendirmesi (yapay ses) ve kelime kelime altyazı.
-  - Hazır video: `oyun-part1/vocabigo-part1.mp4`
+  - Hazır video: `oyun-part1/02 - Vocabigo ile kelime ezberliyoruz Part 1.mp4`
   - Oynanış kaydı: `oyun-part1/tools/record_gameplay.js`, ses karışımı: `tools/make_mix.py`, altyazı: `tools/make_captions.py`
 - `oyun-part2/` — "Vocabigo ile kelime ezberliyoruz • Part 2": Sincap ve Yapraklar oyununun gerçek oynanışı (59,7 sn), sincabın suya düşüp kurtarıldığı bölüm. Yapı Part 1 ile aynı (`tools/record_gameplay.js`, `tools/make_mix.py`, `tools/make_captions.py`).
-  - Hazır video: `oyun-part2/vocabigo-part2.mp4`
+  - Hazır video: `oyun-part2/03 - Vocabigo ile kelime ezberliyoruz Part 2.mp4`
 - Oyun videolarının sonunda 3,2 sn'lik kapanış kartı var (`assets/endcard/`): logo, Vocabigo yazısı, App Store ve Google Play rozetleri. Rozet dosyalarını değiştirmek için `assets/endcard/appstore.svg` ve `assets/endcard/googleplay.png` dosyalarını resmî yeni sürümleriyle değiştirip yeniden render etmek yeterli.
-- `oyun-part3/` — "Vocabigo ile kelime ezberliyoruz • Part 3": Sincap ve Yapraklar, Advanced (C1–C2) seviye; sincap bu kez düşmüyor (55,6 sn). Hazır video: `oyun-part3/vocabigo-part3.mp4`
+- `oyun-part3/` — "Vocabigo ile kelime ezberliyoruz • Part 3": Sincap ve Yapraklar, Advanced (C1–C2) seviye; sincap bu kez düşmüyor (55,6 sn). Hazır video: `oyun-part3/04 - Vocabigo ile kelime ezberliyoruz Part 3.mp4`
 - `oyun-part4/` — "Vocabigo ile kelime ezberliyoruz • Part 4": YDS / YÖKDİL kelime testi (1881 kelime, karıştırılmış), altı kelimede beş doğru (69 sn). Seslendirmede "YDS" Türkçe okunsun diye "Ye De Se" yazılır.
 - `oyun-part5/` — "Vocabigo ile kelime ezberliyoruz • Part 5": Gerund / Infinitive, anlamı değişen fiiller (remember, forget, try, stop…). Farklı tarz: "Sen de dene" 3-2-1 sayacı, kutulu altyazı, eğik çıkartma başlık, sonuçta konfeti, ortalanmış koyu kapanış kartı. 10 soruda 9 doğru (78 sn).
 - `oyun-part6/` — "Vocabigo ile kelime ezberliyoruz • Part 6": Lig turnuvası (Bilgi Yarışması, 10 kelime). Bronz ligde 11. sıradan (sonuncu) başlayıp 9 doğruyla 5. sıraya çıkış. Farklı tarz: yarış göstergesi (kronometre, doğru/yanlış sayacı), lime altyazı kutusu, soldan kayan başlık, "#11 → #5" çıkartması, üstten inen kapanış kartı (60 sn). Rakipler uygulamada "Bot" etiketli; seslendirmede gerçek kişi gibi anlatılmaz.
@@ -23,10 +25,10 @@
 - `oyun-part8/` — "Vocabigo ile kelime ezberliyoruz • Part 8": Kelime Kaydır → Sınava Göre Listeler → YDS / YÖKDİL. Uygulamadaki ilk 6 kart (subject to, adversely affect, arise, comprehensive, absorb, accordingly): her kartta 🔊 telaffuz butonu, sonra sağa (Öğrenildi) / sola (Öğrenilmedi) kaydırma (37 sn). Lacivert-turuncu tema, sağda YDS sayacı + kelime listesi, sağ altta çerçeveli dikdörtgen kartta (telefonun köşesine binen) ağzı seslendirmeyle senkron çizgi avatar (`assets/avatar/m0–m3`, `tools/make_mouths.py`, eller `assets/avatar/hand.svg`; ağız ve el zamanlaması `tools/build.py`). Ses: Wavenet-E + SSML (rate 115%, pitch +1.5st; kancada +3st/120%).
 - `tuyo-adverse-averse/` — Tüyo videosu (seri dışı, 30 sn): "adverse / averse" karıştırma tüyosu; referans: Gemini taslak videosu. Telefon ekranında başlık → Adverse kartı (D halkası, D = Düşman) → Averse kartı (+TO) → kural kartı; beyaz kartta dekupe avatar (`tools/cutout.py`), ağız/el senkronu Part 8 yöntemiyle (`tools/build.py`).
 - `tuzak-inherent-inherit/` — "Hata Avcısı" tuzak videosu (seri dışı, 32.5 sn): çizgili sınav kâğıdı teması; özgün örnek soru (YDS tarzı, "video için hazırlanmış örnek soru" ibareli) yanlış işaretli + TUZAK damgası → gerçek uygulama kaydı (Defterim'de "inher" araması, 🔊 telaffuz, sonda ikisi de Listeme Ekle) + yapışkan notlar + dizin kartında örnek cümleler (İngilizce örnekler en-US sesiyle) → soruya dönüş, doğru şık. Avatar polaroid içinde, ağız/el senkronu.
-- `karisan-kelimeler/` — "Kafa karıştıran kelimeler" videosu (seri dışı, 44,5 sn): dört çift (eminent/imminent, sensible/sensitive, principal/principle, complement/compliment), her biri için akılda tutma ipucu ve örnek. Yeni tarz: mor-lacivert zemin, üst üste VS kartları (camgöbeği / pembe), harf vurguları, sonda özet; avatar ve ağız/el senkronu tuyo ile aynı. Ses: Wavenet-E, okunuşlar Türkçe yazımla (altyazıda doğru yazımla gösterilir; `tools/build.py` içinde ezmeler). Hazır video: `karisan-kelimeler/vocabigo-karisan-kelimeler.mp4`
+- `karisan-kelimeler/` — "Kafa karıştıran kelimeler" videosu (seri dışı, 44,5 sn): dört çift (eminent/imminent, sensible/sensitive, principal/principle, complement/compliment), her biri için akılda tutma ipucu ve örnek. Yeni tarz: mor-lacivert zemin, üst üste VS kartları (camgöbeği / pembe), harf vurguları, sonda özet; avatar ve ağız/el senkronu tuyo ile aynı. Ses: Wavenet-E, okunuşlar Türkçe yazımla (altyazıda doğru yazımla gösterilir; `tools/build.py` içinde ezmeler). Hazır video: `karisan-kelimeler/13 - Kafa karıştıran kelimeler.mp4`
 - İçerik kuralı: doğrulanamayan istatistik/iddia ("binlerce kişiyi eleyen" gibi) kullanılmaz; ÖSYM sorusu birebir kullanılmaz, özgün örnek soru yazılır.
 - `uygulama-build-tam/` — uygulamanın tam derlemesi (Defterim, Oyunlar vb. tüm ekran parçaları var). Kayıtlar bunu `http://localhost:8767` üzerinden kullanır: `python3 -m http.server 8767 --directory uygulama-build-tam`.
-- `promo-avatar/` — Tanıtım videosu (seriden bağımsız): HeyGen yapay zekâ sunucu + uygulama kayıtları (34 sn). Hazır video: `promo-avatar/vocabigo-tanitim-avatar.mp4`. Ayrıntılar aşağıda.
+- `promo-avatar/` — Tanıtım videosu (seriden bağımsız): HeyGen yapay zekâ sunucu + uygulama kayıtları (34 sn). Hazır video: `promo-avatar/08 - Tanıtım videosu (avatarlı).mp4`. Ayrıntılar aşağıda.
 - Bölüm sonları (Part 8 ve sonrası) yalnızca "Bir sonraki bölümde görüşmek üzere" der; bölüm numarası ve sonraki bölümün içeriği söylenmez (Part 1–7: "Part N'de görüşürüz").
 - Seri notu: platformların tekrarlayan/şablon içerik kurallarına takılmamak için her bölüm farklı oyun, farklı akış ve farklı görsel düzenle yapılır.
 - `tools/rebuild_part.py` — yeni bir oynanış kaydından bir bölümü yeniden derler (video, ses karışımı, altyazı, kapanış kartı, süreler).
