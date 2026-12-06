@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Fredoka"; font-weight: 600 700; src: url(assets/fonts/fredoka-latin-700-normal.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Fredoka"; font-weight: 600 700; src: url(assets/fonts/fredoka-latin-ext-700-normal.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; src: url(assets/fonts/pjs-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; src: url(assets/fonts/pjs-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF; }
+      :root { --bg1: #0f3d3e; --bg2: #072124; --mint: #4fe3c1; --coral: #ff7a66; --cream: #fff6e5; --gold: #ffd166; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg2); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Plus Jakarta Sans", sans-serif; background: var(--bg2); }
+      .clip { position: absolute; inset: 0; }
+      #bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, var(--bg1) 0, var(--bg2) 75%); overflow: hidden; }
+      #bg i { position: absolute; border-radius: 50%; border: 90px solid rgba(79,227,193,.07); }
+      #brand { position: absolute; left: 60px; top: 80px; display: flex; align-items: center; gap: 16px; color: var(--cream); font-size: 32px; font-weight: 800; }
+      #brand i { width: 56px; height: 56px; border-radius: 16px; background: #202327 url(assets/endcard/icon.png) center/cover; }
+      #brand em { font-style: normal; color: var(--coral); }
+      #lvl { position: absolute; right: 60px; top: 90px; padding: 10px 24px; border-radius: 30px; background: rgba(255,122,102,.16); color: var(--coral); font-weight: 800; font-size: 28px; border: 2px solid rgba(255,122,102,.5); }
+
+      #intro { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-family: "Fredoka"; font-weight: 700; color: var(--cream); }
+      #intro .t1 { font-size: 150px; line-height: 150px; letter-spacing: -.01em; } #intro .t1 em { font-style: normal; color: var(--mint); }
+      #intro .t2 { margin-top: 18px; font-size: 54px; color: var(--gold); }
+      .cap { position: absolute; left: 80px; right: 80px; top: 640px; display: flex; justify-content: center; opacity: 0; }
+      .cap span { display: inline-block; padding: 24px 44px; border-radius: 40px; background: var(--cream); color: #0b2a2c; font-size: 48px; line-height: 1.2; font-weight: 800; text-align: center; box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+
+      #chat { position: absolute; left: 0; right: 0; top: 220px; height: 1110px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 90px); mask-image: linear-gradient(to bottom, transparent 0, #000 90px); }
+      #chatIn { position: absolute; left: 0; right: 0; top: 0; }
+      .b { position: absolute; width: 790px; height: 250px; padding: 26px 40px; border-radius: 48px; opacity: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+      .b.can { left: 40px; background: var(--mint); color: #08302f; border-bottom-left-radius: 12px; transform-origin: 0 100%; }
+      .b.emma { right: 40px; background: var(--cream); color: #08302f; border-bottom-right-radius: 12px; transform-origin: 100% 100%; }
+      .b .en { font-family: "Fredoka"; font-weight: 600; font-size: 56px; line-height: 62px; }
+      .b .en .w { display: inline-block; margin-right: 12px; padding: 0 6px; margin-left: -6px; border-radius: 12px; }
+      .b .tr { font-size: 36px; line-height: 44px; font-weight: 600; color: rgba(8,48,47,.7); opacity: 0; }
+      .b .who { position: absolute; top: -34px; font-size: 26px; font-weight: 800; color: rgba(255,246,229,.65); letter-spacing: .04em; }
+      .b.can .who { left: 24px; } .b.emma .who { right: 24px; }
+
+      #recap { position: absolute; left: 70px; right: 70px; top: 780px; opacity: 0; }
+      .row { position: relative; height: 270px; margin-bottom: 40px; padding: 38px 48px; border-radius: 46px; background: var(--cream); color: #08302f; opacity: 0; }
+      .row .en { font-family: "Fredoka"; font-weight: 700; font-size: 74px; line-height: 80px; }
+      .row .en .w { display: inline-block; margin-right: 14px; padding: 0 8px; margin-left: -8px; border-radius: 14px; }
+      .row .tr { margin-top: 10px; font-size: 44px; font-weight: 700; color: #0e8f77; }
+      .row .tag { position: absolute; right: 36px; top: -22px; padding: 8px 26px; border-radius: 26px; background: var(--coral); color: #fff; font-weight: 800; font-size: 28px; }
+      #end { position: absolute; left: 0; right: 0; top: 330px; display: flex; flex-direction: column; align-items: center; gap: 30px; opacity: 0; }
+      #end img { width: 280px; height: 280px; border-radius: 70px; box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+      #end .name { font-family: "Fredoka"; font-weight: 700; font-size: 130px; color: var(--cream); } #end .name em { font-style: normal; color: var(--coral); }
+      #end .tag { font-size: 44px; font-weight: 800; color: var(--mint); }
+
+      .av { position: absolute; top: 1380px; width: 430px; height: 516px; }
+      #avCan { left: 10px; } #avEmma { right: 10px; }
+      .av svg { width: 100%; height: 100%; overflow: visible; }
+      #counter { position: absolute; left: 0; right: 0; top: 1748px; height: 190px; background: linear-gradient(#b9763f, #8a5226); border-top: 14px solid #d99a5c; box-shadow: 0 -16px 30px rgba(0,0,0,.35); }
+      .nameplate { position: absolute; top: 1780px; padding: 8px 30px; border-radius: 26px; font-family: "Fredoka"; font-weight: 700; font-size: 40px; background: rgba(7,33,36,.85); color: var(--cream); }
+      #npCan { left: 150px; color: var(--mint); } #npEmma { right: 130px; color: var(--coral); }
+      .prop { position: absolute; opacity: 0; transform-origin: 50% 100%; } .prop svg { width: 100%; height: 100%; }
+      #price { width: 118px; height: 118px; border-radius: 50%; background: var(--coral); color: #fff; font-family: "Fredoka"; font-weight: 700; font-size: 58px; line-height: 118px; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,.35); border: 8px solid #fff3; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__" data-width="1080" data-height="1920">
+      <div id="scene" class="clip" data-start="0" data-duration="__TOTAL__" data-track-index="0">
+        <div id="bg"><i style="left:-300px;top:-200px;width:800px;height:800px"></i><i style="right:-380px;top:700px;width:900px;height:900px"></i></div>
+        <div id="brand"><i></i><span>Vocabigo <em>·</em> At the café</span></div>
+        <div id="lvl">Günlük İngilizce · A1–A2</div>
+        <div id="intro"><div class="t1">At the <em>café</em></div><div class="t2">kafede sipariş diyaloğu</div></div>
+        <div id="chat"><div id="chatIn"></div></div>
+        <div id="recap"></div>
+        <div id="end"><img src="assets/endcard/icon.png" /><div class="name">Vocabigo<em>.</em></div><div class="tag">dinle · tekrar et · konuş</div></div>
+        <div id="avCan" class="av"></div><div id="avEmma" class="av"></div>
+        <div id="counter"></div>
+        <div id="npCan" class="nameplate">Can</div><div id="npEmma" class="nameplate">Emma</div>
+        <div id="cup" class="prop" style="left:428px;top:1646px;width:120px;height:106px"><svg viewBox="0 0 170 150"><ellipse cx="85" cy="132" rx="78" ry="14" fill="#f4ece0"/><path d="M28 50 H138 C138 100 118 128 83 128 C48 128 28 100 28 50 Z" fill="#fff6e5"/><path d="M138 62 C170 56 170 100 132 100" fill="none" stroke="#fff6e5" stroke-width="12"/><ellipse cx="83" cy="52" rx="55" ry="10" fill="#b9763f"/><path d="M83 56 C70 46 66 40 74 37 C79 36 83 41 83 41 C83 41 87 36 92 37 C100 40 96 46 83 56Z" fill="#fff6e5"/><path d="M60 30 C54 18 68 14 62 2 M90 28 C84 16 98 12 92 0 M118 30 C112 18 126 14 120 2" stroke="#fff6e5" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></svg></div>
+        <div id="cake" class="prop" style="left:548px;top:1654px;width:120px;height:92px"><svg viewBox="0 0 190 146"><ellipse cx="95" cy="130" rx="88" ry="14" fill="#f4ece0"/><path d="M14 120 L14 62 L176 36 L176 120 C176 128 14 128 14 120Z" fill="#f6d9a8"/><path d="M14 80 L176 54 L176 66 L14 92Z" fill="#c4553a"/><path d="M14 62 L176 36 C170 20 150 14 128 18 L30 40 C20 44 14 52 14 62Z" fill="#fff6e5"/><circle cx="96" cy="26" r="13" fill="#e23b4e"/><path d="M96 14 C96 6 104 0 112 2" stroke="#2f7d3a" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>
+        <div id="price" class="prop" style="left:481px;top:1520px">$6</div>
+      </div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="__TOTAL__" data-track-index="1" data-volume="1"></audio>
+    </div>
+
+    <script>
+      const BEATS = __BEATS__, TOTAL = __TOTAL__;
+      const $ = (s) => document.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+
+      // ---------- avatarlar (düz vektör; ağız 3 durum: kapalı / yarı / geniş) ----------
+      function avatar(o) {
+        const eyes = (cx) => `<ellipse cx="${cx}" cy="218" rx="13" ry="17" fill="#2a1a14"/><circle cx="${cx + 4}" cy="211" r="5" fill="#fff"/>`;
+        return `<svg viewBox="0 0 400 480">
+          ${o.backHair || ""}
+          <path d="M40 480 C40 372 112 338 200 338 C288 338 360 372 360 480 Z" fill="${o.shirt}"/>
+          ${o.shirtExtra || ""}
+          <rect x="165" y="270" width="70" height="86" rx="26" fill="${o.skinDk}"/>
+          <ellipse cx="92" cy="222" rx="20" ry="26" fill="${o.skin}"/><ellipse cx="308" cy="222" rx="20" ry="26" fill="${o.skin}"/>
+          <ellipse cx="200" cy="208" rx="108" ry="120" fill="${o.skin}"/>
+          ${o.hair}
+          <g class="eyes" style="transform-origin:200px 218px">${eyes(152)}${eyes(248)}</g>
+          <path d="M126 180 Q152 164 178 178 M222 178 Q248 164 274 180" stroke="${o.brow}" stroke-width="9" fill="none" stroke-linecap="round"/>
+          ${o.glasses ? '<g fill="none" stroke="#1d1d27" stroke-width="7"><circle cx="152" cy="218" r="42"/><circle cx="248" cy="218" r="42"/><path d="M194 214 Q200 206 206 214"/></g>' : ""}
+          <path d="M196 238 Q200 250 208 246" stroke="${o.skinDk}" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="118" cy="262" r="18" fill="#ff8a7a" opacity=".38"/><circle cx="282" cy="262" r="18" fill="#ff8a7a" opacity=".38"/>
+          <g class="m0"><path d="M168 284 Q200 312 232 284" stroke="#7a2a2a" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+          <g class="m1" style="display:none"><path d="M172 282 Q200 290 228 282 Q222 312 200 313 Q178 312 172 282Z" fill="#7a2a2a"/><path d="M184 303 Q200 296 216 303 Q208 311 200 311 Q192 311 184 303Z" fill="#ff7b7b"/></g>
+          <g class="m2" style="display:none"><path d="M166 278 Q200 290 234 278 Q238 324 200 328 Q162 324 166 278Z" fill="#7a2a2a"/><path d="M180 306 Q200 296 220 306 Q214 322 200 323 Q186 322 180 306Z" fill="#ff7b7b"/><path d="M174 281 Q200 289 226 281 L224 292 Q200 297 176 292Z" fill="#fff"/></g>
+        </svg>`;
+      }
+      $("#avCan").innerHTML = '<div class="bnc" style="width:100%;height:100%;transform-origin:50% 100%">' + avatar({
+        skin: "#f4c7a1", skinDk: "#dba57d", brow: "#2a1a14", shirt: "#1d2b52", glasses: true,
+        shirtExtra: '<path d="M120 352 Q200 392 280 352 L296 380 Q200 430 104 380Z" fill="#14203f"/><path d="M168 388 V460 M232 388 V460" stroke="#ff6a1a" stroke-width="8" stroke-linecap="round"/>',
+        hair: '<path d="M92 200 C80 98 140 54 204 56 C272 58 322 104 308 204 C292 152 252 130 204 132 C156 132 114 152 92 200Z" fill="#241a1a"/><path d="M130 104 C150 70 214 58 262 90 C230 82 170 84 130 104Z" fill="#3a2b2b"/>' }) + "</div>";
+      $("#avEmma").innerHTML = '<div class="bnc" style="width:100%;height:100%;transform-origin:50% 100%">' + avatar({
+        skin: "#e9b48c", skinDk: "#cf966d", brow: "#4a2a1a", shirt: "#2f9e8f", glasses: false,
+        backHair: '<ellipse cx="200" cy="230" rx="128" ry="150" fill="#6b3a22"/><circle cx="330" cy="120" r="46" fill="#6b3a22"/>',
+        shirtExtra: '<path d="M110 480 L130 372 Q200 392 270 372 L290 480Z" fill="#ff7a66"/><path d="M150 372 L140 340 M250 372 L260 340" stroke="#ff7a66" stroke-width="12" stroke-linecap="round"/><rect x="224" y="408" width="62" height="34" rx="9" fill="#fff6e5"/><rect x="232" y="418" width="46" height="6" rx="3" fill="#ff7a66"/><rect x="232" y="428" width="30" height="5" rx="3" fill="#2f9e8f"/>',
+        hair: '<path d="M90 214 C78 102 142 56 204 58 C270 60 324 108 310 214 C300 168 270 124 226 108 C190 150 130 160 90 214Z" fill="#7d4528"/><path d="M226 108 C250 96 280 112 296 138" stroke="#9a5a36" stroke-width="10" fill="none" stroke-linecap="round"/>' }) + "</div>";
+
+      const av = { can: { root: $("#avCan"), bnc: $("#avCan .bnc"), eyes: $("#avCan .eyes"), m: [0, 1, 2].map((i) => $(`#avCan .m${i}`)) },
+                   emma: { root: $("#avEmma"), bnc: $("#avEmma .bnc"), eyes: $("#avEmma .eyes"), m: [0, 1, 2].map((i) => $(`#avEmma .m${i}`)) } };
+      const setMouth = (a, k) => a.m.forEach((g, i) => (g.style.display = i === k ? "" : "none"));
+
+      // giriş / bekleme hareketleri
+      tl.fromTo("#avCan", { y: 500, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "back.out(1.4)" }, 0.1);
+      tl.fromTo("#avEmma", { y: 500, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "back.out(1.4)" }, 0.3);
+      tl.fromTo("#counter, .nameplate", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.5);
+      tl.fromTo("#intro .t1", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.8)" }, 0.15);
+      tl.fromTo("#intro .t2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 0.5);
+      for (let k = 0; k < Math.ceil(TOTAL / 3.1); k++) {
+        ["can", "emma"].forEach((w, j) => {
+          const t = 1 + k * 3.1 + j * 1.3;
+          tl.to(av[w].eyes, { scaleY: 0.08, duration: 0.07, yoyo: true, repeat: 1 }, t);
+        });
+      }
+
+      // ---------- zaman çizelgesi ----------
+      const STEP = 272, says = BEATS.filter((b) => b.role === "say");
+      const wordsOf = (txt) => txt.split(" ");
+      function followWords(els, t, dur, hi) {
+        const lens = els.map((e) => e.textContent.length + 1), tot = lens.reduce((a, b) => a + b, 0);
+        let acc = 0; const times = [];
+        els.forEach((e, i) => { const a = t + (acc / tot) * dur * 0.97; times.push(a); acc += lens[i];
+          tl.set(e, { backgroundColor: hi, scale: 1.06 }, a);
+          tl.set(e, { backgroundColor: "rgba(255,209,102,0)", scale: 1 }, i + 1 < els.length ? t + (acc / tot) * dur * 0.97 : t + dur + 0.25); });
+        return times;
+      }
+      const chatIn = $("#chatIn");
+      says.forEach((b, i) => {
+        const el = document.createElement("div"); el.className = "b " + b.who; el.id = "L" + i; el.style.top = i * STEP + 40 + "px";
+        el.innerHTML = `<div class="who">${b.who === "can" ? "CAN" : "EMMA"}</div><div class="en">${wordsOf(b.text).map((w) => `<span class="w">${w}</span>`).join("")}</div><div class="tr">${b.tr}</div>`;
+        chatIn.appendChild(el); b._el = el; b._i = i;
+      });
+
+      BEATS.forEach((b) => {
+        const t = b.start, d = b.dur;
+        if (b.role === "cap") {
+          const el = document.createElement("div"); el.className = "cap"; el.innerHTML = `<span>${b.text}</span>`; $("#scene").appendChild(el);
+          if (b.act === "recap") el.style.top = "560px";
+          if (b.act === "end") el.style.top = "820px";
+          tl.fromTo(el, { autoAlpha: 0, y: 40, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, t);
+          tl.to(el, { autoAlpha: 0, duration: 0.22 }, t + d + 0.15);
+        }
+        if (b.act === "intro") tl.to("#intro", { autoAlpha: 0, y: -40, duration: 0.4 }, t + d + 0.3);
+
+        if (b.role === "say") {
+          const e = b._el, a = av[b.who], o = b.who === "can" ? av.emma : av.can, i = b._i;
+          const y = Math.min(0, 1090 - ((i + 1) * STEP - 22 + 40));
+          tl.to(chatIn, { y, duration: 0.45, ease: "power2.out" }, t - 0.12);
+          tl.fromTo(e, { autoAlpha: 0, scale: 0.55, y: 36 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.38, ease: "back.out(1.9)" }, t - 0.1);
+          if (i >= 3) tl.to(`#L${i - 3}`, { autoAlpha: 0, duration: 0.3 }, t);
+          const ws = [...e.querySelectorAll(".w")];
+          const times = followWords(ws, t, d, "#ffd166");
+          tl.to(e.querySelector(".tr"), { opacity: 1, duration: 0.35 }, t + d * 0.6);
+          // konuşan avatar: ağız zarfı + zıplama
+          const st = { p: 0 }, env = b.env;
+          tl.to(st, { p: 1, duration: d, ease: "none", onUpdate() {
+            const v = env[Math.min(env.length - 1, Math.floor(st.p * env.length))] || 0;
+            setMouth(a, v < 0.2 ? 0 : v < 0.55 ? 1 : 2);
+            const bob = Math.abs(Math.sin(st.p * d * 8.5));
+            a.bnc.style.transform = `translateY(${-14 * bob}px) scale(${1 + 0.035 * bob})`;
+          } }, t);
+          tl.set({}, {}, t + d);
+          tl.call(() => { setMouth(a, 0); a.bnc.style.transform = ""; }, null, t + d + 0.02);
+          tl.to(o.bnc, { rotation: o === av.can ? -2 : 2, duration: 0.3, yoyo: true, repeat: 1 }, t + 0.1);
+          // sipariş eşyaları (kelime anında sahneye gelir)
+          if (b.item) tl.fromTo("#" + b.item, { autoAlpha: 0, y: -90, scale: 0.4 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.45, ease: "bounce.out" }, times[b.itemw]);
+        }
+        if (b.act === "recap") {
+          tl.to("#chat", { autoAlpha: 0, duration: 0.4 }, t - 0.05);
+          const r = $("#recap"); r.innerHTML = ""; tl.set(r, { opacity: 1 }, t);
+          [0, 1].forEach((k) => { const rb = BEATS.find((x) => x.role === "rec" && x.row === k); const row = document.createElement("div"); row.className = "row"; row.id = "row" + k;
+            row.innerHTML = `<div class="tag">${rb.tag}</div><div class="en">${wordsOf(rb.text).map((w) => `<span class="w">${w}</span>`).join("")}</div><div class="tr">${rb.tr}</div>`; r.appendChild(row); });
+        }
+        if (b.role === "rec") {
+          const row = $("#row" + b.row);
+          tl.fromTo(row, { autoAlpha: 0, x: b.row ? 200 : -200, rotation: b.row ? 3 : -3 }, { autoAlpha: 1, x: 0, rotation: 0, duration: 0.45, ease: "back.out(1.5)" }, t - 0.1);
+          followWords([...row.querySelectorAll(".w")], t, d, "#ffd166");
+        }
+        if (b.act === "end") {
+          tl.to("#recap", { autoAlpha: 0, duration: 0.4 }, t - 0.05);
+          tl.to("#end", { autoAlpha: 1, duration: 0.5 }, t + 0.1);
+          tl.fromTo("#end img", { scale: 0.4 }, { scale: 1, duration: 0.55, ease: "back.out(2)" }, t + 0.1);
+          tl.to(av.can.bnc, { y: -22, duration: 0.25, yoyo: true, repeat: 5, ease: "sine.inOut" }, t + 0.3);
+          tl.to(av.emma.bnc, { y: -22, duration: 0.25, yoyo: true, repeat: 5, ease: "sine.inOut" }, t + 0.42);
+        }
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

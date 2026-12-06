@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Caveat"; font-weight: 700; src: url(assets/fonts/caveat-latin-700-normal.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Caveat"; font-weight: 700; src: url(assets/fonts/caveat-latin-ext-700-normal.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; src: url(assets/fonts/pjs-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; src: url(assets/fonts/pjs-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF; }
+      :root { --paper: #fbf5e3; --rule: #a9c8e8; --blue: #1f3f9c; --red: #d1382b; --ink: #2a2622; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #3a2f27; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Plus Jakarta Sans", sans-serif; background: #3a2f27; }
+      .clip { position: absolute; inset: 0; }
+
+      /* defter kâğıdı */
+      #paper { position: absolute; inset: 0; background-color: var(--paper);
+        background-image: repeating-linear-gradient(to bottom, transparent 0 96px, var(--rule) 96px 99px), radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0) 55%, rgba(120,90,40,.22) 100%);
+        background-position: 0 60px, 0 0; }
+      #paper::before { content: ""; position: absolute; left: 150px; top: 0; bottom: 0; width: 5px; background: #e2655a; opacity: .8; }
+      .hole { position: absolute; left: 44px; width: 52px; height: 52px; border-radius: 50%; background: #3a2f27; box-shadow: inset 0 6px 10px rgba(0,0,0,.5), 0 2px 0 rgba(255,255,255,.5); }
+
+      #brand { position: absolute; left: 190px; top: 78px; font-size: 30px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; display: flex; align-items: center; gap: 14px; }
+      #brand i { width: 52px; height: 52px; border-radius: 15px; background: #202327 url(assets/endcard/icon.png) center/cover; }
+      #brand em { font-style: normal; color: #e8550c; }
+      #dots { position: absolute; right: 60px; top: 96px; display: flex; gap: 10px; }
+      #dots span { width: 14px; height: 14px; border-radius: 50%; background: rgba(42,38,34,.18); }
+      #dots span.on { background: #e8550c; width: 38px; border-radius: 8px; }
+
+      .page { position: absolute; inset: 0; }
+      .item, .blk { position: absolute; left: 200px; right: 40px; font-family: "Caveat", cursive; font-weight: 700; }
+      .en { font-size: 128px; line-height: 128px; color: var(--blue); white-space: nowrap; }
+      .tr { font-size: 70px; line-height: 76px; color: var(--red); margin-top: 6px; margin-left: 18px; white-space: nowrap; }
+      .ink { display: inline-block; padding-right: 28px; clip-path: inset(-30px 100% -30px 0); }
+      .kw { padding: 0 6px; margin: 0 -2px 0 0; background: linear-gradient(transparent 58%, var(--mk, #ffe27a) 58% 94%, transparent 94%); }
+      .m-do { --mk: #ffe27a; } .m-make { --mk: #ffb59c; }
+
+      #title { top: 215px; left: 190px; } #title .en { font-size: 190px; line-height: 190px; }
+      .head { position: absolute; left: 190px; font-family: "Caveat"; font-weight: 700; }
+      .head .big { font-size: 250px; line-height: 220px; color: var(--ink); position: relative; display: inline-block; }
+      .head .mark { position: absolute; left: -16px; right: -16px; top: 72px; height: 118px; border-radius: 14px; transform-origin: left; transform: scaleX(0); z-index: 0; }
+      .head .big .ink { position: relative; z-index: 1; }
+      .head .sub { font-size: 78px; line-height: 80px; color: var(--red); margin: -10px 0 0 10px; white-space: nowrap; }
+
+      /* sayfa 3 (tuzak) */
+      #warn { position: absolute; left: 190px; top: 250px; display: flex; align-items: center; gap: 28px; font-family: "Caveat"; font-weight: 700; font-size: 170px; color: var(--red); line-height: 170px; }
+      #warn svg { width: 150px; height: 150px; }
+      .strike { position: absolute; left: -10px; top: 70px; width: 120%; height: 24px; transform-origin: left; transform: scaleX(0); }
+      .xmark, .check { position: absolute; width: 130px; height: 130px; opacity: 0; transform-origin: center; }
+
+      /* sayfa 4 (test) */
+      #qline { position: absolute; left: 190px; right: 40px; top: 450px; font-family: "Caveat"; font-weight: 700; font-size: 135px; line-height: 140px; color: var(--blue); display: flex; align-items: flex-end; gap: 30px; white-space: nowrap; }
+      #blank { position: relative; width: 410px; height: 150px; border-bottom: 9px solid var(--ink); }
+      #fill { position: absolute; left: 10px; bottom: 6px; color: var(--red); font-size: 170px; opacity: 0; }
+      .sticky { position: absolute; width: 400px; height: 270px; padding: 24px; font-family: "Caveat"; font-weight: 700; font-size: 170px; line-height: 220px; text-align: center; color: var(--ink); box-shadow: 0 18px 30px rgba(60,40,10,.28), inset 0 -40px 50px rgba(0,0,0,.05); opacity: 0; }
+      .sticky::before { content: ""; position: absolute; left: 50%; top: -16px; width: 120px; height: 36px; margin-left: -60px; background: rgba(255,255,255,.55); transform: rotate(-3deg); }
+      #sDo { left: 150px; top: 760px; background: #bfe3ff; } #sMake { left: 560px; top: 800px; background: #ffe27a; }
+      #timer { position: absolute; left: 0; right: 0; top: 1130px; text-align: center; font-family: "Caveat"; font-weight: 700; font-size: 260px; line-height: 260px; color: var(--red); }
+      #timer span { position: absolute; left: 0; right: 0; opacity: 0; }
+      #ans { position: absolute; left: 190px; right: 40px; top: 1130px; font-family: "Caveat"; font-weight: 700; }
+      #ans .en { font-size: 150px; line-height: 150px; }
+
+      /* kapanış */
+      #end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; }
+      #end .ico { width: 330px; height: 330px; border-radius: 80px; box-shadow: 0 30px 50px rgba(0,0,0,.3); }
+      #end .name { font-size: 118px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); } #end .name em { font-style: normal; color: #e8550c; }
+      #end .tag { font-family: "Caveat"; font-weight: 700; font-size: 84px; color: var(--blue); }
+
+      /* altyazı: bant etiketi */
+      .cap { position: absolute; left: 90px; right: 90px; top: 1500px; display: flex; justify-content: center; opacity: 0; }
+      .cap span { display: inline-block; max-width: 900px; padding: 26px 40px; background: #fff3b0; color: var(--ink); font-size: 50px; line-height: 1.22; font-weight: 800; text-align: center; border-radius: 10px; box-shadow: 0 12px 24px rgba(60,40,10,.25); transform: rotate(-1deg); }
+
+      #pen { position: absolute; left: 0; top: 0; width: 120px; height: 280px; opacity: 0; z-index: 50; filter: drop-shadow(6px 10px 6px rgba(0,0,0,.25)); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__" data-width="1080" data-height="1920">
+      <div id="scene" class="clip" data-start="0" data-duration="__TOTAL__" data-track-index="0">
+        <div id="paper"></div>
+        <div class="hole" style="top:230px"></div><div class="hole" style="top:640px"></div><div class="hole" style="top:1050px"></div><div class="hole" style="top:1460px"></div>
+        <div id="brand"><i></i><span>Vocabigo <em>·</em> make vs do</span></div>
+        <div id="dots"><span class="on"></span><span></span><span></span><span></span></div>
+
+        <div id="p0" class="page">
+          <div class="blk" id="title"><div class="en"><span class="ink"><span style="color:#e8550c">make</span> <span style="color:var(--ink);font-size:120px">vs</span> <span>do</span></span></div></div>
+          <div class="head" id="hdDo" style="top:470px"><div class="big"><div class="mark" style="background:#ffe27a"></div><span class="ink">DO</span></div><div class="sub"><span class="ink">= yapılacak iş, görev</span></div></div>
+          <div class="item m-do" id="i0" style="top:900px"><div class="en"><span class="ink"><b class="kw">do</b> homework</span></div><div class="tr"><span class="ink">ödev yapmak</span></div></div>
+          <div class="item m-do" id="i1" style="top:1100px"><div class="en"><span class="ink"><b class="kw">do</b> the dishes</span></div><div class="tr"><span class="ink">bulaşık yıkamak</span></div></div>
+          <div class="item m-do" id="i2" style="top:1300px"><div class="en"><span class="ink"><b class="kw">do</b> a favor</span></div><div class="tr"><span class="ink">iyilik yapmak</span></div></div>
+        </div>
+
+        <div id="p1" class="page">
+          <div class="head" id="hdMake" style="top:330px"><div class="big"><div class="mark" style="background:#ffb59c"></div><span class="ink">MAKE</span></div><div class="sub"><span class="ink">= üretmek, oluşturmak</span></div></div>
+          <div class="item m-make" id="i3" style="top:830px"><div class="en"><span class="ink"><b class="kw">make</b> a cake</span></div><div class="tr"><span class="ink">kek yapmak</span></div></div>
+          <div class="item m-make" id="i4" style="top:1050px"><div class="en"><span class="ink"><b class="kw">make</b> a decision</span></div><div class="tr"><span class="ink">karar vermek</span></div></div>
+          <div class="item m-make" id="i5" style="top:1270px"><div class="en"><span class="ink"><b class="kw">make</b> money</span></div><div class="tr"><span class="ink">para kazanmak</span></div></div>
+        </div>
+
+        <div id="p2" class="page">
+          <div id="warn"><svg viewBox="0 0 100 100"><path d="M50 8 L94 88 L6 88 Z" fill="#ffd34d" stroke="#d1382b" stroke-width="7" stroke-linejoin="round"/><rect x="45" y="36" width="10" height="28" rx="4" fill="#d1382b"/><circle cx="50" cy="75" r="6" fill="#d1382b"/></svg><span class="ink" id="warnInk">Dikkat!</span></div>
+          <div class="blk" id="bad" style="top:560px"><div class="en" style="position:relative;display:inline-block"><span class="ink">do a mistake</span><svg class="strike" viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M2 14 C80 4 160 22 260 10 S370 14 398 8" fill="none" stroke="#d1382b" stroke-width="12" stroke-linecap="round"/></svg></div>
+            <svg class="xmark" id="xm" viewBox="0 0 100 100" style="left:880px;top:-4px"><path d="M18 18 L82 82 M82 18 L18 82" stroke="#d1382b" stroke-width="16" stroke-linecap="round"/></svg></div>
+          <div class="blk m-make" id="good" style="top:900px"><div class="en"><span class="ink"><b class="kw">make</b> a mistake</span></div><div class="tr"><span class="ink">hata yapmak</span></div>
+            <svg class="check" id="ck" viewBox="0 0 100 100" style="left:880px;top:0px"><path d="M14 54 L40 80 L88 22" fill="none" stroke="#1f9d55" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+
+        <div id="p3" class="page">
+          <div id="qline"><span class="ink" id="qink"><span id="qblank" style="display:inline-block"></span></span></div>
+          <div class="sticky" id="sDo" style="transform:rotate(-6deg)">do</div>
+          <div class="sticky" id="sMake" style="transform:rotate(5deg)">make</div>
+          <div id="timer"><span>3</span><span>2</span><span>1</span></div>
+          <div id="ans"><div class="en"><span class="ink"><b class="kw" style="--mk:#ffb59c">Make</b> the bed.</span></div></div>
+        </div>
+
+        <div id="p4" class="page"><div id="end"><img class="ico" src="assets/endcard/icon.png" /><div class="name">Vocabigo<em>.</em></div><div class="tag">kalıbı yaz, pratik et, ezberle!</div></div></div>
+
+        <svg id="pen" viewBox="0 0 120 280"><g transform="rotate(30 60 260)"><rect x="46" y="20" width="28" height="190" rx="6" fill="#e8550c"/><rect x="46" y="20" width="28" height="34" rx="6" fill="#33302c"/><path d="M46 210 L74 210 L60 252 Z" fill="#f2d3a6"/><path d="M54 238 L66 238 L60 252 Z" fill="#1f3f9c"/></g></svg>
+        <div id="caps"></div>
+      </div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="__TOTAL__" data-track-index="1" data-volume="1"></audio>
+    </div>
+
+    <script>
+      const BEATS = __BEATS__, TOTAL = __TOTAL__;
+      const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+      const tl = gsap.timeline({ paused: true });
+      const scene = $("#scene"), pen = $("#pen");
+
+      // kalem: bir yazıyı soldan sağa açar, kalem ucu yazının ucunu izler
+      function reveal(ink, t0, dur, usePen = true) {
+        const st = { p: 0 };
+        tl.set(pen, { opacity: usePen ? 1 : 0 }, t0);
+        tl.to(st, { p: 1, duration: dur, ease: "none", onUpdate() {
+          ink.style.clipPath = `inset(-30px ${((1 - st.p) * 100).toFixed(2)}% -30px 0)`;
+          if (usePen) {
+            const r = ink.getBoundingClientRect(), s = scene.getBoundingClientRect();
+            pen.style.left = (r.left - s.left + r.width * st.p - 64) + "px";
+            pen.style.top = (r.top - s.top + r.height * (0.74 + 0.05 * Math.sin(st.p * 38)) - 253) + "px";
+          }
+        } }, t0);
+        tl.set(pen, { opacity: 0 }, t0 + dur + 0.05);
+      }
+
+      // sayfalar
+      gsap.set(["#p1", "#p2", "#p3", "#p4"], { autoAlpha: 0, x: 1300, rotation: 7 });
+      const firstStart = {}; BEATS.forEach((b) => { if (!(b.page in firstStart)) firstStart[b.page] = b.start; });
+      const dots = $$("#dots span");
+      for (let p = 1; p <= 4; p++) {
+        const tP = firstStart[p] - 0.72;
+        tl.set(`#p${p}`, { autoAlpha: 1 }, tP);
+        tl.fromTo(`#p${p}`, { x: 1300, rotation: 7 }, { x: 0, rotation: 0, duration: 0.6, ease: "power3.out" }, tP);
+        tl.to(`#p${p - 1}`, { x: -1300, rotation: -7, duration: 0.55, ease: "power2.in" }, tP);
+        tl.set(`#p${p - 1}`, { autoAlpha: 0 }, tP + 0.6);
+        dots.forEach((d, i) => tl.set(d, { className: i === Math.min(p, 3) ? "on" : "" }, tP));
+      }
+
+      const cap = $("#caps");
+      BEATS.forEach((b) => {
+        const t = b.start, d = b.dur;
+        if (b.role === "cap") {
+          const el = document.createElement("div"); el.className = "cap";
+          el.innerHTML = `<span>${b.text}</span>`; cap.appendChild(el);
+          tl.fromTo(el, { autoAlpha: 0, y: 50, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, t);
+          tl.to(el, { autoAlpha: 0, y: -10, duration: 0.22 }, t + d + 0.12);
+        }
+        if (b.role === "en" && !b.act) reveal($(`#${b.ref} .en .ink`), t, d * 0.95);
+        if (b.role === "trw") reveal($(`#${b.ref} .tr .ink`), t, Math.min(d * 0.9, 1.1));
+
+        if (b.act === "title") reveal($("#title .ink"), t + 0.4, Math.min(d * 0.5, 2.0));
+        if (b.act === "headDo" || b.act === "headMake") {
+          const h = b.act === "headDo" ? "#hdDo" : "#hdMake";
+          tl.to(`${h} .mark`, { scaleX: 1, duration: 0.45, ease: "power2.out" }, t + 0.1);
+          reveal($(`${h} .big .ink`), t + 0.1, 0.5);
+          reveal($(`${h} .sub .ink`), t + 0.75, Math.max(0.6, d - 1.0));
+        }
+        if (b.act === "trap") {
+          reveal($("#warnInk"), t + 0.1, 0.8);
+          reveal($("#bad .en .ink"), t + d * 0.55, 1.1);
+          tl.to("#bad .strike", { scaleX: 1, duration: 0.35, ease: "power2.out" }, t + d * 0.55 + 1.2);
+          tl.fromTo("#xm", { opacity: 0, scale: 0.3, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)" }, t + d * 0.55 + 1.4);
+        }
+        if (b.role === "trw" && b.ref === "good") tl.fromTo("#ck", { opacity: 0, scale: 0.3, rotation: 20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)" }, t + 0.1);
+        if (b.act === "quiz") {
+          // "___ the bed": boşluk + metin
+          $("#qink").innerHTML = '<span id="blank" style="display:inline-block;vertical-align:bottom"></span> the bed';
+          const q = $("#qink"); q.style.display = "inline-flex"; q.style.alignItems = "flex-end"; q.style.gap = "24px";
+          const bl = $("#blank"); bl.style.cssText += ";position:relative;width:300px;height:120px;border-bottom:9px solid #2a2622";
+          bl.innerHTML = '<span id="fill" style="position:absolute;left:8px;bottom:4px;color:#d1382b;opacity:0">make</span>';
+          reveal(q, t + 0.3, 1.5);
+          tl.fromTo("#sDo", { opacity: 0, scale: 0.4, y: 80 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2.2)" }, t + d * 0.62);
+          tl.fromTo("#sMake", { opacity: 0, scale: 0.4, y: 80 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2.2)" }, t + d * 0.82);
+        }
+        if (b.act === "think") {
+          $$("#timer span").forEach((s, i) => {
+            const a = t + 0.15 + i * 0.78;
+            tl.fromTo(s, { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, a);
+            tl.to(s, { opacity: 0, scale: 0.7, duration: 0.2 }, a + 0.55);
+          });
+          tl.to("#sDo", { y: -12, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, t);
+          tl.to("#sMake", { y: -12, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, t + 0.25);
+        }
+        if (b.act === "answer") {
+          tl.fromTo("#fill", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, t);
+          tl.to("#sMake", { scale: 1.12, rotation: 0, duration: 0.35, ease: "back.out(2.5)" }, t);
+          tl.to("#sDo", { opacity: 0.25, scale: 0.9, rotation: -14, y: 40, duration: 0.5 }, t + 0.1);
+          reveal($("#ans .en .ink"), t, d * 0.95);
+        }
+        if (b.act === "end") {
+          tl.fromTo("#end .ico", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, t - 0.2);
+          tl.fromTo("#end .name", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, t);
+          tl.fromTo("#end .tag", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, t + 0.2);
+        }
+      });
+      // kapanış: son anlatım bandı sayfa kapanışında
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

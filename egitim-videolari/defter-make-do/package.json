@@ -1,0 +1,10 @@
+{
+  "name": "vocabigo-defter-make-do",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 build.py",
+    "check": "npx --yes hyperframes@0.10.2 check",
+    "render": "npx --yes hyperframes@0.10.2 render"
+  }
+}
