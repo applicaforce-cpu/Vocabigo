@@ -6,7 +6,7 @@ import json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TTS = os.path.join(HERE, "..", "ortak", "tts_beats.py")
-TR, EN = "tr-TR-Chirp3-HD-Leda", "en-US-Chirp3-HD-Leda"   # genç, enerjik: aynı kişi iki dilde okur
+TR = EN = "tr-TR-Chirp3-HD-Leda"   # genç, enerjik; İngilizce kelimeler de aynı sesle, cümlenin içinde okunur (tek konuşmacı)
 
 # role: cap = anlatım (altyazılı) · en = İngilizce kalıp, deftere yazılır · trw = Türkçe karşılık, kırmızıyla yazılır · pause = sessiz düşünme
 # page: 0 DO · 1 MAKE · 2 TUZAK · 3 TEST · 4 KAPANIŞ
@@ -19,24 +19,25 @@ BEATS = [
     dict(id="a04t", role="trw", page=0, ref="i1", voice=TR, text="bulaşık yıkamak"),
     dict(id="a05", role="en", page=0, ref="i2", voice=EN, text="do a favor", rate=0.88),
     dict(id="a05t", role="trw", page=0, ref="i2", voice=TR, text="iyilik yapmak"),
-    dict(id="b01", role="cap", page=1, act="headMake", voice=TR, text="[[Make]] ise bir şey üretmek, oluşturmak demek."),
+    dict(id="b01", role="cap", page=1, act="headMake", voice=TR, text="[[Make]], bir şey üretmek, oluşturmak demek."),
     dict(id="b02", role="en", page=1, ref="i3", voice=EN, text="make a cake", rate=0.88),
     dict(id="b02t", role="trw", page=1, ref="i3", voice=TR, text="kek yapmak"),
     dict(id="b03", role="en", page=1, ref="i4", voice=EN, text="make a decision", rate=0.88),
     dict(id="b03t", role="trw", page=1, ref="i4", voice=TR, text="karar vermek"),
     dict(id="b04", role="en", page=1, ref="i5", voice=EN, text="make money", rate=0.88),
     dict(id="b04t", role="trw", page=1, ref="i5", voice=TR, text="para kazanmak"),
-    dict(id="c01", role="cap", page=2, act="trap", voice=TR, text="Dikkat! Türkçede hata yapmak deriz, ama İngilizcede [[do a mistake]] denmez!"),
+    dict(id="c01", role="cap", page=2, act="trap", voice=TR, text="Dikkat! Türkçede hata yapmak deriz, ama İngilizcede şöyle denmez: [[do a mistake]]!"),
     dict(id="c02", role="en", page=2, ref="good", voice=EN, text="make a mistake", rate=0.88),
     dict(id="c02t", role="trw", page=2, ref="good", voice=TR, text="hata yapmak"),
-    dict(id="d01", role="cap", page=3, act="quiz", voice=TR, text="Şimdi test: yatağı toplamak. [[Do the bed]] mi, [[make the bed]] mi?"),
+    dict(id="d01", role="cap", page=3, act="quiz", voice=TR, text="Şimdi test: yatağı toplamak. [[Do the bed]]? Yoksa [[make the bed]]?"),
     dict(id="d02", role="pause", page=3, act="think", dur=2.6),
     dict(id="d03", role="en", page=3, ref="ans", act="answer", voice=EN, text="Make the bed.", rate=0.88),
-    dict(id="d04", role="cap", page=3, voice=TR, text="Doğru cevap [[make]]! Kalıpları böyle bütün olarak ezberle."),
+    dict(id="d04", role="cap", page=3, voice=TR, text="Doğru cevap: [[make]]! Kalıpları böyle bütün olarak ezberle."),
     dict(id="e01", role="cap", page=4, act="end", voice=TR, text="Daha fazla kalıp için Vocabigo'da pratik yap!"),
 ]
 import re as _re
 def _segs(b):
+    return None   # tek ses, tek sentez: İngilizce kısımlar aynı cümlede okunur
     if "[[" not in b["text"]: return None
     out = []
     for part in _re.split(r"(\[\[.*?\]\])", b["text"]):
@@ -57,7 +58,7 @@ END_HOLD = 2.2
 # ---- ses ----
 os.makedirs(os.path.join(HERE, "assets/vo"), exist_ok=True)
 spoken = [b for b in BEATS if b["role"] != "pause"]
-json.dump([{k: v for k, v in b.items() if k != "show"} for b in spoken], open("/tmp/_defter_beats.json", "w"), ensure_ascii=False)
+json.dump([{k: v for k, v in b.items() if k != "show"} | {"text": b["show"]} for b in spoken], open("/tmp/_defter_beats.json", "w"), ensure_ascii=False)
 subprocess.run([sys.executable, "-I", TTS, "/tmp/_defter_beats.json", os.path.join(HERE, "assets/vo")], check=True)
 meta = {b["id"]: b for b in json.load(open(os.path.join(HERE, "assets/vo/beats.json")))}
 
@@ -84,6 +85,6 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "
 
 # ---- sayfa ----
 html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
-html = html.replace("__BEATS__", json.dumps(out, ensure_ascii=False)).replace("__TOTAL__", str(TOTAL))
+html = html.replace("__AVATAR_JS__", open(os.path.join(HERE, "..", "ortak", "avatar.js"), encoding="utf-8").read()).replace("__BEATS__", json.dumps(out, ensure_ascii=False)).replace("__TOTAL__", str(TOTAL))
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(html)
 print("index.html yazıldı")

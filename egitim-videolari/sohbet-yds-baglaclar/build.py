@@ -8,20 +8,20 @@ import json, math, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 TTS = os.path.join(HERE, "..", "ortak", "tts_beats.py")
-V = {"can": ("tr-TR-Chirp3-HD-Puck", "en-US-Chirp3-HD-Puck"), "elif": ("tr-TR-Chirp3-HD-Leda", "en-US-Chirp3-HD-Leda")}
+V = {"can": ("tr-TR-Chirp3-HD-Puck",) * 2, "elif": ("tr-TR-Chirp3-HD-Leda",) * 2}   # her kişi tek ses: İngilizce kelimeler de aynı sesle, cümle içinde okunur
 # clip: (kaynak kayıt, başlangıç sn) — uygulamadan gerçek ekran kaydı
 CLIPS = {"c1": ("oyun-part8/assets/gameplay.mp4", 0.4), "c2": ("oyun-part6/assets/gameplay.mp4", 2.8), "c3": ("tuzak-inherent-inherit/assets/gameplay.mp4", 10.0)}
 
 BEATS = [
-    dict(id="l01", who="can", tag="", text="Elif, {YDS|Ye De Se} çalışıyorum ama bağlaçları hep karıştırıyorum! [[Although]] mu, [[despite]] mi?"),
-    dict(id="l02", who="elif", tag="KURAL", text="Çok normal! Kural basit: [[although]] özne ve fiil alır, [[despite]] ise isim alır. [[Although it rained, we went out.]] [[Despite the rain, we went out.]]"),
+    dict(id="l01", who="can", tag="", text="Elif, {YDS|Ye De Se} çalışıyorum ama bağlaçları hep karıştırıyorum! Hangisi doğru: [[although]], yoksa [[despite]]?"),
+    dict(id="l02", who="elif", tag="KURAL", text="Çok normal! Kural basit: [[although]], özne ve fiil alır. [[Despite]], isim alır. Mesela: [[Although it rained, we went out.]] [[Despite the rain, we went out.]]"),
     dict(id="l03", who="can", tag="", text="Anladım ama bunları nasıl ezberleyeceğim?"),
     dict(id="l04", who="elif", tag="", clip="c1", text="{VocaBigo|Vocabigo}'da kelime kartlarıyla çalış! Kartı kaydır, öğrendim ya da öğrenmedim diye işaretle."),
     dict(id="l05", who="can", tag="", text="Tek başıma çalışmak sıkıyor ama..."),
     dict(id="l06", who="elif", tag="", clip="c2", text="O zaman arkadaşlarınla yarış! Liglerde puan topla, tekrar etmek oyuna dönüşsün."),
     dict(id="l07", who="can", tag="", text="Peki karıştırdıklarımı nerede toplarım?"),
     dict(id="l08", who="elif", tag="", clip="c3", text="Defterim'e ekle! Karıştırdığın kelimeleri orada topla, istediğin zaman tekrar aç."),
-    dict(id="l09", who="elif", tag="TÜYO", text="[[Despite the]] rain diye ezberle. [[Although]] için tam cümle düşün: [[although it rained]]."),
+    dict(id="l09", who="elif", tag="TÜYO", text="Şöyle ezberle: [[despite the rain]]! [[Although]], tam cümle ister: [[although it rained]]."),
     dict(id="l10", who="can", tag="", text="Şimdi oldu! [[Although it rained, we went out.]] [[Despite the rain, we went out.]]"),
     dict(id="l11", who="elif", tag="", text="Aferin! Şimdi {VocaBigo|Vocabigo}'yu aç, bağlaç çalışmaya başla!"),
 ]
@@ -34,8 +34,7 @@ def parts(text, speak):
 for b in BEATS:
     tr, en = V[b["who"]]
     sp = parts(b["text"], True); show = parts(b["text"], False)
-    b["segs"] = [{"voice": en if p.startswith("[[") else tr, "text": p.strip("[] ").strip(), **({"rate": .92} if p.startswith("[[") else {})}
-                 for p in re.split(r"(\[\[.*?\]\])", sp) if p.strip()]
+    b["speech"] = re.sub(r"\[\[|\]\]", "", sp)
     b["voice"] = tr; b["rate"] = 1.08
     b["show"] = [{"t": p.strip("[] ").strip() if p.startswith("[[") else p.strip(), "en": p.startswith("[[")} for p in re.split(r"(\[\[.*?\]\])", show) if p.strip()]
     sh = b["show"]   # İngilizce parçadan hemen sonra gelen noktalama ayrı kelime olmasın
@@ -48,14 +47,14 @@ for b in BEATS:
     b["h"] = max(150, 56 * math.ceil(len(plain) / 27) + 84 + (34 if b["tag"] else 0))
 
 os.makedirs(os.path.join(HERE, "assets/vo"), exist_ok=True)
-json.dump([{"id": b["id"], "voice": b["voice"], "rate": b["rate"], "segs": b["segs"], "text": ""} for b in BEATS], open("/tmp/_yds_beats.json", "w"), ensure_ascii=False)
+json.dump([{"id": b["id"], "voice": b["voice"], "rate": b["rate"], "text": b["speech"]} for b in BEATS], open("/tmp/_yds_beats.json", "w"), ensure_ascii=False)
 subprocess.run([sys.executable, "-I", TTS, "/tmp/_yds_beats.json", os.path.join(HERE, "assets/vo")], check=True)
 meta = {b["id"]: b for b in json.load(open(os.path.join(HERE, "assets/vo/beats.json")))}
 
 t, out = START, []
 for b in BEATS:
     m = meta[b["id"]]
-    out.append({k: v for k, v in b.items() if k not in ("voice", "rate", "segs", "text")} | {"start": round(t, 3), "dur": m["dur"], "env": m["env"]})
+    out.append({k: v for k, v in b.items() if k not in ("voice", "rate", "speech", "text")} | {"start": round(t, 3), "dur": m["dur"], "env": m["env"]})
     t += m["dur"] + GAP
 TOTAL = round(t + END_HOLD, 2); print("toplam", TOTAL, "sn")
 
@@ -79,6 +78,6 @@ html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
 vids = "\n".join(
     f'        <div class="phone" id="ph_{b["clip"]}"><div class="screen"><video id="vd_{b["clip"]}" src="assets/clips/{b["clip"]}.mp4" muted playsinline data-start="{round(b["start"] - .15, 3)}" data-duration="{round(b["dur"] + 1.0, 3)}" data-track-index="{5 + i}"></video></div></div>'
     for i, b in enumerate([x for x in out if x.get("clip")]))
-html = html.replace("__BEATS__", json.dumps(out, ensure_ascii=False)).replace("__TOTAL__", str(TOTAL)).replace("__PHONES__", vids)
+html = html.replace("__AVATAR_JS__", open(os.path.join(HERE, "..", "ortak", "avatar.js"), encoding="utf-8").read()).replace("__BEATS__", json.dumps(out, ensure_ascii=False)).replace("__TOTAL__", str(TOTAL)).replace("__PHONES__", vids)
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(html)
 print("index.html yazıldı")

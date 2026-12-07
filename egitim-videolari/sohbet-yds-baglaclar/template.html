@@ -80,40 +80,9 @@ __PHONES__
       const BEATS = __BEATS__, TOTAL = __TOTAL__;
       const $ = (s) => document.querySelector(s);
       const tl = gsap.timeline({ paused: true });
-      function avatar(o) {
-        const eyes = (cx) => `<ellipse cx="${cx}" cy="218" rx="13" ry="17" fill="#2a1a14"/><circle cx="${cx + 4}" cy="211" r="5" fill="#fff"/>`;
-        return `<svg viewBox="0 0 400 480">
-          ${o.backHair || ""}
-          <path d="M40 480 C40 372 112 338 200 338 C288 338 360 372 360 480 Z" fill="${o.shirt}"/>
-          ${o.shirtExtra || ""}
-          <rect x="165" y="270" width="70" height="86" rx="26" fill="${o.skinDk}"/>
-          <ellipse cx="92" cy="222" rx="20" ry="26" fill="${o.skin}"/><ellipse cx="308" cy="222" rx="20" ry="26" fill="${o.skin}"/>
-          <ellipse cx="200" cy="208" rx="108" ry="120" fill="${o.skin}"/>
-          ${o.hair}
-          <g class="eyes" style="transform-origin:200px 218px">${eyes(152)}${eyes(248)}</g>
-          <path d="M126 180 Q152 164 178 178 M222 178 Q248 164 274 180" stroke="${o.brow}" stroke-width="9" fill="none" stroke-linecap="round"/>
-          ${o.glasses ? '<g fill="none" stroke="#1d1d27" stroke-width="7"><circle cx="152" cy="218" r="42"/><circle cx="248" cy="218" r="42"/><path d="M194 214 Q200 206 206 214"/></g>' : ""}
-          <path d="M196 238 Q200 250 208 246" stroke="${o.skinDk}" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <circle cx="118" cy="262" r="18" fill="#ff8a7a" opacity=".38"/><circle cx="282" cy="262" r="18" fill="#ff8a7a" opacity=".38"/>
-          <g class="m0"><path d="M168 284 Q200 312 232 284" stroke="#7a2a2a" stroke-width="8" fill="none" stroke-linecap="round"/></g>
-          <g class="m1" style="display:none"><path d="M172 282 Q200 290 228 282 Q222 312 200 313 Q178 312 172 282Z" fill="#7a2a2a"/><path d="M184 303 Q200 296 216 303 Q208 311 200 311 Q192 311 184 303Z" fill="#ff7b7b"/></g>
-          <g class="m2" style="display:none"><path d="M166 278 Q200 290 234 278 Q238 324 200 328 Q162 324 166 278Z" fill="#7a2a2a"/><path d="M180 306 Q200 296 220 306 Q214 322 200 323 Q186 322 180 306Z" fill="#ff7b7b"/><path d="M174 281 Q200 289 226 281 L224 292 Q200 297 176 292Z" fill="#fff"/></g>
-        </svg>`;
-      }
-      $("#avCan").innerHTML = '<div class="bnc" style="width:100%;height:100%;transform-origin:50% 100%">' + avatar({
-        skin: "#f4c7a1", skinDk: "#dba57d", brow: "#2a1a14", shirt: "#1d2b52", glasses: true,
-        shirtExtra: '<path d="M120 352 Q200 392 280 352 L296 380 Q200 430 104 380Z" fill="#14203f"/><path d="M168 388 V460 M232 388 V460" stroke="#ff6a1a" stroke-width="8" stroke-linecap="round"/>',
-        hair: '<path d="M92 200 C80 98 140 54 204 56 C272 58 322 104 308 204 C292 152 252 130 204 132 C156 132 114 152 92 200Z" fill="#241a1a"/><path d="M130 104 C150 70 214 58 262 90 C230 82 170 84 130 104Z" fill="#3a2b2b"/>' }) + "</div>";
-      $("#avElif").innerHTML = '<div class="bnc" style="width:100%;height:100%;transform-origin:50% 100%">' + avatar({
-        skin: "#e9b48c", skinDk: "#cf966d", brow: "#4a2a1a", shirt: "#2f9e8f", glasses: false,
-        backHair: '<ellipse cx="200" cy="230" rx="128" ry="150" fill="#6b3a22"/><circle cx="330" cy="120" r="46" fill="#6b3a22"/>',
-        shirtExtra: '<path d="M110 480 L130 372 Q200 392 270 372 L290 480Z" fill="#ff7a66"/><path d="M150 372 L140 340 M250 372 L260 340" stroke="#ff7a66" stroke-width="12" stroke-linecap="round"/><rect x="224" y="408" width="62" height="34" rx="9" fill="#fff6e5"/><rect x="232" y="418" width="46" height="6" rx="3" fill="#ff7a66"/><rect x="232" y="428" width="30" height="5" rx="3" fill="#2f9e8f"/>',
-        hair: '<path d="M90 214 C78 102 142 56 204 58 C270 60 324 108 310 214 C300 168 270 124 226 108 C190 150 130 160 90 214Z" fill="#7d4528"/><path d="M226 108 C250 96 280 112 296 138" stroke="#9a5a36" stroke-width="10" fill="none" stroke-linecap="round"/>' }) + "</div>";
-
-
-      const av = { can: { bnc: $("#avCan .bnc"), eyes: $("#avCan .eyes"), m: [0, 1, 2].map((i) => $(`#avCan .m${i}`)) },
-                   elif: { bnc: $("#avElif .bnc"), eyes: $("#avElif .eyes"), m: [0, 1, 2].map((i) => $(`#avElif .m${i}`)) } };
-      const setMouth = (a, k) => a.m.forEach((g, i) => (g.style.display = i === k ? "" : "none"));
+      __AVATAR_JS__
+      const rigs = setupRigs(tl, TOTAL, BEATS, [{ sel: "#avCan", preset: "can", who: "can", dir: 1 }, { sel: "#avElif", preset: "emma", who: "elif", dir: -1 }], (b) => b.who);
+      const av = { can: rigs[0], elif: rigs[1] };
 
       tl.fromTo("#avCan", { y: 500, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "back.out(1.4)" }, 0.1);
       tl.fromTo("#avElif", { y: 500, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "back.out(1.4)" }, 0.3);
@@ -121,7 +90,6 @@ __PHONES__
       tl.fromTo("#intro .t1", { scale: 0.75, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.8)" }, 0.15);
       tl.fromTo("#intro .t2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 0.6);
       tl.to("#intro", { autoAlpha: 0, y: -40, duration: 0.4 }, BEATS[0].start - 0.3);
-      for (let k = 0; k < Math.ceil(TOTAL / 3.1); k++) ["can", "elif"].forEach((w, j) => tl.to(av[w].eyes, { scaleY: 0.08, duration: 0.07, yoyo: true, repeat: 1 }, 1 + k * 3.1 + j * 1.3));
 
       function followWords(els, t, dur, hi) {
         const lens = els.map((e) => e.textContent.length + 1), tot = lens.reduce((a, b) => a + b, 0);
@@ -158,15 +126,6 @@ __PHONES__
           tl.to("#chat", { autoAlpha: 1, duration: 0.35 }, t + d + 0.25);
         }
         followWords([...target.querySelectorAll(".w")], t, d, "#ffd166");
-        const st = { p: 0 }, env = b.env;
-        tl.to(st, { p: 1, duration: d, ease: "none", onUpdate() {
-          const v = env[Math.min(env.length - 1, Math.floor(st.p * env.length))] || 0;
-          setMouth(a, v < 0.2 ? 0 : v < 0.55 ? 1 : 2);
-          const bob = Math.abs(Math.sin(st.p * d * 8.5));
-          a.bnc.style.transform = `translateY(${-14 * bob}px) scale(${1 + 0.035 * bob})`;
-        } }, t);
-        tl.call(() => { setMouth(a, 0); a.bnc.style.transform = ""; }, null, t + d + 0.02);
-        tl.to(o.bnc, { rotation: o === av.can ? -2 : 2, duration: 0.3, yoyo: true, repeat: 1 }, t + 0.1);
       });
       // kapanış
       const last = BEATS[BEATS.length - 1], te = last.start + last.dur + 0.5;

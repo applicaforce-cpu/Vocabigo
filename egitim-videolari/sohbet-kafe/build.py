@@ -45,6 +45,6 @@ fc = ";".join(filt) + ";" + "".join(f"[a{i}]" for i in range(n)) + f"amix=inputs
 subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[m]", "-ar", "44100", "-ac", "1", os.path.join(HERE, "assets/audio/mix.wav")], check=True)
 
 html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
-html = html.replace("__BEATS__", json.dumps(out, ensure_ascii=False)).replace("__TOTAL__", str(TOTAL))
+html = html.replace("__AVATAR_JS__", open(os.path.join(HERE, "..", "ortak", "avatar.js"), encoding="utf-8").read()).replace("__BEATS__", json.dumps(out, ensure_ascii=False)).replace("__TOTAL__", str(TOTAL))
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(html)
 print("index.html yazıldı")
