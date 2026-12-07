@@ -1,69 +1,54 @@
 {
 "words": [
 {
-"text": "Başımızın",
+"text": "Bak",
 "start": 0.0,
-"end": 0.52
+"end": 0.14
 },
 {
-"text": "belası",
-"start": 0.52,
-"end": 0.94
+"text": "şimdi,",
+"start": 0.14,
+"end": 0.42
 },
 {
-"text": "fresıl",
-"start": 0.94,
-"end": 1.36
-},
-{
-"text": "vörbler!",
-"start": 1.36,
-"end": 1.86
-},
-{
-"text": "Mesela",
-"start": 2.26,
-"end": 2.62
-},
-{
-"text": "giv",
-"start": 2.62,
-"end": 2.96
-},
-{
-"text": ":",
-"start": 2.96,
-"end": 3.3
+"text": "sana",
+"start": 0.76,
+"end": 1.02
 },
 {
 "text": "tek",
-"start": 3.3,
-"end": 3.62
+"start": 1.02,
+"end": 1.26
 },
 {
-"text": "bir",
-"start": 3.62,
-"end": 3.84
-},
-{
-"text": "kelime,",
-"start": 3.84,
-"end": 4.28
+"text": "seferde",
+"start": 1.26,
+"end": 1.9
 },
 {
 "text": "dört",
-"start": 4.28,
-"end": 4.78
+"start": 1.9,
+"end": 2.2
 },
 {
-"text": "farklı",
-"start": 4.78,
-"end": 5.1
+"text": "tane",
+"start": 2.2,
+"end": 2.56
 },
 {
-"text": "anlam!",
-"start": 5.1,
-"end": 5.4
+"text": "fresıl",
+"start": 2.56,
+"end": 3.12
+},
+{
+"text": "vörb",
+"start": 3.12,
+"end": 4.34
+},
+{
+"text": "öğreteceğim!",
+"start": 4.34,
+"end": 5.06
 }
 ]
 }
