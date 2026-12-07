@@ -10,7 +10,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 TTS = os.path.join(HERE, "..", "ortak", "tts_beats.py")
 V = {"can": ("tr-TR-Chirp3-HD-Puck", "en-US-Chirp3-HD-Puck"), "elif": ("tr-TR-Chirp3-HD-Leda", "en-US-Chirp3-HD-Leda")}
 # clip: (kaynak kayıt, başlangıç sn) — uygulamadan gerçek ekran kaydı
-CLIPS = {"c1": ("oyun-part8/assets/gameplay.mp4", 0.4), "c2": ("oyun-part6/assets/gameplay.mp4", 2.8), "c3": ("tuzak-inherent-inherit/assets/gameplay.mp4", 2.2)}
+CLIPS = {"c1": ("oyun-part8/assets/gameplay.mp4", 0.4), "c2": ("oyun-part6/assets/gameplay.mp4", 2.8), "c3": ("tuzak-inherent-inherit/assets/gameplay.mp4", 10.0)}
 
 BEATS = [
     dict(id="l01", who="can", tag="", text="Elif, {YDS|Ye De Se} çalışıyorum ama bağlaçları hep karıştırıyorum! [[Although]] mu, [[despite]] mi?"),
