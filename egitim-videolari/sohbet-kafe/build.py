@@ -19,7 +19,7 @@ BEATS = [
     dict(id="n02", role="cap", act="recap", voice=NARR, text="Sipariş verirken iki kalıp yeter:"),
     dict(id="r01", role="rec", row=0, voice=EMMA, rate=.85, text="Could I have a latte?", tr="Bir latte alabilir miyim?", tag="nazik rica"),
     dict(id="r02", role="rec", row=1, voice=EMMA, rate=.85, text="I'd like a latte.", tr="Bir latte istiyorum.", tag="kibar istek"),
-    dict(id="n03", role="cap", act="end", voice=NARR, text="Daha fazla diyalog için Vocabigo'da pratik yap."),
+    dict(id="n03", role="cap", act="end", voice=NARR, text="Daha fazla diyalog için VocaBigo'da pratik yap."),
 ]
 GAP = {"cap": .35, "say": .55, "rec": .5}
 END_HOLD = 2.2
