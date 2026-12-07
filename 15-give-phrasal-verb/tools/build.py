@@ -29,12 +29,12 @@ def wt(k, w, n=0, d=0.0):
 
 # madde başına sahne anları: show = kelime kartı, wrong = yanlış sanılan, strike = üstü çizilir, mean = anlam
 ANCH = {
-    "k02": dict(show=("Giv", 0), part=("ap", 0), mean=("vazgeçmek", 0), hint=("Elini", 0)),
-    "k03": dict(show=("Giv", 0), part=("in", 0), mean=("ısrara", 0), hint=("Kapıyı", 0)),
-    "k04": dict(show=("Giv", 0), part=("evey", 0), mean=("bedavaya", 0), hint=("Elinden", 0)),
-    "k05": dict(show=("Giv", 0), part=("bek", 0), mean=("geri", 0), hint=("Sana", 0)),
+    "k02": dict(show=("give", 0), part=("up", 0), mean=("vazgeçmek", 0), hint=("Elini", 0)),
+    "k03": dict(show=("give", 0), part=("in", 0), mean=("ısrara", 0), hint=("Kapıyı", 0)),
+    "k04": dict(show=("give", 0), part=("away", 0), mean=("bedavaya", 0), hint=("Elinden", 0)),
+    "k05": dict(show=("give", 0), part=("back", 0), mean=("geri", 0), hint=("Sana", 0)),
 }
-S = {"hook": pl["k01"], "hookTek": wt("k01", "tek", 0, -0.1), "hookPair": wt("k01", "dört", 0, -0.1), "hookPh": wt("k01", "fresıl", 0, -0.1), "hookGive": wt("k01", "öğreteceğim", 0, -0.15), "end": end}
+S = {"hook": pl["k01"], "hookTek": wt("k01", "tek", 0, -0.1), "hookPair": wt("k01", "dört", 0, -0.1), "hookPh": wt("k01", "phrasal", 0, -0.1), "hookGive": wt("k01", "öğreteceğim", 0, -0.15), "end": end}
 P = []
 for i, k in enumerate(["k02", "k03", "k04", "k05"]):
     d = {n: wt(k, w, c, -0.08) for n, (w, c) in ANCH[k].items()}
@@ -84,7 +84,7 @@ open("data/timing.js", "w").write("window.T = " + json.dumps({"S": S, "mouth": m
 json.dump(pl, open("data/place.json", "w"), indent=1)
 
 # altyazı: okunuşla yazılanlar doğru yazımla (sıraya göre ezmeler)
-GEN = {"fresıl": "Phrasal", "vörb": "verb", "giv": "Give", "ap": "up", "evey": "away", "bek": "back"}
+GEN = {"give": "Give", "phrasal": "Phrasal"}
 POS = {}
 def disp(k, w, seen):
     key = trl(w["text"]); n = seen.get(key, 0); seen[key] = n + 1

@@ -3,57 +3,52 @@
 {
 "text": "Üç.",
 "start": 0.0,
-"end": 0.2
+"end": 0.26
 },
 {
-"text": "Giv",
-"start": 0.84,
-"end": 1.08
+"text": "give",
+"start": 0.431,
+"end": 0.768
 },
 {
-"text": "evey",
-"start": 1.08,
-"end": 1.45
-},
-{
-"text": ":",
-"start": 1.45,
-"end": 1.82
+"text": "away:",
+"start": 0.768,
+"end": 1.105
 },
 {
 "text": "bedavaya",
-"start": 1.82,
-"end": 2.42
+"start": 1.135,
+"end": 1.695
 },
 {
 "text": "vermek,",
-"start": 2.42,
-"end": 2.86
+"start": 1.695,
+"end": 2.175
 },
 {
 "text": "hediye",
-"start": 3.0,
-"end": 3.3
+"start": 2.4,
+"end": 2.76
 },
 {
 "text": "etmek.",
-"start": 3.3,
-"end": 3.56
+"start": 2.76,
+"end": 3.04
 },
 {
 "text": "Elinden",
-"start": 4.04,
-"end": 4.46
+"start": 3.44,
+"end": 4.3
 },
 {
 "text": "uzağa",
-"start": 4.46,
-"end": 4.88
+"start": 4.3,
+"end": 4.82
 },
 {
 "text": "gidiyor.",
-"start": 4.88,
-"end": 5.2
+"start": 4.82,
+"end": 5.12
 }
 ]
 }

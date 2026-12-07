@@ -3,47 +3,42 @@
 {
 "text": "Dört.",
 "start": 0.0,
-"end": 0.27
+"end": 0.28
 },
 {
-"text": "Giv",
-"start": 0.27,
-"end": 0.54
+"text": "give",
+"start": 0.475,
+"end": 0.842
 },
 {
-"text": "bek",
-"start": 0.54,
-"end": 0.81
-},
-{
-"text": ":",
-"start": 0.81,
-"end": 1.08
+"text": "back:",
+"start": 0.842,
+"end": 1.21
 },
 {
 "text": "geri",
-"start": 1.48,
-"end": 1.64
+"start": 1.24,
+"end": 1.5
 },
 {
 "text": "vermek.",
-"start": 1.64,
-"end": 2.08
+"start": 1.5,
+"end": 1.9
 },
 {
 "text": "Sana",
-"start": 2.26,
-"end": 2.5
+"start": 2.063,
+"end": 2.263
 },
 {
 "text": "geri",
-"start": 2.5,
-"end": 2.72
+"start": 2.263,
+"end": 2.523
 },
 {
 "text": "dönüyor.",
-"start": 2.72,
-"end": 3.08
+"start": 2.523,
+"end": 2.903
 }
 ]
 }

@@ -3,37 +3,37 @@
 {
 "text": "Hangisini",
 "start": 0.0,
-"end": 0.44
+"end": 0.4
 },
 {
 "text": "karıştırıyordun?",
-"start": 0.44,
-"end": 1.6
+"start": 0.4,
+"end": 1.28
 },
 {
 "text": "Kaydet,",
-"start": 1.6,
-"end": 2.1
+"start": 1.64,
+"end": 2.2
 },
 {
-"text": "Vokabigo'da",
-"start": 2.3,
-"end": 2.96
+"text": "Vokabigo'da!",
+"start": 2.459,
+"end": 3.119
 },
 {
 "text": "daha",
-"start": 2.96,
-"end": 3.12
+"start": 3.333,
+"end": 3.513
 },
 {
 "text": "fazlası",
-"start": 3.12,
-"end": 3.64
+"start": 3.513,
+"end": 4.093
 },
 {
 "text": "var!",
-"start": 3.64,
-"end": 3.78
+"start": 4.093,
+"end": 4.233
 }
 ]
 }
