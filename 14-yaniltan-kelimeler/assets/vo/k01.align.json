@@ -3,11 +3,11 @@
 {
 "text": "Türkçeye",
 "start": 0.0,
-"end": 0.34
+"end": 0.36
 },
 {
 "text": "benziyor",
-"start": 0.34,
+"start": 0.36,
 "end": 0.76
 },
 {
@@ -38,17 +38,17 @@
 {
 "text": "kelime,",
 "start": 2.58,
-"end": 2.9
+"end": 2.92
 },
 {
 "text": "hazır",
-"start": 2.9,
-"end": 3.2
+"start": 2.92,
+"end": 3.22
 },
 {
 "text": "mısın?",
-"start": 3.2,
-"end": 3.54
+"start": 3.22,
+"end": 3.52
 }
 ]
 }

@@ -32,7 +32,7 @@ ANCH = {
     "k02": dict(show=("Ekçuıli", 0), wrong=("aktüel", 0), strike=("sanma", 0), mean=("aslında", 0)),
     "k03": dict(show=("İvençuıli", 0), wrong=("eventüel", 0), strike=("sanma", 0), mean=("sonunda", 0)),
     "k04": dict(show=("Simpıtetik", 0), wrong=("sempatik", 0), strike=("sanma", 0), mean=("anlayışlı", 0)),
-    "k05": dict(show=("Rizum", 0), wrong=("rezüme", 0), strike=("sanma", 0), mean=("kaldığı", 0)),
+    "k05": dict(show=("Febrik", 0), wrong=("fabrika", 0), strike=("sanma", 0), mean=("kumaş", 0)),
 }
 S = {"hook": pl["k01"], "hookPair": wt("k01", "dört", 0, -0.1), "end": end}
 P = []
@@ -84,8 +84,8 @@ open("data/timing.js", "w").write("window.T = " + json.dumps({"S": S, "mouth": m
 json.dump(pl, open("data/place.json", "w"), indent=1)
 
 # altyazı: okunuşla yazılanlar doğru yazımla (sıraya göre ezmeler)
-GEN = {"ekçuıli": "Actually", "i̇vençuıli": "Eventually", "ivençuıli": "Eventually", "simpıtetik": "Sympathetic", "rizum": "Resume",
-       "aktüel": "aktüel", "eventüel": "eventüel", "sempatik": "sempatik", "rezüme": "rezüme"}
+GEN = {"ekçuıli": "Actually", "i̇vençuıli": "Eventually", "ivençuıli": "Eventually", "simpıtetik": "Sympathetic", "febrik": "Fabric",
+       "aktüel": "aktüel", "eventüel": "eventüel", "sempatik": "sempatik", "fabrika": "fabrika"}
 POS = {}
 def disp(k, w, seen):
     key = trl(w["text"]); n = seen.get(key, 0); seen[key] = n + 1
