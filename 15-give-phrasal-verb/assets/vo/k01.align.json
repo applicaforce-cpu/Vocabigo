@@ -1,79 +1,69 @@
 {
 "words": [
 {
-"text": "Tek",
+"text": "Başımızın",
 "start": 0.0,
-"end": 0.1
+"end": 0.52
+},
+{
+"text": "belası",
+"start": 0.52,
+"end": 0.94
+},
+{
+"text": "fresıl",
+"start": 0.94,
+"end": 1.36
+},
+{
+"text": "vörbler!",
+"start": 1.36,
+"end": 1.86
+},
+{
+"text": "Mesela",
+"start": 2.26,
+"end": 2.62
+},
+{
+"text": "giv",
+"start": 2.62,
+"end": 2.96
+},
+{
+"text": ":",
+"start": 2.96,
+"end": 3.3
+},
+{
+"text": "tek",
+"start": 3.3,
+"end": 3.62
 },
 {
 "text": "bir",
-"start": 0.1,
-"end": 0.28
+"start": 3.62,
+"end": 3.84
 },
 {
 "text": "kelime,",
-"start": 0.28,
-"end": 0.64
+"start": 3.84,
+"end": 4.28
 },
 {
 "text": "dört",
-"start": 0.84,
-"end": 1.06
+"start": 4.28,
+"end": 4.78
 },
 {
 "text": "farklı",
-"start": 1.06,
-"end": 1.28
+"start": 4.78,
+"end": 5.1
 },
 {
 "text": "anlam!",
-"start": 1.28,
-"end": 1.58
-},
-{
-"text": "Giv",
-"start": 1.82,
-"end": 2.14
-},
-{
-"text": "kelimesine",
-"start": 2.14,
-"end": 2.66
-},
-{
-"text": "eklenen",
-"start": 2.66,
-"end": 3.06
-},
-{
-"text": "küçücük",
-"start": 3.06,
-"end": 3.46
-},
-{
-"text": "bir",
-"start": 3.46,
-"end": 3.56
-},
-{
-"text": "parça,",
-"start": 3.56,
-"end": 3.92
-},
-{
-"text": "her",
-"start": 3.92,
-"end": 4.22
-},
-{
-"text": "şeyi",
-"start": 4.22,
-"end": 4.44
-},
-{
-"text": "değiştiriyor.",
-"start": 4.44,
-"end": 4.96
+"start": 5.1,
+"end": 5.4
 }
 ]
 }

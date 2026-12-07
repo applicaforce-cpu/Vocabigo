@@ -44,11 +44,13 @@
 
       /* Kanca */
       #hook { position: absolute; left: 60px; right: 110px; top: 420px; text-align: center; color: #fff; }
-      #hook .h1 { font-size: 66px; font-weight: 800; line-height: 1.1; }
-      #hook .phrase { margin-top: 40px; display: flex; justify-content: center; align-items: flex-start; gap: 26px; }
+      #hook .h1 { font-size: 72px; font-weight: 800; line-height: 1.1; }
+      #hook .h1b { margin-top: 6px; font-size: 98px; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; color: var(--lime); }
+      #hook .h1c { margin-top: 50px; font-size: 54px; font-weight: 700; color: #cfe9e6; }
+      #hook .phrase { margin-top: 14px; display: flex; justify-content: center; align-items: flex-start; gap: 26px; }
       #hook .phrase .g { font-size: 190px; font-weight: 800; letter-spacing: -0.05em; line-height: 190px; height: 190px; }
       #hook .phrase .reel { height: 190px; }
-      #hook .h2 { margin-top: 56px; font-size: 100px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+      #hook .h2 { margin-top: 40px; font-size: 100px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
       #hook .h2 em { font-style: normal; color: var(--pink); }
 
       /* Madde kartı */
@@ -109,14 +111,16 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="28.83" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32.28" data-width="1080" data-height="1920">
       <div id="bg"><div class="ring r1"></div><div class="ring r2"></div></div>
 
-      <div id="main-scene" class="clip" data-start="0" data-duration="26.83" data-track-index="0">
+      <div id="main-scene" class="clip" data-start="0" data-duration="30.28" data-track-index="0">
         <div id="top" data-layout-allow-safe-zone><div class="lab">Vocabigo · <em>Phrasal verb</em></div><div id="pips"><span id="p0"></span><span id="p1"></span><span id="p2"></span><span id="p3"></span></div></div>
 
         <div id="hook">
-          <div class="h1">Tek bir kelime</div>
+          <div class="h1">Başımızın belası</div>
+          <div class="h1b">phrasal verb'ler <span class="dz">😵‍💫</span></div>
+          <div class="h1c">Mesela:</div>
           <div class="phrase"><div class="g">give</div><div class="reel" id="hreel"><div class="stack" id="hstack"></div></div></div>
           <div class="h2"><em>4</em> farklı anlam</div>
         </div>
@@ -134,9 +138,9 @@
         <div id="caps" data-layout-allow-safe-zone></div>
       </div>
 
-      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="28.83" data-track-index="1" data-volume="1"></audio>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="32.28" data-track-index="1" data-volume="1"></audio>
 
-      <div id="endcard" class="clip" data-start="26.83" data-duration="2" data-track-index="2">
+      <div id="endcard" class="clip" data-start="30.28" data-duration="2" data-track-index="2">
         <div class="sheet">
           <div class="rw">
             <div class="icon"></div>
@@ -146,9 +150,9 @@
         <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
         <div class="next"><span>Daha fazlası Vocabigo'da 🔖</span></div>
       </div>
-      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="27.03" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="30.48" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
 
-      <div id="avwrap" class="clip" data-start="0" data-duration="28.83" data-track-index="4" data-layout-allow-safe-zone>
+      <div id="avwrap" class="clip" data-start="0" data-duration="32.28" data-track-index="4" data-layout-allow-safe-zone>
         <div id="av">
           <div class="face" id="face">
             <img class="m0" src="assets/avatar/m0.png" alt="" /><img class="m1" src="assets/avatar/m1.png" alt="" /><img class="m2" src="assets/avatar/m2.png" alt="" /><img class="m3" src="assets/avatar/m3.png" alt="" />
@@ -188,10 +192,13 @@
       const fade = (sel, t) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, t);
       const spin = (sel, t, idx, d = 0.75) => tl.fromTo(sel, { y: 0 }, { y: -H * (PARTS.length * 2 + idx), duration: d, ease: "power3.out", immediateRender: false }, t);
 
-      // Kanca: parça makarası döner, dört parçadan geçer
+      // Kanca: başımızın belası phrasal verb'ler -> mesela give (makara döner) -> 4 anlam
       tl.from("#hook .h1", { y: 40, opacity: 0, duration: 0.35, ease: "power3.out" }, S.hook + 0.05);
-      tl.from("#hook .phrase", { scale: 0.4, opacity: 0, duration: 0.45, ease: "back.out(2)" }, S.hook + 0.3);
-      tl.fromTo("#hstack", { y: 0 }, { y: -H * PARTS.length * 4, duration: S.pairs[0].start - 0.5 - (S.hook + 0.4), ease: "power2.out", immediateRender: false }, S.hook + 0.4);
+      tl.from("#hook .h1b", { scale: 0.5, opacity: 0, duration: 0.45, ease: "back.out(2.2)" }, S.hook + 0.35);
+      tl.fromTo("#hook .dz", { rotation: -25 }, { rotation: 25, duration: 0.25, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, S.hook + 0.9);
+      tl.from("#hook .h1c", { y: 30, opacity: 0, duration: 0.3, ease: "power3.out" }, S.hookGive - 0.2);
+      tl.from("#hook .phrase", { scale: 0.4, opacity: 0, duration: 0.45, ease: "back.out(2)" }, S.hookGive);
+      tl.fromTo("#hstack", { y: 0 }, { y: -H * PARTS.length * 4, duration: S.pairs[0].start - 0.5 - S.hookGive, ease: "power2.out", immediateRender: false }, S.hookGive);
       tl.from("#hook .h2", { scale: 0.5, opacity: 0, duration: 0.4, ease: "back.out(2.4)" }, S.hookPair);
       tl.to("#hook", { scale: 0.92, opacity: 0, duration: 0.3, ease: "power2.in" }, S.pairs[0].start - 0.3);
 

@@ -34,7 +34,7 @@ ANCH = {
     "k04": dict(show=("Giv", 0), part=("evey", 0), mean=("bedavaya", 0), hint=("Elinden", 0)),
     "k05": dict(show=("Giv", 0), part=("bek", 0), mean=("geri", 0), hint=("Sana", 0)),
 }
-S = {"hook": pl["k01"], "hookPair": wt("k01", "dört", 0, -0.1), "hookGive": wt("k01", "Giv", 0, -0.1), "end": end}
+S = {"hook": pl["k01"], "hookPair": wt("k01", "dört", 0, -0.1), "hookGive": wt("k01", "giv", 0, -0.1), "end": end}
 P = []
 for i, k in enumerate(["k02", "k03", "k04", "k05"]):
     d = {n: wt(k, w, c, -0.08) for n, (w, c) in ANCH[k].items()}
@@ -84,7 +84,7 @@ open("data/timing.js", "w").write("window.T = " + json.dumps({"S": S, "mouth": m
 json.dump(pl, open("data/place.json", "w"), indent=1)
 
 # altyazı: okunuşla yazılanlar doğru yazımla (sıraya göre ezmeler)
-GEN = {"giv": "Give", "ap": "up", "evey": "away", "bek": "back"}
+GEN = {"fresıl": "Phrasal", "vörbler": "verb'ler", "giv": "Give", "ap": "up", "evey": "away", "bek": "back"}
 POS = {}
 def disp(k, w, seen):
     key = trl(w["text"]); n = seen.get(key, 0); seen[key] = n + 1

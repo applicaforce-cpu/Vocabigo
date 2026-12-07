@@ -5,6 +5,7 @@ whisper ile kelime zamanları -> metindeki kelimelerle eşleştirilmiş <id>.ali
 (ElevenLabs forced-alignment biçimi: {"words": [{"text", "start", "end"}]}).
 
 Kullanım: python3 tools/tts_google.py <lines.tsv> <çıktı klasörü> [ses adı] [hız]
+Genç ses denemesi: ses adı tr-TR-Chirp3-HD-Puck (SSML yok, etiketler silinir).
 Satır metni "<speak>" ile başlarsa SSML olarak gönderilir (prosody/break kullanılabilir).
 Ağ: texttospeech.googleapis.com için ortamda ağ gizli anahtarı (x-goog-api-key) gerekir.
 """
@@ -27,8 +28,14 @@ SR = 44100
 
 
 def synth(text, path):
-    body = {"input": {"ssml": text} if text.startswith("<speak") else {"text": text}, "voice": {"languageCode": voice[:5], "name": voice},
-            "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": SR, "speakingRate": rate}}
+    if "Chirp3" in voice:  # Chirp3-HD SSML desteklemez: etiketleri at, düz metin gönder (hız speakingRate ile)
+        plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text)).strip()
+        plain = re.sub(r"\s+([,.:;!?])", r"\1", plain)
+        body = {"input": {"text": plain}, "voice": {"languageCode": voice[:5], "name": voice},
+                "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": SR, "speakingRate": rate}}
+    else:
+        body = {"input": {"ssml": text} if text.startswith("<speak") else {"text": text}, "voice": {"languageCode": voice[:5], "name": voice},
+                "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": SR, "speakingRate": rate}}
     req = urllib.request.Request("https://texttospeech.googleapis.com/v1/text:synthesize", json.dumps(body).encode(),
                                  {"Content-Type": "application/json", "x-goog-api-key": "proxy-injected"})
     raw = base64.b64decode(json.load(urllib.request.urlopen(req))["audioContent"])
