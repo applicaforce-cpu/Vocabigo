@@ -117,7 +117,7 @@ def segmented(k, text, wav):
         if kind == "en":
             synth(t, p, voice=f"en-US-Chirp3-HD-{spk}", rate=rate)
         elif kind == "emph":
-            synth(t, p, rate=rate * 0.93, gain_db=3, pitch=1.05)
+            synth(t, p, rate=rate * 0.97, gain_db=2, pitch=1.015)
         else:
             synth(t, p)
         dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
