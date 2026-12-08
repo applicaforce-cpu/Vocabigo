@@ -1,6 +1,14 @@
 # Vocabigo Videoları -1 — günlük üretim planı
 
-Her sabah (08:30, İstanbul) bir video üretilir. Bu dosyadaki ilk "bekliyor" günü yapılır; bitince durumu "yapıldı (klasör)" yapılır.
+Videolar artık paralel oturumlarda üretilir: "Vocabigo Videoları -N" oturumu yalnızca **Gün N**'i üretir (günlük zamanlanmış görev kapatıldı).
+
+## Paralel üretim kuralları
+- Gün N → klasör numarası **16+N** (Gün 2 = 18, ... Gün 10 = 26). Yalnızca kendi klasörüne, README'ye kendi satırını ve bu dosyadaki kendi satırına/kelime listesine dokun.
+- Bu tablodaki TÜM günlerin kelimeleri baştan ayrılmıştır: kendi günün dışındaki günlerin kelimelerini hiçbir videoda kullanma (örnek cümlelerde bile).
+- Push reddedilirse: `git fetch origin <dal> && git merge --no-edit FETCH_HEAD`, çakışmada iki tarafın satırlarını da koru, tekrar push.
+- Görsel tarz atamaları (her video farklı olsun; 13–17'deki tarzlardan da farklı): G2 gazete/dergi küpürü, G3 karanlık sahne spot ışığı + 3 kapı/kart, G4 telefon arayüzü maketi (kendin çiz, ekran kaydı yok), G5 uçak/bilet-bagaj teması, G6 trafik tabelası/yol işaretleri, G7 aile ağacı/kök-dal diyagramı, G8 etiket/tuzak (şüpheli kutu açılışı) teması, G9 oyun konsolu/piksel (8-bit) teması, G10 lig tablosu/arena, rakipler "Bot".
+- Süre hedefi 30–40 sn (kapanış dahil); 17 numaralı video 50 sn oldu, o kadar uzatma.
+
 
 ## Kurallar
 - Gerçek uygulama kaydı ŞART DEĞİL: her şey animasyonla kendin üretilir (HyperFrames). Ekran kaydı yok.
