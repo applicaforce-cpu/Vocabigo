@@ -10,6 +10,9 @@ Her sabah (08:30, İstanbul) bir video üretilir. Bu dosyadaki ilk "bekliyor" g�
 - Süre 25–40 sn, 1080x1920. Klasör: `NN-kisa-ad/`, dosya: `NN - Başlık.mp4`. Bitince README'ye ekle, commit, push (`claude/vocabigo-hyperframes-setup-tifniq`), kullanıcıya videoyu gönder.
 - Önceki videolar (örnek tarz ve kod için): `13`–`16` en yenileri.
 
+## Güncelleme kuralı (kullanıcı kararı bana bıraktı)
+- Kullanıcı bir videoda değişiklik isterse: aynı klasörde **yerinde güncelle** (kaynak + mp4), eski sürüm git geçmişinde kalır; ayrı "v2" dosyası açma. İstisna: kullanıcı iki sürümü karşılaştırmak isterse `... v2.mp4` olarak ayrı kaydet. Güncellemeden sonra commit + push ve güncel mp4'ü gönder.
+
 ## Anlatım üslubu (kullanıcının isteği — her videoda uygula)
 - **Samimi, konuşur gibi** Türkçe. Kelime öğrenirken insanların gerçekten yaşadığı sorunlara değin (karıştırıp durmak, ezberleyip unutmak, defterin dağınık olması, sıkıcı gelmesi). Kuru ders anlatımı yok.
 - **Kanca (ilk 3–4 sn) her videoda farklı**, merak uyandıran; örnek kalıplar (aynen tekrarlama, varyasyon üret):
@@ -30,7 +33,7 @@ Her sabah (08:30, İstanbul) bir video üretilir. Bu dosyadaki ilk "bekliyor" g�
 ## 10 günlük başlıklar
 | Gün | Başlık | Durum |
 |---|---|---|
-| 1 | Karıştırılan kelimeler (bir harfle anlam değişir): accept/except, loose/lose, later/latter, proceed/precede | bekliyor |
+| 1 | Karıştırılan kelimeler (bir harfle anlam değişir): accept/except, loose/lose, later/latter, proceed/precede | yapıldı (17-bir-harf-farki) |
 | 2 | Borrow/lend, bring/take, say/tell, learn/teach: hangisi hangisi | bekliyor |
 | 3 | Tek kelime, 3 anlam: right (doğru, sağ, hak) | bekliyor |
 | 4 | Vocabigo genel tanıtım: "Neden İngilizce kelime ezberlemek zor?" soru-cevap kancaları (yeterince tekrar etmiyorsun / defterin yok ya da karmakarışık / eğlenceli değil / kelime yarışması var / kaç kelime ezberledin bilmiyorsun) | bekliyor |
@@ -45,3 +48,4 @@ Her sabah (08:30, İstanbul) bir video üretilir. Bu dosyadaki ilk "bekliyor" g�
 adverse, averse, inherent, inherit, eminent, imminent, sensible, sensitive, principal, principle, complement, compliment,
 actually, eventually, sympathetic, fabric, give (up/in/away/back), run (koşmak/işletmek/akmak), whereas,
 subject to, adversely affect, affect, arise, comprehensive, absorb, accordingly, remember, forget, try, stop (gerund/infinitive)
+accept, except, lose, loose, later, latter, proceed, precede
