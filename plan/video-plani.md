@@ -1,8 +1,8 @@
 # Vocabigo Videoları -1 — günlük üretim planı
 
-Videolar artık paralel oturumlarda üretilir: "Vocabigo Videoları -N" oturumu yalnızca **Gün N**'i üretir (günlük zamanlanmış görev kapatıldı).
+Videolar her sabah 08:20'de (İstanbul) tek seferlik zamanlanmış görevlerle, günde 1 tane üretilir: "Vocabigo Videoları -N" görevi yalnızca **Gün N**'i üretir (Gün 3 = 9 Aralık ... Gün 10 = 16 Aralık). Gün 1 ve 2 elle üretildi. Aynı anda birden fazla gün üretme.
 
-## Paralel üretim kuralları
+## Üretim kuralları
 - Gün N → klasör numarası **16+N** (Gün 2 = 18, ... Gün 10 = 26). Yalnızca kendi klasörüne, README'ye kendi satırını ve bu dosyadaki kendi satırına/kelime listesine dokun.
 - Bu tablodaki TÜM günlerin kelimeleri baştan ayrılmıştır: kendi günün dışındaki günlerin kelimelerini hiçbir videoda kullanma (örnek cümlelerde bile).
 - Push reddedilirse: `git fetch origin <dal> && git merge --no-edit FETCH_HEAD`, çakışmada iki tarafın satırlarını da koru, tekrar push.
