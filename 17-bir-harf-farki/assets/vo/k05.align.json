@@ -3,72 +3,72 @@
 {
 "text": "Dört.",
 "start": 0.0,
-"end": 0.28
+"end": 0.3
 },
 {
 "text": "proceed,",
-"start": 0.44,
-"end": 1.087
+"start": 0.454,
+"end": 1.131
 },
 {
 "text": "devam",
-"start": 1.117,
-"end": 1.437
+"start": 1.161,
+"end": 1.481
 },
 {
 "text": "etmek.",
-"start": 1.437,
-"end": 1.717
+"start": 1.481,
+"end": 1.781
 },
 {
 "text": "Pro,",
-"start": 2.037,
-"end": 2.457
+"start": 2.341,
+"end": 2.881
 },
 {
 "text": "yani",
-"start": 2.457,
-"end": 2.697
+"start": 3.341,
+"end": 3.501
 },
 {
 "text": "ileri.",
-"start": 2.697,
-"end": 3.137
+"start": 3.501,
+"end": 3.961
 },
 {
 "text": "precede",
-"start": 3.323,
-"end": 3.998
+"start": 4.132,
+"end": 4.767
 },
 {
 "text": "ise",
-"start": 4.028,
-"end": 4.078
+"start": 4.797,
+"end": 4.847
 },
 {
 "text": "önce",
-"start": 4.028,
-"end": 4.548
+"start": 4.797,
+"end": 5.317
 },
 {
 "text": "gelmek.",
-"start": 4.548,
-"end": 5.028
+"start": 5.317,
+"end": 5.797
 },
 {
 "text": "Pre,",
-"start": 5.188,
-"end": 5.688
+"start": 5.957,
+"end": 6.457
 },
 {
 "text": "yani",
-"start": 5.688,
-"end": 6.208
+"start": 6.457,
+"end": 6.977
 },
 {
 "text": "önce.",
-"start": 6.208,
-"end": 6.568
+"start": 6.977,
+"end": 7.337
 }
 ]
 }

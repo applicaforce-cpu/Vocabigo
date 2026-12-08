@@ -7,63 +7,63 @@
 },
 {
 "text": "accept,",
-"start": 0.398,
-"end": 1.148
+"start": 0.429,
+"end": 0.79
 },
 {
 "text": "kabul",
-"start": 1.178,
-"end": 1.398
+"start": 0.82,
+"end": 1.06
 },
 {
 "text": "etmek.",
-"start": 1.398,
-"end": 1.798
+"start": 1.06,
+"end": 1.38
 },
 {
 "text": "except",
-"start": 2.026,
-"end": 3.185
+"start": 1.586,
+"end": 2.12
 },
 {
 "text": "ise",
-"start": 3.215,
-"end": 3.375
+"start": 2.15,
+"end": 2.31
 },
 {
 "text": "hariç",
-"start": 3.375,
-"end": 3.875
+"start": 2.31,
+"end": 2.81
 },
 {
 "text": "demek.",
-"start": 3.875,
-"end": 4.095
+"start": 2.81,
+"end": 3.01
 },
 {
 "text": "Ex,",
-"start": 4.395,
-"end": 4.795
+"start": 3.29,
+"end": 3.53
 },
 {
 "text": "yani",
-"start": 4.795,
-"end": 5.235
+"start": 3.53,
+"end": 3.95
 },
 {
 "text": "dışarı.",
-"start": 5.235,
-"end": 5.675
+"start": 3.95,
+"end": 4.47
 },
 {
 "text": "Dışarıda",
-"start": 5.995,
-"end": 6.535
+"start": 4.75,
+"end": 5.27
 },
 {
-"text": "bırakıyorsun!",
-"start": 6.535,
-"end": 7.035
+"text": "bırakır.",
+"start": 5.27,
+"end": 5.65
 }
 ]
 }

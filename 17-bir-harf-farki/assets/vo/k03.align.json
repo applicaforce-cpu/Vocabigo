@@ -7,93 +7,98 @@
 },
 {
 "text": "lose,",
-"start": 0.488,
-"end": 1.072
+"start": 0.435,
+"end": 1.018
 },
 {
 "text": "kaybetmek.",
-"start": 1.102,
-"end": 1.682
+"start": 1.048,
+"end": 1.628
 },
 {
 "text": "Bak,",
-"start": 2.002,
-"end": 2.322
+"start": 1.948,
+"end": 2.248
 },
 {
 "text": "bir",
-"start": 2.842,
-"end": 2.962
+"start": 2.248,
+"end": 2.468
+},
+{
+"text": "tek",
+"start": 2.468,
+"end": 2.648
 },
 {
 "text": "o",
-"start": 2.962,
-"end": 3.062
+"start": 2.648,
+"end": 2.788
 },
 {
-"text": "kaybolmuş!",
-"start": 3.062,
-"end": 3.642
+"text": "kaybolmuş.",
+"start": 2.788,
+"end": 3.388
 },
 {
 "text": "loose",
-"start": 3.861,
-"end": 4.903
+"start": 3.572,
+"end": 4.227
 },
 {
 "text": "ise",
-"start": 4.933,
-"end": 5.153
+"start": 4.257,
+"end": 4.437
 },
 {
 "text": "gevşek,",
-"start": 5.153,
-"end": 5.913
+"start": 4.437,
+"end": 4.877
 },
 {
 "text": "bol",
-"start": 5.913,
-"end": 6.133
+"start": 4.877,
+"end": 5.077
 },
 {
 "text": "demek.",
-"start": 6.133,
-"end": 6.393
+"start": 5.077,
+"end": 5.337
 },
 {
 "text": "İki",
-"start": 6.713,
-"end": 7.093
+"start": 5.677,
+"end": 5.937
 },
 {
 "text": "o",
-"start": 7.093,
-"end": 7.193
+"start": 5.937,
+"end": 6.117
 },
 {
 "text": "var,",
-"start": 7.193,
-"end": 7.393
+"start": 6.117,
+"end": 6.297
 },
 {
 "text": "bol",
-"start": 7.613,
-"end": 7.813
+"start": 6.417,
+"end": 6.577
 },
 {
 "text": "bol",
-"start": 7.813,
-"end": 7.993
+"start": 6.577,
+"end": 6.757
 },
 {
 "text": "yer",
-"start": 7.993,
-"end": 8.213
+"start": 6.757,
+"end": 6.957
 },
 {
 "text": "var.",
-"start": 8.213,
-"end": 8.433
+"start": 6.957,
+"end": 7.177
 }
 ]
 }
