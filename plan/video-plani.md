@@ -10,6 +10,23 @@ Her sabah (08:30, İstanbul) bir video üretilir. Bu dosyadaki ilk "bekliyor" g�
 - Süre 25–40 sn, 1080x1920. Klasör: `NN-kisa-ad/`, dosya: `NN - Başlık.mp4`. Bitince README'ye ekle, commit, push (`claude/vocabigo-hyperframes-setup-tifniq`), kullanıcıya videoyu gönder.
 - Önceki videolar (örnek tarz ve kod için): `13`–`16` en yenileri.
 
+## Anlatım üslubu (kullanıcının isteği — her videoda uygula)
+- **Samimi, konuşur gibi** Türkçe. Kelime öğrenirken insanların gerçekten yaşadığı sorunlara değin (karıştırıp durmak, ezberleyip unutmak, defterin dağınık olması, sıkıcı gelmesi). Kuru ders anlatımı yok.
+- **Kanca (ilk 3–4 sn) her videoda farklı**, merak uyandıran; örnek kalıplar (aynen tekrarlama, varyasyon üret):
+  - "Bak şimdi, sana öyle bir tüyo vereceğim ki..."
+  - "Yeter artık şu kelimeleri karıştırıp durma!"
+  - "Sana phrasal verb'ler aslında çok kolay desem?"
+  - "Yıllarca İngilizce çalıştın ama kaç kelime ezberledin bilmiyorsun, değil mi?"
+  - "Sınavda hep şu ikisinde takılıyorsan bu video tam sana göre."
+  - "Neden aynı kelimeyi üçüncü kez unutuyorsun? Çünkü..."
+- **Kapanış (her videoda, ~8–10 sn, kapanış kartı bu sırada açılır):**
+  1. Yorum çağrısı, o videonun konusuna uygun: örn. "Sen de en çok hangi kelimeleri karıştırıyorsan yoruma yaz, bir sonraki bölümde onlara bakalım" / "Ezberleyemediğin bağlaç varsa yoruma yaz, sıradaki bölüm onunla ilgili olsun" / "Hangi phrasal verb'ü hiç aklında tutamıyorsun? Yaz, sıradakini ona göre yapalım."
+  2. "Kaydetmeyi unutma."
+  3. "Vocabigo'yu indir, kelimeleri en kolay ve en hızlı yoldan öğren." (Vokabigo'da! gibi, yumuşak vurgu)
+  Bu kapanış, README'deki eski "yalnızca 'Bir sonraki bölümde görüşmek üzere'" kuralının yerine geçer. Yorum çağrısı her seferinde aynı cümle olmasın.
+- Videonun ortasında da bir kez "kaydet" hatırlatması olabilir; abartma.
+- Ses: yumuşak vurgu, tek kelimelik `((...))` yok (ayrı konuşmacı gibi duyuluyor); İngilizce kısımlar `{{...}}`.
+
 ## 10 günlük başlıklar
 | Gün | Başlık | Durum |
 |---|---|---|
