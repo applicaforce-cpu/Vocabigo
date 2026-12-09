@@ -2,11 +2,15 @@
 
 Videolar her sabah 08:20'de (İstanbul) tek seferlik zamanlanmış görevlerle, günde 1 tane üretilir: "Vocabigo Videoları -N" görevi yalnızca **Gün N**'i üretir (Gün 3 = 9 Aralık ... Gün 10 = 16 Aralık). Gün 1 ve 2 elle üretildi. Aynı anda birden fazla gün üretme.
 
+## Push yetkisi (ÖNEMLİ)
+Zamanlanmış oturumlarda `git push` 403 verebiliyor (depo oturumun yetkili kaynağı değil). Üretime başlamadan ÖNCE `mcp__claude-code-remote__add_repo` aracını owner=applicaforce-cpu, repo=Vocabigo, access=push ile çağır; clone komutu verirse mevcut /home/user/Vocabigo klasörünü kullanmaya devam et. Push yine 403 olursa nedenini yaz ve videoyu yine de sohbete gönder; "GitHub'a gitti" deme.
+
 ## Üretim kuralları
 - Gün N → klasör numarası **16+N** (Gün 2 = 18, ... Gün 10 = 26). Yalnızca kendi klasörüne, README'ye kendi satırını ve bu dosyadaki kendi satırına/kelime listesine dokun.
 - Bu tablodaki TÜM günlerin kelimeleri baştan ayrılmıştır: kendi günün dışındaki günlerin kelimelerini hiçbir videoda kullanma (örnek cümlelerde bile).
 - Push reddedilirse: `git fetch origin <dal> && git merge --no-edit FETCH_HEAD`, çakışmada iki tarafın satırlarını da koru, tekrar push.
 - Görsel tarz atamaları (her video farklı olsun; 13–17'deki tarzlardan da farklı): G2 gazete/dergi küpürü, G3 karanlık sahne spot ışığı + 3 kapı/kart, G4 telefon arayüzü maketi (kendin çiz, ekran kaydı yok), G5 uçak/bilet-bagaj teması, G6 trafik tabelası/yol işaretleri, G7 aile ağacı/kök-dal diyagramı, G8 etiket/tuzak (şüpheli kutu açılışı) teması, G9 oyun konsolu/piksel (8-bit) teması, G10 lig tablosu/arena, rakipler "Bot".
+- Cümle sonlarında ünlem kullanma (TTS son heceyi uzatıyor); "to", "a" gibi tek heceli İngilizce kısa kelimeleri tek başına `{{}}` içine koyma, ikili/üçlü grupla.
 - Süre hedefi 30–40 sn (kapanış dahil); 17 numaralı video 50 sn oldu, o kadar uzatma.
 
 
