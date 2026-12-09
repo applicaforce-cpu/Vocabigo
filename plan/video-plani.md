@@ -46,7 +46,7 @@ Zamanlanmış oturumlarda `git push` 403 verebiliyor (depo oturumun yetkili kayn
 | Gün | Başlık | Durum |
 |---|---|---|
 | 1 | Karıştırılan kelimeler (bir harfle anlam değişir): accept/except, loose/lose, later/latter, proceed/precede | yapıldı (17-bir-harf-farki) |
-| 2 | Borrow/lend, bring/take, say/tell, learn/teach: hangisi hangisi | bekliyor |
+| 2 | Borrow/lend, bring/take, say/tell, learn/teach: hangisi hangisi | yapıldı (18-odunc-al-ver) |
 | 3 | Tek kelime, 3 anlam: right (doğru, sağ, hak) | bekliyor |
 | 4 | Vocabigo genel tanıtım: "Neden İngilizce kelime ezberlemek zor?" soru-cevap kancaları (yeterince tekrar etmiyorsun / defterin yok ya da karmakarışık / eğlenceli değil / kelime yarışması var / kaç kelime ezberledin bilmiyorsun) | bekliyor |
 | 5 | Take ile 4 phrasal verb: take off, take after, take over, take in | bekliyor |
@@ -61,3 +61,4 @@ adverse, averse, inherent, inherit, eminent, imminent, sensible, sensitive, prin
 actually, eventually, sympathetic, fabric, give (up/in/away/back), run (koşmak/işletmek/akmak), whereas,
 subject to, adversely affect, affect, arise, comprehensive, absorb, accordingly, remember, forget, try, stop (gerund/infinitive)
 accept, except, lose, loose, later, latter, proceed, precede
+borrow, lend, bring, take, say, tell, learn, teach
