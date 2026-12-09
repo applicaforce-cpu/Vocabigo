@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "Bir.",
+"start": 0.0,
+"end": 0.06
+},
+{
+"text": "run:",
+"start": 0.11,
+"end": 0.64
+},
+{
+"text": "koşmak.",
+"start": 0.67,
+"end": 1.03
+},
+{
+"text": "Mesela,",
+"start": 1.189,
+"end": 1.509
+},
+{
+"text": "maraton",
+"start": 1.509,
+"end": 2.109
+},
+{
+"text": "koşmak.",
+"start": 2.109,
+"end": 2.589
+},
+{
+"text": "Bunu",
+"start": 2.829,
+"end": 3.029
+},
+{
+"text": "zaten",
+"start": 3.029,
+"end": 3.269
+},
+{
+"text": "biliyordun.",
+"start": 3.269,
+"end": 3.849
+}
+]
+}

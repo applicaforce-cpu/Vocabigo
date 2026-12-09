@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF;
+      }
+      
+      
+      :root { --font: "Plus Jakarta Sans", sans-serif; --ink: #2a1708; --note1: #ffe66d; --note2: #ffa6c9; --note3: #a6f0c6; --red: #e5342b; --marker: #1d4ed8; --navy: #140f2e; --navy2: #0a0719; --orange: #ff6a1a; --orange2: #e8550c; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #b98557; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: #b98557; }
+      .clip { position: absolute; inset: 0; }
+      #bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, #c99466 0, #b98557 55%, #8f6238 100%); overflow: hidden; }
+      #bg .cork { position: absolute; inset: 0; background-image: radial-gradient(rgba(70,40,15,.35) 3px, transparent 4px), radial-gradient(rgba(255,230,190,.25) 2px, transparent 3px); background-size: 46px 46px, 31px 31px; background-position: 0 0, 14px 19px; }
+      #bg .frame { position: absolute; inset: 0; box-shadow: inset 0 0 0 26px #6b4423, inset 0 0 0 32px #8a5a30; }
+
+      #top { position: absolute; left: 70px; right: 70px; top: 150px; display: flex; align-items: center; justify-content: space-between; color: var(--ink); }
+      #top .lab { font-size: 32px; font-weight: 800; background: #fff8e1; padding: 8px 20px; border-radius: 6px; transform: rotate(-1.5deg); box-shadow: 4px 6px 0 rgba(0,0,0,.25); }
+      #top .lab em { font-style: normal; color: var(--red); }
+      #pips { display: flex; gap: 16px; }
+      #pips span { width: 30px; height: 30px; border-radius: 50%; background: #d9c3a0; border: 4px solid #6b4423; }
+      #pips span.on { background: var(--red); box-shadow: 3px 4px 0 rgba(0,0,0,.35); }
+
+      .note { position: absolute; background: var(--note1); color: var(--ink); box-shadow: 10px 14px 0 rgba(60,30,10,.35); }
+      .note::before { content: ""; position: absolute; left: 50%; top: -22px; width: 190px; height: 48px; margin-left: -95px; background: rgba(255,255,255,.55); border-left: 3px dashed rgba(0,0,0,.08); border-right: 3px dashed rgba(0,0,0,.08); transform: rotate(-2deg); }
+
+      /* Kanca */
+      #hook { position: absolute; inset: 0; }
+      #hook .n1 { left: 110px; right: 150px; top: 330px; padding: 46px 30px 40px; text-align: center; transform: rotate(-2deg); }
+      #hook .n1 .h1 { font-size: 92px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--red); }
+      #hook .n1 .h2 { margin-top: 12px; font-size: 54px; font-weight: 800; line-height: 1.15; }
+      #hook .n2 { left: 160px; right: 220px; top: 780px; padding: 28px 24px; text-align: center; background: var(--note2); transform: rotate(2.5deg); font-size: 66px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+      #hook .minis { position: absolute; left: 90px; right: 130px; top: 1010px; display: flex; flex-wrap: wrap; gap: 14px 18px; justify-content: center; }
+      #hook .minis i { font-style: normal; font-size: 36px; font-weight: 800; background: #fff8e1; padding: 8px 16px; border-radius: 6px; box-shadow: 5px 7px 0 rgba(60,30,10,.3); }
+      #hook .minis i:nth-child(odd) { transform: rotate(-3deg); } #hook .minis i:nth-child(even) { transform: rotate(2.5deg); background: var(--note3); }
+
+      /* Çift sahneleri */
+      .pair { position: absolute; inset: 0; opacity: 0; }
+      .pair .note { left: 110px; right: 150px; height: 410px; padding: 40px 38px 0; }
+      .pair .a { top: 295px; transform: rotate(-1.6deg); }
+      .pair .b { top: 765px; transform: rotate(1.4deg); background: var(--note2); }
+      .pair .word { font-size: 118px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; position: relative; display: inline-block; }
+      .pair .word .mk { position: relative; z-index: 1; }
+      .pair .word svg { position: absolute; left: -22px; top: -16px; width: calc(100% + 0px); overflow: visible; pointer-events: none; }
+      .pair .hint { margin: 16px 0 0 4px; display: inline-block; font-size: 38px; font-weight: 800; color: var(--red); transform: rotate(-1deg); opacity: 0; }
+      .pair .mean { margin-top: 10px; font-size: 62px; font-weight: 800; letter-spacing: -0.03em; color: var(--marker); opacity: 0; }
+      .pair .exm { margin-top: 6px; font-size: 38px; font-weight: 700; opacity: 0; line-height: 1.2; }
+      .pair .exm small { display: block; font-size: 32px; font-weight: 600; opacity: .7; }
+
+      /* Özet / yorum */
+      #recap { position: absolute; left: 110px; right: 150px; top: 290px; opacity: 0; }
+      #recap .n3 { position: relative; padding: 36px 30px 24px; transform: rotate(-1.5deg); }
+      #recap .ttl { font-size: 56px; font-weight: 800; text-align: center; margin-bottom: 18px; }
+      #recap .row { display: flex; justify-content: space-between; align-items: center; font-size: 46px; font-weight: 800; padding: 9px 0; border-bottom: 3px dashed rgba(0,0,0,.18); opacity: 0; }
+      #recap .row b { color: var(--marker); } #recap .row s { text-decoration: none; color: var(--red); } #recap .row i { font-style: normal; opacity: .6; }
+      #comment { position: absolute; left: 110px; right: 150px; top: 840px; padding: 30px 30px; text-align: center; background: var(--note3); font-size: 50px; font-weight: 800; line-height: 1.2; transform: rotate(1.8deg); opacity: 0; }
+      #comment small { display: block; margin-top: 6px; font-size: 38px; font-weight: 700; color: var(--red); }
+
+      /* Altyazı: telefonun altında, avatarın solunda */
+      #caps { position: absolute; left: 30px; width: 580px; top: 1378px; height: 150px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; }
+      .cap .w { display: inline-block; margin: 0 6px; font-size: 58px; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em; color: #2a1708; -webkit-text-stroke: 14px #fff3d6; paint-order: stroke fill; }
+
+      /* Avatar: beyaz kart, sağ alt (referanstaki gibi), ağız ve eller seslendirmeyle */
+      #av { position: absolute; left: 626px; top: 1190px; width: 420px; height: 520px; border-radius: 64px; overflow: hidden; border: 6px solid #ffe3d1; background: linear-gradient(180deg, #ffffff, #f3f5fa); box-shadow: 0 26px 60px rgba(0,0,0,.5); }
+      #av .face { position: absolute; left: -70px; top: 0; width: 560px; height: 560px; transform-origin: 50% 90%; }
+      #av img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+      #av img.m0 { opacity: 1; }
+      .hand { position: absolute; width: 142px; height: 234px; transform: translateY(300px); transform-origin: 50% 85%; }
+      .hand svg { display: block; width: 100%; height: 100%; }
+      #hR { left: 250px; top: 292px; }
+      #hL { left: 28px; top: 304px; }
+      #hL svg { transform: scaleX(-1); }
+
+      /* Kapanış kartı */
+      #endcard { background: radial-gradient(ellipse at 50% 30%, #16264a 0, var(--navy) 55%, var(--navy2) 100%); }
+      #endcard .sheet { position: absolute; left: 80px; right: 120px; top: 440px; background: #fff; border-radius: 48px; padding: 56px 52px; box-shadow: 0 14px 0 var(--orange), 0 30px 80px rgba(0,0,0,.45); }
+      #endcard .rw { display: flex; align-items: center; gap: 32px; }
+      #endcard .icon { width: 160px; height: 160px; border-radius: 46px; background: #202327 url(assets/endcard/icon.png) center/cover no-repeat; flex: none; }
+      #endcard h1 { font-size: 100px; font-weight: 800; letter-spacing: -0.045em; color: var(--ink); line-height: 1; }
+      #endcard h1 b { color: var(--orange); font-weight: 800; }
+      #endcard p { margin-top: 12px; white-space: nowrap; font-size: 28px; font-weight: 600; color: #6b625b; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 880px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .next { position: absolute; top: 1090px; left: 60px; right: 140px; text-align: center; }
+      #endcard .next span { display: inline-block; background: var(--orange2); color: #fff; font-size: 40px; font-weight: 800; padding: 14px 36px; border-radius: 26px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="47.54" data-width="1080" data-height="1920">
+      <div id="bg"><div class="cork"></div><div class="frame"></div></div>
+
+      <div id="main-scene" class="clip" data-start="0" data-duration="41.33" data-track-index="0">
+        <div id="top" data-layout-allow-safe-zone><div class="lab">Vocabigo · <em>1 harf, bambaşka anlam</em></div><div id="pips"><span id="p0"></span><span id="p1"></span><span id="p2"></span><span id="p3"></span></div></div>
+
+        <div id="hook">
+          <div class="note n1"><div class="h1">YETER ARTIK!</div><div class="h2">Şu kelimeleri karıştırıp durma</div></div>
+          <div class="note n2">1 harf farkla anlam<br />tamamen değişiyor</div>
+          <div class="minis"><i>accept / except</i><i>lose / loose</i><i>later / latter</i><i>proceed / precede</i></div>
+        </div>
+
+        <div id="pairs"></div>
+
+        <div id="recap">
+          <div class="note n3">
+            <div class="ttl">Hangisi hangisi? 🧠</div>
+            <div class="row"><b>accept</b><i>kabul</i><s>except</s><i>hariç</i></div>
+            <div class="row"><b>lose</b><i>kaybet</i><s>loose</s><i>bol</i></div>
+            <div class="row"><b>later</b><i>sonra</i><s>latter</s><i>ikinci</i></div>
+            <div class="row"><b>proceed</b><i>devam</i><s>precede</s><i>önce</i></div>
+          </div>
+        </div>
+        <div id="comment" class="note">💬 Karıştırdığın kelimeleri<br />yoruma yaz!<small>Sıradaki bölümde onlara bakalım</small></div>
+      </div>
+
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="47.54" data-track-index="1" data-volume="1"></audio>
+
+      <div id="endcard" class="clip" data-start="41.33" data-duration="6.21" data-track-index="2">
+        <div class="sheet">
+          <div class="rw">
+            <div class="icon"></div>
+            <div><h1>Voca<b>bigo</b></h1><p>Easy to Learn. Fast to Grow. Fun to Play.</p></div>
+          </div>
+        </div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="next"><span>Kaydet ve indir 🔖</span></div>
+      </div>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="41.53" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
+
+      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="47.54" data-track-index="4" data-layout-allow-safe-zone>
+        <div id="av">
+          <div class="face" id="face">
+            <img class="m0" src="assets/avatar/m0.png" alt="" /><img class="m1" src="assets/avatar/m1.png" alt="" /><img class="m2" src="assets/avatar/m2.png" alt="" /><img class="m3" src="assets/avatar/m3.png" alt="" />
+          </div>
+          <div class="hand" id="hL"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+          <div class="hand" id="hR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+        </div>
+      </div>
+    </div>
+
+
+      <div id="capsw" class="clip" data-start="0" data-duration="47.54" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const S = window.T.S;
+      // mk: harfin etrafına çizilen kırmızı marker çemberi için işaretli harfler
+      const PAIRS = [
+        { a: { w: '<span class="mk">ac</span>cept', h: "ac ≈ al, kabul et!", m: "Kabul etmek", e: "I accept your offer.", t: "Teklifini kabul ediyorum." },
+          b: { w: '<span class="mk">ex</span>cept', h: "ex = dışarı", m: "Hariç, dışında", e: "Everyone came except Ali.", t: "Ali hariç herkes geldi." } },
+        { a: { w: 'l<span class="mk">o</span>se', h: "tek o: bir tek o kaybolmuş", m: "Kaybetmek", e: "Don't lose your keys.", t: "Anahtarlarını kaybetme." },
+          b: { w: 'l<span class="mk">oo</span>se', h: "iki o: bol bol yer var", m: "Gevşek, bol", e: "These shoes are loose.", t: "Bu ayakkabılar bol." } },
+        { a: { w: 'la<span class="mk">t</span>er', h: "tek t: sadece zaman", m: "Daha sonra", e: "See you later.", t: "Sonra görüşürüz." },
+          b: { w: 'la<span class="mk">tt</span>er', h: "iki t: iki seçenek", m: "İkincisi (iki seçenekten)", e: "I prefer the latter.", t: "İkincisini tercih ederim." } },
+        { a: { w: '<span class="mk">pro</span>ceed', h: "pro = ileri", m: "Devam etmek", e: "Please proceed to the gate.", t: "Lütfen kapıya ilerleyin." },
+          b: { w: '<span class="mk">pre</span>cede', h: "pre = önce", m: "Önce gelmek", e: "Spring precedes summer.", t: "İlkbahar yazdan önce gelir." } },
+      ];
+      const pairsEl = document.getElementById("pairs");
+      const noteHtml = (c, p, id) => `<div class="note ${c}" id="${id}"><div class="word">${p.w}<svg viewBox="0 0 100 60" preserveAspectRatio="none"></svg></div><br /><div class="hint" id="${id}h">${p.h}</div><div class="mean" id="${id}m">${p.m}</div><div class="exm" id="${id}e">${p.e}<small>${p.t}</small></div></div>`;
+      PAIRS.forEach((p, i) => {
+        const w = document.createElement("div"); w.className = "pair"; w.id = "pr" + i;
+        w.innerHTML = noteHtml("a", p.a, "na" + i) + noteHtml("b", p.b, "nb" + i);
+        pairsEl.appendChild(w);
+      });
+      // marker çemberi: işaretli harfin ölçüsüne göre elle çizilmiş elips (stroke-dashoffset ile çizilir)
+      const rings = [];
+      document.querySelectorAll(".pair .note").forEach((note) => {
+        const mk = note.querySelector(".mk"), svg = note.querySelector("svg"); if (!mk) return;
+        const word = note.querySelector(".word"); const r = { x: mk.offsetLeft, w: mk.offsetWidth };
+        svg.setAttribute("viewBox", `0 0 ${word.offsetWidth} ${word.offsetHeight}`); svg.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible";
+        const cx = r.x + r.w / 2, rx = r.w / 2 + 22, cy = word.offsetHeight * 0.54, ry = word.offsetHeight * 0.58;
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", `M ${cx - rx} ${cy + 6} C ${cx - rx} ${cy - ry * 1.3}, ${cx + rx} ${cy - ry * 1.3}, ${cx + rx + 4} ${cy + 4} C ${cx + rx} ${cy + ry * 1.2}, ${cx - rx - 6} ${cy + ry * 1.2}, ${cx - rx + 4} ${cy - 10}`);
+        path.setAttribute("fill", "none"); path.setAttribute("stroke", "#e5342b"); path.setAttribute("stroke-width", "9"); path.setAttribute("stroke-linecap", "round");
+        svg.appendChild(path); const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L; rings.push([note.id, path, L]);
+      });
+      const ringOf = (id) => rings.find((r) => r[0] === id);
+      const pop = (sel, t, o = {}) => tl.fromTo(sel, { opacity: 0, scale: 0.7, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2.2)", immediateRender: false, ...o }, t);
+      const fade = (sel, t) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, t);
+      const slap = (sel, t, rot) => tl.fromTo(sel, { opacity: 0, y: -160, scale: 1.25, rotation: rot - 8 }, { opacity: 1, y: 0, scale: 1, rotation: rot, duration: 0.35, ease: "back.out(1.4)", immediateRender: false }, t);
+
+      // Kanca
+      slap("#hook .n1", S.hook + 0.1, -2);
+      slap("#hook .n2", S.hookWrong, 2.5);
+      tl.from("#hook .minis i", { y: 60, opacity: 0, scale: 0.4, duration: 0.35, stagger: 0.2, ease: "back.out(2.4)" }, S.hookPair);
+      tl.to("#hook", { scale: 0.94, opacity: 0, duration: 0.3, ease: "power2.in" }, S.pairs[0].start - 0.3);
+
+      S.pairs.forEach((p, i) => {
+        tl.fromTo("#pr" + i, { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, p.start);
+        slap("#na" + i, p.aShow, -1.6); slap("#nb" + i, p.bShow, 1.4);
+        [["na", "aMean", "aHint"], ["nb", "bMean", "bHint"]].forEach(([n, mean, hint]) => {
+          const id = n + i, r = ringOf(id);
+          pop("#" + id + "m", p[mean]);
+          if (r) tl.fromTo(r[1], { strokeDashoffset: r[2] }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, p[hint]);
+          pop("#" + id + "h", p[hint] + 0.1);
+          fade("#" + id + "e", Math.max(p[hint], p[mean]) + 0.5);
+        });
+        tl.to("#pr" + i, { opacity: 0, y: -50, duration: 0.25, ease: "power2.in" }, p.stop);
+        tl.call(() => setPips(i), null, p.start + 0.001);
+      });
+      function setPips(i) { for (let k = 0; k < 4; k++) document.getElementById("p" + k).className = k <= i ? "on" : ""; }
+      tl.call(() => setPips(-1), null, 0);
+
+      // Özet + yorum çağrısı
+      tl.fromTo("#recap", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, S.recap);
+      tl.fromTo("#recap .row", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.18, ease: "back.out(1.6)", immediateRender: false }, S.recap + 0.2);
+      tl.fromTo("#comment", { opacity: 0, y: 120, scale: 0.8, rotation: -4 }, { opacity: 1, y: 0, scale: 1, rotation: 1.8, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, S.comment);
+      tl.fromTo("#comment", { y: 0 }, { y: -10, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, S.comment + 0.9);
+
+      // Altyazılar
+      const capsEl = document.getElementById("caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        c.words.forEach((w, j) => { const s = document.createElement("span"); s.className = "w"; s.id = `cap${i}w${j}`; s.textContent = w.t; el.appendChild(s); });
+        capsEl.appendChild(el);
+        tl.fromTo(el, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, c.start);
+        tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, j) => {
+          tl.set(`#cap${i}w${j}`, { color: "#d4260c" }, w.s);
+          if (j < c.words.length - 1) tl.set(`#cap${i}w${j}`, { color: "#2a1708" }, c.words[j + 1].s);
+        });
+      });
+
+      // Avatar: ağız (T.mouth), baş sallanması, eller (T.gest)
+      const imgs = [0, 1, 2, 3].map((k) => "#av .m" + k);
+      window.T.mouth.forEach(([t, v]) => { if (t === 0) return; imgs.forEach((sel, k) => tl.set(sel, { opacity: k === v ? 1 : 0 }, t)); });
+      tl.fromTo("#av", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 0.05);
+      const bobs = Math.floor(S.end / 1.4);
+      for (let k = 0; k < bobs; k++) tl.to("#face", { rotation: k % 2 ? -1.5 : 1.5, y: k % 2 ? 2 : -4, duration: 1.4, ease: "sine.inOut" }, k * 1.4);
+      const DOWN = 300;
+      const up = (h, t, o = {}) => tl.fromTo(h, { y: DOWN, x: 0, rotation: 0 }, { y: 40, x: 0, rotation: 0, duration: 0.2, ease: "power2.out", immediateRender: false, ...o }, t);
+      const down = (h, t) => tl.to(h, { y: DOWN, x: 0, rotation: 0, duration: 0.25, ease: "power2.in" }, t);
+      window.T.gest.forEach(([t, g]) => {
+        if (g === "beatL" || g === "beatR") {
+          const h = g === "beatL" ? "#hL" : "#hR", r = g === "beatL" ? -1 : 1;
+          up(h, t, { y: 70, rotation: 6 * r });
+          tl.to(h, { y: 95, rotation: -2 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.22);
+          tl.to(h, { y: 65, rotation: 5 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.4);
+          down(h, t + 0.6);
+        } else if (g === "both") {
+          ["#hL", "#hR"].forEach((h, i) => {
+            const r = i ? 1 : -1;
+            up(h, t, { y: 25, rotation: 10 * r });
+            tl.to(h, { rotation: -6 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.2);
+            tl.to(h, { rotation: 8 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.32);
+            down(h, t + 0.62);
+          });
+        } else if (g === "wave") {
+          up("#hR", t, { y: 10, rotation: -12 });
+          for (let k = 0; k < 5; k++) tl.to("#hR", { rotation: k % 2 ? -14 : 16, duration: 0.16, ease: "sine.inOut" }, t + 0.2 + k * 0.16);
+          down("#hR", t + 1.05);
+        }
+      });
+
+      // Kapanış kartı
+      tl.from("#endcard .sheet", { y: -400, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, S.end + 0.05);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, S.end + 0.2);
+      tl.from("#endcard .next", { scale: 0.6, opacity: 0, duration: 0.3, ease: "back.out(2)" }, S.end + 0.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

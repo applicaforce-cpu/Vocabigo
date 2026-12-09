@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF;
+      }
+      
+      
+      :root { --font: "Plus Jakarta Sans", sans-serif; --bg: #06201f; --bg2: #031211; --lime: #c6ff3d; --pink: #ff5c8a; --ink: #06201f; --card: #0d3b39; --navy: #140f2e; --navy2: #0a0719; --orange: #ff6a1a; --orange2: #e8550c; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: var(--bg); }
+      .clip { position: absolute; inset: 0; }
+      #bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #0f4a47 0, var(--bg) 60%, var(--bg2) 100%); overflow: hidden; }
+      .ring { position: absolute; border-radius: 50%; border: 3px dashed rgba(198,255,61,.22); }
+      .r1 { left: -300px; top: 160px; width: 900px; height: 900px; }
+      .r2 { left: 520px; top: 900px; width: 1100px; height: 1100px; border-color: rgba(255,92,138,.2); }
+
+      #top { position: absolute; left: 60px; right: 60px; top: 150px; display: flex; align-items: center; justify-content: space-between; color: #fff; }
+      #top .lab { font-size: 34px; font-weight: 800; }
+      #top .lab em { font-style: normal; color: var(--lime); }
+      #pips { display: flex; gap: 12px; }
+      #pips span { width: 52px; height: 14px; border-radius: 7px; background: rgba(255,255,255,.2); }
+      #pips span.on { background: var(--lime); }
+
+      .reel { display: inline-block; vertical-align: top; position: relative; overflow: hidden; height: 190px; border-radius: 28px; background: var(--lime); color: var(--ink); padding: 0 34px; box-shadow: 0 10px 0 #7aa30f; }
+      .reel .stack { position: relative; will-change: transform; }
+      .reel .stack b { display: block; height: 190px; line-height: 190px; font-size: 128px; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
+
+      /* Kanca */
+      #hook { position: absolute; left: 60px; right: 110px; top: 330px; text-align: center; color: #fff; }
+      #hook .h1 { font-size: 72px; font-weight: 800; line-height: 1.1; }
+      #hook .h1b { margin-top: 0; font-size: 104px; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; color: var(--lime); }
+      #hook .h4 { margin-top: 10px; line-height: .9; }
+      #hook .h4 .n { display: inline-block; font-size: 300px; font-weight: 800; color: var(--pink); letter-spacing: -0.05em; text-shadow: 10px 10px 0 rgba(0,0,0,.35); }
+      #hook .h1c { margin-top: 50px; font-size: 54px; font-weight: 700; color: #cfe9e6; }
+      #hook .phrase { margin-top: 56px; display: flex; justify-content: center; align-items: flex-start; gap: 26px; }
+      #hook .phrase .g { font-size: 190px; font-weight: 800; letter-spacing: -0.05em; line-height: 190px; height: 190px; }
+      #hook .phrase .reel { height: 190px; }
+      #hook .h2 { margin-top: 40px; font-size: 100px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+      #hook .h2 em { font-style: normal; color: var(--pink); }
+
+      /* Madde kartı */
+      .item { position: absolute; left: 0; right: 0; top: 0; height: 1200px; opacity: 0; }
+      .card { position: absolute; left: 60px; right: 110px; top: 290px; height: 880px; border-radius: 48px; background: var(--card); border: 6px solid var(--lime); box-shadow: 0 0 0 12px rgba(198,255,61,.12), 0 30px 70px rgba(0,0,0,.5); padding: 44px 40px; color: #fff; }
+      .card .tag { position: absolute; right: 26px; top: -26px; background: var(--pink); color: #fff; font-size: 36px; font-weight: 800; padding: 6px 22px; border-radius: 16px; transform: rotate(3deg); }
+      .card .phrase { display: flex; align-items: flex-start; gap: 22px; }
+      .card .phrase .g { font-size: 150px; font-weight: 800; letter-spacing: -0.05em; line-height: 190px; height: 190px; }
+      .card .phrase .reel { height: 190px; }
+      .mid { margin-top: 30px; display: flex; align-items: center; gap: 28px; }
+      .mid .emo { font-size: 170px; line-height: 1; opacity: 0; }
+      .mid .hint { font-size: 44px; font-weight: 700; line-height: 1.25; color: #cfe9e6; opacity: 0; max-width: 520px; }
+      .mean { margin-top: 18px; font-size: 76px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--lime); opacity: 0; }
+      .exm { margin-top: 26px; font-size: 44px; font-weight: 700; line-height: 1.25; opacity: 0; }
+      .exm i { font-style: italic; color: var(--pink); }
+      .exm small { display: block; margin-top: 4px; font-size: 36px; font-weight: 600; color: #9fc3bf; }
+
+      /* Özet */
+      #recap { position: absolute; left: 60px; right: 110px; top: 300px; opacity: 0; }
+      #recap .ttl { color: #fff; font-size: 64px; font-weight: 800; text-align: center; margin-bottom: 34px; }
+      #recap .row { display: flex; align-items: center; gap: 16px; background: var(--card); border: 5px solid var(--lime); border-radius: 28px; padding: 20px 26px; margin-bottom: 26px; opacity: 0; }
+      #recap .row span { font-size: 56px; line-height: 1; }
+      #recap .row b { font-size: 50px; font-weight: 800; color: #fff; }
+      #recap .row b u { text-decoration: none; color: var(--lime); }
+      #recap .row em { margin-left: auto; font-style: normal; font-size: 38px; font-weight: 800; color: var(--pink); }
+      #save { position: absolute; left: 0; right: 0; top: 1040px; text-align: center; opacity: 0; }
+      #save span { display: inline-block; background: var(--orange); color: #fff; font-size: 44px; font-weight: 800; padding: 18px 38px; border-radius: 26px; box-shadow: 0 10px 0 #b8440a; }
+
+      /* Altyazı: telefonun altında, avatarın solunda */
+      #caps { position: absolute; left: 30px; width: 580px; top: 1378px; height: 150px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; }
+      .cap .w { display: inline-block; margin: 0 6px; font-size: 58px; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em; color: #fff; -webkit-text-stroke: 13px #05080f; paint-order: stroke fill; }
+
+      /* Avatar: beyaz kart, sağ alt (referanstaki gibi), ağız ve eller seslendirmeyle */
+      #av { position: absolute; left: 626px; top: 1190px; width: 420px; height: 520px; border-radius: 64px; overflow: hidden; border: 6px solid #ffe3d1; background: linear-gradient(180deg, #ffffff, #f3f5fa); box-shadow: 0 26px 60px rgba(0,0,0,.5); }
+      #av .face { position: absolute; left: -70px; top: 0; width: 560px; height: 560px; transform-origin: 50% 90%; }
+      #av img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+      #av img.m0 { opacity: 1; }
+      .hand { position: absolute; width: 142px; height: 234px; transform: translateY(300px); transform-origin: 50% 85%; }
+      .hand svg { display: block; width: 100%; height: 100%; }
+      #hR { left: 250px; top: 292px; }
+      #hL { left: 28px; top: 304px; }
+      #hL svg { transform: scaleX(-1); }
+
+      /* Kapanış kartı */
+      #endcard { background: radial-gradient(ellipse at 50% 30%, #16264a 0, var(--navy) 55%, var(--navy2) 100%); }
+      #endcard .sheet { position: absolute; left: 80px; right: 120px; top: 440px; background: #fff; border-radius: 48px; padding: 56px 52px; box-shadow: 0 14px 0 var(--orange), 0 30px 80px rgba(0,0,0,.45); }
+      #endcard .rw { display: flex; align-items: center; gap: 32px; }
+      #endcard .icon { width: 160px; height: 160px; border-radius: 46px; background: #202327 url(assets/endcard/icon.png) center/cover no-repeat; flex: none; }
+      #endcard h1 { font-size: 100px; font-weight: 800; letter-spacing: -0.045em; color: var(--ink); line-height: 1; }
+      #endcard h1 b { color: var(--orange); font-weight: 800; }
+      #endcard p { margin-top: 12px; white-space: nowrap; font-size: 28px; font-weight: 600; color: #6b625b; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 880px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .next { position: absolute; top: 1090px; left: 60px; right: 140px; text-align: center; }
+      #endcard .next span { display: inline-block; background: var(--orange2); color: #fff; font-size: 40px; font-weight: 800; padding: 14px 36px; border-radius: 26px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29.82" data-width="1080" data-height="1920">
+      <div id="bg"><div class="ring r1"></div><div class="ring r2"></div></div>
+
+      <div id="main-scene" class="clip" data-start="0" data-duration="27.82" data-track-index="0">
+        <div id="top" data-layout-allow-safe-zone><div class="lab">Vocabigo · <em>Phrasal verb</em></div><div id="pips"><span id="p0"></span><span id="p1"></span><span id="p2"></span><span id="p3"></span></div></div>
+
+        <div id="hook">
+          <div class="h1">Tek seferde</div>
+          <div class="h4"><span class="n">4</span></div>
+          <div class="h1b">phrasal verb <span class="dz">🤯</span></div>
+          <div class="phrase"><div class="g">give</div><div class="reel" id="hreel" data-layout-allow-occlusion><div class="stack" id="hstack"></div></div></div>
+        </div>
+
+        <div id="items"></div>
+
+        <div id="recap">
+          <div class="ttl">Hepsi tamam! 🎯</div>
+          <div class="row"><span>🏳️</span><b>give <u>up</u></b><em>vazgeçmek</em></div>
+          <div class="row"><span>🚪</span><b>give <u>in</u></b><em>boyun eğmek</em></div>
+          <div class="row"><span>🎁</span><b>give <u>away</u></b><em>bedavaya vermek</em></div>
+          <div class="row"><span>🔄</span><b>give <u>back</u></b><em>geri vermek</em></div>
+        </div>
+        <div id="save"><span>🔖 Kaydet, unutma!</span></div>
+        <div id="caps" data-layout-allow-safe-zone></div>
+      </div>
+
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="29.82" data-track-index="1" data-volume="1"></audio>
+
+      <div id="endcard" class="clip" data-start="27.82" data-duration="2" data-track-index="2">
+        <div class="sheet">
+          <div class="rw">
+            <div class="icon"></div>
+            <div><h1>Voca<b>bigo</b></h1><p>Easy to Learn. Fast to Grow. Fun to Play.</p></div>
+          </div>
+        </div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="next"><span>Daha fazlası Vocabigo'da 🔖</span></div>
+      </div>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="28.02" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
+
+      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="29.82" data-track-index="4" data-layout-allow-safe-zone>
+        <div id="av">
+          <div class="face" id="face">
+            <img class="m0" src="assets/avatar/m0.png" alt="" /><img class="m1" src="assets/avatar/m1.png" alt="" /><img class="m2" src="assets/avatar/m2.png" alt="" /><img class="m3" src="assets/avatar/m3.png" alt="" />
+          </div>
+          <div class="hand" id="hL"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+          <div class="hand" id="hR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const S = window.T.S;
+      const PARTS = ["up", "in", "away", "back"];
+      const ITEMS = [
+        { n: 1, emo: "🏳️", hint: "Elini havaya kaldırıp pes ediyorsun", mean: "Vazgeçmek, bırakmak", ex: "I won't <i>give up</i>.", tr: "Asla vazgeçmem." },
+        { n: 2, emo: "🚪", hint: "Kapıyı açıp içeri alıyorsun", mean: "Israra boyun eğmek", ex: "He <i>gave in</i> to the pressure.", tr: "Baskıya boyun eğdi." },
+        { n: 3, emo: "🎁", hint: "Elinden uzağa gidiyor", mean: "Bedavaya vermek", ex: "They <i>give away</i> free tickets.", tr: "Bedava bilet dağıtıyorlar." },
+        { n: 4, emo: "🔄", hint: "Sana geri dönüyor", mean: "Geri vermek", ex: "Please <i>give back</i> my pen.", tr: "Lütfen kalemimi geri ver." },
+      ];
+      const H = 190, REPS = 5;
+      const stackHtml = () => Array.from({ length: REPS }, () => PARTS.map((p) => `<b>${p.toUpperCase()}</b>`).join("")).join("");
+      document.getElementById("hstack").innerHTML = stackHtml();
+      const itemsEl = document.getElementById("items");
+      ITEMS.forEach((p, i) => {
+        const el = document.createElement("div"); el.className = "item"; el.id = "it" + i;
+        el.innerHTML = `<div class="card" id="cd${i}"><div class="tag">${p.n} / 4</div>
+          <div class="phrase"><div class="g">give</div><div class="reel" id="rl${i}" data-layout-allow-occlusion><div class="stack" id="st${i}">${stackHtml()}</div></div></div>
+          <div class="mid"><div class="emo" id="em${i}">${p.emo}</div><div class="hint" id="hn${i}">${p.hint}</div></div>
+          <div class="mean" id="mn${i}">${p.mean}</div>
+          <div class="exm" id="ex${i}">${p.ex}<small>${p.tr}</small></div></div>`;
+        itemsEl.appendChild(el);
+      });
+      // reel genişliği: en uzun parçaya göre sabit ("away"), daraltmak yerine ortalı
+      document.querySelectorAll(".reel").forEach((r) => { r.style.minWidth = "400px"; r.style.textAlign = "center"; });
+      const pop = (sel, t, o = {}) => tl.fromTo(sel, { opacity: 0, scale: 0.7, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2.2)", immediateRender: false, ...o }, t);
+      const fade = (sel, t) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, t);
+      const spin = (sel, t, idx, d = 0.75) => tl.fromTo(sel, { y: 0 }, { y: -H * (PARTS.length * 2 + idx), duration: d, ease: "power3.out", immediateRender: false }, t);
+
+      // Kanca: "Bak şimdi, sana tek seferde dört tane phrasal verb öğreteceğim"
+      tl.from("#hook .h1", { y: 40, opacity: 0, duration: 0.35, ease: "power3.out" }, S.hook + 0.15);
+      tl.from("#hook .h4 .n", { scale: 0.2, rotation: -14, opacity: 0, duration: 0.5, ease: "back.out(2.4)" }, S.hookPair);
+      tl.from("#hook .h1b", { scale: 0.5, opacity: 0, duration: 0.45, ease: "back.out(2.2)" }, S.hookPh);
+      tl.fromTo("#hook .dz", { rotation: -20 }, { rotation: 20, duration: 0.22, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, S.hookPh + 0.3);
+      tl.from("#hook .phrase", { scale: 0.4, opacity: 0, duration: 0.45, ease: "back.out(2)" }, S.hookGive);
+      tl.fromTo("#hstack", { y: 0 }, { y: -H * PARTS.length * 4, duration: Math.max(S.pairs[0].start - 0.4 - S.hookGive, 1.2), ease: "power2.out", immediateRender: false }, S.hookGive);
+      tl.to("#hook", { scale: 0.92, opacity: 0, duration: 0.3, ease: "power2.in" }, S.pairs[0].start - 0.3);
+
+      S.pairs.forEach((p, i) => {
+        tl.fromTo("#it" + i, { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, p.start);
+        tl.fromTo("#cd" + i, { y: 140, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.5)", immediateRender: false }, p.start);
+        // makara: Giv söylenince döner, parça söylenince durur
+        const dur = Math.max(p.part - p.show + 0.25, 0.6);
+        tl.fromTo("#st" + i, { y: 0 }, { y: -H * (PARTS.length * 2 + i), duration: dur, ease: "power3.out", immediateRender: false }, p.show);
+        tl.fromTo("#rl" + i, { scale: 1 }, { scale: 1.08, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, p.part);
+        pop("#em" + i, p.mean - 0.1); pop("#mn" + i, p.mean);
+        fade("#hn" + i, p.hint);
+        fade("#ex" + i, p.hint + 0.4);
+        tl.to("#it" + i, { opacity: 0, x: -80, duration: 0.25, ease: "power2.in" }, p.stop);
+        tl.call(() => setPips(i), null, p.start + 0.001);
+      });
+      function setPips(i) { for (let k = 0; k < 4; k++) document.getElementById("p" + k).className = k <= i ? "on" : ""; }
+      tl.call(() => setPips(-1), null, 0);
+
+      tl.fromTo("#recap", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, S.recap);
+      tl.fromTo("#recap .row", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.25, ease: "back.out(1.6)", immediateRender: false }, S.recap + 0.2);
+      tl.fromTo("#save", { opacity: 0, y: 40, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false }, S.save);
+      tl.fromTo("#save span", { rotation: 0 }, { rotation: -4, duration: 0.12, yoyo: true, repeat: 3, immediateRender: false }, S.brand);
+
+      // Altyazılar
+      const capsEl = document.getElementById("caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        c.words.forEach((w, j) => { const s = document.createElement("span"); s.className = "w"; s.id = `cap${i}w${j}`; s.textContent = w.t; el.appendChild(s); });
+        capsEl.appendChild(el);
+        tl.fromTo(el, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, c.start);
+        tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, j) => {
+          tl.set(`#cap${i}w${j}`, { color: "#c6ff3d" }, w.s);
+          if (j < c.words.length - 1) tl.set(`#cap${i}w${j}`, { color: "#ffffff" }, c.words[j + 1].s);
+        });
+      });
+
+      // Avatar: ağız (T.mouth), baş sallanması, eller (T.gest)
+      const imgs = [0, 1, 2, 3].map((k) => "#av .m" + k);
+      window.T.mouth.forEach(([t, v]) => { if (t === 0) return; imgs.forEach((sel, k) => tl.set(sel, { opacity: k === v ? 1 : 0 }, t)); });
+      tl.fromTo("#av", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 0.05);
+      const bobs = Math.floor(S.end / 1.4);
+      for (let k = 0; k < bobs; k++) tl.to("#face", { rotation: k % 2 ? -1.5 : 1.5, y: k % 2 ? 2 : -4, duration: 1.4, ease: "sine.inOut" }, k * 1.4);
+      const DOWN = 300;
+      const up = (h, t, o = {}) => tl.fromTo(h, { y: DOWN, x: 0, rotation: 0 }, { y: 40, x: 0, rotation: 0, duration: 0.2, ease: "power2.out", immediateRender: false, ...o }, t);
+      const down = (h, t) => tl.to(h, { y: DOWN, x: 0, rotation: 0, duration: 0.25, ease: "power2.in" }, t);
+      window.T.gest.forEach(([t, g]) => {
+        if (g === "beatL" || g === "beatR") {
+          const h = g === "beatL" ? "#hL" : "#hR", r = g === "beatL" ? -1 : 1;
+          up(h, t, { y: 70, rotation: 6 * r });
+          tl.to(h, { y: 95, rotation: -2 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.22);
+          tl.to(h, { y: 65, rotation: 5 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.4);
+          down(h, t + 0.6);
+        } else if (g === "both") {
+          ["#hL", "#hR"].forEach((h, i) => {
+            const r = i ? 1 : -1;
+            up(h, t, { y: 25, rotation: 10 * r });
+            tl.to(h, { rotation: -6 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.2);
+            tl.to(h, { rotation: 8 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.32);
+            down(h, t + 0.62);
+          });
+        } else if (g === "wave") {
+          up("#hR", t, { y: 10, rotation: -12 });
+          for (let k = 0; k < 5; k++) tl.to("#hR", { rotation: k % 2 ? -14 : 16, duration: 0.16, ease: "sine.inOut" }, t + 0.2 + k * 0.16);
+          down("#hR", t + 1.05);
+        }
+      });
+
+      // Kapanış kartı
+      tl.from("#endcard .sheet", { y: -400, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, S.end + 0.05);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, S.end + 0.2);
+      tl.from("#endcard .next", { scale: 0.6, opacity: 0, duration: 0.3, ease: "back.out(2)" }, S.end + 0.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
