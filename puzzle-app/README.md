@@ -12,7 +12,7 @@ Telefonda aynı ağdan açıp "Ana ekrana ekle" ile kurulabilir. Mağaza paketi 
 1. **İlk açılış:** menü yok; doğrudan 9 parçalık hazır yapboz (arka plan ipucu açık, ses efektleri). Bitince ana ekran.
 2. **Ana ekran:** Koleksiyonlar · Kendi Fotoğrafını Yükle (galeri → 3:4 kırpma → cihaz içinde yapboz) · Günün Yapbozu. Yarım kalan oyun için "devam et" kartı.
 3. **Parça sayısı:** 16 · 36 · 64 · 144 · 256 · 500 · 1000, hepsi serbest.
-4. **Oyun ekranı:** üstte çalışma alanı (zoom/pan), altta kaydırılabilir tepsi, en altta tepsi. Doğru parça mıknatısla kilitlenir; çok parmaklı harekette parça sürüklenmez. Sınırsız kenar parçaları ve arka plan ipucu butonları. Durum otomatik kaydedilir.
+4. **Oyun ekranı:** üstte çalışma alanı (zoom/pan), altta kaydırılabilir tepsi, en altta tepsi. Doğru parça mıknatısla kilitlenir; çok parmaklı harekette parça sürüklenmez. Sınırsız kenar parçaları ve ipucu butonları (ipucu: tepsideki sıradaki parçanın karesi yanıp söner). Durum otomatik kaydedilir.
 5. **Tamamlama:** kutlama animasyonu, parça sayısına göre XP (rütbe) ve puan (yeni paket açar). Ardından ana ekran.
 
 ## Yapı

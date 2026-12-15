@@ -3,7 +3,7 @@ export const CONFIG = {
   // Günün Yapbozu bulut adresi. Boş bırakılırsa (veya ulaşılamazsa) tarihten türeyen yerel yapboz kullanılır.
   // Beklenen JSON: { "date":"2026-12-15", "title":"…", "image":"https://…/gorsel.jpg", "pieces":144 }
   DAILY_URL: '',
-  GHOST_MS: 7000,
+  HINT_MS: 8000,   // ipucu ışığının süresi
 };
 
 export const PIECE_OPTIONS = [

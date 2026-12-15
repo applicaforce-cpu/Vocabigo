@@ -47,7 +47,7 @@ export class PuzzleGame {
     this.view = { k: 1, tx: 0, ty: 0 };
     this.pieces = []; this.trayOrder = []; this.loose = []; this.anims = []; this.fx = [];
     this.lockedCount = 0; this.elapsed = 0; this.running = false; this.done = false;
-    this.edgeOnly = false; this.ghostUntil = 0; this.streak = 0; this.lastSnap = 0;
+    this.edgeOnly = false; this.hintId = null; this.hintUntil = 0; this.streak = 0; this.lastSnap = 0;
     this.trayScroll = 0; this.trayVel = 0;
     this.drag = null; this.pending = null; this.trayPending = null; this.panId = null;
     this.pts = new Map(); this.pinch = null; this.confetti = [];
@@ -328,7 +328,22 @@ export class PuzzleGame {
   }
   setEdgeOnly(v) { this.edgeOnly = v; this.trayScroll = 0; this.invalidate(); }
   _maybeAutoDisableEdge() { if (this.edgeOnly && !this.trayOrder.some((id) => this.pieces[id].edge)) { this.edgeOnly = false; this.onHintsChange && this.onHintsChange(); } }
-  showGhost(ms) { this.ghostUntil = performance.now() + ms; this.invalidate(); }
+  /** Tepsideki sıradaki parçanın tahtadaki karesini yanıp sönen ışıkla gösterir. */
+  showHint(ms) {
+    const list = this._trayList(); if (!list.length) return false;
+    const id = list[0], pc = this.pieces[id], s = this.s;
+    this.hintId = id; this.hintUntil = performance.now() + ms; this.trayScroll = 0;
+    // kare görünür alanın dışındaysa görünüme getir
+    const [sx, sy] = this.w2s(pc.c * s + s / 2, pc.r * s + s / 2), r = this.wsRect, m = 24;
+    if (sx < r.left + m || sx > r.right - m || sy < r.top + m || sy > r.bottom - m) {
+      this.view.tx = r.width / 2 - (pc.c * s + s / 2) * this.view.k; this.view.ty = r.height / 2 - (pc.r * s + s / 2) * this.view.k; this._clampView();
+    }
+    this.invalidate(); return true;
+  }
+  _hintActive(now) {
+    if (this.hintId == null || this.hintUntil <= now) return false;
+    const st = this.pieces[this.hintId].state; return st !== 'locked' && st !== 'locking';
+  }
   trayCount() { return this.trayOrder.length; }
 
   /* ---------- Durum ---------- */
@@ -381,7 +396,7 @@ export class PuzzleGame {
       } else busy = true;
     }
     this.fx = this.fx.filter((f) => now - f.t0 < 450); if (this.fx.length) busy = true;
-    if (this.ghostUntil > now) busy = true;
+    if (this._hintActive(now)) busy = true;
     if (this.drag) busy = true;
     if (this.done && (now - this.doneT0 < 1500 || this.confetti.length)) busy = true;
     this._drawWs(now); this._drawTray(); this._drawLayer(now);
@@ -405,7 +420,6 @@ export class PuzzleGame {
     // ipucu: arka plan görseli
     let ga = 0;
     if (this.ghostAlways && !this.done) ga = 0.3;
-    if (this.ghostUntil > now) ga = Math.max(ga, 0.5 * Math.min(1, (this.ghostUntil - now) / 600));
     if (ga > 0) { c.globalAlpha = ga; c.drawImage(this.full, 0, 0); c.globalAlpha = 1; }
     c.drawImage(this.lockedCv, -pad, -pad);
     if (this.done) { // tamamlandı: çizgiler solar, temiz görsel belirir
@@ -415,6 +429,17 @@ export class PuzzleGame {
     for (const a of this.anims) c.drawImage(a.p.bmp, a.p.x - pad, a.p.y - pad);
     for (const p of this.loose) {
       c.save(); c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 8 / v.k; c.shadowOffsetY = 3 / v.k; c.drawImage(p.bmp, p.x - pad, p.y - pad); c.restore();
+    }
+    // ipucu: sıradaki parçanın karesi yanıp söner
+    if (this._hintActive(now)) {
+      const hp = this.pieces[this.hintId], a = 0.5 - 0.5 * Math.cos(((now % 900) / 900) * 6.2832), x0 = hp.c * s, y0 = hp.r * s;
+      c.save(); c.translate(x0 - pad, y0 - pad);
+      c.fillStyle = `rgba(255,214,102,${0.15 + 0.4 * a})`; c.fill(hp.path);
+      c.shadowColor = `rgba(255,214,102,${0.4 + 0.6 * a})`; c.shadowBlur = (10 + 22 * a) / v.k;
+      c.strokeStyle = `rgba(255,236,160,${0.5 + 0.5 * a})`; c.lineWidth = 4 / v.k; c.stroke(hp.path); c.restore();
+      // uzaklaştırılmışken de seçilsin diye halka
+      c.beginPath(); c.arc(x0 + s / 2, y0 + s / 2, Math.max(s * 0.85, 20 / v.k) * (1 + 0.25 * a), 0, 6.283);
+      c.strokeStyle = `rgba(255,214,102,${0.9 - 0.6 * a})`; c.lineWidth = 3 / v.k; c.stroke();
     }
     // mıknatıs vurgusu
     if (this.drag) {
@@ -436,7 +461,10 @@ export class PuzzleGame {
     const W = this.trayRect.width, first = Math.max(0, Math.floor((this.trayScroll - m.padL) / m.itemW) - 1), last = Math.min(list.length - 1, Math.ceil((this.trayScroll + W - m.padL) / m.itemW));
     for (let i = first; i <= last; i++) {
       const p = this.pieces[list[i]], x = m.padL + i * m.itemW - this.trayScroll + (m.itemW - m.bw) / 2, y = (m.H - m.bw) / 2;
-      c.drawImage(p.bmp, x, y, m.bw, m.bw);
+      if (i === 0 && this._hintActive(performance.now())) {
+        const a = 0.5 - 0.5 * Math.cos(((performance.now() % 900) / 900) * 6.2832);
+        c.save(); c.shadowColor = `rgba(255,214,102,${0.5 + 0.5 * a})`; c.shadowBlur = 8 + 14 * a; c.drawImage(p.bmp, x, y, m.bw, m.bw); c.drawImage(p.bmp, x, y, m.bw, m.bw); c.restore();
+      } else c.drawImage(p.bmp, x, y, m.bw, m.bw);
     }
     if (!list.length) { c.fillStyle = 'rgba(255,255,255,.5)'; c.font = '600 14px system-ui'; c.textAlign = 'center'; c.fillText('Tüm parçalar tahtada ✨', W / 2, m.H / 2 + 5); }
     // kenar solması + kaydırma göstergesi

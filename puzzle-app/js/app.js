@@ -229,7 +229,7 @@ function useHint(kind) {
     if (game.edgeOnly) { game.setEdgeOnly(false); updateHints(); sfx.click(); return; }
     if (!game.trayOrder.some((id) => game.pieces[id].edge)) { toast('Tepside kenar parçası kalmadı'); return; }
     game.setEdgeOnly(true);
-  } else game.showGhost(CONFIG.GHOST_MS);
+  } else if (!game.showHint(CONFIG.HINT_MS)) { toast('Tepside parça kalmadı'); return; }
   sfx.click(); updateHints();
 }
 $('#btnEdge').onclick = () => useHint('edge');
