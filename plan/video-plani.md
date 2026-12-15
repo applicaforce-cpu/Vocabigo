@@ -6,6 +6,8 @@ Videolar her sabah 08:20'de (İstanbul) tek seferlik zamanlanmış görevlerle, 
 Zamanlanmış oturumlarda `git push` 403 verebiliyor (depo oturumun yetkili kaynağı değil). Üretime başlamadan ÖNCE `mcp__claude-code-remote__add_repo` aracını owner=applicaforce-cpu, repo=Vocabigo, access=push ile çağır; clone komutu verirse mevcut /home/user/Vocabigo klasörünü kullanmaya devam et. Push yine 403 olursa nedenini yaz ve videoyu yine de sohbete gönder; "GitHub'a gitti" deme.
 
 ## Üretim kuralları
+
+- **Kanca ve metin (story-loop):** Bundan sonraki videolarda kanca ve metin akışı `story-loop` skilline (Risk, Büyük soru, Ters köşe, Yeniden kanca) uygun yazılır. Kanca doğal olmalı; yapıya uymak için zorlama cümle kurulmaz. Konu yapıya doğal oturmuyorsa sade ve samimi kanca tercih edilir.
 - Gün N → klasör numarası **16+N** (Gün 2 = 18, ... Gün 10 = 26). Yalnızca kendi klasörüne, README'ye kendi satırını ve bu dosyadaki kendi satırına/kelime listesine dokun.
 - Bu tablodaki TÜM günlerin kelimeleri baştan ayrılmıştır: kendi günün dışındaki günlerin kelimelerini hiçbir videoda kullanma (örnek cümlelerde bile).
 - Push reddedilirse: `git fetch origin <dal> && git merge --no-edit FETCH_HEAD`, çakışmada iki tarafın satırlarını da koru, tekrar push.
