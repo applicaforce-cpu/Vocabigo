@@ -17,6 +17,8 @@
   canvas{display:block;width:100%;height:100%}
   #msg{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.72);color:#fff;text-align:center;font-size:22px}
   #msg button{background:#fff;color:#000;border:0;border-radius:8px;padding:10px 22px;font-size:17px;font-weight:700}
+  #settings{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.85);color:#fff}
+  #settings .tg{min-width:220px;background:#2a2a2a;color:#eee;border:2px solid #555;border-radius:10px;padding:10px 16px;font-size:16px}
   #pad{width:var(--size);display:flex;justify-content:space-between;align-items:center}
   .btn{width:clamp(64px,21vw,96px);height:clamp(56px,16vw,76px);border-radius:16px;background:#2a2a2a;border:3px solid #4a4a4a;color:#eee;font-size:28px;display:flex;align-items:center;justify-content:center}
   .btn.on{background:#555;border-color:#aaa}
@@ -29,15 +31,21 @@
 </head>
 <body>
 <div id="app">
-  <div id="hud"><span id="lvl">Bölüm 1/5</span><span class="chip" id="balls">● 3</span><span class="chip" id="left">▦ 0</span><button id="restart">↻</button></div>
+  <div id="hud"><span id="lvl">Bölüm 1/5</span><span class="chip" id="balls">● 3</span><span class="chip" id="left">▦ 0</span><span><button id="pauseBtn">⏸</button> <button id="setBtn">⚙</button></span></div>
   <div id="frame"><canvas id="c"></canvas>
     <div id="msg"><div id="msgText"></div><button id="msgBtn">Devam</button></div>
+    <div id="settings"><div style="font-size:22px;margin-bottom:6px">Ayarlar</div>
+      <button class="tg" data-s="sound">Ses: açık</button>
+      <button class="tg" data-s="vib">Titreşim: açık</button>
+      <button class="tg" data-s="shake">Ekran sarsıntısı: açık</button>
+      <button class="tg" id="rst">↻ Bölümü yenile</button>
+      <button class="tg" id="setClose" style="background:#fff;color:#000">Kapat</button></div>
   </div>
   <div id="pad">
     <div class="grp"><div class="btn" data-k="left">◀</div><div class="btn" data-k="right">▶</div></div>
     <div class="btn go" data-k="launch">FIRLAT</div>
   </div>
-  <div id="help">← → / A D / fare: boruyu kaydır · Space / tık: topu fırlat · R: yenile</div>
+  <div id="help">← → / A D / fare: boruyu kaydır · Space / tık: fırlat · P: duraklat · R: yenile</div>
 </div>
 <script>
 'use strict';
@@ -313,7 +321,7 @@ const LEVELS = [
 /* ---------------- Ayarlar ---------------- */
 const N = 50;
 const BRICK = { 1:'#96382B', 2:'#C8693A', 3:'#E6C98A' };
-const PIPE = { w:10, top:46, speed:48 };
+const PIPE = { w:10, base:10, top:46, speed:48 };
 const BALL = { r:0.45, speed:32, speedPerLevel:1.5, sub:1/240 };
 
 /* ---------------- Ses (Web Audio) ---------------- */
@@ -324,7 +332,7 @@ function audio(){
   return actx;
 }
 function tone(f0,f1,dur,type='square',vol=0.07,delay=0){
-  const a=audio(); if(!a) return;
+  if(!settings.sound) return; const a=audio(); if(!a) return;
   const t=a.currentTime+delay, o=a.createOscillator(), g=a.createGain();
   o.type=type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t+dur);
   g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
@@ -335,12 +343,18 @@ const sfx={
   wall(){ tone(220,200,0.05,'square',0.04); },
   pipe(){ tone(330,520,0.09,'square',0.07); },
   hit(){ const n=performance.now(); if(n-lastTick<40) return; lastTick=n; tone(420,300,0.05,'square',0.05); },
-  break(){ const n=performance.now(); if(n-lastTick<40) return; lastTick=n; tone(600,900,0.07,'square',0.05); },
+  break(c=1){ const n=performance.now(); if(n-lastTick<40) return; lastTick=n; const f=500+Math.min(c,20)*45; tone(f,f*1.5,0.07,'square',0.05); },
+  power(){ [880,1175,1568].forEach((f,i)=>tone(f,f,0.07,'square',0.06,i*0.05)); },
   bonus(){ [660,880,1175].forEach((f,i)=>tone(f,f,0.09,'square',0.07,i*0.07)); },
   lose(){ tone(300,70,0.35,'sawtooth',0.07); },
   win(){ [523,659,784,1047].forEach((f,i)=>tone(f,f,0.14,'square',0.08,i*0.11)); },
   finish(){ [523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,f,0.16,'square',0.08,i*0.12)); }
 };
+const settings={sound:true,vib:true,shake:true};
+try{ Object.assign(settings,JSON.parse(localStorage.getItem('bz_set')||'{}')); }catch(e){}
+function saveSettings(){ try{ localStorage.setItem('bz_set',JSON.stringify(settings)); }catch(e){} }
+function vibrate(ms){ if(settings.vib&&navigator.vibrate) try{ navigator.vibrate(ms); }catch(e){} }
+let best=0; try{ best=+localStorage.getItem('bz_best')||0; }catch(e){}
 function store(m,v){ try{ return m==='get'?localStorage.getItem('bz_level'):localStorage.setItem('bz_level',v); }catch(e){ return null; } }
 
 /* ---------------- Durum ---------------- */
@@ -348,7 +362,11 @@ const canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
 const msg=document.getElementById('msg'), msgText=document.getElementById('msgText'), msgBtn=document.getElementById('msgBtn');
 let levelIdx=Math.min(LEVELS.length-1,parseInt(store('get')||'0',10)||0);
 let grid,hp,flash,left,spare,state='play',stateT=0,cell=10,parts=[];
-let pipe={x:20,v:0}, ball={x:0,y:0,vx:0,vy:0,on:true};
+let pipe={x:20,v:0,sq:0}, orbs=[], caps=[], texts=[];
+let score=0, combo=0, trauma=0, shakeLast=performance.now(), freezeUntil=0, paused=false, slowT=0, wideT=0;
+const POW={ W:{c:'#4FC3F7',l:'W'}, S:{c:'#A5D6A7',l:'S'}, M:{c:'#FFD54F',l:'M'} };
+function addTrauma(a){ trauma=Math.min(1,trauma+a); }
+function newOrb(on,x,y,vx,vy){ return {x:x,y:y,vx:vx||0,vy:vy||0,on:!!on,trail:[]}; }
 
 function setHud(){
   document.getElementById('balls').textContent='● '+spare;
@@ -368,14 +386,18 @@ function loadLevel(i){
   });
   spare=LEVELS[i].balls||3; parts=[];
   document.getElementById('lvl').textContent=`Bölüm ${i+1}/${LEVELS.length} · ${LEVELS[i].name}`;
-  pipe.x=(N-PIPE.w)/2; pipe.v=0; resetBall(); setHud(); hideMsg(); state='play';
+  PIPE.w=PIPE.base; slowT=0; wideT=0; caps=[]; texts=[]; score=0; combo=0; trauma=0; paused=false;
+  pipe.x=(N-PIPE.w)/2; pipe.v=0; pipe.sq=0; resetBall(); setHud(); hideMsg(); state='play';
 }
-function resetBall(){ ball={x:pipe.x+PIPE.w/2,y:PIPE.top-BALL.r-0.01,vx:0,vy:0,on:true}; }
+function resetBall(){ orbs=[newOrb(true,pipe.x+PIPE.w/2,PIPE.top-BALL.r-0.01)]; combo=0; }
 function launch(){
-  if(state!=='play'||!ball.on) return;
-  const sp=BALL.speed+levelIdx*BALL.speedPerLevel, a=(Math.random()*0.6-0.3);
-  ball.vx=Math.sin(a)*sp; ball.vy=-Math.cos(a)*sp; ball.on=false; sfx.pipe();
+  if(state!=='play'||paused) return;
+  let any=false;
+  orbs.forEach(o=>{ if(!o.on) return; const sp=BALL.speed+levelIdx*BALL.speedPerLevel, a=(Math.random()*0.6-0.3);
+    o.vx=Math.sin(a)*sp; o.vy=-Math.cos(a)*sp; o.on=false; any=true; });
+  if(any) sfx.pipe();
 }
+function setPaused(p){ if(state!=='play') return; paused=p; if(p) showMsg('Duraklatıldı','Devam','resume'); else hideMsg(); }
 
 /* ---------------- Girdi ---------------- */
 const keys={left:false,right:false};
@@ -385,6 +407,7 @@ addEventListener('keydown',e=>{
   if(k){ e.preventDefault(); audio(); keys[k]=true; }
   else if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){ e.preventDefault(); audio(); if(msg.style.display==='flex') msgBtn.click(); else launch(); }
   else if(e.code==='KeyR') loadLevel(levelIdx);
+  else if(e.code==='KeyP') setPaused(!paused);
   else if(e.code==='Enter'&&msg.style.display==='flex') msgBtn.click();
 });
 addEventListener('keyup',e=>{ const k=keyMap[e.code]; if(k) keys[k]=false; });
@@ -410,8 +433,15 @@ canvas.addEventListener('pointermove',e=>{ if(dragging||e.pointerType==='mouse')
 canvas.addEventListener('pointerup',()=>{ dragging=false; });
 canvas.addEventListener('pointercancel',()=>{ dragging=false; });
 document.addEventListener('contextmenu',e=>e.preventDefault());
-document.getElementById('restart').addEventListener('click',()=>{ audio(); loadLevel(levelIdx); });
-msgBtn.addEventListener('click',()=>{ audio(); const a=msgBtn.dataset.act; loadLevel(a==='next'?levelIdx+1:a==='retry'?levelIdx:0); });
+document.getElementById('pauseBtn').addEventListener('click',()=>{ audio(); setPaused(!paused); });
+const setEl=document.getElementById('settings');
+function labels(){ document.querySelectorAll('.tg[data-s]').forEach(b=>{ const k=b.dataset.s; const n={sound:'Ses',vib:'Titreşim',shake:'Ekran sarsıntısı'}[k]; b.textContent=n+': '+(settings[k]?'açık':'kapalı'); }); }
+document.getElementById('setBtn').addEventListener('click',()=>{ audio(); labels(); setEl.style.display='flex'; if(state==='play'&&!paused) setPaused(true); });
+document.querySelectorAll('.tg[data-s]').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.s; settings[k]=!settings[k]; saveSettings(); labels(); if(k==='vib'&&settings.vib) vibrate(30); }));
+document.getElementById('setClose').addEventListener('click',()=>{ setEl.style.display='none'; });
+document.getElementById('rst').addEventListener('click',()=>{ setEl.style.display='none'; loadLevel(levelIdx); });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&state==='play'&&!paused) setPaused(true); });
+msgBtn.addEventListener('click',()=>{ audio(); const a=msgBtn.dataset.act; if(a==='resume'){ paused=false; hideMsg(); return; } loadLevel(a==='next'?levelIdx+1:a==='retry'?levelIdx:0); });
 function showMsg(t,btn,act){ msgText.innerHTML=t; msgBtn.textContent=btn; msgBtn.dataset.act=act; msg.style.display='flex'; }
 function hideMsg(){ msg.style.display='none'; }
 
@@ -422,10 +452,14 @@ function damage(cx,cy){
   if(cx<0||cx>=N||cy<0||cy>=N||grid[cy][cx]!==2) return false;
   hp[cy][cx]--; flash[cy][cx]=0.12;
   if(hp[cy][cx]<=0){
-    const hard=(+LEVELS[levelIdx].rows[cy][cx])>=3;
-    grid[cy][cx]=0; left--;
-    burst(cx+0.5,cy+0.5,hard?14:7,'#E6C98A');
-    if(hard){ spare++; sfx.bonus(); } else sfx.break();
+    const orig=+LEVELS[levelIdx].rows[cy][cx], hard=orig>=3;
+    grid[cy][cx]=0; left--; combo++;
+    const gain=orig*10*Math.max(1,Math.floor(combo/3)+1)/1; score+=gain;
+    burst(cx+0.5,cy+0.5,hard?18:8,BRICK[orig]);
+    if(combo>=3&&combo%3===0) texts.push({x:cx+0.5,y:cy,t:0.8,s:'x'+combo});
+    if(hard){ spare++; sfx.bonus(); addTrauma(0.35); freezeUntil=performance.now()+55; vibrate(25); texts.push({x:cx+0.5,y:cy-1,t:1,s:'+1 ●'}); }
+    else { sfx.break(combo); addTrauma(0.1); }
+    if(orig>=2&&(hard||Math.random()<0.3)){ const ks=Object.keys(POW); caps.push({x:cx+0.5,y:cy+0.5,k:ks[(Math.random()*ks.length)|0]}); }
     setHud();
   } else sfx.hit();
   return true;
@@ -437,8 +471,8 @@ function hitCells(x0,x1,y0,y1){ // çarpışan hücrelere hasar ver, çarpışma
   }
   return hit;
 }
-function moveBall(dt){
-  const r=BALL.r;
+function moveBall(ball,dt){
+  const r=BALL.r; dt*=slowT>0?0.7:1;
   // x
   ball.x+=ball.vx*dt;
   if(hitCells(ball.x-r,ball.x+r-1e-6,ball.y-r,ball.y+r-1e-6)){
@@ -453,7 +487,7 @@ function moveBall(dt){
   if(ball.vy>0 && ball.y+r>=PIPE.top && ball.y-r<PIPE.top+1.2 && ball.x>=pipe.x-r && ball.x<=pipe.x+PIPE.w+r){
     const rel=Math.max(-1,Math.min(1,(ball.x-(pipe.x+PIPE.w/2))/(PIPE.w/2+r)));
     const sp=Math.hypot(ball.vx,ball.vy), a=rel*1.05+pipe.v*0.004; // yönlendirme
-    ball.vx=Math.sin(a)*sp; ball.vy=-Math.cos(a)*sp; ball.y=PIPE.top-r-0.001; sfx.pipe();
+    ball.vx=Math.sin(a)*sp; ball.vy=-Math.cos(a)*sp; ball.y=PIPE.top-r-0.001; sfx.pipe(); combo=0; pipe.sq=0.18; addTrauma(0.06); vibrate(8);
   }
   // çok yatay gitmesin
   const sp=Math.hypot(ball.vx,ball.vy), min=sp*0.3;
@@ -465,17 +499,36 @@ function step(dt){
   if(dir) pipe.x+=dir*PIPE.speed*dt;
   else if(dragTarget!==null){ const d=dragTarget-pipe.x, m=PIPE.speed*2.2*dt; pipe.x+=Math.abs(d)<m?d:Math.sign(d)*m; }
   pipe.x=Math.max(1,Math.min(N-1-PIPE.w,pipe.x)); pipe.v=(pipe.x-old)/dt;
-  if(ball.on){ ball.x=pipe.x+PIPE.w/2; ball.y=PIPE.top-BALL.r-0.01; }
-  else{
-    const n=Math.ceil(dt/BALL.sub); for(let i=0;i<n;i++) moveBall(dt/n);
-    if(ball.y>N+1){
-      spare--; sfx.lose();
-      if(spare<0){ state='over'; showMsg('Toplar bitti','Tekrar dene','retry'); }
-      else { resetBall(); setHud(); }
+  pipe.sq=Math.max(0,pipe.sq-dt);
+  if(slowT>0) slowT-=dt;
+  if(wideT>0){ wideT-=dt; if(wideT<=0){ PIPE.w=PIPE.base; pipe.x=Math.min(pipe.x,N-1-PIPE.w); } }
+  for(let k=orbs.length-1;k>=0;k--){
+    const ball=orbs[k];
+    if(ball.on){ ball.x=pipe.x+PIPE.w/2; ball.y=PIPE.top-BALL.r-0.01; }
+    else{
+      const n=Math.ceil(dt/BALL.sub); for(let i=0;i<n;i++) moveBall(ball,dt/n);
+      ball.trail.push({x:ball.x,y:ball.y}); if(ball.trail.length>9) ball.trail.shift();
+      if(ball.y>N+1) orbs.splice(k,1);
     }
   }
+  if(orbs.length===0){
+    spare--; sfx.lose(); addTrauma(0.5); vibrate(60);
+    if(spare<0){ state='over'; showMsg('Toplar bitti<br><small>Skor: '+score+'</small>','Tekrar dene','retry'); }
+    else { resetBall(); setHud(); }
+  }
+  // kapsüller
+  for(let i=caps.length-1;i>=0;i--){ const c=caps[i]; c.y+=9*dt;
+    if(c.y>N+1){ caps.splice(i,1); continue; }
+    if(c.y+0.5>=PIPE.top&&c.y-0.5<=PIPE.top+2&&c.x>=pipe.x-0.5&&c.x<=pipe.x+PIPE.w+0.5){
+      caps.splice(i,1); sfx.power(); score+=50; vibrate(15);
+      if(c.k==='W'){ PIPE.w=PIPE.base+6; wideT=12; pipe.x=Math.min(pipe.x,N-1-PIPE.w); }
+      else if(c.k==='S') slowT=10;
+      else { const src=orbs.find(o=>!o.on); if(src&&orbs.length<5){ for(let j=-1;j<=1;j+=2){ const sp=Math.hypot(src.vx,src.vy), a=j*0.4; orbs.push(newOrb(false,src.x,src.y,Math.sin(a)*sp+src.vx*0.2,-Math.abs(Math.cos(a)*sp))); } } }
+    }
+  }
+  for(let i=texts.length-1;i>=0;i--){ texts[i].t-=dt; texts[i].y-=2*dt; if(texts[i].t<=0) texts.splice(i,1); }
   for(let i=parts.length-1;i>=0;i--){ const q=parts[i]; q.life-=dt; q.vy+=40*dt; q.x+=q.vx*dt; q.y+=q.vy*dt; if(q.life<=0) parts.splice(i,1); }
-  if(left<=0&&state==='play'){ state='win'; stateT=0; if(levelIdx<LEVELS.length-1) sfx.win(); else sfx.finish(); }
+  if(left<=0&&state==='play'){ state='win'; stateT=0; score+=spare*100; if(score>best){ best=score; try{ localStorage.setItem('bz_best',best); }catch(e){} } if(levelIdx<LEVELS.length-1) sfx.win(); else sfx.finish(); }
 }
 
 /* ---------------- Çizim ---------------- */
@@ -494,7 +547,9 @@ addEventListener('resize',resize); resize();
 function tile(x,y,color,inset){ ctx.fillStyle=color; ctx.fillRect(x*cell+inset,y*cell+inset,cell-2*inset,cell-2*inset); }
 function draw(){
   const W=cell*N,g=Math.max(1,Math.round(cell*0.14));
-  ctx.fillStyle='#1E1E1E'; ctx.fillRect(0,0,W,W);
+  const nowT=performance.now(); trauma=Math.max(0,trauma-(nowT-shakeLast)/1000*1.6); shakeLast=nowT;
+  ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle='#1E1E1E'; ctx.fillRect(0,0,W,W);
+  if(settings.shake&&trauma>0){ const s=trauma*trauma*cell*1.2, tt=nowT/25; ctx.translate(Math.sin(tt*1.7)*s,Math.sin(tt*2.3)*s); }
   for(let y=0;y<N;y++) for(let x=0;x<N;x++){
     const v=grid[y][x];
     if(v===0){ ctx.fillStyle='#121212'; ctx.fillRect(x*cell+g/2,y*cell+g/2,cell-g,cell-g); }
@@ -507,15 +562,25 @@ function draw(){
     if(flash[y][x]>0) flash[y][x]=Math.max(0,flash[y][x]-0.016);
   }
   // boru: siyah gövde, üstte gri karolar, uçlarda halka
-  const px=pipe.x*cell, py=PIPE.top*cell, pw=PIPE.w*cell;
-  ctx.fillStyle='#000'; ctx.fillRect(px,py,pw,cell*2);
-  for(let i=0;i<PIPE.w;i++) tile(pipe.x+i,PIPE.top,'#7A7A7A',g);
+  const sq=pipe.sq>0?pipe.sq/0.18:0, ex=cell*0.5*sq;
+  const px=pipe.x*cell-ex, py=PIPE.top*cell+cell*0.3*sq, pw=PIPE.w*cell+ex*2;
+  ctx.fillStyle='#000'; ctx.fillRect(px,py,pw,cell*2-cell*0.3*sq);
+  for(let i=0;i<PIPE.w;i++){ ctx.fillStyle='#7A7A7A'; ctx.fillRect(px+i*pw/PIPE.w+g,py+g,pw/PIPE.w-2*g,cell-2*g); }
   ctx.fillStyle='#000'; ctx.fillRect(px-cell*0.4,py+cell*0.5,cell*0.4,cell*1.5); ctx.fillRect(px+pw,py+cell*0.5,cell*0.4,cell*1.5);
   ctx.fillStyle='#7A7A7A'; ctx.fillRect(px-cell*0.4,py+cell*0.5,cell*0.4,Math.max(2,cell*0.2)); ctx.fillRect(px+pw,py+cell*0.5,cell*0.4,Math.max(2,cell*0.2));
   // parçacıklar ve top
   parts.forEach(q=>{ ctx.fillStyle=q.c; ctx.fillRect(q.x*cell,q.y*cell,Math.max(2,cell*0.2),Math.max(2,cell*0.2)); });
-  ctx.fillStyle='#FFFFFF'; ctx.beginPath(); ctx.arc(ball.x*cell,ball.y*cell,BALL.r*cell,0,6.283); ctx.fill();
-  if(ball.on&&state==='play'){ ctx.strokeStyle='rgba(255,255,255,0.35)'; ctx.setLineDash([cell*0.4,cell*0.4]); ctx.lineWidth=Math.max(1,cell/6); ctx.beginPath(); ctx.moveTo(ball.x*cell,ball.y*cell-cell); ctx.lineTo(ball.x*cell,ball.y*cell-cell*7); ctx.stroke(); ctx.setLineDash([]); }
+  caps.forEach(c=>{ const P=POW[c.k]; ctx.fillStyle=P.c; const w=cell*1.6,h=cell*0.9,x=c.x*cell-w/2,y=c.y*cell-h/2; ctx.fillRect(x,y,w,h); ctx.fillStyle='#000'; ctx.font='bold '+Math.round(cell*0.8)+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(P.l,c.x*cell,c.y*cell+1); });
+  orbs.forEach(ball=>{
+    ball.trail.forEach((q,i)=>{ ctx.fillStyle='rgba(255,255,255,'+(0.04+0.05*i)+')'; ctx.beginPath(); ctx.arc(q.x*cell,q.y*cell,BALL.r*cell*(0.4+0.06*i),0,6.283); ctx.fill(); });
+    ctx.fillStyle=slowT>0?'#A5D6A7':'#FFFFFF'; ctx.beginPath(); ctx.arc(ball.x*cell,ball.y*cell,BALL.r*cell,0,6.283); ctx.fill();
+  });
+  const ball=orbs[0];
+  texts.forEach(q=>{ ctx.globalAlpha=Math.min(1,q.t*2); ctx.fillStyle='#fff'; ctx.font='bold '+Math.round(cell*1.1)+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(q.s,q.x*cell,q.y*cell); ctx.globalAlpha=1; });
+  ctx.fillStyle='rgba(255,255,255,0.8)'; ctx.font='bold '+Math.round(cell*1.2)+'px system-ui'; ctx.textBaseline='middle'; ctx.textAlign='left'; ctx.fillText('SKOR '+score,cell*2,cell*1.55);
+  ctx.textAlign='right'; ctx.fillText('EN İYİ '+Math.max(best,score),W-cell*2,cell*1.55);
+  if(wideT>0||slowT>0){ ctx.textAlign='center'; ctx.fillStyle='rgba(255,255,255,0.6)'; ctx.font=Math.round(cell*0.9)+'px system-ui'; ctx.fillText((wideT>0?'GENİŞ '+Math.ceil(wideT)+'s  ':'')+(slowT>0?'YAVAŞ '+Math.ceil(slowT)+'s':''),W/2,cell*1.55); }
+  if(ball&&ball.on&&state==='play'){ ctx.strokeStyle='rgba(255,255,255,0.35)'; ctx.setLineDash([cell*0.4,cell*0.4]); ctx.lineWidth=Math.max(1,cell/6); ctx.beginPath(); ctx.moveTo(ball.x*cell,ball.y*cell-cell); ctx.lineTo(ball.x*cell,ball.y*cell-cell*7); ctx.stroke(); ctx.setLineDash([]); }
 }
 
 /* ---------------- Döngü ---------------- */
@@ -524,7 +589,7 @@ function frame(now){
   acc+=Math.min(0.05,(now-last)/1000); last=now;
   while(acc>=DT){
     acc-=DT;
-    if(state==='play') step(DT);
+    if(state==='play'){ if(!paused&&performance.now()>=freezeUntil) step(DT); }
     else if(state==='win'){
       stateT+=DT;
       if(stateT>0.8){ state='done';
