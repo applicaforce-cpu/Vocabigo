@@ -69,7 +69,7 @@
    balls = bölümün başındaki top sayısı
    ========================================================= */
 /* ===== 100 bölümlük prosedürel bölüm üretici (aynı numara = hep aynı bölüm) ===== */
-const TOTAL=100, LNX=30, LNY=44;
+const TOTAL=100, LNX=24, LNY=36;
 function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 const WORLD_RULE_NAMES=['Kural yok','Hızlandırıcı şeritler','Çatlayan tuğlalar','Çift hareketli bar','Lav yağmuru','Kaygan boru','Yeniden büyüyen tuğlalar','Kara delik','Her bölüm farklı kural','İki kural birden'];
 const RULE_LABEL={strip:['⚡','Hızlandırıcı şerit'],crack:['🔨','Çatlayan tuğla'],bars:['🧱','Çift bar'],lava:['🌋','Lav yağmuru'],ice:['❄️','Kaygan boru'],regrow:['🌱','Tuğla yeniden büyür'],hole:['🌀','Kara delik'],wind:['💨','Rüzgâr']};
@@ -88,9 +88,9 @@ function diffOf(i){
   // 10'lu dalga: ısınma → yükseliş → ödül → patron
   const t=Math.min(1,tb*[0.7,0.8,0.9,0.95,1,1.05,1.1,1.15,0.55,1.2][j]);
   return { t, boss, reward,
-    speed: (20+8*t)*(reward?0.95:1),                       // başlangıç top hızı (hücre/sn)
+    speed: (20+8*t)*0.8*(reward?0.95:1),                       // başlangıç top hızı (hücre/sn)
     maxHeat: 1.7+0.5*t,                  // ısınma tavanı
-    pw: 8-Math.floor(t*2.99),            // boru genişliği 8 → 6
+    pw: 7-Math.floor(t*1.99),            // boru genişliği 8 → 6
     desc: i<3?0:(24-17*Math.pow(t,0.8))*(boss?1.3:1)*(reward?1.6:1), // tuğla inme aralığı (sn), 0 = kapalı
     cap: reward?0.55:0.3-0.12*t,                     // kapsül düşme şansı
     balls: boss||i<30?4:3,
@@ -102,7 +102,7 @@ function genLevel(i){
     const rng=mulberry(i*7919+13+attempt*104729), R=(a,b)=>a+Math.floor(rng()*(b-a+1));
     const g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); }
     for(let y=0;y<LNY;y++){ g[y][0]='#'; g[y][LNX-1]='#'; } for(let x=0;x<LNX;x++) g[0][x]='#';
-    const W=26, H=boss?15:Math.round(8+9*t+R(0,2)), X0=2, Y0=4, cx=(W-1)/2;
+    const W=LNX-4, H=boss?12:Math.round(6+7*t+R(0,2)), X0=2, Y0=4, cx=(W-1)/2;
     const kind=boss?-1:(i<5?(i%3):R(0,9));
     const inPat=(u,v)=>{
       switch(kind){
@@ -125,7 +125,7 @@ function genLevel(i){
     // dayanıklı (neon) tuğlalar
     const p2=i>=2?(0.05+0.30*t)*(D.reward?0.4:1):0, p3=i>=4?0.01+0.10*t:0; let n3=0; const max3=boss?6:2+Math.floor(t*4);
     if(boss){
-      for(const [x,y] of bricks){ const u=x-X0, v=y-Y0, d=Math.min(u,W-1-u,v,H-1-v); g[y][x]=d>=5?'3':d>=2?'2':'1'; if(d>=5) n3++; }
+      for(const [x,y] of bricks){ const u=x-X0, v=y-Y0, d=Math.min(u,W-1-u,v,H-1-v); g[y][x]=d>=4?'3':d>=2?'2':'1'; if(d>=4) n3++; }
       // çekirdek +1 top vermesin diye sınırla
       let seen=0; for(const [x,y] of bricks){ if(g[y][x]==='3'){ seen++; if(seen>max3) g[y][x]='2'; } }
     } else for(const [x,y] of bricks){ const r=rng(); if(r<p3&&n3<max3){ g[y][x]='3'; n3++; } else if(r<p3+p2) g[y][x]='2'; }
@@ -139,20 +139,20 @@ function genLevel(i){
     }
     // yan duvar bumper'ları
     const nbump=i<1?1:Math.min(4,1+Math.floor(t*4));
-    for(let k=0;k<nbump;k++){ const y=R(Y0+3,30); g[y][1]='o'; g[y][LNX-2]='o'; }
+    for(let k=0;k<nbump;k++){ const y=R(Y0+3,24); g[y][1]='o'; g[y][LNX-2]='o'; }
     // saptırıcılar
-    if(i>=6){ const nd=Math.min(5,1+Math.floor(t*5)); for(let k=0;k<nd;k++){ const y=R(Y0+H+5,33), x=R(5,LNX-7); if(g[y][x]==='.') g[y][x]=rng()<0.5?'/':'\\'; } }
+    if(i>=6){ const nd=Math.min(5,1+Math.floor(t*5)); for(let k=0;k<nd;k++){ const y=R(Y0+H+4,27), x=R(4,LNX-6); if(g[y][x]==='.') g[y][x]=rng()<0.5?'/':'\\'; } }
     // hareketli barlar
-    const nm=Math.min(4,(boss?Math.min(3,(i<30?1:2)+1):(i<6?0:i<25?1:i<60?2:3))+(D.rules.includes('bars')?1:0)), movers=[], mw=Math.round(5-2*t);
-    for(let k=0;k<nm;k++) movers.push({x0:2,y:27+k*3.2+(rng()*0.8),w:mw,h:0.8,range:24-mw,sp:+(1+1.3*t+rng()*0.5).toFixed(2),ph:+(rng()*6).toFixed(2)});
+    const nm=Math.min(4,(boss?Math.min(3,(i<30?1:2)+1):(i<6?0:i<25?1:i<60?2:3))+(D.rules.includes('bars')?1:0)), movers=[], mw=Math.round(4-1.5*t);
+    for(let k=0;k<nm;k++) movers.push({x0:2,y:21.5+k*2.6+(rng()*0.6),w:mw,h:0.8,range:LNX-6-mw,sp:+(1+1.3*t+rng()*0.5).toFixed(2),ph:+(rng()*6).toFixed(2)});
     // ulaşılabilirlik: alt boşluktan '#' dışı her hücreye yol olmalı
     const seen=Array.from({length:LNY},()=>new Array(LNX).fill(false)), q=[];
-    for(let x=1;x<LNX-1;x++){ seen[34][x]=true; q.push([x,34]); }
+    for(let x=1;x<LNX-1;x++){ seen[27][x]=true; q.push([x,27]); }
     while(q.length){ const [x,y]=q.pop(); for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(nx<1||ny<1||nx>=LNX-1||ny>=LNY||seen[ny][nx]||g[ny][nx]==='#') continue; seen[ny][nx]=true; q.push([nx,ny]); } }
     let ok=true; for(const [x,y] of bricks) if(g[y][x]!=='.'&&!seen[y][x]){ ok=false; break; }
     if(!ok) continue;
     const wi=Math.floor(i/10);
-    return { name: boss?'Patron: '+BOSS_NAMES[wi]:D.reward?'Ödül: '+WORLD_NAMES[wi]:WORLD_NAMES[wi]+' '+(i%10+1), world:wi, boss, D, balls:D.balls, movers, hole:{x:R(10,19),y:R(30,34)}, strips:[R(26,28),R(32,35)], rows:g.map(r=>r.join('')) };
+    return { name: boss?'Patron: '+BOSS_NAMES[wi]:D.reward?'Ödül: '+WORLD_NAMES[wi]:WORLD_NAMES[wi]+' '+(i%10+1), world:wi, boss, D, balls:D.balls, movers, hole:{x:R(8,15),y:R(23,27)}, strips:[R(21,23),R(26,28)], rows:g.map(r=>r.join('')) };
   }
   // yedek: düz bölüm
   const g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
@@ -164,7 +164,7 @@ function getLevel(i){ return LV_CACHE[i]||(LV_CACHE[i]=genLevel(i)); }
 
 
 /* ---------------- Ayarlar ---------------- */
-const NX = 30, NY = 44;
+const NX = 24, NY = 36;
 /* Renk teması rastgele üretilir: hb = tuğla ana tonu, çerçeve/arka plan ise tamamlayıcı tonda */
 const THEME_NAMES=['Kızıl','Altın','Orman','Zümrüt','Okyanus','Mor','Pembe'];
 let SPR={}, firstRun=true, lastHue=-999, brickStyle=0, lastStyle=-1;
@@ -178,7 +178,7 @@ function randomTheme(){ if(typeof levelIdx==='number'&&!firstRun){ const h=(WORL
 const CARD_HUES=[0,200,120,320,260];
 let TH=makeTheme(0);
 function brickColor(y,og){ return og>=4?'#9FB0C8': og===3?TH.n3: og===2?TH.n2 : 'hsl('+(((TH.h+y*TH.hs)%360+360)%360)+','+TH.s+'%,'+TH.l+'%)'; }
-const PIPE = { w:8, base:8, top:NY-4, speed:34 };
+const PIPE = { w:7, base:7, top:NY-4, speed:27 };
 const BALL = { r:0.48, speed:22, speedPerLevel:1, sub:1/240, heat:0.006, heatWall:0.003, heatPipe:0.008, maxHeat:2.4 };
 
 /* ---------------- Ses (Web Audio) ---------------- */
@@ -264,7 +264,7 @@ function loadLevel(i){ pkEl.style.display='none'; lvEl.style.display='none'; set
     }
   });
   spare=getLevel(i).balls+(hasPk('life')?1:0); parts=[]; pkArm=true;
-  document.getElementById('lvl').innerHTML=`Bölüm ${i+1}/${TOTAL}${[...RULES].map(k=>' '+RULE_LABEL[k][0]).join('')}<br><b>${getLevel(i).name}</b> ▾`;
+  document.getElementById('lvl').innerHTML=`Bölüm ${i+1}/${TOTAL}<br><b>${getLevel(i).name}</b> ▾`;
   best=lb[i]||0; CUR=Object.assign({},getLevel(i).D); { const f=Math.min(fails[i]||0,4); if(f>=2){ CUR.cap=Math.min(0.6,CUR.cap+0.06*f); if(CUR.desc>0) CUR.desc*=1+0.1*f; CUR.speed*=1-0.02*f; } } CUR.pw+=hasPk('wide')?1:0; if(hasPk('cool')) CUR.maxHeat*=0.88; PIPE.base=CUR.pw; lostN=0; PIPE.w=PIPE.base; slowT=0; wideT=0; caps=[]; texts=[]; RULES=new Set(CUR.rules); HOLE=RULES.has('hole')?getLevel(i).hole:null; STRIPS=RULES.has('strip')?getLevel(i).strips:[]; lavas=[]; lavaT=4; regrows=[]; shrinkT=0; iceV=0; { const nm=[...RULES].map(k=>RULE_LABEL[k][0]+' '+RULE_LABEL[k][1]).join(' + '); if(nm) texts.push({x:NX/2,y:NY*0.34,t:2.6,s:nm}); } score=0; combo=0; trauma=0; paused=false;
   pipe.x=(NX-PIPE.w)/2; pipe.v=0; pipe.sq=0; resetBall(); setHud(); hideMsg(); state='play';
 }
@@ -453,7 +453,7 @@ function ruleStep(dt){
   if(RULES.has('lava')&&orbs.some(o=>!o.on)){ lavaT-=dt; if(lavaT<=0){ lavaT=6.5-2*(CUR.t||0); lavas.push({x:2+Math.random()*(NX-5),y:1,w:1.1}); } }
   for(let i=lavas.length-1;i>=0;i--){ const q=lavas[i];
     if(q.w>0){ q.w-=dt; continue; }
-    q.y+=13*dt; const cx=Math.floor(q.x), cy=Math.floor(q.y);
+    q.y+=10.5*dt; const cx=Math.floor(q.x), cy=Math.floor(q.y);
     if(cy>=0&&cy<NY&&grid[cy][cx]===2){ damage(cx,cy,true); burst(q.x,q.y,10,'#FF6D00'); lavas.splice(i,1); continue; }
     if(cy>=0&&cy<NY&&(grid[cy][cx]===1)){ lavas.splice(i,1); continue; }
     if(q.y>=PIPE.top-0.3){ if(q.x>pipe.x-0.4&&q.x<pipe.x+PIPE.w+0.4){ PIPE.w=Math.max(4,PIPE.w-3); shrinkT=5; texts.push({x:q.x,y:PIPE.top-2,t:1,s:'Boru küçüldü!'}); sfx.lose(); burst(q.x,PIPE.top,14,'#FF6D00'); pipe.x=Math.min(pipe.x,NX-1-PIPE.w); } lavas.splice(i,1); } }
@@ -471,10 +471,12 @@ function step(dt){
   if(slowT>0) slowT-=dt;
   gameT+=dt;
   ruleStep(dt);
+  if(left>0&&left<=4){ for(const o of orbs){ if(o.on||o.vy>=0) continue; let bd=1e9,bx=0,by=0; for(let y=1;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ const d=(x+0.5-o.x)**2+(y+0.5-o.y)**2; if(d<bd){ bd=d; bx=x+0.5; by=y+0.5; } }
+    if(bd<1e9&&bd>2.5){ const a=Math.atan2(o.vy,o.vx), w=Math.atan2(by-o.y,bx-o.x); let df=w-a; while(df>Math.PI) df-=2*Math.PI; while(df<-Math.PI) df+=2*Math.PI; const da=Math.max(-1,Math.min(1,df))*Math.min(Math.abs(df),(left<=2?3.2:2)*dt), sp=Math.hypot(o.vx,o.vy), na=a+da; if(Math.sin(na)<-0.2){ o.vx=Math.cos(na)*sp; o.vy=Math.sin(na)*sp; } } } }
   for(const m of movers){ const nx=m.x0+(0.5+0.5*Math.sin(gameT*m.sp+m.ph))*m.range; m.vx=(nx-m.x)/dt; m.x=nx; }
   if(fireT>0) fireT-=dt;
   if(laserT>0){ laserT-=dt; laserCd-=dt; if(laserCd<=0){ laserCd=0.28; bolts.push({x:pipe.x+0.9,y:PIPE.top-0.3},{x:pipe.x+PIPE.w-0.9,y:PIPE.top-0.3}); sfx.laser(); } }
-  for(let i=bolts.length-1;i>=0;i--){ const b=bolts[i]; b.y-=42*dt; const cx=Math.floor(b.x), cy=Math.floor(b.y);
+  for(let i=bolts.length-1;i>=0;i--){ const b=bolts[i]; b.y-=34*dt; const cx=Math.floor(b.x), cy=Math.floor(b.y);
     if(b.y<0||cellSolid(cx,cy)){ if(grid[cy]&&grid[cy][cx]===2){ damage(cx,cy); } bolts.splice(i,1); } }
   if(CUR.desc>0&&orbs.some(o=>!o.on)){ descT+=dt; if(descT>=CUR.desc) { descT=0; descend(); } }
   if(wideT>0){ wideT-=dt; if(wideT<=0){ PIPE.w=PIPE.base; pipe.x=Math.min(pipe.x,NX-1-PIPE.w); } }
@@ -495,7 +497,7 @@ function step(dt){
     else { resetBall(); setHud(); }
   }
   // kapsüller
-  for(let i=caps.length-1;i>=0;i--){ const c=caps[i]; c.y+=6*dt;
+  for(let i=caps.length-1;i>=0;i--){ const c=caps[i]; c.y+=5*dt;
     if(c.y>NY+1){ caps.splice(i,1); continue; }
     if(c.y+0.5>=PIPE.top&&c.y-0.5<=PIPE.top+2&&c.x>=pipe.x-0.5&&c.x<=pipe.x+PIPE.w+0.5){
       caps.splice(i,1); sfx.power(); score+=50; vibrate(15);
@@ -615,6 +617,7 @@ function draw(now){
   ctx.fillStyle=sg; ctx.fillRect(px+pw*0.2,py+ph*0.78,pw*0.6,Math.max(2,ph*0.12)); ctx.shadowBlur=0;
   // hareketli engeller
   { const tt=performance.now()/1000;
+    if(left>0&&left<=4){ ctx.save(); ctx.strokeStyle='#fff'; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*0.8; ctx.lineWidth=cell*0.12; ctx.globalAlpha=0.45+0.4*Math.sin(tt*6); for(let y=1;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ ctx.beginPath(); ctx.arc((x+0.5)*cell,(y+0.5)*cell,cell*(0.85+0.15*Math.sin(tt*6)),0,7); ctx.stroke(); } ctx.restore(); }
     STRIPS.forEach(y=>{ ctx.save(); ctx.globalAlpha=0.35; ctx.fillStyle=TH.acc2; ctx.fillRect(cell*1,y*cell,cell*(NX-2),cell); ctx.globalAlpha=0.9; ctx.fillStyle='#fff'; ctx.font='bold '+Math.round(cell*0.9)+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; for(let x=2;x<NX-1;x+=3) ctx.fillText('»',(x+((tt*4)%3))*cell,(y+0.5)*cell); ctx.restore(); });
     if(HOLE){ const hx=(HOLE.x+0.5)*cell, hy=(HOLE.y+0.5)*cell, R=cell*2.6; ctx.save(); const g=ctx.createRadialGradient(hx,hy,0,hx,hy,R); g.addColorStop(0,'rgba(0,0,0,1)'); g.addColorStop(0.45,'rgba(10,0,30,0.9)'); g.addColorStop(1,'rgba(120,60,255,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(hx,hy,R,0,7); ctx.fill(); ctx.strokeStyle='rgba(200,170,255,0.7)'; ctx.lineWidth=cell*0.12; for(let k=0;k<3;k++){ ctx.beginPath(); ctx.arc(hx,hy,R*(0.35+k*0.2),tt*(2-k*0.6)+k*2,tt*(2-k*0.6)+k*2+2.2); ctx.stroke(); } ctx.restore(); }
     lavas.forEach(q=>{ ctx.save(); if(q.w>0){ ctx.globalAlpha=0.25+0.25*Math.sin(tt*20); ctx.fillStyle='#FF3D00'; ctx.fillRect((q.x-0.4)*cell,cell*1,cell*0.8,cell*(NY-6)); } else { ctx.shadowColor='#FF6D00'; ctx.shadowBlur=cell*1.2; ctx.fillStyle='#FFAB00'; ctx.beginPath(); ctx.arc(q.x*cell,q.y*cell,cell*0.7,0,7); ctx.fill(); ctx.fillStyle='#FF3D00'; ctx.beginPath(); ctx.arc(q.x*cell,(q.y-0.6)*cell,cell*0.45,0,7); ctx.fill(); } ctx.restore(); });
