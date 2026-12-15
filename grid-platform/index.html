@@ -102,10 +102,12 @@ function genLevel(i){
     const rng=mulberry(i*7919+13+attempt*104729), R=(a,b)=>a+Math.floor(rng()*(b-a+1));
     const g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); }
     for(let y=0;y<LNY;y++){ g[y][0]='#'; g[y][LNX-1]='#'; } for(let x=0;x<LNX;x++) g[0][x]='#';
-    const W=LNX-4, H=boss?12:Math.round(6+7*t+R(0,2)), X0=2, Y0=4, cx=(W-1)/2;
-    const kind=boss?-1:(i<5?(i%3):R(0,9));
+    const art=(boss||(i>=3&&R(0,9)<7))?ART[(i*5+Math.floor(i/11))%ART.length]:null;
+    const W=LNX-4, H=art?art[1].length*2:Math.round(6+7*t+R(0,2)), X0=2, Y0=4, cx=(W-1)/2;
+    const kind=art?-2:(i<5?(i%3):R(0,9));
     const inPat=(u,v)=>{
       switch(kind){
+        case -2: return art[1][v>>1][u>>1]==='#';
         case -1: return true;
         case 0: return true;
         case 1: return v%2===0||v<2;
@@ -121,7 +123,7 @@ function genLevel(i){
     };
     let bricks=[];
     for(let v=0;v<H;v++) for(let u=0;u<W;u++) if(inPat(u,v)){ g[Y0+v][X0+u]='1'; bricks.push([X0+u,Y0+v]); }
-    if(i>=2){
+    if(i>=2&&!art){
       const lowest=(x)=>{ for(let yy=Y0+H+4;yy>=Y0;yy--) if(g[yy][x]==='1') return yy; return -1; };
       const nn=1+Math.floor(t*4)+(boss?1:0), nt=1+R(0,1)+Math.floor(t*3);
       for(let k=0;k<nn;k++){ const x=R(X0+1,X0+W-3), d=R(3,5); for(let dx=0;dx<2;dx++){ const y=lowest(x+dx); if(y<0) continue; for(let dd=0;dd<d;dd++) if(g[y-dd][x+dx]==='1') g[y-dd][x+dx]='.'; } }
@@ -132,7 +134,8 @@ function genLevel(i){
     // dayanıklı (neon) tuğlalar
     const p2=i>=2?(0.05+0.30*t)*(D.reward?0.4:1):0, p3=i>=4?0.01+0.10*t:0; let n3=0; const max3=boss?6:2+Math.floor(t*4);
     if(boss){
-      for(const [x,y] of bricks){ const u=x-X0, v=y-Y0, d=Math.min(u,W-1-u,v,H-1-v); g[y][x]=d>=4?'3':d>=2?'2':'1'; if(d>=4) n3++; }
+      const dep=(x,y)=>{ for(let r=1;r<6;r++) for(let dy=-r;dy<=r;dy++) for(let dx=-r;dx<=r;dx++){ const xx=x+dx,yy=y+dy; if(yy<Y0||xx<X0||xx>=X0+W||yy>=Y0+H||g[yy][xx]==='.') return r-1; } return 5; };
+      for(const [x,y] of bricks){ const d=dep(x,y); g[y][x]=d>=3?'3':d>=1?'2':'1'; if(d>=3) n3++; }
       // çekirdek +1 top vermesin diye sınırla
       let seen=0; for(const [x,y] of bricks){ if(g[y][x]==='3'){ seen++; if(seen>max3) g[y][x]='2'; } }
     } else for(const [x,y] of bricks){ const r=rng(); if(r<p3&&n3<max3){ g[y][x]='3'; n3++; } else if(r<p3+p2) g[y][x]='2'; }
@@ -159,13 +162,25 @@ function genLevel(i){
     let ok=true; for(const [x,y] of bricks) if(g[y][x]!=='.'&&!seen[y][x]){ ok=false; break; }
     if(!ok) continue;
     const wi=Math.floor(i/10);
-    return { name: boss?'Patron: '+BOSS_NAMES[wi]:D.reward?'Ödül: '+WORLD_NAMES[wi]:WORLD_NAMES[wi]+' '+(i%10+1), world:wi, boss, D, balls:D.balls, movers, hole:{x:R(8,15),y:R(23,27)}, strips:[R(21,23),R(26,28)], rows:g.map(r=>r.join('')) };
+    return { name: boss?'Patron: '+(art?art[0]:BOSS_NAMES[wi]):D.reward?'Ödül: '+(art?art[0]:WORLD_NAMES[wi]):(art?art[0]:WORLD_NAMES[wi]+' '+(i%10+1)), world:wi, boss, D, balls:D.balls, movers, hole:{x:R(8,15),y:R(23,27)}, strips:[R(21,23),R(26,28)], rows:g.map(r=>r.join('')) };
   }
   // yedek: düz bölüm
   const g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
   for(let y=4;y<10;y++) for(let x=2;x<LNX-2;x++) g[y][x]='1';
   return { name:'Bölüm '+(i+1), world:Math.floor(i/10), boss:false, D:diffOf(i), balls:3, movers:[], rows:g.map(r=>r.join('')) };
 }
+const ART=[
+['Kalp',['.###..###.','##########','##########','.########.','..######..','...####...','....##....']],
+['Yıldız',['....##....','...####...','##########','.########.','..######..','..######..','.###..###.','.##....##.']],
+['Yüz',['..######..','.########.','##########','##..##..##','##########','#.######.#','.##....##.','..######..']],
+['İstilacı',['..#....#..','...#..#...','..######..','.##.##.##.','##########','#.######.#','#.#....#.#','...##.##..']],
+['Mantar',['..######..','.########.','####..####','##########','##.####.##','....##....','...####...','...####...']],
+['Roket',['....##....','...####...','...#..#...','..######..','..######..','.########.','.##.##.##.','##..##..##']],
+['Ev',['....##....','...####...','..######..','.########.','##########','##.####.##','##.#..#.##','##########']],
+['Taç',['#...##...#','##..##..##','###.##.###','##########','##########','.########.']],
+['Kedi',['##......##','###....###','##########','#.######.#','##########','##########','.###..###.','..######..']],
+['Kuru kafa',['..######..','.########.','##########','##..##..##','##..##..##','##########','..#.##.#..','..######..']],
+['Ağaç',['....##....','...####...','..######..','...####...','..######..','.########.','....##....','....##....']]];
 const LV_CACHE={};
 function getLevel(i){ return LV_CACHE[i]||(LV_CACHE[i]=genLevel(i)); }
 
@@ -535,12 +550,7 @@ addEventListener('resize',resize); resize();
 
 function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
 // tuğla şekli: 0 cam yuvarlak kare, 1 balon, 2 çipli kare, 3 elmas
-function shapePath(c,x,y,w,h){
-  if(brickStyle===1){ c.beginPath(); c.arc(x+w/2,y+h/2,Math.min(w,h)/2,0,6.283); }
-  else if(brickStyle===2) rr(c,x,y,w,h,Math.min(w,h)*0.1);
-  else if(brickStyle===3){ c.beginPath(); c.moveTo(x+w/2,y-h*0.04); c.lineTo(x+w*1.04,y+h/2); c.lineTo(x+w/2,y+h*1.04); c.lineTo(x-w*0.04,y+h/2); c.closePath(); }
-  else rr(c,x,y,w,h,Math.min(w,h)*0.26);
-}
+function shapePath(c,x,y,w,h){ c.beginPath(); c.rect(x,y,w,h); }
 const padOf=()=>Math.ceil(cell*0.8);
 function makeSprite(col,neon){
   const pad=neon?padOf():0, S=cell+pad*2, c=document.createElement('canvas'); c.width=c.height=S; const k=c.getContext('2d');
@@ -551,7 +561,7 @@ function makeSprite(col,neon){
   const gr=k.createLinearGradient(0,y,0,y+h);
   gr.addColorStop(0,'rgba(255,255,255,0.6)'); gr.addColorStop(0.42,'rgba(255,255,255,0.1)'); gr.addColorStop(0.5,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,0.4)');
   k.fillStyle=gr; k.fillRect(x-1,y-1,w+2,h+2);
-  if(brickStyle===2){ k.strokeStyle='rgba(255,255,255,0.5)'; k.lineWidth=Math.max(1,cell*0.07); k.strokeRect(x+w*0.24,y+h*0.24,w*0.52,h*0.52); }
+  
   if(neon){ k.fillStyle='rgba(255,255,255,0.6)'; const d=cell*0.26; k.fillRect(pad+cell/2-d/2,pad+cell/2-d/2,d,d); }
   k.restore();
   shapePath(k,x,y,w,h); k.strokeStyle='rgba(0,0,0,0.45)'; k.lineWidth=Math.max(1,cell*0.05); k.stroke();
