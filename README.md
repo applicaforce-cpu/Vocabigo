@@ -4,6 +4,8 @@
 
 ## Klasörler
 
+- `puzzle-app/` — **Parça Parça**: mobil yapboz uygulaması (PWA, saf JS + Canvas). Vocabigo videolarından bağımsızdır; ayrıntılar `puzzle-app/README.md`. Çalıştırma: `python3 -m http.server 8801 --directory puzzle-app`.
+
 - `uygulama-build/` — claude.ai artifact'ında yayınlanan uygulamanın derlenmiş (build) dosyaları. Kaynak kod değildir. Yerelde çalıştırmak için: `python3 -m http.server --directory uygulama-build` ve tarayıcıda `http://localhost:8000`.
   - Not: Yayınlanan sürümde Test, Defterim listesi, Oyunlar, Ligler, Arkadaşlar ve Tamamlama ekranlarının kod parçaları (`QuizScreen-CC_QBkmg.js` vb.) eksik; bu ekranlar açılmaz. `fonts/` klasörü sonradan eklendi (Plus Jakarta Sans, @fontsource).
 - `tanitim-videosu/` — [HyperFrames](https://hyperframes.heygen.com) ile hazırlanan dikey (1080x1920, 24 sn) Reels tanıtım videosu.

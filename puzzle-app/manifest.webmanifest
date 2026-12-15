@@ -1,0 +1,16 @@
+{
+  "name": "Parça Parça – Yapboz",
+  "short_name": "Parça Parça",
+  "description": "Koleksiyonlardan, kendi fotoğrafından veya günün yapbozundan 16–1000 parçalık yapbozlar.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a1433",
+  "theme_color": "#1a1433",
+  "lang": "tr",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
