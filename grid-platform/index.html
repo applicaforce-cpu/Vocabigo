@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1a1a1a">
 <title>Blok Zıpla</title>
+<meta name="claude:search" content="Minimalist 2D grid platform game on a 30x30 grid with a white square player, black blocks and a brick-red background. Run, jump over obstacles, slip through one-cell tunnels and reach the goal across five levels. Keyboard or on-screen touch controls, retro synthesized sounds. Similar to a simple pixel platformer.">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   html,body{margin:0;height:100%;background:#141414;color:#ddd;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;touch-action:none}
@@ -229,14 +230,15 @@ const sfx = {
   finish(){ [523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,f,0.16,'square',0.08,i*0.12)); }
 };
 
+function store(m,v){ try{ return m==='get' ? localStorage.getItem('bz_level') : localStorage.setItem('bz_level',v); }catch(e){ return null; } }
 /* ---------------- Durum ---------------- */
 const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
 const msg = document.getElementById('msg'), msgText = document.getElementById('msgText'), msgBtn = document.getElementById('msgBtn');
-let levelIdx = Math.min(LEVELS.length-1, parseInt(localStorage.getItem('bz_level')||'0',10)||0);
+let levelIdx = Math.min(LEVELS.length-1, parseInt(store('get')||'0',10)||0);
 let grid, spawn, goal, p, state='play', stateT=0, cell=20;
 
 function loadLevel(i){
-  levelIdx = i; localStorage.setItem('bz_level', i);
+  levelIdx = i; store('set',i);
   grid = []; spawn = {x:1,y:N-2}; goal = {x:N-2,y:N-2};
   LEVELS[i].rows.forEach((row,y)=>{
     grid[y] = [];
@@ -368,7 +370,7 @@ function frame(now){
       if(stateT>0.7){
         state='done';
         if(levelIdx<LEVELS.length-1) showMsg('Bölüm tamamlandı!','Sonraki bölüm','next');
-        else { showMsg('Tebrikler!<br>Tüm bölümleri bitirdin','Baştan oyna','restart'); localStorage.setItem('bz_level','0'); }
+        else { showMsg('Tebrikler!<br>Tüm bölümleri bitirdin','Baştan oyna','restart'); store('set',0); }
       }
     }
   }
