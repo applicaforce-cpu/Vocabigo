@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1a1a1a">
 <title>Boru ve Top</title>
-<meta name="claude:search" content="Minimalist brick breaker on a 50x50 tile grid: a small white ball bounces off a black pipe at the bottom that you slide left and right to catch and steer it upward into a field of red tile bricks. Tough neon bricks give an extra ball and power-ups; each of the five levels has its own colour theme. Glowing visuals, keyboard, mouse or touch controls and retro synthesized sounds. Similar to Breakout or Arkanoid.">
+<meta name="claude:search" content="Minimalist brick breaker on a 50x50 tile grid: a small white ball bounces off a black pipe at the bottom that you slide left and right to catch and steer it upward into a field of red tile bricks. Wall bumpers speed the ball up and diagonal deflectors redirect it; a level menu lets you pick any level. Tough neon bricks give an extra ball and power-ups; each of the five levels has its own colour theme. Glowing visuals, keyboard, mouse or touch controls and retro synthesized sounds. Similar to Breakout or Arkanoid.">
 <style>
   :root{--acc:#7A7A7A;--bgc:#1d1d1d}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -18,8 +18,15 @@
   canvas{display:block;width:100%;height:100%}
   #msg{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.72);color:#fff;text-align:center;font-size:22px}
   #msg button{background:#fff;color:#000;border:0;border-radius:8px;padding:10px 22px;font-size:17px;font-weight:700}
+  #levels,#settings{z-index:5}
+  #levels{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.88);color:#fff}
+  #lvGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:84%}
+  #lvGrid button{background:rgba(255,255,255,.06);color:#fff;border:2px solid var(--c);border-radius:12px;padding:10px 6px;font-size:15px;box-shadow:0 0 14px -4px var(--c);text-align:center}
+  #lvGrid button small{display:block;opacity:.7;margin-top:3px;font-size:12px}
+  #lvGrid button.cur{background:var(--c);color:#000}
+  #lvl{font-size:13px;padding:6px 10px}
   #settings{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.85);color:#fff}
-  #settings .tg{min-width:220px;background:#2a2a2a;color:#eee;border:2px solid #555;border-radius:10px;padding:10px 16px;font-size:16px}
+  #settings .tg,#levels .tg{min-width:220px;background:#2a2a2a;color:#eee;border:2px solid #555;border-radius:10px;padding:10px 16px;font-size:16px}
   #pad{width:var(--size);display:flex;justify-content:space-between;align-items:center}
   .btn{width:clamp(64px,21vw,96px);height:clamp(56px,16vw,76px);border-radius:16px;background:rgba(0,0,0,.45);border:3px solid var(--acc);color:#eee;font-size:28px;display:flex;align-items:center;justify-content:center}
   .btn.on{background:var(--acc);color:#000}
@@ -32,9 +39,10 @@
 </head>
 <body>
 <div id="app">
-  <div id="hud"><span id="lvl">Bölüm 1/5</span><span class="chip" id="balls">● 3</span><span class="chip" id="left">▦ 0</span><span><button id="pauseBtn">⏸</button> <button id="setBtn">⚙</button></span></div>
+  <div id="hud"><button id="lvl">☰ Bölüm 1/5</button><span class="chip" id="balls">● 3</span><span class="chip" id="left">▦ 0</span><span><button id="pauseBtn">⏸</button> <button id="setBtn">⚙</button></span></div>
   <div id="frame"><canvas id="c"></canvas>
     <div id="msg"><div id="msgText"></div><button id="msgBtn">Devam</button></div>
+    <div id="levels"><div style="font-size:22px;margin-bottom:4px">Bölüm seç</div><div id="lvGrid"></div><button class="tg" id="lvClose" style="background:#fff;color:#000;min-width:160px">Kapat</button></div>
     <div id="settings"><div style="font-size:22px;margin-bottom:6px">Ayarlar</div>
       <button class="tg" data-s="sound">Ses: açık</button>
       <button class="tg" data-s="vib">Titreşim: açık</button>
@@ -89,17 +97,17 @@ const LEVELS = [
     '#................................................#',
     '#................................................#',
     '#................................................#',
+    '#o..............................................o#',
+    '#o..............................................o#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
+    '#.\\............................................/.#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
+    '#..\\........................................../..#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
@@ -125,6 +133,8 @@ const LEVELS = [
     '#....1111111111111111111111111111111111111111....#',
     '#....1111111111111111111111111111111111111111....#',
     '#................................................#',
+    '#o..............................................o#',
+    '#o..............................................o#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
@@ -139,19 +149,17 @@ const LEVELS = [
     '#................................................#',
     '#................................................#',
     '#................................................#',
+    '#o..............................................o#',
+    '#o..............................................o#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
+    '#.\\............................................/.#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
+    '#..\\........................................../..#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
@@ -177,8 +185,8 @@ const LEVELS = [
     '#................1111111111111111................#',
     '#...............111111111111111111...............#',
     '#..............11111111111111111111..............#',
-    '#.............2222222222222222222222.............#',
-    '#............111111111111111111111111............#',
+    '#o............2222222222222222222222............o#',
+    '#o...........111111111111111111111111...........o#',
     '#...........11111111111111111111111111...........#',
     '#..........1111111111111111111111111111..........#',
     '#.........111111111111111111111111111111.........#',
@@ -186,24 +194,24 @@ const LEVELS = [
     '#................................................#',
     '#................................................#',
     '#................................................#',
+    '#.\\............................................/.#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
+    '#o..............................................o#',
+    '#o..............................................o#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
+    '#.\\............................................/.#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
+    '#..\\........................................../..#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
@@ -229,8 +237,8 @@ const LEVELS = [
     '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
     '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
     '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
-    '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
-    '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
+    '#o.1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2.o#',
+    '#o.1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2.o#',
     '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
     '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
     '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
@@ -245,17 +253,17 @@ const LEVELS = [
     '#.....11111111111111111111111111111111111111.....#',
     '#................................................#',
     '#................................................#',
+    '#o..............................................o#',
+    '#o..............................................o#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
+    '#.\\............................................/.#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
+    '#..\\........................................../..#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
@@ -290,24 +298,24 @@ const LEVELS = [
     '#...1.2.2.2..1.1.1.2.2.2..1.1.1.2.2.2..1.1.1.2...#',
     '#...1.2.2.2..1.1.1.2.2.3..1.1.1.2.2.2..1.1.1.2...#',
     '#...1.2.2.2..1.1.1.2.2.2..1.1.1.2.2.2..1.1.1.2...#',
+    '#.\\............................................/.#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
+    '#o..............................................o#',
+    '#o..............................................o#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
+    '#.\\............................................/.#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
+    '#..\\........................................../..#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
@@ -354,6 +362,8 @@ const sfx={
   pipe(){ tone(330,520,0.09,'square',0.07); },
   hit(){ const n=performance.now(); if(n-lastTick<40) return; lastTick=n; tone(420,300,0.05,'square',0.05); },
   break(c=1){ const n=performance.now(); if(n-lastTick<40) return; lastTick=n; const f=500+Math.min(c,20)*45; tone(f,f*1.5,0.07,'square',0.05); },
+  bump(){ tone(180,520,0.1,'sine',0.09); tone(90,60,0.06,'square',0.05); },
+  deflect(){ tone(700,1000,0.05,'triangle',0.06); },
   power(){ [880,1175,1568].forEach((f,i)=>tone(f,f,0.07,'square',0.06,i*0.05)); },
   bonus(){ [660,880,1175].forEach((f,i)=>tone(f,f,0.09,'square',0.07,i*0.07)); },
   lose(){ tone(300,70,0.35,'sawtooth',0.07); },
@@ -364,7 +374,8 @@ const settings={sound:true,vib:true,shake:true};
 try{ Object.assign(settings,JSON.parse(localStorage.getItem('bz_set')||'{}')); }catch(e){}
 function saveSettings(){ try{ localStorage.setItem('bz_set',JSON.stringify(settings)); }catch(e){} }
 function vibrate(ms){ if(settings.vib&&navigator.vibrate) try{ navigator.vibrate(ms); }catch(e){} }
-let best=0; try{ best=+localStorage.getItem('bz_best')||0; }catch(e){}
+let best=0, lb={}; try{ lb=JSON.parse(localStorage.getItem('bz_lb')||'{}')||{}; }catch(e){}
+function saveLb(){ try{ localStorage.setItem('bz_lb',JSON.stringify(lb)); }catch(e){} }
 function store(m,v){ try{ return m==='get'?localStorage.getItem('bz_level'):localStorage.setItem('bz_level',v); }catch(e){ return null; } }
 
 /* ---------------- Durum ---------------- */
@@ -382,7 +393,7 @@ function setHud(){
   document.getElementById('balls').textContent='● '+spare;
   document.getElementById('left').textContent='▦ '+left;
 }
-function loadLevel(i){
+function loadLevel(i){ lvEl.style.display='none'; setEl.style.display='none';
   levelIdx=i; store('set',i);
   grid=[]; hp=[]; og=[]; flash=[]; left=0; idleT=0; TH=THEMES[i%THEMES.length];
   const rs=document.documentElement.style; rs.setProperty('--acc',TH.acc); rs.setProperty('--bgc',TH.bg2);
@@ -391,13 +402,16 @@ function loadLevel(i){
     for(let x=0;x<N;x++){
       const c=row[x]||'.'; flash[y][x]=0; hp[y][x]=0; og[y][x]=0;
       if(c==='#') grid[y][x]=1;
+      else if(c==='o') grid[y][x]=5;
+      else if(c==='/') grid[y][x]=3;
+      else if(c==='\\') grid[y][x]=4;
       else if(c>='1'&&c<='3'){ grid[y][x]=2; hp[y][x]=+c; og[y][x]=+c; left++; }
       else grid[y][x]=0;
     }
   });
   spare=LEVELS[i].balls||3; parts=[];
-  document.getElementById('lvl').textContent=`Bölüm ${i+1}/${LEVELS.length} · ${LEVELS[i].name}`;
-  PIPE.w=PIPE.base; slowT=0; wideT=0; caps=[]; texts=[]; score=0; combo=0; trauma=0; paused=false;
+  document.getElementById('lvl').textContent=`☰ ${i+1}/${LEVELS.length} · ${LEVELS[i].name}`;
+  best=lb[i]||0; PIPE.w=PIPE.base; slowT=0; wideT=0; caps=[]; texts=[]; score=0; combo=0; trauma=0; paused=false;
   pipe.x=(N-PIPE.w)/2; pipe.v=0; pipe.sq=0; resetBall(); setHud(); hideMsg(); state='play';
 }
 function resetBall(){ orbs=[newOrb(true,pipe.x+PIPE.w/2,PIPE.top-BALL.r-0.01)]; combo=0; }
@@ -445,6 +459,17 @@ canvas.addEventListener('pointerup',()=>{ dragging=false; });
 canvas.addEventListener('pointercancel',()=>{ dragging=false; });
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.getElementById('pauseBtn').addEventListener('click',()=>{ audio(); setPaused(!paused); });
+const lvEl=document.getElementById('levels');
+function buildLevels(){
+  const gr=document.getElementById('lvGrid'); gr.innerHTML='';
+  LEVELS.forEach((L,i)=>{ const b=document.createElement('button'); const th=THEMES[i%THEMES.length];
+    b.style.setProperty('--c',th.acc); if(i===levelIdx) b.className='cur';
+    b.innerHTML='<b>'+(i+1)+'</b> · '+L.name+'<small>'+th.name+(lb[i]?' · En iyi '+lb[i]:'')+'</small>';
+    b.addEventListener('click',()=>{ audio(); lvEl.style.display='none'; loadLevel(i); });
+    gr.appendChild(b); });
+}
+document.getElementById('lvl').addEventListener('click',()=>{ audio(); buildLevels(); lvEl.style.display='flex'; if(state==='play'&&!paused) setPaused(true); });
+document.getElementById('lvClose').addEventListener('click',()=>{ lvEl.style.display='none'; });
 const setEl=document.getElementById('settings');
 function labels(){ document.querySelectorAll('.tg[data-s]').forEach(b=>{ const k=b.dataset.s; const n={sound:'Ses',vib:'Titreşim',shake:'Ekran sarsıntısı'}[k]; b.textContent=n+': '+(settings[k]?'açık':'kapalı'); }); }
 document.getElementById('setBtn').addEventListener('click',()=>{ audio(); labels(); setEl.style.display='flex'; if(state==='play'&&!paused) setPaused(true); });
@@ -457,7 +482,7 @@ function showMsg(t,btn,act){ msgText.innerHTML=t; msgBtn.textContent=btn; msgBtn
 function hideMsg(){ msg.style.display='none'; }
 
 /* ---------------- Fizik ---------------- */
-const cellSolid=(cx,cy)=> cx<0||cx>=N||cy<0 ? true : cy>=N ? false : grid[cy][cx]!==0;
+const cellSolid=(cx,cy)=> cx<0||cx>=N||cy<0 ? true : cy>=N ? false : (grid[cy][cx]===1||grid[cy][cx]===2||grid[cy][cx]===5);
 function burst(x,y,n,color){ for(let i=0;i<n;i++){ const a=Math.random()*6.283,s=2+Math.random()*6; parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,life:0.35+Math.random()*0.3,c:color}); } }
 function damage(cx,cy){
   if(cx<0||cx>=N||cy<0||cy>=N||grid[cy][cx]!==2) return false;
@@ -475,10 +500,15 @@ function damage(cx,cy){
   } else sfx.hit();
   return true;
 }
-function hitCells(x0,x1,y0,y1){ // çarpışan hücrelere hasar ver, çarpışma var mı döndür
+function bump(ball,cx,cy){
+  const base=BALL.speed+levelIdx*BALL.speedPerLevel, sp=Math.hypot(ball.vx,ball.vy), ns=Math.min(sp*1.12+1.5,base*1.7);
+  ball.vx*=ns/sp; ball.vy*=ns/sp; flash[cy][cx]=0.18; score+=5; sfx.bump(); addTrauma(0.1); vibrate(12);
+  burst(cx+0.5,cy+0.5,4,TH.acc);
+}
+function hitCells(x0,x1,y0,y1,ball){ // çarpışan hücrelere hasar ver, çarpışma var mı döndür
   let hit=false;
   for(let cy=Math.floor(y0);cy<=Math.floor(y1);cy++) for(let cx=Math.floor(x0);cx<=Math.floor(x1);cx++){
-    if(cellSolid(cx,cy)){ damage(cx,cy); if(cellSolid(cx,cy)) hit=true; } // kırılan tuğlada top durmadan devam eder
+    if(cellSolid(cx,cy)){ if(grid[cy]&&grid[cy][cx]===5){ hit=true; bump(ball,cx,cy); continue; } damage(cx,cy); if(cellSolid(cx,cy)) hit=true; } // kırılan tuğlada top durmadan devam eder
   }
   return hit;
 }
@@ -486,14 +516,23 @@ function moveBall(ball,dt){
   const r=BALL.r; dt*=slowT>0?0.7:1;
   // x
   ball.x+=ball.vx*dt;
-  if(hitCells(ball.x-r,ball.x+r-1e-6,ball.y-r,ball.y+r-1e-6)){
+  if(hitCells(ball.x-r,ball.x+r-1e-6,ball.y-r,ball.y+r-1e-6,ball)){
     ball.x-=ball.vx*dt; ball.vx=-ball.vx; if(left>=0) sfx.wall();
   }
   // y
   ball.y+=ball.vy*dt;
-  if(hitCells(ball.x-r,ball.x+r-1e-6,ball.y-r,ball.y+r-1e-6)){
+  if(hitCells(ball.x-r,ball.x+r-1e-6,ball.y-r,ball.y+r-1e-6,ball)){
     ball.y-=ball.vy*dt; ball.vy=-ball.vy;
   }
+  // saptırıcı: top merkezi çapraz hücreye girince 45° yansır
+  const dcx=Math.floor(ball.x), dcy=Math.floor(ball.y), dv=(dcy>=0&&dcy<N&&dcx>=0&&dcx<N)?grid[dcy][dcx]:0;
+  if(dv===3||dv===4){
+    if(ball.def!==dcx+','+dcy){ ball.def=dcx+','+dcy;
+      const vx=ball.vx, vy=ball.vy;
+      if(dv===3){ ball.vx=-vy; ball.vy=-vx; } else { ball.vx=vy; ball.vy=vx; }
+      flash[dcy][dcx]=0.15; sfx.deflect(); score+=2; }
+  } else ball.def=null;
+  { const base=BALL.speed+levelIdx*BALL.speedPerLevel, sp0=Math.hypot(ball.vx,ball.vy); if(sp0>base*1.02){ const ns=Math.max(base,sp0-3*dt); ball.vx*=ns/sp0; ball.vy*=ns/sp0; } }
   // boru
   if(ball.vy>0 && ball.y+r>=PIPE.top && ball.y-r<PIPE.top+1.2 && ball.x>=pipe.x-r && ball.x<=pipe.x+PIPE.w+r){
     const rel=Math.max(-1,Math.min(1,(ball.x-(pipe.x+PIPE.w/2))/(PIPE.w/2+r)));
@@ -541,7 +580,7 @@ function step(dt){
   }
   for(let i=texts.length-1;i>=0;i--){ texts[i].t-=dt; texts[i].y-=2*dt; if(texts[i].t<=0) texts.splice(i,1); }
   for(let i=parts.length-1;i>=0;i--){ const q=parts[i]; q.life-=dt; q.vy+=40*dt; q.x+=q.vx*dt; q.y+=q.vy*dt; if(q.life<=0) parts.splice(i,1); }
-  if(left<=0&&state==='play'){ state='win'; stateT=0; score+=spare*100; if(score>best){ best=score; try{ localStorage.setItem('bz_best',best); }catch(e){} } if(levelIdx<LEVELS.length-1) sfx.win(); else sfx.finish(); }
+  if(left<=0&&state==='play'){ state='win'; stateT=0; score+=spare*100; if(score>best){ best=score; lb[levelIdx]=best; saveLb(); } if(levelIdx<LEVELS.length-1) sfx.win(); else sfx.finish(); }
 }
 
 /* ---------------- Çizim ---------------- */
@@ -567,6 +606,18 @@ function draw(now){
   for(let y=0;y<N;y++) for(let x=0;x<N;x++){
     const v=grid[y][x];
     if(v===0){ ctx.fillStyle='rgba(255,255,255,0.035)'; ctx.fillRect(x*cell+g/2,y*cell+g/2,cell-g,cell-g); }
+    else if(v===5){
+      ctx.fillStyle='rgba(255,255,255,0.035)'; ctx.fillRect(x*cell+g/2,y*cell+g/2,cell-g,cell-g);
+      const f=flash[y][x]>0; ctx.shadowColor=TH.acc; ctx.shadowBlur=cell*(f?2:1); ctx.fillStyle=f?'#fff':TH.acc;
+      ctx.beginPath(); ctx.arc(x*cell+cell/2,y*cell+cell/2,cell*0.46,0,6.283); ctx.fill(); ctx.shadowBlur=0;
+      ctx.fillStyle='rgba(0,0,0,0.55)'; ctx.beginPath(); ctx.arc(x*cell+cell/2,y*cell+cell/2,cell*0.26,0,6.283); ctx.fill();
+    }
+    else if(v===3||v===4){
+      ctx.fillStyle='rgba(255,255,255,0.035)'; ctx.fillRect(x*cell+g/2,y*cell+g/2,cell-g,cell-g);
+      const f=flash[y][x]>0; ctx.strokeStyle=f?'#fff':TH.pipe; ctx.shadowColor=TH.pipe; ctx.shadowBlur=cell*(f?1.6:0.8); ctx.lineWidth=Math.max(2,cell*0.28); ctx.lineCap='round';
+      ctx.beginPath(); if(v===3){ ctx.moveTo(x*cell+cell*0.12,y*cell+cell*0.88); ctx.lineTo(x*cell+cell*0.88,y*cell+cell*0.12); } else { ctx.moveTo(x*cell+cell*0.12,y*cell+cell*0.12); ctx.lineTo(x*cell+cell*0.88,y*cell+cell*0.88); }
+      ctx.stroke(); ctx.shadowBlur=0; ctx.lineCap='butt';
+    }
     else if(v===1){ const wg=ctx.createLinearGradient(0,y*cell,0,y*cell+cell); wg.addColorStop(0,'#9a9a9a'); wg.addColorStop(1,'#5c5c5c'); ctx.fillStyle=wg; ctx.fillRect(x*cell+g,y*cell+g,cell-2*g,cell-2*g); }
     else{
       const f=flash[y][x]>0, o=og[y][x], neon=o>=2, col=f?'#FFFFFF':brickColor(y,o);
