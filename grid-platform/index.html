@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a1a1a">
+<title>Blok Zıpla</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  html,body{margin:0;height:100%;background:#141414;color:#ddd;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;touch-action:none}
+  #app{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  #hud{width:var(--size);display:flex;justify-content:space-between;align-items:center;font-size:15px;letter-spacing:.5px}
+  #hud button{background:#2a2a2a;color:#ddd;border:2px solid #444;border-radius:8px;padding:6px 14px;font-size:14px}
+  #frame{position:relative;width:var(--size);height:var(--size);border:12px solid #3a3a3a;border-radius:4px;background:#000;box-shadow:0 0 0 3px #222}
+  canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+  #msg{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.72);color:#fff;text-align:center;font-size:22px}
+  #msg button{background:#fff;color:#000;border:0;border-radius:8px;padding:10px 22px;font-size:17px;font-weight:700}
+  #pad{width:var(--size);display:flex;justify-content:space-between;align-items:center}
+  #pad .grp{display:flex;gap:12px}
+  .btn{width:clamp(62px,19vw,88px);height:clamp(62px,19vw,88px);border-radius:16px;background:#2a2a2a;border:3px solid #4a4a4a;color:#eee;font-size:30px;display:flex;align-items:center;justify-content:center}
+  .btn.on{background:#555;border-color:#aaa}
+  #pad .jump{width:clamp(90px,28vw,130px)}
+  @media (hover:hover) and (pointer:fine){#pad{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud"><span id="lvl">Bölüm 1 / 5</span><button id="restart">↻ Yenile</button></div>
+  <div id="frame"><canvas id="c"></canvas>
+    <div id="msg"><div id="msgText"></div><button id="msgBtn">Devam</button></div>
+  </div>
+  <div id="pad">
+    <div class="grp"><div class="btn" data-k="left">◀</div><div class="btn" data-k="right">▶</div></div>
+    <div class="btn jump" data-k="jump">▲</div>
+  </div>
+</div>
+<script>
+'use strict';
+/* =========================================================
+   BÖLÜMLER — 30x30 matris. Kolayca düzenleyebilirsiniz.
+   '#' = blok   '.' = boş   'P' = oyuncu başlangıcı   'G' = hedef
+   ========================================================= */
+const LEVELS = [
+  { name: 'Başlangıç', rows: [
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '................##............',
+    '.P........#.....##....#.....G.',
+    '##############################'
+  ]},
+  { name: 'Tünel', rows: [
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..........#######.............',
+    '..........#######.............',
+    '..........#######...##........',
+    '.P....#.............##..#...G.',
+    '##############################'
+  ]},
+  { name: 'Tırmanış', rows: [
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '....................G.........',
+    '.................######.......',
+    '..............................',
+    '.........................####.',
+    '..............................',
+    '..................######......',
+    '..............................',
+    '..........######..............',
+    '..............................',
+    '...######.....................',
+    '..............................',
+    '..........######..............',
+    '..............................',
+    '.................######.......',
+    '..............................',
+    '.........................####.',
+    '..............................',
+    '..................######......',
+    '..............................',
+    '..........######..............',
+    '..............................',
+    '..######......................',
+    '.P............................',
+    '##############################'
+  ]},
+  { name: 'Çukurlar', rows: [
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '..............................',
+    '.............#######..........',
+    '.............#######..........',
+    '.............#######........G.',
+    '.........##..#######..#.....#.',
+    '.P...#...##...........#.....#.',
+    '########################...###'
+  ]},
+  { name: 'Kule', rows: [
+    '##############################',
+    '#............................#',
+    '#............................#',
+    '#............................#',
+    '#..........................G.#',
+    '##.....#######################',
+    '#............................#',
+    '#####........................#',
+    '#####........................#',
+    '#######################.....##',
+    '#............................#',
+    '#........................#####',
+    '#.................#......#####',
+    '##.....#######################',
+    '#............................#',
+    '#####........................#',
+    '#####.......#................#',
+    '#######################.....##',
+    '#............................#',
+    '#........................#####',
+    '#.................#......#####',
+    '##.....#######################',
+    '#............................#',
+    '#####........................#',
+    '#####.......#................#',
+    '#######################.....##',
+    '#............................#',
+    '#........................#####',
+    '#P..........#............#####',
+    '##############################'
+  ]}
+];
+
+/* ---------------- Ayarlar ---------------- */
+const N = 30;
+const COL = { bg:'#96382B', grid:'#1E1E1E', block:'#000000', top:'#7A7A7A', player:'#FFFFFF' };
+const PHYS = { gravity:70, jump:18.2, maxSpeed:8.2, accel:70, friction:60, maxFall:30, size:0.96, coyote:0.09, buffer:0.12 };
+
+/* ---------------- Ses (Web Audio, harici dosya yok) ---------------- */
+let actx = null;
+function audio(){
+  if(!actx){ const A = window.AudioContext||window.webkitAudioContext; if(A) actx = new A(); }
+  if(actx && actx.state==='suspended') actx.resume();
+  return actx;
+}
+function tone(f0,f1,dur,type='square',vol=0.08,delay=0){
+  const a = audio(); if(!a) return;
+  const t = a.currentTime+delay, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t+dur);
+  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t+dur+0.02);
+}
+const sfx = {
+  jump(){ tone(260,640,0.15); },
+  win(){ [523,659,784,1047].forEach((f,i)=>tone(f,f,0.14,'square',0.08,i*0.11)); },
+  die(){ tone(300,70,0.3,'sawtooth',0.07); },
+  finish(){ [523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,f,0.16,'square',0.08,i*0.12)); }
+};
+
+/* ---------------- Durum ---------------- */
+const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+const msg = document.getElementById('msg'), msgText = document.getElementById('msgText'), msgBtn = document.getElementById('msgBtn');
+let levelIdx = Math.min(LEVELS.length-1, parseInt(localStorage.getItem('bz_level')||'0',10)||0);
+let grid, spawn, goal, p, state='play', stateT=0, cell=20;
+
+function loadLevel(i){
+  levelIdx = i; localStorage.setItem('bz_level', i);
+  grid = []; spawn = {x:1,y:N-2}; goal = {x:N-2,y:N-2};
+  LEVELS[i].rows.forEach((row,y)=>{
+    grid[y] = [];
+    for(let x=0;x<N;x++){
+      const c = row[x]||'.';
+      grid[y][x] = c==='#' ? 1 : 0;
+      if(c==='P') spawn = {x,y};
+      if(c==='G') goal = {x,y};
+    }
+  });
+  document.getElementById('lvl').textContent = `Bölüm ${i+1} / ${LEVELS.length} · ${LEVELS[i].name}`;
+  respawn(); hideMsg(); state='play';
+}
+function respawn(){
+  const s = PHYS.size;
+  p = { x:spawn.x+(1-s)/2, y:spawn.y+(1-s), w:s, h:s, vx:0, vy:0, ground:false, coyote:0, buf:0, jumpHeld:false };
+}
+const solid = (cx,cy)=> cx<0||cx>=N ? true : cy<0 ? true : cy>=N ? false : grid[cy][cx]===1;
+
+/* ---------------- Girdi ---------------- */
+const keys = { left:false, right:false, jump:false };
+const keyMap = { ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'jump',KeyW:'jump',Space:'jump' };
+addEventListener('keydown',e=>{ const k=keyMap[e.code]; if(k){ e.preventDefault(); audio(); if(k==='jump'&&!keys.jump) p.buf=PHYS.buffer; keys[k]=true; } else if(e.code==='KeyR') loadLevel(levelIdx); else if((e.code==='Enter')&&msg.style.display==='flex') msgBtn.click(); });
+addEventListener('keyup',e=>{ const k=keyMap[e.code]; if(k){ keys[k]=false; } });
+addEventListener('blur',()=>{ keys.left=keys.right=keys.jump=false; });
+const touches = new Map();
+function refreshTouch(){
+  const on = {left:false,right:false,jump:false};
+  touches.forEach(k=>on[k]=true);
+  if(on.jump && !keys.jump) { audio(); p.buf=PHYS.buffer; }
+  keys.left = on.left || false; keys.right = on.right || false; keys.jump = on.jump;
+  document.querySelectorAll('.btn').forEach(b=>b.classList.toggle('on',on[b.dataset.k]));
+}
+document.querySelectorAll('.btn').forEach(b=>{
+  const k=b.dataset.k;
+  b.addEventListener('pointerdown',e=>{ e.preventDefault(); b.setPointerCapture(e.pointerId); touches.set(e.pointerId,k); refreshTouch(); });
+  const up=e=>{ touches.delete(e.pointerId); refreshTouch(); };
+  b.addEventListener('pointerup',up); b.addEventListener('pointercancel',up); b.addEventListener('lostpointercapture',up);
+});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.getElementById('restart').addEventListener('click',()=>{ audio(); loadLevel(levelIdx); });
+msgBtn.addEventListener('click',()=>{ audio(); const f = msgBtn.dataset.act; if(f==='next') loadLevel(levelIdx+1); else loadLevel(0); });
+function showMsg(t,btn,act){ msgText.innerHTML=t; msgBtn.textContent=btn; msgBtn.dataset.act=act; msg.style.display='flex'; }
+function hideMsg(){ msg.style.display='none'; }
+
+/* ---------------- Fizik (AABB) ---------------- */
+function moveX(dx){
+  p.x += dx;
+  const y0=Math.floor(p.y+0.001), y1=Math.floor(p.y+p.h-0.001);
+  if(dx>0){ const cx=Math.floor(p.x+p.w); for(let y=y0;y<=y1;y++) if(solid(cx,y)){ p.x=cx-p.w-0.0001; p.vx=0; break; } }
+  else if(dx<0){ const cx=Math.floor(p.x); for(let y=y0;y<=y1;y++) if(solid(cx,y)){ p.x=cx+1+0.0001; p.vx=0; break; } }
+}
+function moveY(dy){
+  p.y += dy; p.ground=false;
+  const x0=Math.floor(p.x+0.001), x1=Math.floor(p.x+p.w-0.001);
+  if(dy>0){ const cy=Math.floor(p.y+p.h); for(let x=x0;x<=x1;x++) if(solid(x,cy)){ p.y=cy-p.h-0.0001; p.vy=0; p.ground=true; break; } }
+  else if(dy<0){ const cy=Math.floor(p.y); for(let x=x0;x<=x1;x++) if(solid(x,cy)){ p.y=cy+1+0.0001; p.vy=0; break; } }
+}
+function step(dt){
+  const dir = (keys.right?1:0)-(keys.left?1:0);
+  if(dir){ p.vx += dir*PHYS.accel*dt; if(Math.abs(p.vx)>PHYS.maxSpeed) p.vx=dir*PHYS.maxSpeed; }
+  else { const f=PHYS.friction*dt; p.vx = Math.abs(p.vx)<=f ? 0 : p.vx-Math.sign(p.vx)*f; }
+  if(dir && Math.sign(p.vx)!==dir) p.vx += dir*PHYS.friction*dt; // hızlı dönüş
+
+  p.coyote = p.ground ? PHYS.coyote : p.coyote-dt;
+  p.buf -= dt;
+  if(p.buf>0 && p.coyote>0){ p.vy=-PHYS.jump; p.buf=0; p.coyote=0; p.ground=false; sfx.jump(); }
+  if(!keys.jump && p.vy<-6) p.vy += PHYS.gravity*dt*1.6; // değişken zıplama yüksekliği
+  p.vy = Math.min(PHYS.maxFall, p.vy+PHYS.gravity*dt);
+
+  moveX(p.vx*dt); moveY(p.vy*dt);
+
+  if(p.y>N+2){ sfx.die(); respawn(); return; }
+  // hedef
+  const gx=goal.x+0.15, gy=goal.y+0.15, gs=0.7;
+  if(p.x<gx+gs && p.x+p.w>gx && p.y<gy+gs && p.y+p.h>gy){
+    state='win'; stateT=0;
+    if(levelIdx<LEVELS.length-1){ sfx.win(); } else { sfx.finish(); }
+  }
+}
+
+/* ---------------- Çizim ---------------- */
+function resize(){
+  const hud=document.getElementById('hud'), pad=document.getElementById('pad');
+  const padH = getComputedStyle(pad).display==='none' ? 0 : pad.offsetHeight||110;
+  const avail = Math.min(innerWidth-16, innerHeight-padH-hud.offsetHeight-44);
+  const size = Math.max(200, Math.floor(avail));
+  document.documentElement.style.setProperty('--size', size+'px');
+  const inner = size-24, dpr = Math.min(window.devicePixelRatio||1,3);
+  cell = Math.floor(inner*dpr/N);
+  canvas.width = canvas.height = cell*N;
+}
+addEventListener('resize',resize); resize();
+
+function draw(t){
+  const W=cell*N;
+  ctx.fillStyle=COL.bg; ctx.fillRect(0,0,W,W);
+  ctx.strokeStyle=COL.grid; ctx.lineWidth=Math.max(1,cell/20); ctx.beginPath();
+  for(let i=0;i<=N;i++){ ctx.moveTo(i*cell,0); ctx.lineTo(i*cell,W); ctx.moveTo(0,i*cell); ctx.lineTo(W,i*cell); }
+  ctx.stroke();
+  const hl=Math.max(2,Math.round(cell/9));
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++) if(grid[y][x]){
+    ctx.fillStyle=COL.block; ctx.fillRect(x*cell,y*cell,cell,cell);
+    if(!(y>0&&grid[y-1][x])){ ctx.fillStyle=COL.top; ctx.fillRect(x*cell,y*cell,cell,hl); }
+  }
+  // hedef
+  const pulse = 0.5+0.5*Math.sin(t/250), lw=Math.max(2,cell/8);
+  ctx.strokeStyle=COL.player; ctx.lineWidth=lw;
+  const g=cell*(0.12+0.04*pulse);
+  ctx.strokeRect(goal.x*cell+g+lw/2, goal.y*cell+g+lw/2, cell-2*g-lw, cell-2*g-lw);
+  ctx.fillStyle='rgba(255,255,255,'+(0.25+0.35*pulse)+')';
+  ctx.fillRect(goal.x*cell+cell*0.35, goal.y*cell+cell*0.35, cell*0.3, cell*0.3);
+  // oyuncu
+  ctx.fillStyle=COL.player;
+  const px=Math.round(p.x*cell), py=Math.round(p.y*cell);
+  ctx.fillRect(px,py,Math.round(p.w*cell),Math.round(p.h*cell));
+}
+
+/* ---------------- Döngü ---------------- */
+let last=performance.now(), acc=0;
+const DT=1/120;
+function frame(now){
+  acc += Math.min(0.05,(now-last)/1000); last=now;
+  while(acc>=DT){
+    acc-=DT;
+    if(state==='play') step(DT);
+    else if(state==='win'){
+      stateT+=DT;
+      if(stateT>0.7){
+        state='done';
+        if(levelIdx<LEVELS.length-1) showMsg('Bölüm tamamlandı!','Sonraki bölüm','next');
+        else { showMsg('Tebrikler!<br>Tüm bölümleri bitirdin','Baştan oyna','restart'); localStorage.setItem('bz_level','0'); }
+      }
+    }
+  }
+  draw(now);
+  requestAnimationFrame(frame);
+}
+loadLevel(levelIdx);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
