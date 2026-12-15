@@ -121,6 +121,13 @@ function genLevel(i){
     };
     let bricks=[];
     for(let v=0;v<H;v++) for(let u=0;u<W;u++) if(inPat(u,v)){ g[Y0+v][X0+u]='1'; bricks.push([X0+u,Y0+v]); }
+    if(i>=2){
+      const lowest=(x)=>{ for(let yy=Y0+H+4;yy>=Y0;yy--) if(g[yy][x]==='1') return yy; return -1; };
+      const nn=1+Math.floor(t*4)+(boss?1:0), nt=1+R(0,1)+Math.floor(t*3);
+      for(let k=0;k<nn;k++){ const x=R(X0+1,X0+W-3), d=R(3,5); for(let dx=0;dx<2;dx++){ const y=lowest(x+dx); if(y<0) continue; for(let dd=0;dd<d;dd++) if(g[y-dd][x+dx]==='1') g[y-dd][x+dx]='.'; } }
+      for(let k=0;k<nt;k++){ const x=R(X0,X0+W-1), y=lowest(x), len=R(2,3); if(y<0) continue; for(let d=1;d<=len;d++) if(g[y+d]&&g[y+d][x]==='.') g[y+d][x]='1'; }
+      bricks=[]; for(let y=1;y<LNY;y++) for(let x=1;x<LNX-1;x++) if(g[y][x]==='1') bricks.push([x,y]);
+    }
     if(bricks.length<20){ continue; }
     // dayanıklı (neon) tuğlalar
     const p2=i>=2?(0.05+0.30*t)*(D.reward?0.4:1):0, p3=i>=4?0.01+0.10*t:0; let n3=0; const max3=boss?6:2+Math.floor(t*4);
@@ -472,7 +479,7 @@ function step(dt){
   gameT+=dt;
   ruleStep(dt);
   if(left>0&&left<=3){ for(const o of orbs){ if(o.on||o.vy>=0) continue; let bd=1e9,bx=0,by=0; for(let y=1;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ const d=(x+0.5-o.x)**2+(y+0.5-o.y)**2; if(d<bd){ bd=d; bx=x+0.5; by=y+0.5; } }
-    if(bd<1e9&&bd>2.5){ const a=Math.atan2(o.vy,o.vx), w=Math.atan2(by-o.y,bx-o.x); let df=w-a; while(df>Math.PI) df-=2*Math.PI; while(df<-Math.PI) df+=2*Math.PI; const da=Math.max(-1,Math.min(1,df))*Math.min(Math.abs(df),(left<=2?0.9:0.5)*dt), sp=Math.hypot(o.vx,o.vy), na=a+da; if(Math.sin(na)<-0.2){ o.vx=Math.cos(na)*sp; o.vy=Math.sin(na)*sp; } } } }
+    if(bd<1e9&&bd>2.5){ const a=Math.atan2(o.vy,o.vx), w=Math.atan2(by-o.y,bx-o.x); let df=w-a; while(df>Math.PI) df-=2*Math.PI; while(df<-Math.PI) df+=2*Math.PI; const da=Math.max(-1,Math.min(1,df))*Math.min(Math.abs(df),(left<=2?0.7:0.38)*dt), sp=Math.hypot(o.vx,o.vy), na=a+da; if(Math.sin(na)<-0.2){ o.vx=Math.cos(na)*sp; o.vy=Math.sin(na)*sp; } } } }
   for(const m of movers){ const nx=m.x0+(0.5+0.5*Math.sin(gameT*m.sp+m.ph))*m.range; m.vx=(nx-m.x)/dt; m.x=nx; }
   if(fireT>0) fireT-=dt;
   if(laserT>0){ laserT-=dt; laserCd-=dt; if(laserCd<=0){ laserCd=0.28; bolts.push({x:pipe.x+0.9,y:PIPE.top-0.3},{x:pipe.x+PIPE.w-0.9,y:PIPE.top-0.3}); sfx.laser(); } }
