@@ -3,16 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#1a1a1a">
+<meta name="theme-color" content="#050a14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Boru ve Top">
+<meta name="format-detection" content="telephone=no">
 <title>Boru ve Top</title>
 <meta name="claude:search" content="Minimalist brick breaker on a 50x50 tile grid: a small white ball bounces off a black pipe at the bottom that you slide left and right to catch and steer it upward into a field of red tile bricks. Swipe anywhere to slide the paddle, tap to launch. Glossy neon visuals with a blueprint grid and sci-fi paddle; colours and brick shapes randomise every game. Wall bumpers speed the ball up and diagonal deflectors redirect it; a level menu lets you pick any level. Tough neon bricks give an extra ball and power-ups; each of the five levels has its own colour theme. Glowing visuals, keyboard, mouse or touch controls and retro synthesized sounds. Similar to Breakout or Arkanoid.">
 <style>
   :root{--acc:#2f7bff;--acc2:#ff9a3c;--bgc:#0c1a33}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-  html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 0%,var(--bgc),#050a14 70%);color:#e6eefc;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;touch-action:none;transition:background .8s}
-  #app{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  html,body{margin:0;height:100%;overscroll-behavior:none;-webkit-text-size-adjust:100%;background:radial-gradient(ellipse at 50% 0%,var(--bgc),#050a14 70%);color:#e6eefc;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;touch-action:none;transition:background .8s}
+  #app{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom));padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+  body.land #app{flex-direction:row;gap:14px}
+  body.land #hud{width:168px;flex-direction:column;align-items:stretch;gap:10px}
+  body.land #hudr{flex-wrap:wrap;justify-content:center}
+  body.land #lvl{text-align:center}
+  body.land #help{display:none}
   .gl{background:linear-gradient(180deg,rgba(80,100,135,.5),rgba(22,32,52,.78));border:2px solid color-mix(in srgb,var(--acc2) 60%,transparent);border-radius:14px;box-shadow:0 0 14px -3px var(--acc2),inset 0 1px 0 rgba(255,255,255,.2);color:#fff}
-  #hud{width:var(--fw);display:flex;justify-content:space-between;align-items:center;gap:8px}
+  #hud{width:max(var(--fw),min(340px,calc(100vw - 24px)));display:flex;justify-content:space-between;align-items:center;gap:8px}
   #lvl{background:none;border:0;color:#fff;font:700 clamp(13px,4vw,18px)/1.15 system-ui;padding:4px 2px;text-align:left;min-width:0;white-space:normal}
   #lvl b{color:var(--acc2)}
   .chip{font-weight:800;font-size:clamp(15px,5vw,24px);padding:4px clamp(8px,3vw,16px);white-space:nowrap;display:flex;align-items:center;gap:7px}
@@ -240,7 +253,9 @@ const sfx={
 const settings={sound:true,vib:true,shake:true};
 try{ Object.assign(settings,JSON.parse(localStorage.getItem('bz_set')||'{}')); }catch(e){}
 function saveSettings(){ try{ localStorage.setItem('bz_set',JSON.stringify(settings)); }catch(e){} }
-function vibrate(ms){ if(settings.vib&&navigator.vibrate) try{ navigator.vibrate(ms); }catch(e){} }
+function vibrate(ms){ if(!settings.vib) return;
+  try{ const H=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics; if(H){ H.vibrate({duration:Math.min(80,Math.max(10,ms))}); return; } }catch(e){}
+  if(navigator.vibrate) try{ navigator.vibrate(ms); }catch(e){} }
 let best=0, lb={}; try{ lb=JSON.parse(localStorage.getItem('bz_lb')||'{}')||{}; }catch(e){}
 let stars={}; try{ stars=JSON.parse(localStorage.getItem('bz_st')||'{}')||{}; }catch(e){}
 function saveStars(){ try{ localStorage.setItem('bz_st',JSON.stringify(stars)); }catch(e){} }
@@ -542,14 +557,17 @@ function step(dt){
 function resize(){
   const hud=document.getElementById('hud'), help=document.getElementById('help');
   const helpH=getComputedStyle(help).display==='none'?0:22;
-  const maxW=innerWidth-24, maxH=innerHeight-(hud.offsetHeight||44)-helpH-34;
+  const land=innerWidth>innerHeight*1.15&&innerHeight<720; document.body.classList.toggle('land',land);
+  const app=document.getElementById('app'), cs=getComputedStyle(app), padV=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom), padH=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight);
+  const maxW=land?innerWidth-168-14-padH-8:innerWidth-padH-8, maxH=land?innerHeight-padV-8:innerHeight-(hud.offsetHeight||44)-helpH-padV-18;
   let fw=Math.floor(Math.min(maxW,(maxH-6)*NX/NY+6)); fw=Math.max(180,fw);
   const fh=Math.round((fw-6)*NY/NX+6), rs=document.documentElement.style;
   rs.setProperty('--fw',fw+'px'); rs.setProperty('--fh',fh+'px');
   const inner=fw-6, dpr=Math.min(window.devicePixelRatio||1,3);
   cell=Math.max(4,Math.floor(inner*dpr/NX)); canvas.width=cell*NX; canvas.height=cell*NY; SPR={};
 }
-addEventListener('resize',resize); resize();
+addEventListener('resize',resize); addEventListener('orientationchange',()=>setTimeout(resize,200)); resize();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){ addEventListener('load',()=>{ try{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){} }); }
 
 function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
 // tuğla şekli: 0 cam yuvarlak kare, 1 balon, 2 çipli kare, 3 elmas
@@ -664,14 +682,14 @@ function draw(now){
   const ball=orbs[0];
   texts.forEach(q=>{ ctx.globalAlpha=Math.min(1,q.t*2); ctx.fillStyle='#fff'; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*(q.big?1.4:0.6); ctx.font='bold '+Math.round(cell*(q.big?2.3:1.1))+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(q.s,q.x*cell,q.y*cell); ctx.shadowBlur=0; ctx.globalAlpha=1; });
   { comboShow+=(combo-comboShow)*0.25; comboPop=Math.max(0,comboPop-0.05);
-    if(combo>=2){ const k=Math.min(1,combo/30), pw=cell*(3.8+k*1.2), ph=cell*(1.9+k*0.5), cx0=W/2, cy0=cell*2.2, sc=1+comboPop*0.25;
+    if(combo>=2){ const k=Math.min(1,combo/30), pw=cell*(3.8+k*1.2), ph=cell*(1.5+k*0.4), cx0=W/2, cy0=cell*3.2, sc=1+comboPop*0.25;
       ctx.save(); ctx.translate(cx0,cy0); ctx.scale(sc,sc); ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*(0.5+k*2);
       rr(ctx,-pw/2,-ph/2,pw,ph,ph/2); ctx.fillStyle='hsla('+((TH.hf+k*80)%360)+',90%,'+(30+k*20)+'%,0.85)'; ctx.fill(); ctx.lineWidth=cell*0.12; ctx.strokeStyle='#fff'; ctx.stroke();
       ctx.shadowBlur=0; ctx.fillStyle='#fff'; ctx.font='bold '+Math.round(cell*(1.2+k*0.3))+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('x'+combo,0,cell*0.05); ctx.restore(); } }
   ctx.fillStyle='hsl('+TH.hf+',90%,72%)'; ctx.font='bold '+Math.round(cell*1.3)+'px system-ui'; ctx.textBaseline='middle'; ctx.textAlign='left'; ctx.fillText('SKOR '+score,cell*2.4,cell*2.2);
   ctx.textAlign='right'; ctx.fillText('EN İYİ '+Math.max(best,score),W-cell*2.4,cell*2.2);
   if(idleT>2){ ctx.textAlign='center'; ctx.fillStyle='rgba(255,255,255,0.92)'; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell; ctx.font='bold '+Math.round(cell*2)+'px system-ui'; ctx.fillText('SON TOP · '+Math.ceil(7-idleT),W/2,H*0.62); ctx.shadowBlur=0; }
-  if(wideT>0||slowT>0||laserT>0||fireT>0){ ctx.textAlign='center'; ctx.fillStyle='rgba(255,255,255,0.75)'; ctx.font=Math.round(cell*0.95)+'px system-ui'; ctx.fillText((wideT>0?'GENİŞ '+Math.ceil(wideT)+'s  ':'')+(slowT>0?'YAVAŞ '+Math.ceil(slowT)+'s  ':'')+(laserT>0?'LAZER '+Math.ceil(laserT)+'s  ':'')+(fireT>0?'ATEŞ '+Math.ceil(fireT)+'s':''),W/2,cell*2.2); }
+  if(wideT>0||slowT>0||laserT>0||fireT>0){ ctx.textAlign='center'; ctx.fillStyle='rgba(255,255,255,0.75)'; ctx.font=Math.round(cell*0.95)+'px system-ui'; ctx.fillText((wideT>0?'GENİŞ '+Math.ceil(wideT)+'s  ':'')+(slowT>0?'YAVAŞ '+Math.ceil(slowT)+'s  ':'')+(laserT>0?'LAZER '+Math.ceil(laserT)+'s  ':'')+(fireT>0?'ATEŞ '+Math.ceil(fireT)+'s':''),W/2,cell*(NY-1.4)); }
   if(ball&&ball.on&&state==='play'){
     const ag=ctx.createLinearGradient(0,ball.y*cell-cell,0,ball.y*cell-cell*11); ag.addColorStop(0,'rgba(255,255,255,0.7)'); ag.addColorStop(1,'rgba(255,255,255,0)');
     ctx.strokeStyle=ag; ctx.setLineDash([cell*0.45,cell*0.55]); ctx.lineWidth=Math.max(1.5,cell/5); ctx.beginPath(); ctx.moveTo(ball.x*cell,ball.y*cell-cell); ctx.lineTo(ball.x*cell,ball.y*cell-cell*11); ctx.stroke(); ctx.setLineDash([]);
