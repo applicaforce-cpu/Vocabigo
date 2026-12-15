@@ -4,24 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1a1a1a">
-<title>Blok Zıpla</title>
-<meta name="claude:search" content="Minimalist 2D grid platform game on a 50x50 tile grid with a white square player, black blocks with grey tile tops and a brick-red background. Run, jump, shoot balls to break tough boxes (each broken box gives one ball back), slip through one-cell tunnels and reach the goal across five levels. Keyboard or on-screen touch controls, retro synthesized sounds.">
+<title>Boru ve Top</title>
+<meta name="claude:search" content="Minimalist brick breaker on a 50x50 tile grid: a small white ball bounces off a black pipe at the bottom that you slide left and right to catch and steer it upward into a field of red tile bricks. Some bricks are tough and give an extra ball when broken. Five levels, keyboard, mouse or touch controls and retro synthesized sounds. Similar to Breakout or Arkanoid.">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   html,body{margin:0;height:100%;background:#141414;color:#ddd;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;touch-action:none}
   #app{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
-  #hud{width:var(--size);display:flex;justify-content:space-between;align-items:center;font-size:15px;letter-spacing:.5px;gap:8px}
-  #hud button{background:#2a2a2a;color:#ddd;border:2px solid #444;border-radius:8px;padding:6px 14px;font-size:14px}
-  #ammo{font-weight:700;color:#fff;background:#2a2a2a;border:2px solid #444;border-radius:8px;padding:5px 12px;white-space:nowrap}
+  #hud{width:var(--size);display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:8px}
+  #hud button{background:#2a2a2a;color:#ddd;border:2px solid #444;border-radius:8px;padding:6px 12px;font-size:14px}
+  .chip{font-weight:700;color:#fff;background:#2a2a2a;border:2px solid #444;border-radius:8px;padding:5px 10px;white-space:nowrap}
   #frame{position:relative;width:var(--size);height:var(--size);border:6px solid #4a4a4a;background:#1E1E1E}
   canvas{display:block;width:100%;height:100%}
   #msg{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.72);color:#fff;text-align:center;font-size:22px}
   #msg button{background:#fff;color:#000;border:0;border-radius:8px;padding:10px 22px;font-size:17px;font-weight:700}
   #pad{width:var(--size);display:flex;justify-content:space-between;align-items:center}
-  #pad .grp{display:flex;gap:12px}
-  .btn{width:clamp(58px,17vw,84px);height:clamp(58px,17vw,84px);border-radius:16px;background:#2a2a2a;border:3px solid #4a4a4a;color:#eee;font-size:28px;display:flex;align-items:center;justify-content:center}
+  .btn{width:clamp(64px,21vw,96px);height:clamp(56px,16vw,76px);border-radius:16px;background:#2a2a2a;border:3px solid #4a4a4a;color:#eee;font-size:28px;display:flex;align-items:center;justify-content:center}
   .btn.on{background:#555;border-color:#aaa}
-  #pad .jump{width:clamp(80px,24vw,112px)}
+  #pad .grp{display:flex;gap:12px}
+  #pad .go{width:clamp(110px,34vw,160px);font-size:18px;font-weight:700}
   #help{font-size:12px;color:#888}
   @media (hover:hover) and (pointer:fine){#pad{display:none}}
   @media (hover:none){#help{display:none}}
@@ -29,23 +29,23 @@
 </head>
 <body>
 <div id="app">
-  <div id="hud"><span id="lvl">Bölüm 1 / 5</span><span id="ammo">● 0</span><button id="restart">↻ Yenile</button></div>
+  <div id="hud"><span id="lvl">Bölüm 1/5</span><span class="chip" id="balls">● 3</span><span class="chip" id="left">▦ 0</span><button id="restart">↻</button></div>
   <div id="frame"><canvas id="c"></canvas>
     <div id="msg"><div id="msgText"></div><button id="msgBtn">Devam</button></div>
   </div>
   <div id="pad">
     <div class="grp"><div class="btn" data-k="left">◀</div><div class="btn" data-k="right">▶</div></div>
-    <div class="grp"><div class="btn" data-k="fire">●</div><div class="btn jump" data-k="jump">▲</div></div>
+    <div class="btn go" data-k="launch">FIRLAT</div>
   </div>
-  <div id="help">← → / A D: hareket · Space / ↑ / W: zıpla · X / K: top at · R: yenile</div>
+  <div id="help">← → / A D / fare: boruyu kaydır · Space / tık: topu fırlat · R: yenile</div>
 </div>
 <script>
 'use strict';
 /* =========================================================
    BÖLÜMLER — 50x50 matris. Kolayca düzenleyebilirsiniz.
-   '#' = blok   '.' = boş   'P' = oyuncu   'G' = hedef
-   '1' '2' '3' = kırılabilir kutu (sayı = dayanıklılık, kaç vuruş)
-   balls = bölüme başlangıçtaki top sayısı. Kırılan her kutu +1 top verir.
+   '.' = boş   '#' = kırılmaz gri duvar
+   '1' '2' '3' = tuğla (sayı = kaç vuruşta kırılır; 3 kırılınca +1 top verir)
+   balls = bölümün başındaki top sayısı
    ========================================================= */
 const LEVELS = [
   { name: 'Başlangıç', balls: 3, rows: [
@@ -54,6 +54,10 @@ const LEVELS = [
     '#................................................#',
     '#................................................#',
     '#................................................#',
+    '#.....11121111111211111112111111121111111211.....#',
+    '#.....11111111111111111111111111111111111111.....#',
+    '#.....11111111111111111111111111111111111111.....#',
+    '#.....11111111111111111111111111111111111111.....#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
@@ -94,19 +98,23 @@ const LEVELS = [
     '#................................................#',
     '#................................................#',
     '#................................................#',
-    '#................................................#',
-    '#.........................................2......#',
-    '#................##.............##........2......#',
-    '#..P......#......##......#......##........2....G.#',
-    '##################################################'
+    '#................................................#'
   ]},
-  { name: 'Tünel', balls: 5, rows: [
+  { name: 'Şeritler', balls: 3, rows: [
     '##################################################',
     '#................................................#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
+    '#....2222222222222222222222222222222222222222....#',
+    '#....2222222222222222222222222222222222222222....#',
+    '#.......3........3........3........3.............#',
+    '#....1111111111111111111111111111111111111111....#',
+    '#....1111111111111111111111111111111111111111....#',
+    '#................................................#',
+    '#....1111111111111111111111111111111111111111....#',
+    '#....1111111111111111111111111111111111111111....#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
@@ -142,73 +150,90 @@ const LEVELS = [
     '#................................................#',
     '#................................................#',
     '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#.................#############..................#',
-    '#.................#############..................#',
-    '#.................#############..................#',
-    '#...........##....#############.....##...........#',
-    '#..P....#...##....2...........3.....##...#.....G.#',
-    '##################################################'
+    '#................................................#'
   ]},
-  { name: 'Tırmanış', balls: 0, rows: [
+  { name: 'Piramit', balls: 3, rows: [
     '##################################################',
     '#................................................#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
-    '#...G............................................#',
-    '#.######.........................................#',
+    '#......................3333......................#',
+    '#.....................133331.....................#',
+    '#....................11333311....................#',
+    '#...................1113333111...................#',
+    '#..................222222222222..................#',
+    '#.................11111111111111.................#',
+    '#................1111111111111111................#',
+    '#...............111111111111111111...............#',
+    '#..............11111111111111111111..............#',
+    '#.............2222222222222222222222.............#',
+    '#............111111111111111111111111............#',
+    '#...........11111111111111111111111111...........#',
+    '#..........1111111111111111111111111111..........#',
+    '#.........111111111111111111111111111111.........#',
+    '#........22222222222222222222222222222222........#',
     '#................................................#',
-    '#........#######.................................#',
     '#................................................#',
-    '#.................#######........................#',
     '#................................................#',
-    '#..........................#######...............#',
     '#................................................#',
-    '#...................................#######......#',
     '#................................................#',
-    '#............................................#####',
     '#................................................#',
-    '#....................................#######.....#',
     '#................................................#',
-    '#...........................#######..............#',
     '#................................................#',
-    '#..................#######.......................#',
     '#................................................#',
-    '#.........#######................................#',
     '#................................................#',
-    '#.######.........................................#',
     '#................................................#',
-    '#........#######.................................#',
     '#................................................#',
-    '#.................#######........................#',
     '#................................................#',
-    '#..........................#######...............#',
     '#................................................#',
-    '#...................................#######......#',
     '#................................................#',
-    '#............................................#####',
     '#................................................#',
-    '#.....................................#######....#',
     '#................................................#',
-    '#............................#######.............#',
     '#................................................#',
-    '#...................#######......................#',
     '#................................................#',
-    '#..........#######...............................#',
     '#................................................#',
-    '#.#######........................................#',
-    '#..P.............................................#',
-    '##################################################'
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#'
   ]},
-  { name: 'Çukurlar', balls: 4, rows: [
+  { name: 'Duvarlar', balls: 3, rows: [
     '##################################################',
     '#................................................#',
     '#................................................#',
     '#................................................#',
+    '#.....11111111111111111111111111111111111111.....#',
+    '#.....11111111111111111111111111111111111111.....#',
+    '#.....22222222222222222222222222222222222222.....#',
+    '#.....22222222222222222222222222222222222222.....#',
+    '#................................................#',
+    '#................................................#',
+    '#..1.1.1.1....2.2.2.2.2....1.1.1.1.1....2.2.2.2..#',
+    '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
+    '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
+    '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
+    '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
+    '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
+    '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
+    '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
+    '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
+    '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
+    '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
+    '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
+    '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
+    '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
+    '#..1.1.1.1..##2.2.2.2.2.##.1.1.1.1.1.##.2.2.2.2..#',
+    '#...........##..........##...........##..........#',
+    '#...........##..........##...........##..........#',
+    '#................................................#',
+    '#.....11111111111111111111111111111111111111.....#',
     '#................................................#',
     '#................................................#',
     '#................................................#',
@@ -229,174 +254,146 @@ const LEVELS = [
     '#................................................#',
     '#................................................#',
     '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#................................................#',
-    '#...................#############................#',
-    '#...................#############................#',
-    '#...................#############...........3....#',
-    '#............##.....#############..#........3....#',
-    '#..P....#....##.....1..............#........3..G.#',
-    '######################################...#########'
+    '#................................................#'
   ]},
-  { name: 'Kule', balls: 8, rows: [
+  { name: 'Kale', balls: 4, rows: [
     '##################################################',
     '#................................................#',
     '#................................................#',
+    '#...1.2.2.2..1.1.1.2.2.2..1.1.1.2.2.2..1.1.1.2...#',
+    '#...1.2.2.2..1.1.1.2.2.2..1.1.1.2.2.3..1.1.1.2...#',
+    '#...1.2.2.3..1.1.1.2.2.2..1.1.1.2.2.2..1.1.1.2...#',
+    '#...1.2.2.2..1.1.1.2.2.2..1.1.1.2.2.2..1.1.1.2...#',
+    '#...1.2.2.2..1.1.1.2.2.3..1.1.1.2.2.2..1.1.1.2...#',
+    '#...1.2.2.2..1.1.1.2.2.2..1.1.1.2.2.2..1.1.1.2...#',
+    '#...1.2.2.2..1.1.1.2.2.2..1.1.1.2.2.3..1.1.1.2...#',
+    '#...1.2.2.3..1.1.1.2.2.2..1.1.1.2.2.2..1.1.1.2...#',
+    '#.######222222##################################.#',
+    '#...1.2.2.2..1.1.1.2.2.3..1.1.1.2.2.2..1.1.1.2...#',
+    '#...1.2.2.2..1.1.1.2.2.2..1.1.1.2.2.2..1.1.1.2...#',
+    '#...1.2.2.2..1.1.1.2.2.2..1.1.1.2.2.3..1.1.1.2...#',
+    '#...1.2.2.3..1.1.1.2.2.2..1.1.1.2.2.2..1.1.1.2...#',
+    '#...1.2.2.2..1.1.1.2.2.2..1.1.1.2.2.2..1.1.1.2...#',
+    '#...1.2.2.2..1.1.1.2.2.3..1.1.1.2.2.2..1.1.1.2...#',
+    '#...1.2.2.2..1.1.1.2.2.2..1.1.1.2.2.2..1.1.1.2...#',
+    '#.######################################222222##.#',
+    '#...1.2.2.3..1.1.1.2.2.2..1.1.1.2.2.2..1.1.1.2...#',
+    '#...1.2.2.2..1.1.1.2.2.2..1.1.1.2.2.2..1.1.1.2...#',
+    '#...1.2.2.2..1.1.1.2.2.3..1.1.1.2.2.2..1.1.1.2...#',
+    '#...1.2.2.2..1.1.1.2.2.2..1.1.1.2.2.2..1.1.1.2...#',
     '#................................................#',
-    '#..G.............................................#',
-    '##########################################......##',
     '#................................................#',
-    '#...........................................######',
-    '#...........................................######',
-    '##......##########################################',
-    '#.......................3........................#',
-    '######..................3........................#',
-    '######..................3........................#',
-    '##########################################......##',
     '#................................................#',
-    '#...........................................######',
-    '#...........................................######',
-    '##......##########################################',
-    '#.......................2........................#',
-    '######..................2........................#',
-    '######..................2........................#',
-    '##########################################......##',
     '#................................................#',
-    '#...........................................######',
-    '#...........................................######',
-    '##......##########################################',
-    '#.......................2........................#',
-    '######..................2........................#',
-    '######..................2........................#',
-    '##########################################......##',
     '#................................................#',
-    '#...........................................######',
-    '#...........................................######',
-    '##......##########################################',
-    '#.......................2........................#',
-    '######..................2........................#',
-    '######..................2........................#',
-    '##########################################......##',
     '#................................................#',
-    '#...........................................######',
-    '#...........................................######',
-    '##......##########################################',
-    '#.......................2........................#',
-    '######..................2........................#',
-    '######..................2........................#',
-    '##########################################......##',
     '#................................................#',
-    '#...........................................######',
-    '#.P.........................................######',
-    '##################################################'
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#',
+    '#................................................#'
   ]}
 ];
 
 /* ---------------- Ayarlar ---------------- */
 const N = 50;
-const COL = { bg:'#96382B', gap:'#1E1E1E', block:'#000000', top:'#7A7A7A', player:'#FFFFFF', box:'#E6C98A' };
-const PHYS = { gravity:70, jump:18.2, maxSpeed:9, accel:80, friction:65, maxFall:30, size:0.96, coyote:0.09, buffer:0.12, ballSpeed:26, cooldown:0.22 };
+const BRICK = { 1:'#96382B', 2:'#C8693A', 3:'#E6C98A' };
+const PIPE = { w:10, top:46, speed:48 };
+const BALL = { r:0.45, speed:32, speedPerLevel:1.5, sub:1/240 };
 
 /* ---------------- Ses (Web Audio) ---------------- */
-let actx = null;
+let actx=null;
 function audio(){
-  if(!actx){ const A = window.AudioContext||window.webkitAudioContext; if(A) actx = new A(); }
-  if(actx && actx.state==='suspended') actx.resume();
+  if(!actx){ const A=window.AudioContext||window.webkitAudioContext; if(A) actx=new A(); }
+  if(actx&&actx.state==='suspended') actx.resume();
   return actx;
 }
-function tone(f0,f1,dur,type='square',vol=0.08,delay=0){
-  const a = audio(); if(!a) return;
-  const t = a.currentTime+delay, o = a.createOscillator(), g = a.createGain();
-  o.type = type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t+dur);
+function tone(f0,f1,dur,type='square',vol=0.07,delay=0){
+  const a=audio(); if(!a) return;
+  const t=a.currentTime+delay, o=a.createOscillator(), g=a.createGain();
+  o.type=type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t+dur);
   g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
   o.connect(g).connect(a.destination); o.start(t); o.stop(t+dur+0.02);
 }
-const sfx = {
-  jump(){ tone(260,640,0.15); },
-  shoot(){ tone(900,300,0.08,'square',0.05); },
-  hit(){ tone(180,120,0.06,'square',0.06); },
-  empty(){ tone(120,90,0.08,'square',0.05); },
-  pop(){ tone(500,1200,0.18,'square',0.07); },
+let lastTick=0;
+const sfx={
+  wall(){ tone(220,200,0.05,'square',0.04); },
+  pipe(){ tone(330,520,0.09,'square',0.07); },
+  hit(){ const n=performance.now(); if(n-lastTick<40) return; lastTick=n; tone(420,300,0.05,'square',0.05); },
+  break(){ const n=performance.now(); if(n-lastTick<40) return; lastTick=n; tone(600,900,0.07,'square',0.05); },
+  bonus(){ [660,880,1175].forEach((f,i)=>tone(f,f,0.09,'square',0.07,i*0.07)); },
+  lose(){ tone(300,70,0.35,'sawtooth',0.07); },
   win(){ [523,659,784,1047].forEach((f,i)=>tone(f,f,0.14,'square',0.08,i*0.11)); },
-  die(){ tone(300,70,0.3,'sawtooth',0.07); },
   finish(){ [523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,f,0.16,'square',0.08,i*0.12)); }
 };
-function store(m,v){ try{ return m==='get' ? localStorage.getItem('bz_level') : localStorage.setItem('bz_level',v); }catch(e){ return null; } }
+function store(m,v){ try{ return m==='get'?localStorage.getItem('bz_level'):localStorage.setItem('bz_level',v); }catch(e){ return null; } }
 
 /* ---------------- Durum ---------------- */
-const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
-const msg = document.getElementById('msg'), msgText = document.getElementById('msgText'), msgBtn = document.getElementById('msgBtn');
-const ammoEl = document.getElementById('ammo');
-let levelIdx = Math.min(LEVELS.length-1, parseInt(store('get')||'0',10)||0);
-let grid, hp, flash, spawn, goal, p, state='play', stateT=0, cell=10, ammo=0, balls=[], parts=[], cd=0, face=1;
+const canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
+const msg=document.getElementById('msg'), msgText=document.getElementById('msgText'), msgBtn=document.getElementById('msgBtn');
+let levelIdx=Math.min(LEVELS.length-1,parseInt(store('get')||'0',10)||0);
+let grid,hp,flash,left,spare,state='play',stateT=0,cell=10,parts=[];
+let pipe={x:20,v:0}, ball={x:0,y:0,vx:0,vy:0,on:true};
 
-function setAmmo(n){ ammo=n; ammoEl.textContent='● '+n; }
+function setHud(){
+  document.getElementById('balls').textContent='● '+spare;
+  document.getElementById('left').textContent='▦ '+left;
+}
 function loadLevel(i){
-  levelIdx = i; store('set',i);
-  grid=[]; hp=[]; flash=[]; spawn={x:1,y:N-2}; goal={x:N-2,y:N-2};
+  levelIdx=i; store('set',i);
+  grid=[]; hp=[]; flash=[]; left=0;
   LEVELS[i].rows.forEach((row,y)=>{
     grid[y]=[]; hp[y]=[]; flash[y]=[];
     for(let x=0;x<N;x++){
-      const c=row[x]||'.'; hp[y][x]=0; flash[y][x]=0;
-      grid[y][x] = c==='#' ? 1 : (c>='1'&&c<='9') ? 2 : 0;
-      if(grid[y][x]===2) hp[y][x]=+c;
-      if(c==='P') spawn={x,y};
-      if(c==='G') goal={x,y};
+      const c=row[x]||'.'; flash[y][x]=0; hp[y][x]=0;
+      if(c==='#') grid[y][x]=1;
+      else if(c>='1'&&c<='3'){ grid[y][x]=2; hp[y][x]=+c; left++; }
+      else grid[y][x]=0;
     }
   });
-  document.getElementById('lvl').textContent = `Bölüm ${i+1}/${LEVELS.length} · ${LEVELS[i].name}`;
-  balls=[]; parts=[]; cd=0; face=1; setAmmo(LEVELS[i].balls||0);
-  const s=PHYS.size;
-  p={ x:spawn.x+(1-s)/2, y:spawn.y+(1-s), w:s, h:s, vx:0, vy:0, ground:false, coyote:0, buf:0 };
-  hideMsg(); state='play';
+  spare=LEVELS[i].balls||3; parts=[];
+  document.getElementById('lvl').textContent=`Bölüm ${i+1}/${LEVELS.length} · ${LEVELS[i].name}`;
+  pipe.x=(N-PIPE.w)/2; pipe.v=0; resetBall(); setHud(); hideMsg(); state='play';
 }
-const solid=(cx,cy)=> cx<0||cx>=N ? true : cy<0 ? true : cy>=N ? false : grid[cy][cx]!==0;
+function resetBall(){ ball={x:pipe.x+PIPE.w/2,y:PIPE.top-BALL.r-0.01,vx:0,vy:0,on:true}; }
+function launch(){
+  if(state!=='play'||!ball.on) return;
+  const sp=BALL.speed+levelIdx*BALL.speedPerLevel, a=(Math.random()*0.6-0.3);
+  ball.vx=Math.sin(a)*sp; ball.vy=-Math.cos(a)*sp; ball.on=false; sfx.pipe();
+}
 
 /* ---------------- Girdi ---------------- */
-const keys={left:false,right:false,jump:false,fire:false};
-const keyMap={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'jump',KeyW:'jump',Space:'jump',KeyX:'fire',KeyK:'fire',KeyZ:'fire'};
-function fire(){
-  if(state!=='play'||cd>0) return;
-  if(ammo<=0){ sfx.empty(); cd=0.2; return; }
-  setAmmo(ammo-1); cd=PHYS.cooldown; sfx.shoot();
-  balls.push({x:p.x+p.w/2,y:p.y+p.h/2,dir:face});
-}
+const keys={left:false,right:false};
+const keyMap={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
 addEventListener('keydown',e=>{
   const k=keyMap[e.code];
-  if(k){ e.preventDefault(); audio();
-    if(k==='jump'&&!keys.jump) p.buf=PHYS.buffer;
-    if(k==='fire'&&!e.repeat) fire();
-    keys[k]=true;
-  } else if(e.code==='KeyR') loadLevel(levelIdx);
+  if(k){ e.preventDefault(); audio(); keys[k]=true; }
+  else if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){ e.preventDefault(); audio(); if(msg.style.display==='flex') msgBtn.click(); else launch(); }
+  else if(e.code==='KeyR') loadLevel(levelIdx);
   else if(e.code==='Enter'&&msg.style.display==='flex') msgBtn.click();
 });
 addEventListener('keyup',e=>{ const k=keyMap[e.code]; if(k) keys[k]=false; });
-addEventListener('blur',()=>{ keys.left=keys.right=keys.jump=keys.fire=false; });
+addEventListener('blur',()=>{ keys.left=keys.right=false; });
 const touches=new Map();
 function refreshTouch(){
-  const on={left:false,right:false,jump:false,fire:false};
-  touches.forEach(k=>on[k]=true);
-  if(on.jump&&!keys.jump){ audio(); p.buf=PHYS.buffer; }
-  if(on.fire&&!keys.fire){ audio(); fire(); }
-  keys.left=on.left; keys.right=on.right; keys.jump=on.jump; keys.fire=on.fire;
+  const on={left:false,right:false,launch:false}; touches.forEach(k=>on[k]=true);
+  if(on.launch){ audio(); launch(); }
+  keys.left=on.left; keys.right=on.right;
   document.querySelectorAll('.btn').forEach(b=>b.classList.toggle('on',on[b.dataset.k]));
 }
 document.querySelectorAll('.btn').forEach(b=>{
@@ -405,115 +402,124 @@ document.querySelectorAll('.btn').forEach(b=>{
   const up=e=>{ touches.delete(e.pointerId); refreshTouch(); };
   b.addEventListener('pointerup',up); b.addEventListener('pointercancel',up); b.addEventListener('lostpointercapture',up);
 });
+// tuval: sürükle = boruyu hareket ettir, dokun/tıkla = fırlat
+let dragTarget=null, dragging=false;
+function pointerX(e){ const r=canvas.getBoundingClientRect(); return (e.clientX-r.left)/r.width*N; }
+canvas.addEventListener('pointerdown',e=>{ e.preventDefault(); audio(); dragging=true; canvas.setPointerCapture(e.pointerId); dragTarget=pointerX(e)-PIPE.w/2; launch(); });
+canvas.addEventListener('pointermove',e=>{ if(dragging||e.pointerType==='mouse') dragTarget=pointerX(e)-PIPE.w/2; });
+canvas.addEventListener('pointerup',()=>{ dragging=false; });
+canvas.addEventListener('pointercancel',()=>{ dragging=false; });
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.getElementById('restart').addEventListener('click',()=>{ audio(); loadLevel(levelIdx); });
-msgBtn.addEventListener('click',()=>{ audio(); loadLevel(msgBtn.dataset.act==='next'?levelIdx+1:0); });
+msgBtn.addEventListener('click',()=>{ audio(); const a=msgBtn.dataset.act; loadLevel(a==='next'?levelIdx+1:a==='retry'?levelIdx:0); });
 function showMsg(t,btn,act){ msgText.innerHTML=t; msgBtn.textContent=btn; msgBtn.dataset.act=act; msg.style.display='flex'; }
 function hideMsg(){ msg.style.display='none'; }
 
-/* ---------------- Fizik (AABB) ---------------- */
-function moveX(dx){
-  p.x+=dx;
-  const y0=Math.floor(p.y+0.001), y1=Math.floor(p.y+p.h-0.001);
-  if(dx>0){ const cx=Math.floor(p.x+p.w); for(let y=y0;y<=y1;y++) if(solid(cx,y)){ p.x=cx-p.w-0.0001; p.vx=0; break; } }
-  else if(dx<0){ const cx=Math.floor(p.x); for(let y=y0;y<=y1;y++) if(solid(cx,y)){ p.x=cx+1+0.0001; p.vx=0; break; } }
+/* ---------------- Fizik ---------------- */
+const cellSolid=(cx,cy)=> cx<0||cx>=N||cy<0 ? true : cy>=N ? false : grid[cy][cx]!==0;
+function burst(x,y,n,color){ for(let i=0;i<n;i++){ const a=Math.random()*6.283,s=2+Math.random()*6; parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,life:0.35+Math.random()*0.3,c:color}); } }
+function damage(cx,cy){
+  if(cx<0||cx>=N||cy<0||cy>=N||grid[cy][cx]!==2) return false;
+  hp[cy][cx]--; flash[cy][cx]=0.12;
+  if(hp[cy][cx]<=0){
+    const hard=(+LEVELS[levelIdx].rows[cy][cx])>=3;
+    grid[cy][cx]=0; left--;
+    burst(cx+0.5,cy+0.5,hard?14:7,'#E6C98A');
+    if(hard){ spare++; sfx.bonus(); } else sfx.break();
+    setHud();
+  } else sfx.hit();
+  return true;
 }
-function moveY(dy){
-  p.y+=dy; p.ground=false;
-  const x0=Math.floor(p.x+0.001), x1=Math.floor(p.x+p.w-0.001);
-  if(dy>0){ const cy=Math.floor(p.y+p.h); for(let x=x0;x<=x1;x++) if(solid(x,cy)){ p.y=cy-p.h-0.0001; p.vy=0; p.ground=true; break; } }
-  else if(dy<0){ const cy=Math.floor(p.y); for(let x=x0;x<=x1;x++) if(solid(x,cy)){ p.y=cy+1+0.0001; p.vy=0; break; } }
+function hitCells(x0,x1,y0,y1){ // çarpışan hücrelere hasar ver, çarpışma var mı döndür
+  let hit=false;
+  for(let cy=Math.floor(y0);cy<=Math.floor(y1);cy++) for(let cx=Math.floor(x0);cx<=Math.floor(x1);cx++){
+    if(cellSolid(cx,cy)){ damage(cx,cy); if(cellSolid(cx,cy)) hit=true; } // kırılan tuğlada top durmadan devam eder
+  }
+  return hit;
 }
-function burst(x,y,n,spd){ for(let i=0;i<n;i++){ const a=Math.random()*6.283; parts.push({x,y,vx:Math.cos(a)*spd*(0.4+Math.random()),vy:Math.sin(a)*spd*(0.4+Math.random())-2,life:0.4+Math.random()*0.3}); } }
-function stepBalls(dt){
-  cd=Math.max(0,cd-dt);
-  for(let i=balls.length-1;i>=0;i--){
-    const b=balls[i]; b.x+=b.dir*PHYS.ballSpeed*dt;
-    const cx=Math.floor(b.x), cy=Math.floor(b.y);
-    if(cx<0||cx>=N){ balls.splice(i,1); continue; }
-    const v=grid[cy]&&grid[cy][cx];
-    if(v===1){ burst(b.x,b.y,3,3); sfx.hit(); balls.splice(i,1); }
-    else if(v===2){
-      balls.splice(i,1); hp[cy][cx]--; flash[cy][cx]=0.15;
-      if(hp[cy][cx]<=0){ grid[cy][cx]=0; setAmmo(ammo+1); sfx.pop(); burst(cx+0.5,cy+0.5,12,7); }
-      else { sfx.hit(); burst(b.x,b.y,4,4); }
+function moveBall(dt){
+  const r=BALL.r;
+  // x
+  ball.x+=ball.vx*dt;
+  if(hitCells(ball.x-r,ball.x+r-1e-6,ball.y-r,ball.y+r-1e-6)){
+    ball.x-=ball.vx*dt; ball.vx=-ball.vx; if(left>=0) sfx.wall();
+  }
+  // y
+  ball.y+=ball.vy*dt;
+  if(hitCells(ball.x-r,ball.x+r-1e-6,ball.y-r,ball.y+r-1e-6)){
+    ball.y-=ball.vy*dt; ball.vy=-ball.vy;
+  }
+  // boru
+  if(ball.vy>0 && ball.y+r>=PIPE.top && ball.y-r<PIPE.top+1.2 && ball.x>=pipe.x-r && ball.x<=pipe.x+PIPE.w+r){
+    const rel=Math.max(-1,Math.min(1,(ball.x-(pipe.x+PIPE.w/2))/(PIPE.w/2+r)));
+    const sp=Math.hypot(ball.vx,ball.vy), a=rel*1.05+pipe.v*0.004; // yönlendirme
+    ball.vx=Math.sin(a)*sp; ball.vy=-Math.cos(a)*sp; ball.y=PIPE.top-r-0.001; sfx.pipe();
+  }
+  // çok yatay gitmesin
+  const sp=Math.hypot(ball.vx,ball.vy), min=sp*0.3;
+  if(Math.abs(ball.vy)<min){ ball.vy=(ball.vy<0?-1:1)*min; const k=Math.sqrt(sp*sp-min*min); ball.vx=(ball.vx<0?-1:1)*k; }
+}
+function step(dt){
+  const dir=(keys.right?1:0)-(keys.left?1:0), old=pipe.x;
+  if(dir) dragTarget=null;
+  if(dir) pipe.x+=dir*PIPE.speed*dt;
+  else if(dragTarget!==null){ const d=dragTarget-pipe.x, m=PIPE.speed*2.2*dt; pipe.x+=Math.abs(d)<m?d:Math.sign(d)*m; }
+  pipe.x=Math.max(1,Math.min(N-1-PIPE.w,pipe.x)); pipe.v=(pipe.x-old)/dt;
+  if(ball.on){ ball.x=pipe.x+PIPE.w/2; ball.y=PIPE.top-BALL.r-0.01; }
+  else{
+    const n=Math.ceil(dt/BALL.sub); for(let i=0;i<n;i++) moveBall(dt/n);
+    if(ball.y>N+1){
+      spare--; sfx.lose();
+      if(spare<0){ state='over'; showMsg('Toplar bitti','Tekrar dene','retry'); }
+      else { resetBall(); setHud(); }
     }
   }
   for(let i=parts.length-1;i>=0;i--){ const q=parts[i]; q.life-=dt; q.vy+=40*dt; q.x+=q.vx*dt; q.y+=q.vy*dt; if(q.life<=0) parts.splice(i,1); }
-}
-function step(dt){
-  const dir=(keys.right?1:0)-(keys.left?1:0);
-  if(dir){ p.vx+=dir*PHYS.accel*dt; if(Math.abs(p.vx)>PHYS.maxSpeed) p.vx=dir*PHYS.maxSpeed; face=dir; }
-  else { const f=PHYS.friction*dt; p.vx=Math.abs(p.vx)<=f?0:p.vx-Math.sign(p.vx)*f; }
-  if(dir&&Math.sign(p.vx)!==dir) p.vx+=dir*PHYS.friction*dt;
-  p.coyote=p.ground?PHYS.coyote:p.coyote-dt; p.buf-=dt;
-  if(p.buf>0&&p.coyote>0){ p.vy=-PHYS.jump; p.buf=0; p.coyote=0; p.ground=false; sfx.jump(); }
-  if(!keys.jump&&p.vy<-6) p.vy+=PHYS.gravity*dt*1.6;
-  p.vy=Math.min(PHYS.maxFall,p.vy+PHYS.gravity*dt);
-  moveX(p.vx*dt); moveY(p.vy*dt);
-  stepBalls(dt);
-  if(p.y>N+2){ sfx.die(); loadLevel(levelIdx); return; }
-  const gx=goal.x+0.15, gy=goal.y+0.15, gs=0.7;
-  if(p.x<gx+gs&&p.x+p.w>gx&&p.y<gy+gs&&p.y+p.h>gy){
-    state='win'; stateT=0;
-    if(levelIdx<LEVELS.length-1) sfx.win(); else sfx.finish();
-  }
+  if(left<=0&&state==='play'){ state='win'; stateT=0; if(levelIdx<LEVELS.length-1) sfx.win(); else sfx.finish(); }
 }
 
 /* ---------------- Çizim ---------------- */
 function resize(){
-  const hud=document.getElementById('hud'), pad=document.getElementById('pad'), help=document.getElementById('help');
-  const padH=getComputedStyle(pad).display==='none'?0:(pad.offsetHeight||100);
+  const hud=document.getElementById('hud'),pad=document.getElementById('pad'),help=document.getElementById('help');
+  const padH=getComputedStyle(pad).display==='none'?0:(pad.offsetHeight||80);
   const helpH=getComputedStyle(help).display==='none'?0:20;
-  const avail=Math.min(innerWidth-16, innerHeight-padH-helpH-(hud.offsetHeight||36)-40);
+  const avail=Math.min(innerWidth-16,innerHeight-padH-helpH-(hud.offsetHeight||36)-40);
   const size=Math.max(220,Math.floor(avail));
   document.documentElement.style.setProperty('--size',size+'px');
-  const inner=size-12, dpr=Math.min(window.devicePixelRatio||1,3);
-  cell=Math.max(4,Math.floor(inner*dpr/N));
-  canvas.width=canvas.height=cell*N;
+  const inner=size-12,dpr=Math.min(window.devicePixelRatio||1,3);
+  cell=Math.max(4,Math.floor(inner*dpr/N)); canvas.width=canvas.height=cell*N;
 }
 addEventListener('resize',resize); resize();
 
 function tile(x,y,color,inset){ ctx.fillStyle=color; ctx.fillRect(x*cell+inset,y*cell+inset,cell-2*inset,cell-2*inset); }
-function draw(t){
-  const W=cell*N, g=Math.max(1,Math.round(cell*0.14));
-  ctx.fillStyle=COL.gap; ctx.fillRect(0,0,W,W);
+function draw(){
+  const W=cell*N,g=Math.max(1,Math.round(cell*0.14));
+  ctx.fillStyle='#1E1E1E'; ctx.fillRect(0,0,W,W);
   for(let y=0;y<N;y++) for(let x=0;x<N;x++){
     const v=grid[y][x];
-    if(v===0){
-      tile(x,y,COL.bg,g);
-      ctx.fillStyle='rgba(255,255,255,0.07)'; ctx.fillRect(x*cell+g,y*cell+g,cell-2*g,Math.max(1,g/2));
-    } else if(v===1){
-      ctx.fillStyle=COL.block; ctx.fillRect(x*cell,y*cell,cell,cell);
-      const edge = x===0||x===N-1||y===0||y===N-1;
-      if(edge || y===0 || grid[y-1][x]===0) tile(x,y,COL.top,g);
-    } else {
-      ctx.fillStyle=COL.block; ctx.fillRect(x*cell,y*cell,cell,cell);
-      tile(x,y,flash[y][x]>0?'#FFFFFF':COL.box,g);
-      ctx.fillStyle='#5a2a14';
-      const n=hp[y][x], r=Math.max(1,cell*0.11), cy=y*cell+cell/2;
-      for(let k=0;k<n;k++){ const cx=x*cell+cell/2+(k-(n-1)/2)*cell*0.26; ctx.fillRect(cx-r,cy-r,r*2,r*2); }
+    if(v===0){ ctx.fillStyle='#121212'; ctx.fillRect(x*cell+g/2,y*cell+g/2,cell-g,cell-g); }
+    else if(v===1) tile(x,y,'#7A7A7A',g);
+    else{
+      const f=flash[y][x]>0; tile(x,y,f?'#FFFFFF':BRICK[hp[y][x]],g);
+      if(!f){ ctx.fillStyle='rgba(255,255,255,0.12)'; ctx.fillRect(x*cell+g,y*cell+g,cell-2*g,Math.max(1,g/2)); }
+      if(hp[y][x]>1&&!f){ ctx.fillStyle='rgba(0,0,0,0.45)'; const d=Math.max(1,cell*0.14); ctx.fillRect(x*cell+cell/2-d/2,y*cell+cell/2-d/2,d,d); }
     }
     if(flash[y][x]>0) flash[y][x]=Math.max(0,flash[y][x]-0.016);
   }
-  // hedef
-  const pulse=0.5+0.5*Math.sin(t/250), lw=Math.max(2,cell/7), gi=cell*(0.1+0.04*pulse);
-  ctx.strokeStyle=COL.player; ctx.lineWidth=lw;
-  ctx.strokeRect(goal.x*cell+gi+lw/2,goal.y*cell+gi+lw/2,cell-2*gi-lw,cell-2*gi-lw);
-  ctx.fillStyle='rgba(255,255,255,'+(0.3+0.4*pulse)+')';
-  ctx.fillRect(goal.x*cell+cell*0.38,goal.y*cell+cell*0.38,cell*0.24,cell*0.24);
-  // toplar ve parçacıklar
-  ctx.fillStyle='#FFFFFF';
-  balls.forEach(b=>{ ctx.beginPath(); ctx.arc(b.x*cell,b.y*cell,cell*0.2,0,6.283); ctx.fill(); });
-  ctx.fillStyle=COL.box;
-  parts.forEach(q=>ctx.fillRect(q.x*cell,q.y*cell,Math.max(2,cell*0.18),Math.max(2,cell*0.18)));
-  // oyuncu
-  ctx.fillStyle=COL.player;
-  ctx.fillRect(Math.round(p.x*cell),Math.round(p.y*cell),Math.round(p.w*cell),Math.round(p.h*cell));
+  // boru: siyah gövde, üstte gri karolar, uçlarda halka
+  const px=pipe.x*cell, py=PIPE.top*cell, pw=PIPE.w*cell;
+  ctx.fillStyle='#000'; ctx.fillRect(px,py,pw,cell*2);
+  for(let i=0;i<PIPE.w;i++) tile(pipe.x+i,PIPE.top,'#7A7A7A',g);
+  ctx.fillStyle='#000'; ctx.fillRect(px-cell*0.4,py+cell*0.5,cell*0.4,cell*1.5); ctx.fillRect(px+pw,py+cell*0.5,cell*0.4,cell*1.5);
+  ctx.fillStyle='#7A7A7A'; ctx.fillRect(px-cell*0.4,py+cell*0.5,cell*0.4,Math.max(2,cell*0.2)); ctx.fillRect(px+pw,py+cell*0.5,cell*0.4,Math.max(2,cell*0.2));
+  // parçacıklar ve top
+  parts.forEach(q=>{ ctx.fillStyle=q.c; ctx.fillRect(q.x*cell,q.y*cell,Math.max(2,cell*0.2),Math.max(2,cell*0.2)); });
+  ctx.fillStyle='#FFFFFF'; ctx.beginPath(); ctx.arc(ball.x*cell,ball.y*cell,BALL.r*cell,0,6.283); ctx.fill();
+  if(ball.on&&state==='play'){ ctx.strokeStyle='rgba(255,255,255,0.35)'; ctx.setLineDash([cell*0.4,cell*0.4]); ctx.lineWidth=Math.max(1,cell/6); ctx.beginPath(); ctx.moveTo(ball.x*cell,ball.y*cell-cell); ctx.lineTo(ball.x*cell,ball.y*cell-cell*7); ctx.stroke(); ctx.setLineDash([]); }
 }
 
 /* ---------------- Döngü ---------------- */
-let last=performance.now(), acc=0; const DT=1/120;
+let last=performance.now(),acc=0; const DT=1/120;
 function frame(now){
   acc+=Math.min(0.05,(now-last)/1000); last=now;
   while(acc>=DT){
@@ -521,18 +527,15 @@ function frame(now){
     if(state==='play') step(DT);
     else if(state==='win'){
       stateT+=DT;
-      if(stateT>0.7){
-        state='done';
+      if(stateT>0.8){ state='done';
         if(levelIdx<LEVELS.length-1) showMsg('Bölüm tamamlandı!','Sonraki bölüm','next');
-        else { showMsg('Tebrikler!<br>Tüm bölümleri bitirdin','Baştan oyna','restart'); store('set',0); }
+        else{ showMsg('Tebrikler!<br>Tüm bölümleri bitirdin','Baştan oyna','restart'); store('set',0); }
       }
     }
   }
-  draw(now);
-  requestAnimationFrame(frame);
+  draw(); requestAnimationFrame(frame);
 }
-loadLevel(levelIdx);
-requestAnimationFrame(frame);
+loadLevel(levelIdx); requestAnimationFrame(frame);
 </script>
 </body>
 </html>
