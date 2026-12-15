@@ -95,11 +95,7 @@ input[type=range]{width:100%;accent-color:var(--coral)}
 .tool span{font-size:16px}.tool em{font-style:normal;min-width:20px;height:20px;border-radius:10px;background:var(--amber);color:#4a3000;font-size:12px;display:grid;place-items:center;padding:0 5px}
 .tool.on{background:var(--mint);color:#08382a}
 .tool:active{transform:scale(.96)}
-.tray-wrap{height:112px;margin:0 8px;border-radius:20px;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.18));box-shadow:inset 0 2px 10px rgba(0,0,0,.4),inset 0 0 0 1px var(--line);overflow:hidden}
-.banner{height:50px;margin:8px 8px calc(8px + var(--safe-b));border-radius:12px;background:repeating-linear-gradient(45deg,#2f2766,#2f2766 10px,#2a225e 10px,#2a225e 20px);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mute);font-size:12px;font-weight:700}
-.banner small{background:rgba(255,255,255,.2);padding:1px 6px;border-radius:4px;color:#fff}
-.banner.off{display:none}.banner.off + canvas{}
-#game:has(.banner.off) .tray-wrap{margin-bottom:calc(10px + var(--safe-b))}
+.tray-wrap{height:112px;margin:0 8px calc(10px + var(--safe-b));border-radius:20px;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.18));box-shadow:inset 0 2px 10px rgba(0,0,0,.4),inset 0 0 0 1px var(--line);overflow:hidden}
 #layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
 .loading{position:absolute;inset:0;z-index:20;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:14px;color:var(--mute);font-weight:700}
 .spinner{width:44px;height:44px;border-radius:50%;border:5px solid rgba(255,255,255,.15);border-top-color:var(--coral);animation:spin 1s linear infinite}
@@ -138,14 +134,3 @@ input[type=range]{width:100%;accent-color:var(--coral)}
 .sw.on{background:var(--mint)}.sw.on::after{left:23px}
 .toast{position:absolute;left:50%;top:calc(64px + var(--safe-t));transform:translateX(-50%);background:#fff;color:#2b2158;padding:12px 18px;border-radius:14px;font-weight:800;z-index:80;max-width:86%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:pop .25s}
 
-/* Reklam simülasyonu */
-.ad-overlay{position:absolute;inset:0;z-index:90;background:rgba(6,4,18,.92);display:grid;place-items:center;padding:24px}
-.ad-card{width:100%;max-width:340px;background:#fff;color:#1a1433;border-radius:22px;padding:18px;text-align:center}
-.ad-card.wide{max-width:380px;padding:16px}
-.ad-tag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#777;margin-bottom:10px}
-.ad-art{height:120px;border-radius:14px;background:linear-gradient(135deg,#ffb347,#ff5e7e);display:grid;place-items:center;font-size:40px;color:#fff;font-weight:900;margin-bottom:10px}
-.ad-art.big{height:300px;font-size:70px;background:linear-gradient(135deg,#4361ee,#b5179e)}
-.ad-card p{font-weight:700;margin:8px 0 12px}
-.ad-bar{height:8px;border-radius:5px;background:#eee;overflow:hidden;margin-bottom:12px}.ad-bar i{display:block;width:0;height:100%;background:var(--coral)}
-.ad-card .btn.ghost{background:#eee;color:#333}
-.ad-card .btn.primary{width:100%}

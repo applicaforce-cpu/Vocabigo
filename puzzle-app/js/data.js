@@ -3,9 +3,6 @@ export const CONFIG = {
   // Günün Yapbozu bulut adresi. Boş bırakılırsa (veya ulaşılamazsa) tarihten türeyen yerel yapboz kullanılır.
   // Beklenen JSON: { "date":"2026-12-15", "title":"…", "image":"https://…/gorsel.jpg", "pieces":144 }
   DAILY_URL: '',
-  FREE_EDGE_HINTS: 2,     // yapboz başına ücretsiz "kenar parçaları" hakkı
-  FREE_GHOST_HINTS: 3,    // yapboz başına ücretsiz "arka plan ipucu" hakkı
-  REWARD_HINT_GRANT: 3,   // ödüllü reklamla verilen ek hak
   GHOST_MS: 7000,
 };
 
@@ -14,13 +11,11 @@ export const PIECE_OPTIONS = [
   { n: 36,   cols: 6,  rows: 6,  label: 'Kolay' },
   { n: 64,   cols: 8,  rows: 8,  label: 'Orta' },
   { n: 144,  cols: 12, rows: 12, label: 'Zor' },
-  { n: 256,  cols: 16, rows: 16, label: 'Uzman', locked: true },
-  { n: 500,  cols: 20, rows: 25, label: 'Usta', locked: true },
-  { n: 1000, cols: 25, rows: 40, label: 'Efsane', locked: true },
+  { n: 256,  cols: 16, rows: 16, label: 'Uzman' },
+  { n: 500,  cols: 20, rows: 25, label: 'Usta' },
+  { n: 1000, cols: 25, rows: 40, label: 'Efsane' },
 ];
 export const TUTORIAL_GRID = { n: 9, cols: 3, rows: 3 };
-// Kişisel fotoğrafta bu parça sayısı ve üzeri ödüllü reklam / abonelik ister.
-export const PHOTO_LOCK_FROM = 144;
 
 export const CATEGORIES = [
   { id: 'manzara', name: 'Manzaralar', emoji: '🏔️', cost: 0,

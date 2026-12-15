@@ -1,13 +1,12 @@
-import { CONFIG, PIECE_OPTIONS, TUTORIAL_GRID, PHOTO_LOCK_FROM, CATEGORIES, imgUrl, rankOf, rewardFor, DAILY_PIECES, dateKey, dayNumber, fmtTime } from './data.js';
+import { CONFIG, PIECE_OPTIONS, TUTORIAL_GRID, CATEGORIES, imgUrl, rankOf, rewardFor, DAILY_PIECES, dateKey, dayNumber, fmtTime } from './data.js';
 import { getProfile, saveProfile, loadSave, writeSave, clearSave, putPhoto, getPhoto } from './store.js';
 import { sfx } from './audio.js';
-import { Ads } from './ads.js';
 import { PuzzleGame } from './puzzle.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const profile = getProfile();
-let game = null, gameMeta = null, hints = { edge: 0, ghost: 0 }, curCat = 'manzara', pendingPhoto = null;
+let game = null, gameMeta = null, curCat = 'manzara', pendingPhoto = null;
 
 /* ---------- Genel yardımcılar ---------- */
 function show(id) { $$('.screen').forEach((s) => s.classList.toggle('on', s.id === id)); if (id === 'home') renderHome(); }
@@ -53,7 +52,7 @@ $('#resumeCard').onclick = () => { sfx.click(); const sv = loadSave(); if (sv) s
 $$('[data-back]').forEach((b) => (b.onclick = () => { sfx.click(); show('home'); }));
 
 /* ---------- Koleksiyonlar ---------- */
-const packOpen = (id) => profile.premium || profile.packs.includes(id);
+const packOpen = (id) => profile.packs.includes(id);
 function openCollections() { show('collections'); renderCollections(); }
 function renderCollections() {
   const tabs = $('#catTabs'); tabs.innerHTML = '';
@@ -90,25 +89,14 @@ function openSheet(meta) {
   sheetMeta = meta; $('#sheetImg').src = meta.thumb; $('#sheetTitle').textContent = meta.title;
   const list = $('#pieceList'); list.innerHTML = '';
   PIECE_OPTIONS.forEach((o) => {
-    const locked = !profile.premium && (o.locked || (meta.type === 'custom' && o.n >= PHOTO_LOCK_FROM));
-    const b = document.createElement('button'); b.className = 'pc' + (locked ? '' : ' free');
-    b.innerHTML = `<span class="tag">${locked ? '🔒 Reklam' : 'Ücretsiz'}</span><b>${o.n}</b><small>${o.label} · ${o.cols}×${o.rows}</small>`;
-    b.onclick = () => { sfx.click(); pickCount(o, locked); }; list.appendChild(b);
+    const b = document.createElement('button'); b.className = 'pc free';
+    b.innerHTML = `<b>${o.n}</b><small>${o.label} · ${o.cols}×${o.rows}</small>`;
+    b.onclick = () => { sfx.click(); beginNew(sheetMeta, o); }; list.appendChild(b);
   });
   $('#sheet').hidden = false;
 }
 $('#sheetClose').onclick = () => ($('#sheet').hidden = true);
 $('#sheet').onclick = (e) => { if (e.target.id === 'sheet') $('#sheet').hidden = true; };
-function pickCount(o, locked) {
-  if (!locked) return beginNew(sheetMeta, o);
-  modal(`<div style="font-size:44px">🔓</div><h3>${o.n} parça kilitli</h3><p>Kısa bir ödüllü reklam izleyerek bu yapbozu aç ya da Premium ile tüm parça sayılarını ve reklamsız oyunu kalıcı aç.</p>
-    <div class="col"><button class="btn mint" data-ad>▶ Reklam izle ve başla</button><button class="btn primary" data-prem>⭐ Premium'a geç</button><button class="btn ghost" data-c>Vazgeç</button></div>`,
-    (b, close) => {
-      $('[data-c]', b).onclick = close;
-      $('[data-ad]', b).onclick = async () => { close(); if (await Ads.rewarded('Bu yapbozu açmak için reklamı izle')) beginNew(sheetMeta, o); else toast('Reklam tamamlanmadı'); };
-      $('[data-prem]', b).onclick = () => { close(); openSettings(); };
-    });
-}
 async function beginNew(meta, o) {
   const sv = loadSave();
   if (sv && !(await confirmModal({ title: 'Yeni yapboz başlasın mı?', text: 'Devam eden yapbozun silinecek.', ok: 'Yeni başlat' }))) return;
@@ -203,27 +191,22 @@ async function metaImage(meta) {
   if (meta.type === 'daily') return loadImg(meta.url, meta.cors);
   return loadImg(imgUrl(meta.cat, meta.idx));
 }
-function updateHints() {
-  const inf = Ads.isPremium(); $('#edgeLeft').textContent = inf ? '∞' : hints.edge; $('#ghostLeft').textContent = inf ? '∞' : hints.ghost;
-  $('#btnEdge').classList.toggle('on', !!(game && game.edgeOnly));
-}
-function updateBanner() { $('#banner').classList.toggle('off', !Ads.bannerVisible()); }
+function updateHints() { $('#btnEdge').classList.toggle('on', !!(game && game.edgeOnly)); }
 
 async function startGame(meta, o, saved) {
   if (game) { game.dispose(); game = null; }
-  gameMeta = meta; show('game'); updateBanner();
+  gameMeta = meta; show('game');
   const ld = $('#loading'); ld.hidden = false; $('#loadingText').textContent = 'Parçalar hazırlanıyor…';
   let img;
   try { img = await metaImage(meta); } catch (e) { ld.hidden = true; toast('Görsel yüklenemedi'); show('home'); return; }
   const isTut = meta.type === 'tutorial';
-  hints = saved ? { ...saved.hints } : { edge: CONFIG.FREE_EDGE_HINTS, ghost: CONFIG.FREE_GHOST_HINTS };
   $('.toolbar').style.display = isTut ? 'none' : '';
   const seed = saved ? saved.state.seed : meta.type === 'daily' ? dayNumber(meta.date) * 2654435761 >>> 0 : (Math.random() * 2 ** 31) | 0;
   const g = new PuzzleGame({
     ws: $('#ws'), tray: $('#tray'), layer: $('#layer'), image: img, cols: o.cols, rows: o.rows, seed, saved: saved ? saved.state : null, ghostAlways: isTut,
     onProgress: (l, n) => { $('#hudProg').textContent = `${l} / ${n}`; $('#hudBar').style.width = (l / n) * 100 + '%'; },
     onTick: (ms) => ($('#hudTime').textContent = fmtTime(ms)),
-    onSave: (st) => { if (game === g) writeSave({ meta, state: st, hints }); },
+    onSave: (st) => { if (game === g) writeSave({ meta, state: st }); },
     onFirstSnap: () => ($('#coach').hidden = true),
     onHintsChange: updateHints,
     onComplete: (r) => onComplete(r, meta, o),
@@ -240,21 +223,14 @@ $('#btnExit').onclick = () => { sfx.click(); exitGame(); };
 function exitGame() { if (game) { game.dispose(); game = null; } show('home'); }
 $('#btnFit').onclick = () => { sfx.click(); game && game.fit(); };
 
-async function useHint(kind) {
+function useHint(kind) {
   if (!game || game.done) return;
-  const inf = Ads.isPremium(), name = kind === 'edge' ? 'Kenar parçaları' : 'Arka plan ipucu';
-  if (kind === 'edge' && game.edgeOnly) { game.setEdgeOnly(false); updateHints(); sfx.click(); return; }
-  if (kind === 'edge' && !game.trayOrder.some((id) => game.pieces[id].edge)) { toast('Tepside kenar parçası kalmadı'); return; }
-  if (!inf && hints[kind] <= 0) {
-    const ok = await confirmModal({ title: `${name} hakkın bitti`, text: `Kısa bir reklam izleyerek +${CONFIG.REWARD_HINT_GRANT} hak kazan.`, ok: '▶ Reklam izle', okClass: 'mint' });
-    if (!ok) return;
-    if (await Ads.rewarded('Ek hak kazanmak için reklamı izle')) { hints[kind] += CONFIG.REWARD_HINT_GRANT; sfx.coin(); toast(`+${CONFIG.REWARD_HINT_GRANT} hak eklendi`); updateHints(); game.save(); }
-    return;
-  }
-  if (!inf) hints[kind]--;
-  sfx.click();
-  if (kind === 'edge') game.setEdgeOnly(true); else game.showGhost(CONFIG.GHOST_MS);
-  updateHints(); game.save();
+  if (kind === 'edge') {
+    if (game.edgeOnly) { game.setEdgeOnly(false); updateHints(); sfx.click(); return; }
+    if (!game.trayOrder.some((id) => game.pieces[id].edge)) { toast('Tepside kenar parçası kalmadı'); return; }
+    game.setEdgeOnly(true);
+  } else game.showGhost(CONFIG.GHOST_MS);
+  sfx.click(); updateHints();
 }
 $('#btnEdge').onclick = () => useHint('edge');
 $('#btnGhost').onclick = () => useHint('ghost');
@@ -276,9 +252,8 @@ function onComplete(r, meta, o) {
       ${up ? `<div class="rankup">🏅 Yeni rütbe: ${up}!</div>` : ''}
       <div class="col"><button class="btn primary big" data-next>Devam</button></div>`,
       (b, close) => {
-        $('[data-next]', b).onclick = async () => {
+        $('[data-next]', b).onclick = () => {
           close();
-          if (!isTut) await Ads.interstitial(); // geçiş reklamı yalnızca bu aşamada gösterilir
           if (game) { game.dispose(); game = null; }
           show('home');
         };
@@ -291,13 +266,9 @@ function openSettings() {
   const row = (id, label, on) => `<button class="set-row" data-t="${id}" style="width:100%"><span>${label}</span><i class="sw ${on ? 'on' : ''}"></i></button>`;
   modal(`<h3>Ayarlar</h3>
     ${row('sound', '🔊 Ses efektleri', profile.sound)}${row('haptics', '📳 Titreşim', profile.haptics)}
-    <div class="set-row" style="border:0"><span style="text-align:left">⭐ Premium<br><small style="color:var(--mute);font-weight:600">Reklamsız, tüm parça sayıları ve paketler açık</small></span>
-      <button class="btn ${profile.premium ? 'ghost' : 'primary'}" style="padding:10px 14px" data-prem>${profile.premium ? 'Aktif ✔' : 'Satın al (test)'}</button></div>
-    <p style="font-size:12px">Satın alma ve reklamlar şu an simülasyondur; mağaza sürümünde gerçek SDK'lar bağlanır.</p>
     <div class="row"><button class="btn ghost" data-reset>İlerlemeyi sıfırla</button><button class="btn primary" data-c>Kapat</button></div>`,
     (b, close) => {
       $$('[data-t]', b).forEach((r) => (r.onclick = () => { const k = r.dataset.t; profile[k] = !profile[k]; saveProfile(); sfx.set(profile.sound, profile.haptics); $('.sw', r).classList.toggle('on', profile[k]); sfx.click(); }));
-      $('[data-prem]', b).onclick = () => { profile.premium = !profile.premium; saveProfile(); close(); updateBanner(); toast(profile.premium ? 'Premium etkinleştirildi (test)' : 'Premium kapatıldı'); renderHome(); };
       $('[data-c]', b).onclick = close;
       $('[data-reset]', b).onclick = async () => { close(); if (await confirmModal({ title: 'Her şey sıfırlansın mı?', text: 'XP, puan, açılan paketler ve kayıtlı yapboz silinir.', ok: 'Sıfırla', okClass: 'primary' })) { localStorage.clear(); location.reload(); } };
     });

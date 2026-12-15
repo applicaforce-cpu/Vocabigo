@@ -1,6 +1,6 @@
 // Kalıcı depolama: profil (localStorage), oyun kaydı (localStorage), kişisel fotoğraf (IndexedDB).
 const PROFILE_KEY = 'pz.profile.v1', SAVE_KEY = 'pz.save.v1';
-const DEFAULT_PROFILE = { xp: 0, points: 0, packs: ['manzara'], premium: false, sound: true, haptics: true, firstDone: false, completed: 0, dailyDone: {} };
+const DEFAULT_PROFILE = { xp: 0, points: 0, packs: ['manzara'], sound: true, haptics: true, firstDone: false, completed: 0, dailyDone: {} };
 
 let profile = null;
 export function getProfile() {
