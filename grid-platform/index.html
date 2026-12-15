@@ -88,8 +88,8 @@ function diffOf(i){
   // 10'lu dalga: ısınma → yükseliş → ödül → patron
   const t=Math.min(1,tb*[0.7,0.8,0.9,0.95,1,1.05,1.1,1.15,0.55,1.2][j]);
   return { t, boss, reward,
-    speed: (20+8*t)*0.86*(reward?0.95:1),                       // başlangıç top hızı (hücre/sn)
-    maxHeat: 1.8+0.5*t,                  // ısınma tavanı
+    speed: (20+8*t)*0.8*(reward?0.95:1),                       // başlangıç top hızı (hücre/sn)
+    maxHeat: 1.7+0.5*t,                  // ısınma tavanı
     pw: 7-Math.floor(t*1.99),            // boru genişliği 8 → 6
     desc: i<2?0:(24-17*Math.pow(t,0.8))*0.85*(boss?1.3:1)*(reward?1.6:1), // tuğla inme aralığı (sn), 0 = kapalı
     cap: reward?0.5:0.27-0.12*t,                     // kapsül düşme şansı
@@ -454,8 +454,7 @@ function moveBall(ball,dt){
   // boru
   if(ball.vy>0 && ball.y+r>=PIPE.top && ball.y-r<PIPE.top+1.2 && ball.x>=pipe.x-r && ball.x<=pipe.x+PIPE.w+r){
     const rel=Math.max(-1,Math.min(1,(ball.x-(pipe.x+PIPE.w/2))/(PIPE.w/2+r)));
-    const sp=Math.hypot(ball.vx,ball.vy), a=Math.max(-1.25,Math.min(1.25,rel*1.05+Math.max(-26,Math.min(26,pipe.v))*0.022)); // yönlendirme + sürtme
-    if(Math.abs(pipe.v)>9){ burst(ball.x,PIPE.top,6,'#fff'); if(Math.abs(pipe.v)>16) texts.push({x:ball.x,y:PIPE.top-2,t:0.5,s:'Sürtme!'}); }
+    const sp=Math.hypot(ball.vx,ball.vy), a=Math.max(-1.25,Math.min(1.25,rel*1.05+pipe.v*0.004)); // yönlendirme + sürtme
     ball.vx=Math.sin(a)*sp; ball.vy=-Math.cos(a)*sp; ball.y=PIPE.top-r-0.001; ball.m=Math.min(CUR.maxHeat,ball.m+BALL.heatPipe); sfx.pipe(); combo=0; pipe.sq=0.18; addTrauma(0.06); vibrate(8);
   }
   // çok yatay gitmesin
