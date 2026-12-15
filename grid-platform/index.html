@@ -471,8 +471,8 @@ function step(dt){
   if(slowT>0) slowT-=dt;
   gameT+=dt;
   ruleStep(dt);
-  if(left>0&&left<=4){ for(const o of orbs){ if(o.on||o.vy>=0) continue; let bd=1e9,bx=0,by=0; for(let y=1;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ const d=(x+0.5-o.x)**2+(y+0.5-o.y)**2; if(d<bd){ bd=d; bx=x+0.5; by=y+0.5; } }
-    if(bd<1e9&&bd>2.5){ const a=Math.atan2(o.vy,o.vx), w=Math.atan2(by-o.y,bx-o.x); let df=w-a; while(df>Math.PI) df-=2*Math.PI; while(df<-Math.PI) df+=2*Math.PI; const da=Math.max(-1,Math.min(1,df))*Math.min(Math.abs(df),(left<=2?3.2:2)*dt), sp=Math.hypot(o.vx,o.vy), na=a+da; if(Math.sin(na)<-0.2){ o.vx=Math.cos(na)*sp; o.vy=Math.sin(na)*sp; } } } }
+  if(left>0&&left<=3){ for(const o of orbs){ if(o.on||o.vy>=0) continue; let bd=1e9,bx=0,by=0; for(let y=1;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ const d=(x+0.5-o.x)**2+(y+0.5-o.y)**2; if(d<bd){ bd=d; bx=x+0.5; by=y+0.5; } }
+    if(bd<1e9&&bd>2.5){ const a=Math.atan2(o.vy,o.vx), w=Math.atan2(by-o.y,bx-o.x); let df=w-a; while(df>Math.PI) df-=2*Math.PI; while(df<-Math.PI) df+=2*Math.PI; const da=Math.max(-1,Math.min(1,df))*Math.min(Math.abs(df),(left<=2?0.9:0.5)*dt), sp=Math.hypot(o.vx,o.vy), na=a+da; if(Math.sin(na)<-0.2){ o.vx=Math.cos(na)*sp; o.vy=Math.sin(na)*sp; } } } }
   for(const m of movers){ const nx=m.x0+(0.5+0.5*Math.sin(gameT*m.sp+m.ph))*m.range; m.vx=(nx-m.x)/dt; m.x=nx; }
   if(fireT>0) fireT-=dt;
   if(laserT>0){ laserT-=dt; laserCd-=dt; if(laserCd<=0){ laserCd=0.28; bolts.push({x:pipe.x+0.9,y:PIPE.top-0.3},{x:pipe.x+PIPE.w-0.9,y:PIPE.top-0.3}); sfx.laser(); } }
