@@ -71,13 +71,15 @@ const WORLD_NAMES=['Çırak','Neon Şerit','Kristal','Demir Kale','Lav','Buz','O
 const BOSS_NAMES=['Bekçi','Dev Kapı','Kalp','Zırh','Yanardağ','Buzul','Kök','Yıldız','Girdap','Efendi'];
 /* Zorluk eğrisi: t=0 (1. bölüm) → t=1 (100. bölüm) */
 function diffOf(i){
-  const t=i/(TOTAL-1), boss=(i%10===9);
-  return { t, boss,
-    speed: 20+8*t,                       // başlangıç top hızı (hücre/sn)
+  const tb=i/(TOTAL-1), boss=(i%10===9), j=i%10, reward=(j===8);
+  // 10'lu dalga: ısınma → yükseliş → ödül → patron
+  const t=Math.min(1,tb*[0.7,0.8,0.9,0.95,1,1.05,1.1,1.15,0.55,1.2][j]);
+  return { t, boss, reward,
+    speed: (20+8*t)*(reward?0.95:1),                       // başlangıç top hızı (hücre/sn)
     maxHeat: 1.7+0.5*t,                  // ısınma tavanı
     pw: 8-Math.floor(t*2.99),            // boru genişliği 8 → 6
-    desc: i<3?0:(24-17*Math.pow(t,0.8))*(boss?1.3:1), // tuğla inme aralığı (sn), 0 = kapalı
-    cap: 0.3-0.12*t,                     // kapsül düşme şansı
+    desc: i<3?0:(24-17*Math.pow(t,0.8))*(boss?1.3:1)*(reward?1.6:1), // tuğla inme aralığı (sn), 0 = kapalı
+    cap: reward?0.55:0.3-0.12*t,                     // kapsül düşme şansı
     balls: boss||i<30?4:3,
     wind: (i>=12&&!boss&&(i*37)%7<2)?((i%2?1:-1)*(5+7*t)):0 };
 }
@@ -108,14 +110,14 @@ function genLevel(i){
     for(let v=0;v<H;v++) for(let u=0;u<W;u++) if(inPat(u,v)){ g[Y0+v][X0+u]='1'; bricks.push([X0+u,Y0+v]); }
     if(bricks.length<20){ continue; }
     // dayanıklı (neon) tuğlalar
-    const p2=i>=2?0.05+0.30*t:0, p3=i>=4?0.01+0.10*t:0; let n3=0; const max3=boss?6:2+Math.floor(t*4);
+    const p2=i>=2?(0.05+0.30*t)*(D.reward?0.4:1):0, p3=i>=4?0.01+0.10*t:0; let n3=0; const max3=boss?6:2+Math.floor(t*4);
     if(boss){
       for(const [x,y] of bricks){ const u=x-X0, v=y-Y0, d=Math.min(u,W-1-u,v,H-1-v); g[y][x]=d>=5?'3':d>=2?'2':'1'; if(d>=5) n3++; }
       // çekirdek +1 top vermesin diye sınırla
       let seen=0; for(const [x,y] of bricks){ if(g[y][x]==='3'){ seen++; if(seen>max3) g[y][x]='2'; } }
     } else for(const [x,y] of bricks){ const r=rng(); if(r<p3&&n3<max3){ g[y][x]='3'; n3++; } else if(r<p3+p2) g[y][x]='2'; }
     // bombalar
-    const nb=i<3?0:Math.min(9,1+Math.floor(8*t))+(boss?3:0);
+    const nb=i<3?0:Math.min(9,1+Math.floor(8*t))+(boss?3:0)+(D.reward?5:0);
     for(let k=0;k<nb;k++){ const [x,y]=bricks[R(0,bricks.length-1)]; if(g[y][x]!=='3') g[y][x]='B'; }
     // duvar parçaları (kırılmaz gri)
     if(i>=8||boss){
@@ -137,7 +139,7 @@ function genLevel(i){
     let ok=true; for(const [x,y] of bricks) if(g[y][x]!=='.'&&!seen[y][x]){ ok=false; break; }
     if(!ok) continue;
     const wi=Math.floor(i/10);
-    return { name: boss?'Patron: '+BOSS_NAMES[wi]:WORLD_NAMES[wi]+' '+(i%10+1), world:wi, boss, D, balls:D.balls, movers, rows:g.map(r=>r.join('')) };
+    return { name: boss?'Patron: '+BOSS_NAMES[wi]:D.reward?'Ödül: '+WORLD_NAMES[wi]:WORLD_NAMES[wi]+' '+(i%10+1), world:wi, boss, D, balls:D.balls, movers, rows:g.map(r=>r.join('')) };
   }
   // yedek: düz bölüm
   const g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
@@ -211,7 +213,7 @@ function store(m,v){ try{ return m==='get'?localStorage.getItem('bz_level'):loca
 /* ---------------- Durum ---------------- */
 const canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
 const msg=document.getElementById('msg'), msgText=document.getElementById('msgText'), msgBtn=document.getElementById('msgBtn');
-let CUR=diffOf(0), lostN=0;
+let CUR=diffOf(0), lostN=0, fails={};
 let levelIdx=Math.min(TOTAL-1,parseInt(store('get')||'0',10)||0);
 let grid,hp,og,flash,left,spare,idleT=0,state='play',stateT=0,cell=10,parts=[];
 let pipe={x:20,v:0,sq:0}, orbs=[], caps=[], texts=[], bolts=[], movers=[], bm=[];
@@ -246,7 +248,7 @@ function loadLevel(i){ lvEl.style.display='none'; setEl.style.display='none';
   });
   spare=getLevel(i).balls; parts=[];
   document.getElementById('lvl').innerHTML=`Bölüm ${i+1}/${TOTAL}<br><b>${getLevel(i).name}${CUR.wind?' 💨':''}</b> ▾`;
-  best=lb[i]||0; CUR=getLevel(i).D; PIPE.base=CUR.pw; lostN=0; PIPE.w=PIPE.base; slowT=0; wideT=0; caps=[]; texts=[]; score=0; combo=0; trauma=0; paused=false;
+  best=lb[i]||0; CUR=Object.assign({},getLevel(i).D); { const f=Math.min(fails[i]||0,4); if(f>=2){ CUR.cap=Math.min(0.6,CUR.cap+0.06*f); if(CUR.desc>0) CUR.desc*=1+0.1*f; CUR.speed*=1-0.02*f; } } PIPE.base=CUR.pw; lostN=0; PIPE.w=PIPE.base; slowT=0; wideT=0; caps=[]; texts=[]; score=0; combo=0; trauma=0; paused=false;
   pipe.x=(NX-PIPE.w)/2; pipe.v=0; pipe.sq=0; resetBall(); setHud(); hideMsg(); state='play';
 }
 function resetBall(){ orbs=[newOrb(true,pipe.x+PIPE.w/2,PIPE.top-BALL.r-0.01)]; combo=0; }
@@ -413,7 +415,7 @@ function descend(){
     grid[y][x]=0; hp[y][x]=0; og[y][x]=0; bm[y][x]=false;
   }
   sfx.tick(); addTrauma(0.14);
-  for(let y=PIPE.top-2;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ state='over'; showMsg('Tuğlalar paddle\'a ulaştı!<br><small>Skor: '+score+'</small>','Tekrar dene','retry'); sfx.lose(); return; }
+  for(let y=PIPE.top-2;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ state='over'; fails[levelIdx]=(fails[levelIdx]||0)+1; showMsg('Tuğlalar paddle\'a ulaştı!<br><small>Skor: '+score+'</small>','Tekrar dene','retry'); sfx.lose(); return; }
 }
 function step(dt){
   const dir=(keys.right?1:0)-(keys.left?1:0), old=pipe.x;
@@ -444,7 +446,7 @@ function step(dt){
   }
   if(orbs.length===0){
     spare--; lostN++; sfx.lose(); addTrauma(0.5); vibrate(60);
-    if(spare<0){ state='over'; showMsg('Toplar bitti<br><small>Skor: '+score+'</small>','Tekrar dene','retry'); }
+    if(spare<0){ state='over'; fails[levelIdx]=(fails[levelIdx]||0)+1; showMsg('Toplar bitti<br><small>Skor: '+score+'</small>','Tekrar dene','retry'); }
     else { resetBall(); setHud(); }
   }
   // kapsüller
@@ -461,7 +463,7 @@ function step(dt){
   }
   for(let i=texts.length-1;i>=0;i--){ texts[i].t-=dt; texts[i].y-=2*dt; if(texts[i].t<=0) texts.splice(i,1); }
   for(let i=parts.length-1;i>=0;i--){ const q=parts[i]; q.life-=dt; q.vy+=40*dt; q.x+=q.vx*dt; q.y+=q.vy*dt; if(q.life<=0) parts.splice(i,1); }
-  if(left<=0&&state==='play'){ state='win'; stateT=0; score+=spare*100; if(score>best){ best=score; lb[levelIdx]=best; saveLb(); } { const st=lostN===0?3:lostN<=1?2:1; if(st>(stars[levelIdx]||0)){ stars[levelIdx]=st; saveStars(); } } if(levelIdx<TOTAL-1) sfx.win(); else sfx.finish(); }
+  if(left<=0&&state==='play'){ state='win'; stateT=0; score+=spare*100; if(score>best){ best=score; lb[levelIdx]=best; saveLb(); } fails[levelIdx]=0; { const st=lostN===0?3:lostN<=1?2:1; if(st>(stars[levelIdx]||0)){ stars[levelIdx]=st; saveStars(); } } if(levelIdx<TOTAL-1) sfx.win(); else sfx.finish(); }
 }
 
 /* ---------------- Çizim ---------------- */
