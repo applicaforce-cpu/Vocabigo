@@ -454,7 +454,8 @@ function moveBall(ball,dt){
   // boru
   if(ball.vy>0 && ball.y+r>=PIPE.top && ball.y-r<PIPE.top+1.2 && ball.x>=pipe.x-r && ball.x<=pipe.x+PIPE.w+r){
     const rel=Math.max(-1,Math.min(1,(ball.x-(pipe.x+PIPE.w/2))/(PIPE.w/2+r)));
-    const sp=Math.hypot(ball.vx,ball.vy), a=rel*1.05+pipe.v*0.004; // yönlendirme
+    const sp=Math.hypot(ball.vx,ball.vy), a=Math.max(-1.25,Math.min(1.25,rel*1.05+Math.max(-26,Math.min(26,pipe.v))*0.022)); // yönlendirme + sürtme
+    if(Math.abs(pipe.v)>9){ burst(ball.x,PIPE.top,6,'#fff'); if(Math.abs(pipe.v)>16) texts.push({x:ball.x,y:PIPE.top-2,t:0.5,s:'Sürtme!'}); }
     ball.vx=Math.sin(a)*sp; ball.vy=-Math.cos(a)*sp; ball.y=PIPE.top-r-0.001; ball.m=Math.min(CUR.maxHeat,ball.m+BALL.heatPipe); sfx.pipe(); combo=0; pipe.sq=0.18; addTrauma(0.06); vibrate(8);
   }
   // çok yatay gitmesin
