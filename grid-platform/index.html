@@ -309,7 +309,7 @@ const CARD_HUES=[0,200,120,320,260];
 let TH=makeTheme(0);
 function brickColor(y,og){ return og===3?TH.n3: og===2?TH.n2 : 'hsl('+(((TH.h+y*TH.hs)%360+360)%360)+','+TH.s+'%,'+TH.l+'%)'; }
 const PIPE = { w:8, base:8, top:NY-4, speed:34 };
-const BALL = { r:0.48, speed:19, speedPerLevel:1, sub:1/240 };
+const BALL = { r:0.48, speed:22, speedPerLevel:1, sub:1/240, heat:0.006, heatWall:0.003, heatPipe:0.008, maxHeat:1.8 };
 
 /* ---------------- Ses (Web Audio) ---------------- */
 let actx=null;
@@ -356,7 +356,7 @@ let pipe={x:20,v:0,sq:0}, orbs=[], caps=[], texts=[];
 let score=0, combo=0, trauma=0, shakeLast=performance.now(), freezeUntil=0, paused=false, slowT=0, wideT=0;
 const POW={ W:{c:'#4FC3F7',l:'W'}, S:{c:'#A5D6A7',l:'S'}, M:{c:'#FFD54F',l:'M'} };
 function addTrauma(a){ trauma=Math.min(1,trauma+a); }
-function newOrb(on,x,y,vx,vy){ return {x:x,y:y,vx:vx||0,vy:vy||0,on:!!on,trail:[]}; }
+function newOrb(on,x,y,vx,vy,m){ return {x:x,y:y,vx:vx||0,vy:vy||0,on:!!on,trail:[],m:m||1}; }
 
 function setHud(){
   document.getElementById('balls').textContent=spare;
@@ -468,14 +468,14 @@ function damage(cx,cy){
   return true;
 }
 function bump(ball,cx,cy){
-  const base=BALL.speed+levelIdx*BALL.speedPerLevel, sp=Math.hypot(ball.vx,ball.vy), ns=Math.min(sp*1.12+1.5,base*1.7);
+  const base=(BALL.speed+levelIdx*BALL.speedPerLevel)*ball.m, sp=Math.hypot(ball.vx,ball.vy), ns=Math.min(sp*1.12+1.5,base*1.6);
   ball.vx*=ns/sp; ball.vy*=ns/sp; flash[cy][cx]=0.18; score+=5; sfx.bump(); addTrauma(0.1); vibrate(12);
   burst(cx+0.5,cy+0.5,4,TH.acc2);
 }
 function hitCells(x0,x1,y0,y1,ball){ // çarpışan hücrelere hasar ver, çarpışma var mı döndür
   let hit=false;
   for(let cy=Math.floor(y0);cy<=Math.floor(y1);cy++) for(let cx=Math.floor(x0);cx<=Math.floor(x1);cx++){
-    if(cellSolid(cx,cy)){ if(grid[cy]&&grid[cy][cx]===5){ hit=true; bump(ball,cx,cy); continue; } damage(cx,cy); if(cellSolid(cx,cy)) hit=true; } // kırılan tuğlada top durmadan devam eder
+    if(cellSolid(cx,cy)){ if(ball) ball.m=Math.min(BALL.maxHeat,ball.m+(grid[cy]&&grid[cy][cx]===2?BALL.heat:BALL.heatWall)); if(grid[cy]&&grid[cy][cx]===5){ hit=true; bump(ball,cx,cy); continue; } damage(cx,cy); if(cellSolid(cx,cy)) hit=true; } // kırılan tuğlada top durmadan devam eder
   }
   return hit;
 }
@@ -499,12 +499,12 @@ function moveBall(ball,dt){
       if(dv===3){ ball.vx=-vy; ball.vy=-vx; } else { ball.vx=vy; ball.vy=vx; }
       flash[dcy][dcx]=0.15; sfx.deflect(); score+=2; }
   } else ball.def=null;
-  { const base=BALL.speed+levelIdx*BALL.speedPerLevel, sp0=Math.hypot(ball.vx,ball.vy); if(sp0>base*1.02){ const ns=Math.max(base,sp0-3*dt); ball.vx*=ns/sp0; ball.vy*=ns/sp0; } }
+  { const tgt=(BALL.speed+levelIdx*BALL.speedPerLevel)*ball.m, sp0=Math.hypot(ball.vx,ball.vy), ns=sp0+(tgt-sp0)*Math.min(1,6*dt); ball.vx*=ns/sp0; ball.vy*=ns/sp0; }
   // boru
   if(ball.vy>0 && ball.y+r>=PIPE.top && ball.y-r<PIPE.top+1.2 && ball.x>=pipe.x-r && ball.x<=pipe.x+PIPE.w+r){
     const rel=Math.max(-1,Math.min(1,(ball.x-(pipe.x+PIPE.w/2))/(PIPE.w/2+r)));
     const sp=Math.hypot(ball.vx,ball.vy), a=rel*1.05+pipe.v*0.004; // yönlendirme
-    ball.vx=Math.sin(a)*sp; ball.vy=-Math.cos(a)*sp; ball.y=PIPE.top-r-0.001; sfx.pipe(); combo=0; pipe.sq=0.18; addTrauma(0.06); vibrate(8);
+    ball.vx=Math.sin(a)*sp; ball.vy=-Math.cos(a)*sp; ball.y=PIPE.top-r-0.001; ball.m=Math.min(BALL.maxHeat,ball.m+BALL.heatPipe); sfx.pipe(); combo=0; pipe.sq=0.18; addTrauma(0.06); vibrate(8);
   }
   // çok yatay gitmesin
   const sp=Math.hypot(ball.vx,ball.vy), min=sp*0.3;
@@ -542,7 +542,7 @@ function step(dt){
       caps.splice(i,1); sfx.power(); score+=50; vibrate(15);
       if(c.k==='W'){ PIPE.w=PIPE.base+4; wideT=12; pipe.x=Math.min(pipe.x,NX-1-PIPE.w); }
       else if(c.k==='S') slowT=10;
-      else { const src=orbs.find(o=>!o.on); if(src&&orbs.length<5){ for(let j=-1;j<=1;j+=2){ const sp=Math.hypot(src.vx,src.vy), a=j*0.4; orbs.push(newOrb(false,src.x,src.y,Math.sin(a)*sp+src.vx*0.2,-Math.abs(Math.cos(a)*sp))); } } }
+      else { const src=orbs.find(o=>!o.on); if(src&&orbs.length<5){ for(let j=-1;j<=1;j+=2){ const sp=Math.hypot(src.vx,src.vy), a=j*0.4; orbs.push(newOrb(false,src.x,src.y,Math.sin(a)*sp+src.vx*0.2,-Math.abs(Math.cos(a)*sp),src.m)); } } }
     }
   }
   for(let i=texts.length-1;i>=0;i--){ texts[i].t-=dt; texts[i].y-=2*dt; if(texts[i].t<=0) texts.splice(i,1); }
