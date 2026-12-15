@@ -27,6 +27,10 @@
   #fi{position:relative;width:100%;height:100%;background:#050a14;overflow:hidden;
     clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
   canvas{display:block;width:100%;height:100%}
+  #perks{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(4,8,18,.88);backdrop-filter:blur(3px);color:#fff;text-align:center;z-index:6}
+  #perks .pk{display:flex;align-items:center;gap:12px;width:86%;text-align:left;background:rgba(255,255,255,.07);color:#fff;border:2px solid var(--acc2);border-radius:16px;padding:12px 14px;box-shadow:0 0 18px -4px var(--acc2);font-size:17px}
+  #perks .pk span.i{font-size:30px}
+  #perks .pk small{display:block;opacity:.75;font-size:13px;margin-top:2px}
   #msg,#levels,#settings{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(4,8,18,.82);backdrop-filter:blur(3px);color:#fff;text-align:center;font-size:22px;z-index:5}
   #msg button,#settings .tg,#levels .tg{background:linear-gradient(180deg,#ffb55c,var(--acc2));color:#1a0d00;border:0;border-radius:12px;padding:10px 22px;font-size:17px;font-weight:800;box-shadow:0 0 18px -2px var(--acc2)}
   #settings .tg[data-s]{background:linear-gradient(180deg,rgba(80,100,135,.5),rgba(22,32,52,.78));color:#fff;border:2px solid color-mix(in srgb,var(--acc2) 60%,transparent);min-width:230px;font-weight:600;font-size:16px}
@@ -46,6 +50,7 @@
   <div id="hud"><button id="lvl">Bölüm 1/5</button><div id="hudr"><span class="chip gl"><i class="dot"></i><span id="balls">3</span></span><span class="chip gl"><span class="grid3">▦</span><span id="left">0</span></span><button class="ib gl" id="pauseBtn"><span class="bars"><i></i><i></i></span></button><button class="ib gl" id="setBtn">⚙</button></div></div>
   <div id="fwrap"><div id="frame"><div id="fi"><canvas id="c"></canvas>
     <div id="msg"><div id="msgText"></div><button id="msgBtn">Devam</button></div>
+    <div id="perks"></div>
     <div id="levels"><div style="font-size:22px;margin-bottom:4px">Bölüm seç</div><div id="lvInfo" style="font-size:14px;opacity:.8"></div><div id="lvGrid"></div><button class="tg" id="lvClose" style="background:#fff;color:#000;min-width:160px">Kapat</button></div>
     <div id="settings"><div style="font-size:22px;margin-bottom:6px">Ayarlar</div>
       <button class="tg" data-s="sound">Ses: açık</button>
@@ -221,6 +226,8 @@ function store(m,v){ try{ return m==='get'?localStorage.getItem('bz_level'):loca
 /* ---------------- Durum ---------------- */
 const canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
 const msg=document.getElementById('msg'), msgText=document.getElementById('msgText'), msgBtn=document.getElementById('msgBtn');
+let pkArm=false, perks=[], pkOffered=-1; try{ perks=JSON.parse(localStorage.getItem('bz_pk')||'[]')||[]; pkOffered=parseInt(localStorage.getItem('bz_pko')||'-1',10); }catch(e){}
+const hasPk=id=>perks.includes(id);
 let RULES=new Set(), HOLE=null, STRIPS=[], lavas=[], lavaT=4, regrows=[], shrinkT=0, iceV=0;
 let CUR=diffOf(0), lostN=0, fails={};
 let levelIdx=Math.min(TOTAL-1,parseInt(store('get')||'0',10)||0);
@@ -236,7 +243,7 @@ function setHud(){
   document.getElementById('balls').textContent=spare;
   document.getElementById('left').textContent=left;
 }
-function loadLevel(i){ lvEl.style.display='none'; setEl.style.display='none';
+function loadLevel(i){ pkEl.style.display='none'; lvEl.style.display='none'; setEl.style.display='none';
   levelIdx=i; CUR=getLevel(i).D; RULES=new Set(CUR.rules); store('set',i);
   grid=[]; hp=[]; og=[]; bm=[]; flash=[]; left=0; idleT=0; bolts=[]; laserT=0; laserCd=0; fireT=0; descT=0; gameT=0; flashA=0;
   movers=(getLevel(i).movers||[]).map(m=>Object.assign({x:m.x0,vx:0},m)); if(firstRun){ firstRun=false; lastHue=345; TH=makeTheme(345); brickStyle=0; } else { TH=randomTheme(); do{ brickStyle=(Math.random()*4)|0; }while(brickStyle===lastStyle); }
@@ -256,14 +263,15 @@ function loadLevel(i){ lvEl.style.display='none'; setEl.style.display='none';
       else grid[y][x]=0;
     }
   });
-  spare=getLevel(i).balls; parts=[];
+  spare=getLevel(i).balls+(hasPk('life')?1:0); parts=[]; pkArm=true;
   document.getElementById('lvl').innerHTML=`Bölüm ${i+1}/${TOTAL}${[...RULES].map(k=>' '+RULE_LABEL[k][0]).join('')}<br><b>${getLevel(i).name}</b> ▾`;
-  best=lb[i]||0; CUR=Object.assign({},getLevel(i).D); { const f=Math.min(fails[i]||0,4); if(f>=2){ CUR.cap=Math.min(0.6,CUR.cap+0.06*f); if(CUR.desc>0) CUR.desc*=1+0.1*f; CUR.speed*=1-0.02*f; } } PIPE.base=CUR.pw; lostN=0; PIPE.w=PIPE.base; slowT=0; wideT=0; caps=[]; texts=[]; RULES=new Set(CUR.rules); HOLE=RULES.has('hole')?getLevel(i).hole:null; STRIPS=RULES.has('strip')?getLevel(i).strips:[]; lavas=[]; lavaT=4; regrows=[]; shrinkT=0; iceV=0; { const nm=[...RULES].map(k=>RULE_LABEL[k][0]+' '+RULE_LABEL[k][1]).join(' + '); if(nm) texts.push({x:NX/2,y:NY*0.34,t:2.6,s:nm}); } score=0; combo=0; trauma=0; paused=false;
+  best=lb[i]||0; CUR=Object.assign({},getLevel(i).D); { const f=Math.min(fails[i]||0,4); if(f>=2){ CUR.cap=Math.min(0.6,CUR.cap+0.06*f); if(CUR.desc>0) CUR.desc*=1+0.1*f; CUR.speed*=1-0.02*f; } } CUR.pw+=hasPk('wide')?1:0; if(hasPk('cool')) CUR.maxHeat*=0.88; PIPE.base=CUR.pw; lostN=0; PIPE.w=PIPE.base; slowT=0; wideT=0; caps=[]; texts=[]; RULES=new Set(CUR.rules); HOLE=RULES.has('hole')?getLevel(i).hole:null; STRIPS=RULES.has('strip')?getLevel(i).strips:[]; lavas=[]; lavaT=4; regrows=[]; shrinkT=0; iceV=0; { const nm=[...RULES].map(k=>RULE_LABEL[k][0]+' '+RULE_LABEL[k][1]).join(' + '); if(nm) texts.push({x:NX/2,y:NY*0.34,t:2.6,s:nm}); } score=0; combo=0; trauma=0; paused=false;
   pipe.x=(NX-PIPE.w)/2; pipe.v=0; pipe.sq=0; resetBall(); setHud(); hideMsg(); state='play';
 }
 function resetBall(){ orbs=[newOrb(true,pipe.x+PIPE.w/2,PIPE.top-BALL.r-0.01)]; combo=0; }
 function launch(){
   if(state!=='play'||paused) return;
+  if(pkArm){ pkArm=false; if(hasPk('laser')) laserT=5; if(hasPk('fire')) fireT=5; }
   let any=false;
   orbs.forEach(o=>{ if(!o.on) return; const sp=CUR.speed, a=(Math.random()*0.6-0.3);
     o.vx=Math.sin(a)*sp; o.vy=-Math.cos(a)*sp; o.on=false; any=true; });
@@ -285,7 +293,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{ const k=keyMap[e.code]; if(k) keys[k]=false; });
 addEventListener('blur',()=>{ keys.left=keys.right=false; });
 let dragTarget=null, tPid=null, tLast=0, tStart={x:0,t:0,moved:0};
-const stage=document.getElementById('app'), UI='button,#msg,#levels,#settings';
+const stage=document.getElementById('app'), UI='button,#msg,#levels,#settings,#perks';
 function pointerX(e){ const r=canvas.getBoundingClientRect(); return (e.clientX-r.left)/r.width*NX; }
 stage.addEventListener('pointerdown',e=>{
   if(e.target.closest(UI)) return; audio();
@@ -303,11 +311,20 @@ stage.addEventListener('pointerup',e=>{ if(e.pointerId!==tPid) return; tPid=null
 stage.addEventListener('pointercancel',()=>{ tPid=null; });
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.getElementById('pauseBtn').addEventListener('click',()=>{ audio(); setPaused(!paused); });
-const lvEl=document.getElementById('levels');
+const lvEl=document.getElementById('levels'), pkEl=document.getElementById('perks');
+const PERKS=[{id:'wide',i:'↔️',n:'Geniş boru',d:'Boru 1 hücre daha geniş'},{id:'life',i:'❤️',n:'Yedek top',d:'Her bölüme +1 top ile başla'},{id:'laser',i:'🔫',n:'Lazer başlangıcı',d:'Her bölüm 5 sn lazerle başlar'},{id:'boom',i:'💣',n:'Büyük patlama',d:'Bomba tuğlaları daha geniş patlar'},{id:'fire',i:'🔥',n:'Ateş başlangıcı',d:'Her bölüm 5 sn ateş topuyla başlar'},{id:'cool',i:'🧊',n:'Serin top',d:'Top daha yavaş hızlanır'}];
+function savePerks(){ try{ localStorage.setItem('bz_pk',JSON.stringify(perks)); localStorage.setItem('bz_pko',String(pkOffered)); }catch(e){} }
+function showPerks(next){
+  const pool=PERKS.filter(p=>!perks.includes(p.id)).sort(()=>Math.random()-0.5).slice(0,3); if(!pool.length){ loadLevel(next); return; }
+  pkEl.innerHTML='<div style="font-size:22px;font-weight:800">Güçlendirme seç</div><div style="font-size:14px;opacity:.8;margin-bottom:4px">'+(perks.length>=3?'3 slot dolu: en eskisi değişir':'Seçtiğin bölümlerde kalıcı ('+perks.length+'/3)')+'</div>';
+  pool.forEach(p=>{ const b=document.createElement('button'); b.className='pk'; b.innerHTML='<span class="i">'+p.i+'</span><span><b>'+p.n+'</b><small>'+p.d+'</small></span>'; b.addEventListener('click',()=>{ audio(); if(perks.length>=3) perks.shift(); perks.push(p.id); savePerks(); loadLevel(next); }); pkEl.appendChild(b); });
+  const sk=document.createElement('button'); sk.className='tg'; sk.textContent='Geç'; sk.style.cssText='background:#fff;color:#000;border:0;border-radius:12px;padding:8px 22px;font-size:16px'; sk.addEventListener('click',()=>{ audio(); loadLevel(next); }); pkEl.appendChild(sk);
+  pkEl.style.display='flex';
+}
 function buildLevels(){
   const gr=document.getElementById('lvGrid'); gr.innerHTML='';
   let cleared=0; for(let k=0;k<TOTAL;k++) if(stars[k]) cleared++;
-  document.getElementById('lvInfo').textContent=cleared+' / '+TOTAL+' tamamlandı · ★ '+Object.values(stars).reduce((a,b)=>a+b,0)+' / '+TOTAL*3;
+  document.getElementById('lvInfo').textContent=(perks.length?perks.map(id=>PERKS.find(p=>p.id===id).i).join(' ')+' · ':'')+cleared+' / '+TOTAL+' tamamlandı · ★ '+Object.values(stars).reduce((a,b)=>a+b,0)+' / '+TOTAL*3;
   let curBtn=null;
   for(let w=0;w<TOTAL/10;w++){
     const h=document.createElement('div'); h.className='wh'; h.textContent=(w+1)+'. Dünya · '+WORLD_NAMES[w]+' · '+WORLD_RULE_NAMES[w]; gr.appendChild(h);
@@ -339,7 +356,7 @@ function explode(cx,cy){
   addTrauma(0.55); flashA=0.32; sfx.boom(); vibrate(40); freezeUntil=performance.now()+45;
   burst(cx+0.5,cy+0.5,34,'#FFB300'); burst(cx+0.5,cy+0.5,16,'#FFFFFF');
   texts.push({x:cx+0.5,y:cy-1,t:0.9,s:'BOOM!'});
-  for(let dy=-2;dy<=2;dy++) for(let dx=-2;dx<=2;dx++){ if((dx||dy)&&dx*dx+dy*dy<=5) damage(cx+dx,cy+dy,true); }
+  for(let dy=-3;dy<=3;dy++) for(let dx=-3;dx<=3;dx++){ if((dx||dy)&&dx*dx+dy*dy<=(hasPk('boom')?8:5)) damage(cx+dx,cy+dy,true); }
 }
 function damage(cx,cy,force){
   if(cx<0||cx>=NX||cy<0||cy>=NY||grid[cy][cx]!==2) return false;
@@ -651,7 +668,7 @@ function frame(now){
     else if(state==='win'){
       stateT+=DT;
       if(stateT>0.8){ state='done';
-        if(levelIdx<TOTAL-1) showMsg('Bölüm tamamlandı!','Sonraki bölüm','next');
+        if(levelIdx<TOTAL-1){ if((levelIdx+1)%5===0&&levelIdx>pkOffered&&perks.length+PERKS.length>0){ pkOffered=levelIdx; savePerks(); showPerks(levelIdx+1); } else showMsg('Bölüm tamamlandı!','Sonraki bölüm','next'); }
         else{ showMsg('Tebrikler!<br>Tüm bölümleri bitirdin','Baştan oyna','restart'); store('set',0); }
       }
     }
