@@ -1,0 +1,79 @@
+{
+"words": [
+{
+"text": "Süre",
+"start": 0.0,
+"end": 0.26
+},
+{
+"text": "akıyor,",
+"start": 0.26,
+"end": 0.66
+},
+{
+"text": "sıra",
+"start": 0.9,
+"end": 1.22
+},
+{
+"text": "R",
+"start": 1.22,
+"end": 1.44
+},
+{
+"text": "harfinde",
+"start": 1.44,
+"end": 1.8
+},
+{
+"text": "ve",
+"start": 1.8,
+"end": 1.94
+},
+{
+"text": "kelime",
+"start": 1.94,
+"end": 2.26
+},
+{
+"text": "tanıdık",
+"start": 2.26,
+"end": 2.66
+},
+{
+"text": "geliyor",
+"start": 2.66,
+"end": 2.88
+},
+{
+"text": "ama",
+"start": 2.88,
+"end": 3.2
+},
+{
+"text": "anlamı",
+"start": 3.2,
+"end": 3.66
+},
+{
+"text": "yok.",
+"start": 3.66,
+"end": 3.8
+},
+{
+"text": "Neden",
+"start": 4.02,
+"end": 4.2
+},
+{
+"text": "böyle",
+"start": 4.2,
+"end": 4.48
+},
+{
+"text": "oluyor?",
+"start": 4.48,
+"end": 4.74
+}
+]
+}
