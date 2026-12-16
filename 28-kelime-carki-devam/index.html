@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF;
+      }
+      
+      :root { --font: "Plus Jakarta Sans", sans-serif; --navy: #140f2e; --navy2: #0a0719; --orange: #ff7a1a; --orange2: #e8550c; --green: #17b26a; --red: #e5383b; --yellow: #f5a30a; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #083b3c; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: #083b3c; color: #f3fff9; }
+      .clip { position: absolute; inset: 0; }
+      #bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #17726c 0, #0b4a4a 50%, #052d31 100%); overflow: hidden; }
+      #bg .rings { position: absolute; left: -300px; top: 300px; width: 1680px; height: 1680px; border-radius: 50%; border: 3px dashed rgba(255,216,77,.2); }
+      #bg .rings.r2 { left: -60px; top: 540px; width: 1200px; height: 1200px; border-color: rgba(120,240,210,.16); }
+      #banner { position: absolute; left: 40px; right: 40px; top: 56px; height: 96px; text-align: center; }
+      #banner .t { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 62px; font-weight: 800; letter-spacing: -0.02em; color: #f3fff9; }
+      #banner .t em { font-style: normal; color: #ffd84d; }
+
+      #pw { color: #fff; position: absolute; left: 134px; top: 170px; width: 624px; height: 1091px; transform: scale(1.3); transform-origin: 0 0; }
+      #phone { position: absolute; left: 0; top: 0; width: 624px; height: 1091px; padding: 12px; border-radius: 62px; background: #2a3550; box-shadow: 0 24px 60px rgba(40,60,110,.35), 0 0 0 3px #3b4a70 inset; }
+      #screen { position: relative; width: 600px; height: 1067px; border-radius: 50px; overflow: hidden; background: linear-gradient(180deg, #0f1a36 0, #0a1226 55%, #080d1c 100%); }
+      #appbar { position: absolute; left: 0; right: 0; top: 0; height: 74px; background: #0c1428; border-bottom: 2px solid #1d2c4d; }
+      #appbar .x { position: absolute; left: 22px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: #2a3550; text-align: center; line-height: 42px; font-size: 24px; color: #e9eefc; }
+      #appbar .nm { position: absolute; left: 82px; top: 15px; font-size: 32px; font-weight: 800; letter-spacing: -0.02em; line-height: 46px; }
+      #appbar .nm b { color: var(--orange); font-weight: 800; }
+      #hdr { position: absolute; left: 0; right: 0; top: 80px; height: 90px; }
+      #hdr .back { position: absolute; left: 24px; top: 22px; font-size: 30px; color: #9fb2da; }
+      #hdr .tt { position: absolute; left: 70px; top: 8px; font-size: 34px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
+      #hdr .ss { position: absolute; left: 70px; top: 48px; font-size: 18px; color: #aab8d8; }
+      #timer { position: absolute; right: 22px; top: 10px; width: 130px; height: 50px; border: 3px solid var(--orange); border-radius: 14px; background: rgba(255,122,26,.12); box-shadow: 0 0 18px rgba(255,122,26,.35); font-size: 26px; font-weight: 800; text-align: center; line-height: 44px; color: #ff9a3d; }
+      #cnts { position: absolute; left: 0; right: 0; top: 176px; display: flex; justify-content: center; gap: 12px; }
+      .cnt { position: relative; width: 168px; height: 44px; border: 3px solid; border-radius: 14px; font-size: 20px; font-weight: 800; text-align: center; line-height: 38px; }
+      .cnt .v { position: absolute; left: 0; right: 0; top: 0; opacity: 0; }
+      .cnt .v.on { opacity: 1; }
+      .cnt.g { color: #3fe08f; border-color: var(--green); background: rgba(23,178,106,.12); }
+      .cnt.r { color: #ff6b6e; border-color: var(--red); background: rgba(229,56,59,.12); }
+      .cnt.y { color: #ffc23d; border-color: var(--yellow); background: rgba(245,163,10,.12); }
+
+      #ring { position: absolute; left: 100px; top: 245px; width: 400px; height: 400px; }
+      .lt { position: absolute; width: 40px; height: 40px; border-radius: 50%; border: 2px solid #3a4f7c; background: #1c2c4e; color: #dfe8ff; font-size: 20px; font-weight: 800; text-align: center; line-height: 36px; }
+      #center { position: absolute; left: 163px; top: 308px; width: 274px; height: 274px; border-radius: 50%; border: 5px solid var(--orange); background: radial-gradient(circle at 50% 40%, #16254a, #0c1530); box-shadow: 0 0 26px rgba(255,122,26,.4), inset 0 0 30px rgba(255,122,26,.12); }
+      .clue { position: absolute; inset: 0; opacity: 0; }
+      .clue .tr { position: absolute; left: 20px; right: 20px; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 40px; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; }
+      .clue .en { position: absolute; left: 0; right: 0; top: 196px; text-align: center; font-size: 26px; font-weight: 800; color: #3fe08f; opacity: 0; }
+      .clue .en.bad { color: #ff7a7d; }
+
+      .qa { position: absolute; left: 0; top: 0; width: 600px; height: 400px; opacity: 0; }
+      .ans { position: absolute; width: 262px; height: 64px; border-radius: 18px; border: 2px solid #3a4f7c; background: linear-gradient(180deg, #25365c, #1a2848); font-size: 28px; font-weight: 700; text-align: center; line-height: 60px; box-shadow: 0 4px 0 #0d1630; opacity: 0; }
+      .ans:nth-child(1) { left: 29px; top: 678px; } .ans:nth-child(2) { left: 309px; top: 678px; } .ans:nth-child(3) { left: 29px; top: 756px; } .ans:nth-child(4) { left: 309px; top: 756px; }
+      #skip { position: absolute; left: 29px; width: 542px; top: 846px; height: 66px; border-radius: 18px; background: linear-gradient(180deg, #ff8a2a, #f06a0c); font-size: 28px; font-weight: 800; text-align: center; line-height: 66px; box-shadow: 0 0 26px rgba(255,122,26,.5); }
+      #pbar { position: absolute; left: 34px; width: 470px; top: 944px; height: 12px; border-radius: 6px; background: #1d2c4d; overflow: hidden; }
+      #pfill { height: 100%; width: 19.2%; background: var(--orange); border-radius: 6px; }
+      #plab { position: absolute; right: 30px; top: 932px; width: 70px; height: 34px; font-size: 21px; color: #aab8d8; }
+      #plab .v { position: absolute; right: 0; top: 0; opacity: 0; white-space: nowrap; } #plab .v.on { opacity: 1; }
+      #home { position: absolute; left: 190px; right: 190px; bottom: 22px; height: 6px; border-radius: 3px; background: #4a5a82; }
+
+      #comment { position: absolute; left: 60px; width: 960px; top: 470px; padding: 54px 40px; text-align: center; border-radius: 56px; background: linear-gradient(180deg, #1b2b4d, #101b38); border: 6px solid var(--orange); box-shadow: 0 0 70px rgba(255,122,26,.45), 0 30px 80px rgba(0,0,0,.6); opacity: 0; }
+      #comment .q { font-size: 88px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; }
+      #comment .q em { font-style: normal; color: var(--orange); }
+      #comment .s { margin-top: 24px; font-size: 44px; font-weight: 700; color: #ffcfa8; }
+      #comment .mini { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+      #comment .mini i { padding: 8px 22px; border-radius: 30px; border: 2px solid #3a4f7c; background: #1c2c4e; font-style: normal; font-size: 34px; font-weight: 800; color: #dfe8ff; }
+
+      #caps { position: absolute; left: 40px; width: 780px; top: 1630px; height: 170px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; }
+      .cap .w { display: inline-block; margin: 0 6px; font-size: 62px; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em; color: #ffffff; -webkit-text-stroke: 14px #052d31; paint-order: stroke fill; }
+
+      #avs { position: absolute; left: 848px; top: 1500px; width: 400px; height: 500px; transform: scale(0.52); transform-origin: 0 0; }
+      #av { position: absolute; left: 0; top: 0; width: 400px; height: 500px; border-radius: 60px; overflow: hidden; border: 8px solid #4fe3c1; background: linear-gradient(180deg, #ffffff, #f3f5fa); box-shadow: 0 0 40px rgba(79,227,193,.4); }
+      #av .face { position: absolute; left: -80px; top: 0; width: 560px; height: 560px; transform-origin: 50% 90%; }
+      #av img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+      #av img.m0 { opacity: 1; }
+      .hand { position: absolute; width: 142px; height: 234px; transform: translateY(300px); transform-origin: 50% 85%; }
+      .hand svg { display: block; width: 100%; height: 100%; }
+      #hR { left: 232px; top: 276px; }
+      #hL { left: 20px; top: 288px; }
+      #hL svg { transform: scaleX(-1); }
+
+      /* Kapanış kartı */
+      #endcard { background: radial-gradient(ellipse at 50% 30%, #17726c 0, #0b4a4a 55%, #052d31 100%); }
+      #endcard .sheet { position: absolute; left: 80px; right: 120px; top: 440px; background: #fff; border-radius: 48px; padding: 56px 52px; box-shadow: 0 14px 0 var(--orange), 0 30px 80px rgba(0,0,0,.45); }
+      #endcard .rw { display: flex; align-items: center; gap: 32px; }
+      #endcard .icon { width: 160px; height: 160px; border-radius: 46px; background: #202327 url(assets/endcard/icon.png) center/cover no-repeat; flex: none; }
+      #endcard h1 { font-size: 100px; font-weight: 800; letter-spacing: -0.045em; color: #2a1708; line-height: 1; }
+      #endcard h1 b { color: var(--orange); font-weight: 800; }
+      #endcard p { margin-top: 12px; white-space: nowrap; font-size: 28px; font-weight: 600; color: #6b625b; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 880px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .next { position: absolute; top: 1090px; left: 60px; right: 140px; text-align: center; }
+      #endcard .next span { display: inline-block; background: var(--orange2); color: #fff; font-size: 40px; font-weight: 800; padding: 14px 36px; border-radius: 26px; }
+    
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.43" data-width="1080" data-height="1920">
+      <div id="bg"><div class="rings"></div><div class="rings r2"></div></div>
+
+      <div id="main-scene" class="clip" data-start="0" data-duration="27.16" data-track-index="0">
+        <div id="banner" data-layout-allow-safe-zone><div class="t">Kelime Çarkı devam ediyor</div></div>
+        <div id="pw"><div id="phone">
+          <div id="screen">
+            <div id="appbar"><div class="x">✕</div><div class="nm">Voca<b>Bigo</b></div></div>
+            <div id="hdr"><span class="back">←</span><div class="tt">Kelime Çarkı</div><div class="ss">Word Wheel</div><div id="timer">⏱ 3:00</div></div>
+            <div id="cnts"><div class="cnt g" id="cOk"></div><div class="cnt r" id="cBad"></div><div class="cnt y" id="cPas"></div></div>
+            <div id="ring"></div>
+            <div id="center"></div>
+            <div id="skip">▷| PAS GEÇ</div>
+            <div id="pbar"><div id="pfill"></div></div><div id="plab"></div>
+            <div id="home"></div>
+          </div>
+        </div></div>
+      </div>
+
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="30.43" data-track-index="1" data-volume="1"></audio>
+
+      <div id="endcard" class="clip" data-start="27.16" data-duration="3.27" data-track-index="2">
+        <div class="sheet">
+          <div class="rw">
+            <div class="icon"></div>
+            <div><h1>Voca<b>bigo</b></h1><p>Easy to Learn. Fast to Grow. Fun to Play.</p></div>
+          </div>
+        </div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="next"><span>İndir ve sen de oyna</span></div>
+      </div>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="27.36" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
+
+      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="30.43" data-track-index="4" data-layout-allow-safe-zone>
+        <div id="avs"><div id="av">
+          <div class="face" id="face">
+            <img class="m0" src="assets/avatar/m0.png" alt="" /><img class="m1" src="assets/avatar/m1.png" alt="" /><img class="m2" src="assets/avatar/m2.png" alt="" /><img class="m3" src="assets/avatar/m3.png" alt="" />
+          </div>
+          <div class="hand" id="hL"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+          <div class="hand" id="hR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+        </div></div>
+      </div>
+
+      <div id="capsw" class="clip" data-start="0" data-duration="30.43" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const S = window.T.S;
+      const $ = (s) => document.querySelector(s);
+      const ring = $("#ring"), LET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const pre = { A: "g", B: "g", C: "r", D: "g", E: "g" };
+      const COL = { y: ["#f5a30a", "#ffd166", "#fff"], g: ["#17b26a", "#3fe08f", "#fff"], r: ["#e5383b", "#ff7a7d", "#fff"], o: ["#ff7a1a", "#ffb27a", "#fff"] };
+      LET.split("").forEach((ch, i) => {
+        const a = (-90 + (i * 360) / 26) * Math.PI / 180, d = document.createElement("div");
+        d.className = "lt"; d.id = "lt" + ch; d.textContent = ch;
+        d.style.left = 200 + 187 * Math.cos(a) - 20 + "px"; d.style.top = 200 + 187 * Math.sin(a) - 20 + "px";
+        if (pre[ch]) { const c = COL[pre[ch]]; d.style.background = c[0]; d.style.borderColor = c[1]; d.style.color = c[2]; }
+        ring.appendChild(d);
+      });
+      const setL = (ch, k, t) => tl.set("#lt" + ch, { backgroundColor: COL[k][0], borderColor: COL[k][1], color: COL[k][2], scale: 1, boxShadow: "none" }, t);
+      const actL = (ch, t) => { tl.set("#lt" + ch, { backgroundColor: COL.o[0], borderColor: COL.o[1], color: "#fff" }, t); tl.fromTo("#lt" + ch, { scale: 1 }, { scale: 1.4, boxShadow: "0 0 24px rgba(255,122,26,.9)", duration: 0.3, ease: "back.out(2.4)", immediateRender: false }, t); };
+      const stack = (sel, vals, prefix, suffix) => { $(sel).innerHTML = vals.map((v, i) => `<span class="v${i ? "" : " on"}">${prefix}${v}${suffix}</span>`).join(""); };
+      stack("#cOk", [4, 5, 6, 7, 8], "✓ ", " Doğru"); stack("#cBad", [1, 2], "✗ ", " Yanlış"); stack("#cPas", [0, 1], "↷ ", " Pas"); stack("#plab", [5, 6, 7, 8, 9, 10, 11], "", " / 26");
+      const bump = (sel, i, t) => { const v = document.querySelectorAll(sel + " .v"); tl.set(v[i - 1], { opacity: 0 }, t); tl.set(v[i], { opacity: 1 }, t); tl.fromTo(sel, { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1, immediateRender: false }, t); };
+      const prog = (n, t) => tl.to("#pfill", { width: ((n + 5) / 26) * 100 + "%", duration: 0.3, ease: "power2.out" }, t);
+      const clock = { v: 150 };
+      tl.to(clock, { v: 150 - S.end, duration: S.end, ease: "none", onUpdate() { const s = Math.round(clock.v); $("#timer").textContent = "⏱ " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); } }, 0);
+
+      const Q = [
+        { k: "f", L: "F", clue: "beslemek, teşvik etmek", opts: ["forfeit", "foster", "forge", "fortify"], ok: 1 },
+        { k: "g", L: "G", clue: "ölçmek, değerlendirmek", opts: ["gaze", "gaudy", "gauge", "gaunt"], ok: 2 },
+        { k: "h", L: "H", clue: "sert, acımasız", opts: ["harbor", "hasty", "haggard", "harsh"], ok: 3 },
+        { k: "i", L: "I", clue: "zayıflatmak, bozmak", opts: ["impede", "impart", "impair", "impose"], ok: 2 },
+        { k: "j", L: "J", clue: "tehlikeye atmak", opts: ["jettison", "jubilant", "jumble", "jeopardize"], ok: 3 },
+        { k: "k", L: "K", clue: "tutuşturmak, alevlendirmek", opts: ["kennel", "kindred", "kindle", "kernel"], ok: 2 },
+      ];
+      const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+      Q.forEach((q) => {
+        $("#center").insertAdjacentHTML("beforeend", `<div class="clue" id="cl${q.k}"><div class="tr" style="font-size:${q.clue.length > 14 ? 34 : 42}px">${cap(q.clue)}</div><div class="en" id="en${q.k}">${q.opts[q.ok]}</div></div>`);
+        $("#screen").insertAdjacentHTML("beforeend", `<div class="qa" id="qa${q.k}">${q.opts.map((o, i) => `<div class="ans" id="an${q.k}${i}">${o}</div>`).join("")}</div>`);
+      });
+      const grad = { g: "linear-gradient(180deg,#1fc57a,#12985a)", r: "linear-gradient(180deg,#f0484b,#c42a2d)" };
+      const mark = (id, k, t) => { tl.set(id, { background: grad[k], borderColor: k === "g" ? "#3fe08f" : "#ff7a7d" }, t); tl.fromTo(id, { scale: 1 }, { scale: 1.07, duration: 0.2, ease: "back.out(2.4)", immediateRender: false }, t); };
+      const tap = (sel, t) => tl.fromTo(sel, { scale: 1 }, { scale: 0.93, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }, t);
+      const D = window.T.S.Q;
+      Q.forEach((q, n) => {
+        const d = D[n], nxt = D[n + 1] ? D[n + 1].act : S.recap;
+        actL(q.L, d.act);
+        tl.set("#cl" + q.k, { opacity: 1 }, d.act + 0.1); tl.from(`#cl${q.k} .tr`, { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, d.act + 0.1);
+        tl.set("#qa" + q.k, { opacity: 1 }, d.act + 0.15);
+        q.opts.forEach((o, i) => tl.fromTo(`#an${q.k}${i}`, { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, d.act + 0.3 + i * 0.1));
+        const pick = d.wrong === undefined ? q.ok : d.wrong;
+        if (d.pas) {
+          tap("#skip", d.pick);
+          tl.fromTo("#skip", { boxShadow: "0 0 26px rgba(255,122,26,.5)" }, { boxShadow: "0 0 60px rgba(255,210,80,1)", duration: 0.2, yoyo: true, repeat: 1, immediateRender: false }, d.pick);
+          setL(q.L, "y", d.pick + 0.15); bump("#cPas", 1, d.pick + 0.15);
+        } else {
+          tap(`#an${q.k}${pick}`, d.pick);
+          if (d.wrong === undefined) { mark(`#an${q.k}${q.ok}`, "g", d.pick + 0.08); setL(q.L, "g", d.pick + 0.12); bump("#cOk", d.okN, d.pick + 0.12); }
+          else { mark(`#an${q.k}${pick}`, "r", d.pick + 0.08); setL(q.L, "r", d.pick + 0.12); bump("#cBad", 1, d.pick + 0.12); mark(`#an${q.k}${q.ok}`, "g", d.right); }
+          tl.fromTo("#en" + q.k, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, d.wrong === undefined ? d.pick + 0.2 : d.right);
+        }
+        prog(n + 1, d.pick + 0.12); bump("#plab", n + 1, d.pick + 0.12);
+        tl.to(`#qa${q.k}, #cl${q.k}`, { opacity: 0, duration: 0.2 }, nxt - 0.25);
+      });
+
+      tl.fromTo("#pw", { y: 160, opacity: 0, scale: 1.2 }, { y: 0, opacity: 1, scale: 1.3, duration: 0.5, ease: "back.out(1.4)", immediateRender: false }, S.hook + 0.05);
+      tl.fromTo("#banner .t", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)", immediateRender: false }, S.hook + 0.05);
+      tl.to("#ring", { rotation: 360, duration: 1.8, ease: "power2.inOut" }, S.hook + 0.4);
+      tl.to(".lt", { rotation: -360, duration: 1.8, ease: "power2.inOut" }, S.hook + 0.4);
+      tl.fromTo("#timer", { scale: 1 }, { scale: 1.18, duration: 0.2, yoyo: true, repeat: 3, immediateRender: false }, S.risk);
+
+
+      const capsEl = document.getElementById("caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        c.words.forEach((w, j) => { const s = document.createElement("span"); s.className = "w"; s.id = `cap${i}w${j}`; s.textContent = w.t; el.appendChild(s); });
+        capsEl.appendChild(el);
+        tl.fromTo(el, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, c.start);
+        tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, j) => {
+          tl.set(`#cap${i}w${j}`, { color: "#ffd84d" }, w.s);
+          if (j < c.words.length - 1) tl.set(`#cap${i}w${j}`, { color: "#ffffff" }, c.words[j + 1].s);
+        });
+      });
+
+      // Avatar: ağız (T.mouth), baş sallanması, eller (T.gest)
+      const imgs = [0, 1, 2, 3].map((k) => "#av .m" + k);
+      window.T.mouth.forEach(([t, v]) => { if (t === 0) return; imgs.forEach((sel, k) => tl.set(sel, { opacity: k === v ? 1 : 0 }, t)); });
+      tl.fromTo("#av", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 0.05);
+      const bobs = Math.floor(S.end / 1.4);
+      for (let k = 0; k < bobs; k++) tl.to("#face", { rotation: k % 2 ? -1.5 : 1.5, y: k % 2 ? 2 : -4, duration: 1.4, ease: "sine.inOut" }, k * 1.4);
+      const DOWN = 300;
+      const up = (h, t, o = {}) => tl.fromTo(h, { y: DOWN, x: 0, rotation: 0 }, { y: 40, x: 0, rotation: 0, duration: 0.2, ease: "power2.out", immediateRender: false, ...o }, t);
+      const down = (h, t) => tl.to(h, { y: DOWN, x: 0, rotation: 0, duration: 0.25, ease: "power2.in" }, t);
+      window.T.gest.forEach(([t, g]) => {
+        if (g === "beatL" || g === "beatR") {
+          const h = g === "beatL" ? "#hL" : "#hR", r = g === "beatL" ? -1 : 1;
+          up(h, t, { y: 70, rotation: 6 * r });
+          tl.to(h, { y: 95, rotation: -2 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.22);
+          tl.to(h, { y: 65, rotation: 5 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.4);
+          down(h, t + 0.6);
+        } else if (g === "both") {
+          ["#hL", "#hR"].forEach((h, i) => {
+            const r = i ? 1 : -1;
+            up(h, t, { y: 25, rotation: 10 * r });
+            tl.to(h, { rotation: -6 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.2);
+            tl.to(h, { rotation: 8 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.32);
+            down(h, t + 0.62);
+          });
+        } else if (g === "wave") {
+          up("#hR", t, { y: 10, rotation: -12 });
+          for (let k = 0; k < 5; k++) tl.to("#hR", { rotation: k % 2 ? -14 : 16, duration: 0.16, ease: "sine.inOut" }, t + 0.2 + k * 0.16);
+          down("#hR", t + 1.05);
+        }
+      });
+
+      
+      tl.from("#endcard .sheet", { y: -400, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, S.end + 0.05);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, S.end + 0.2);
+      tl.from("#endcard .next", { scale: 0.6, opacity: 0, duration: 0.3, ease: "back.out(2)" }, S.end + 0.1);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+
+    </script>
+  </body>
+</html>

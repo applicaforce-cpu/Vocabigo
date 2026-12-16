@@ -65,3 +65,4 @@ subject to, adversely affect, affect, arise, comprehensive, absorb, accordingly,
 accept, except, lose, loose, later, latter, proceed, precede
 borrow, lend, bring, take, say, tell, learn, teach
 abandon, abolish, abbreviate, abstain, betray, bestow, bewilder, besiege, conceive, concede, conceit, conceal, determine, detest, deter, deteriorate, enforce, endorse, endure, enroll (27 - Kelime çarkı, bonus)
+forfeit, foster, forge, fortify, gaze, gaudy, gauge, gaunt, harbor, hasty, haggard, harsh, impede, impart, impair, impose, jettison, jubilant, jumble, jeopardize, kennel, kindred, kindle, kernel (28 - Kelime çarkı devam, bonus)
