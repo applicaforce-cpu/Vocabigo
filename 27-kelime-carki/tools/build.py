@@ -5,8 +5,8 @@ Kullanım: python3 tools/build.py   (önce: python3 ../tools/tts_google.py data/
 import json, os, re, subprocess, sys, wave
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); os.chdir(ROOT)
-KEYS = ["k01", "k02", "k03", "k04", "k05", "k06", "k07", "k08"]
-GAP = {"k02": 0.3, "k03": 0.3, "k04": 0.3, "k05": 0.3, "k06": 0.3, "k07": 0.35, "k08": 0.15}
+KEYS = ["k01", "k02", "k03", "k04", "k05", "k06", "k07"]
+GAP = {"k02": 0.3, "k03": 0.3, "k04": 0.3, "k05": 0.3, "k06": 0.3, "k07": 0.5}
 FPS = 30
 
 def trl(s): return re.sub(r"[^\wçğıöşü]", "", s.replace("İ", "i").replace("I", "ı").lower())
@@ -28,15 +28,15 @@ def wt(k, w, n=0, d=0.0):
     return round(pl[k] + xs[n]["start"] + d, 3)
 
 def A(k, w, n=0, d=-0.08): return wt(k, w, n, d)
-S = {"hook": pl["k01"], "end": round(pl["k08"] - 0.1, 3)}
-end = S["end"]; root = round(vo_end + 0.45, 2)
+S = {"hook": pl["k01"], "end": round(pl["k07"] - 0.1, 3)}
+end = S["end"]; root = round(vo_end + 1.3, 2)
 QS = []
 for k, L, w, extra in [("k02", "A", "abandon", {}), ("k03", "B", "bewilder", {}), ("k04", "C", "concede", {"wrong": 1}), ("k05", "D", "deteriorate", {}), ("k06", "E", "endorse", {})]:
     q = {"act": A(k, L, 0, 0.0), "pick": A(k, w, 0, 0.0), "okN": len(QS) + 1 - (1 if len(QS) > 2 else 0)}
     q.update(extra)
     if "wrong" in extra: q["right"] = A("k04", "conceal", 0, 0.0)
     QS.append(q)
-S.update(Q=QS, risk=A("k01", "hiç", 0, 0), recap=round(pl["k07"] - 0.1, 3), comment=A("k07", "Sen", 0, 0), yoruma=A("k07", "yoruma", 0, -0.05), save=A("k08", "Kaydetmeyi", 0, -0.1), brand=A("k08", "Vokabigo'yu", 0, -0.1))
+S.update(Q=QS, risk=A("k01", "hiç", 0, 0), recap=S["end"], brand=A("k07", "Vokabigo'yu", 0, -0.1))
 
 # dudak senkronu
 nf = int(root * FPS) + 2; lv = np.zeros(nf, dtype=int)
@@ -64,7 +64,7 @@ mouth = []; prev = -1
 for i, v in enumerate(lv):
     if v != prev: mouth.append([round(i / FPS, 3), int(v)]); prev = v
 
-gest = [[S["Q"][0]["act"] - 1.5, "both"]] + [[q["act"], "beatR" if i % 2 else "beatL"] for i, q in enumerate(S["Q"])] + [[S["comment"], "both"], [S["save"] - 0.1, "beatR"], [S["brand"], "wave"]]
+gest = [[S["Q"][0]["act"] - 1.5, "both"]] + [[q["act"], "beatR" if i % 2 else "beatL"] for i, q in enumerate(S["Q"])] + [[S["brand"], "wave"]]
 gest.sort()
 # art arda jestler çakışmasın (en az 0.8 sn ara)
 g2 = []
@@ -106,7 +106,7 @@ s = re.sub(r'(id="endcard"[^>]*data-start=")[\d.]+(" data-duration=")[\d.]+', la
 s = re.sub(r'(id="endsfx"[^>]*data-start=")[\d.]+', lambda m: m.group(1) + f(end + 0.2), s)
 open("index.html", "w").write(s)
 
-ev = [[S["hook"], "title"]] + [[q["act"], "pair"] for q in S["Q"]] + [[q["pick"] + 0.1, "ruleNo" if "wrong" in q else "dmark"] for q in S["Q"]] + [[S["recap"], "rule"], [S["comment"], "pair"], [S["brand"], "brand"]]
+ev = [[S["hook"], "title"]] + [[q["act"], "pair"] for q in S["Q"]] + [[q["pick"] + 0.1, "ruleNo" if "wrong" in q else "dmark"] for q in S["Q"]] + [[S["brand"], "brand"]]
 json.dump(sorted(ev), open("data/events.json", "w"), indent=1)
 subprocess.run([sys.executable, "tools/make_mix.py", str(root)], check=True)
 print("vo_end", round(vo_end, 2), "end", end, "root", root)

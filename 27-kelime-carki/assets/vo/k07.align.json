@@ -1,54 +1,29 @@
 {
 "words": [
 {
-"text": "Sen",
+"text": "Vokabigo'yu",
 "start": 0.0,
-"end": 0.18
+"end": 0.58
 },
 {
-"text": "hangi",
-"start": 0.18,
-"end": 0.6
+"text": "indir,",
+"start": 0.58,
+"end": 0.94
 },
 {
-"text": "kelimede",
-"start": 0.6,
-"end": 1.0
+"text": "sen",
+"start": 1.16,
+"end": 1.32
 },
 {
-"text": "takıldıysan",
-"start": 1.0,
-"end": 1.72
+"text": "de",
+"start": 1.32,
+"end": 1.46
 },
 {
-"text": "yoruma",
-"start": 1.72,
-"end": 2.04
-},
-{
-"text": "yaz,",
-"start": 2.04,
-"end": 2.44
-},
-{
-"text": "sıradaki",
-"start": 2.72,
-"end": 3.16
-},
-{
-"text": "bölümde",
-"start": 3.16,
-"end": 3.7
-},
-{
-"text": "ona",
-"start": 3.7,
-"end": 3.92
-},
-{
-"text": "bakalım.",
-"start": 3.92,
-"end": 4.2
+"text": "oyna.",
+"start": 1.46,
+"end": 1.76
 }
 ]
 }

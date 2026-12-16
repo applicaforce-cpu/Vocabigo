@@ -109,11 +109,11 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="38.56" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="33.24" data-width="1080" data-height="1920">
       <div id="bg"><div class="rings"></div><div class="rings r2"></div></div>
 
-      <div id="main-scene" class="clip" data-start="0" data-duration="34.48" data-track-index="0">
-        <div id="banner" data-layout-allow-safe-zone><div class="t">Hangi kelimede takılırsın<em>?</em></div></div>
+      <div id="main-scene" class="clip" data-start="0" data-duration="29.98" data-track-index="0">
+        <div id="banner" data-layout-allow-safe-zone><div class="t">Bugün Kelime Çarkı oynuyoruz</div></div>
         <div id="pw"><div id="phone">
           <div id="screen">
             <div id="appbar"><div class="x">✕</div><div class="nm">Voca<b>Bigo</b></div></div>
@@ -126,12 +126,11 @@
             <div id="home"></div>
           </div>
         </div></div>
-        <div id="comment"><div class="q">Hangi kelimede<br />takıldın<em>?</em></div><div class="s">Yoruma yaz, sıradaki bölümde ona bakalım</div><div class="mini" id="mini"></div></div>
       </div>
 
-      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="38.56" data-track-index="1" data-volume="1"></audio>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="33.24" data-track-index="1" data-volume="1"></audio>
 
-      <div id="endcard" class="clip" data-start="34.48" data-duration="4.09" data-track-index="2">
+      <div id="endcard" class="clip" data-start="29.98" data-duration="3.26" data-track-index="2">
         <div class="sheet">
           <div class="rw">
             <div class="icon"></div>
@@ -139,11 +138,11 @@
           </div>
         </div>
         <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
-        <div class="next"><span>Kaydet ve indir 🔖</span></div>
+        <div class="next"><span>İndir ve sen de oyna</span></div>
       </div>
-      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="34.68" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="30.18" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
 
-      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="38.56" data-track-index="4" data-layout-allow-safe-zone>
+      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="33.24" data-track-index="4" data-layout-allow-safe-zone>
         <div id="avs"><div id="av">
           <div class="face" id="face">
             <img class="m0" src="assets/avatar/m0.png" alt="" /><img class="m1" src="assets/avatar/m1.png" alt="" /><img class="m2" src="assets/avatar/m2.png" alt="" /><img class="m3" src="assets/avatar/m3.png" alt="" />
@@ -153,13 +152,12 @@
         </div></div>
       </div>
 
-      <div id="capsw" class="clip" data-start="0" data-duration="38.56" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+      <div id="capsw" class="clip" data-start="0" data-duration="33.24" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
       const S = window.T.S;
       const $ = (s) => document.querySelector(s);
-      document.getElementById("mini").innerHTML = ["abandon", "bewilder", "conceal", "deteriorate", "endorse"].map((c) => `<i>${c}</i>`).join("");
       const ring = $("#ring"), LET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
       const COL = { g: ["#17b26a", "#3fe08f", "#fff"], r: ["#e5383b", "#ff7a7d", "#fff"], o: ["#ff7a1a", "#ffb27a", "#fff"] };
       LET.split("").forEach((ch, i) => {
@@ -219,11 +217,6 @@
       tl.to(".lt", { rotation: -360, duration: 1.8, ease: "power2.inOut" }, S.hook + 0.4);
       tl.fromTo("#timer", { scale: 1 }, { scale: 1.18, duration: 0.2, yoyo: true, repeat: 3, immediateRender: false }, S.risk);
 
-      tl.to("#pw", { opacity: 0.12, duration: 0.3 }, S.recap);
-      tl.fromTo("#comment", { opacity: 0, y: 120, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, S.comment);
-      tl.fromTo("#comment .mini i", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, stagger: 0.08, ease: "back.out(2)", immediateRender: false }, S.comment + 0.2);
-      tl.fromTo("#comment .mini i", { scale: 1 }, { scale: 1.12, duration: 0.2, yoyo: true, repeat: 1, stagger: 0.06, immediateRender: false }, S.yoruma);
-      tl.fromTo("#comment", { y: 0 }, { y: -10, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, S.comment + 1.2);
 
       const capsEl = document.getElementById("caps");
       window.CAPTIONS.forEach((c, i) => {
