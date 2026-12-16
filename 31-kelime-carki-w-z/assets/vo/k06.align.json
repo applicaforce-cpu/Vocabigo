@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "Çark",
+"start": 0.0,
+"end": 0.18
+},
+{
+"text": "bitti.",
+"start": 0.18,
+"end": 0.6
+},
+{
+"text": "On",
+"start": 1.0,
+"end": 1.19
+},
+{
+"text": "yedi",
+"start": 1.19,
+"end": 1.38
+},
+{
+"text": "doğru,",
+"start": 1.38,
+"end": 1.7
+},
+{
+"text": "beş",
+"start": 1.96,
+"end": 2.2
+},
+{
+"text": "yanlış,",
+"start": 2.2,
+"end": 2.54
+},
+{
+"text": "dört",
+"start": 2.76,
+"end": 3.0
+},
+{
+"text": "pas.",
+"start": 3.0,
+"end": 3.26
+}
+]
+}

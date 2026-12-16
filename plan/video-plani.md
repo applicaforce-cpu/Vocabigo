@@ -68,3 +68,4 @@ abandon, abolish, abbreviate, abstain, betray, bestow, bewilder, besiege, concei
 forfeit, foster, forge, fortify, gaze, gaudy, gauge, gaunt, harbor, hasty, haggard, harsh, impede, impart, impair, impose, jettison, jubilant, jumble, jeopardize, kennel, kindred, kindle, kernel (28 - Kelime çarkı devam, bonus)
 lethal, lenient, lavish, lucrative, mediate, migrate, mitigate, meddle, negotiable, negligent, negligible, nonchalant, oblivious, obscure, obstinate, obsolete, prudent, prevalent, preliminary, profound, quench, quell, quiver, quarrel (29 - Kelime çarkı devam 2, bonus)
 resentful, residual, resilient, resolute, subsequent, substantial, subsidiary, sufficient, thrift, thwart, thrust, thrive, unravel, unveil, uphold, undermine, vulnerable, vigorous, vague, versatile (30 - Kelime çarkı R-V, bonus)
+withdraw, withstand, withhold, wither, xylophone, xenon, xerox, xenophobia, yearn, yawn, yield, yell, zenith, zealot, zealous, zeal (31 - Kelime çarkı W-Z, bonus)
