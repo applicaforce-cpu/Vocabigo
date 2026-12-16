@@ -31,7 +31,7 @@ def A(k, w, n=0, d=-0.08): return wt(k, w, n, d)
 S = {"hook": pl["k01"], "end": round(pl["k08"] - 0.1, 3)}
 end = S["end"]; root = round(vo_end + 1.3, 2)
 QS = []; okc = 0
-for k, L, w, extra in [("k02", "R", "resilient", {}), ("k03", "S", "substantial", {}), ("k04", "T", "thwart", {"wrong": 1}), ("k05", "U", "pas", {"pas": 1}), ("k06", "V", "versatile", {})]:
+for k, L, w, extra in [("k02", "Re", "resilient", {}), ("k03", "S", "substantial", {}), ("k04", "T", "thwart", {"wrong": 1}), ("k05", "U", "pas", {"pas": 1}), ("k06", "V", "versatile", {})]:
     q = {"act": A(k, L, 0, 0.0), "pick": A(k, w, 0, 0.0)}
     q.update(extra)
     if "wrong" in extra: q["right"] = A("k04", "thrive", 0, 0.0)
@@ -77,7 +77,7 @@ open("data/timing.js", "w").write("window.T = " + json.dumps({"S": S, "mouth": m
 json.dump(pl, open("data/place.json", "w"), indent=1)
 
 # altyazı: okunuşla yazılanlar doğru yazımla (sıraya göre ezmeler)
-GEN = {"kü": "Q"}
+GEN = {"kü": "Q", "re": "R"}
 POS = {}
 def disp(k, w, seen):
     key = trl(w["text"]); n = seen.get(key, 0); seen[key] = n + 1
