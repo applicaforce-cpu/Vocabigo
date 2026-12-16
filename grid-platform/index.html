@@ -274,6 +274,7 @@ let grid,hp,og,flash,left,spare,idleT=0,state='play',stateT=0,cell=10,parts=[];
 let pipe={x:20,v:0,sq:0}, orbs=[], caps=[], texts=[], bolts=[], movers=[], bm=[];
 let laserT=0, laserCd=0, fireT=0, descT=0, gameT=0, flashA=0;
 let comboPop=0, comboShow=0, score=0, combo=0, trauma=0, shakeLast=performance.now(), freezeUntil=0, paused=false, slowT=0, wideT=0;
+const MAX_SPARE=6; // yedek top üst sınırı
 const POW={ W:{c:'#4FC3F7',l:'W'}, S:{c:'#A5D6A7',l:'S'}, M:{c:'#FFD54F',l:'M'}, L:{c:'#FF5252',l:'L'}, F:{c:'#FF9100',l:'F'} };
 function addTrauma(a){}
 function newOrb(on,x,y,vx,vy,m){ return {x:x,y:y,vx:vx||0,vy:vy||0,on:!!on,trail:[],m:m||1}; }
@@ -408,7 +409,7 @@ function damage(cx,cy,force){
     const gain=orig*10*Math.max(1,Math.floor(combo/3)+1); score+=gain;
     burst(cx+0.5,cy+0.5,hard?18:8,isBomb?'#FFB300':brickColor(cy,orig));
     if(combo>=5&&combo%5===0){ comboPop=1; flashA=Math.max(flashA,0.2); addTrauma(0.25); burst(cx+0.5,cy+0.5,26,TH.acc2); sfx.combo(); vibrate(30); }
-    if(hard){ spare++; sfx.bonus(); addTrauma(0.35); freezeUntil=performance.now()+55; vibrate(25); texts.push({x:cx+0.5,y:cy-1,t:1,s:'+1 ●'}); }
+    if(hard){ if(spare<MAX_SPARE){ spare++; texts.push({x:cx+0.5,y:cy-1,t:1,s:'+1 ●'}); } else { score+=500; texts.push({x:cx+0.5,y:cy-1,t:1,s:'MAX +500'}); } sfx.bonus(); addTrauma(0.35); freezeUntil=performance.now()+55; vibrate(25); }
     else if(!isBomb){ sfx.break(combo); addTrauma(0.1); }
     if(orig>=2&&(orig>=3||Math.random()<CUR.cap)){ const ks=Object.keys(POW); caps.push({x:cx+0.5,y:cy+0.5,k:ks[(Math.random()*ks.length)|0]}); }
     setHud();
