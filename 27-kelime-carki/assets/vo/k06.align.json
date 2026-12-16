@@ -3,32 +3,32 @@
 {
 "text": "E",
 "start": 0.0,
-"end": 0.1
+"end": 0.12
 },
 {
 "text": "harfi,",
-"start": 0.2,
-"end": 0.48
+"start": 0.22,
+"end": 0.58
 },
 {
 "text": "ipucu",
-"start": 0.48,
-"end": 1.02
+"start": 0.58,
+"end": 1.42
 },
 {
 "text": "onaylamak.",
-"start": 1.02,
-"end": 1.54
+"start": 1.42,
+"end": 1.96
 },
 {
 "text": "endorse,",
-"start": 1.656,
-"end": 2.872
+"start": 2.101,
+"end": 3.316
 },
 {
 "text": "doğru.",
-"start": 2.902,
-"end": 3.202
+"start": 3.346,
+"end": 3.646
 }
 ]
 }
