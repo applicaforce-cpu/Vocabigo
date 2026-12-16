@@ -29,10 +29,10 @@
       #bg .rings { position: absolute; left: -300px; top: 300px; width: 1680px; height: 1680px; border-radius: 50%; border: 3px dashed rgba(255,170,220,.22); }
       #bg .rings.r2 { left: -60px; top: 540px; width: 1200px; height: 1200px; border-color: rgba(160,200,255,.16); }
       #banner { position: absolute; left: 40px; right: 40px; top: 56px; height: 96px; text-align: center; }
-      #banner .t { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 62px; font-weight: 800; letter-spacing: -0.02em; color: #fff4fb; }
+      #banner .t { opacity: 0; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 62px; font-weight: 800; letter-spacing: -0.02em; color: #fff4fb; }
       #banner .t em { font-style: normal; color: #ffd84d; }
 
-      #pw { color: #fff; position: absolute; left: 134px; top: 170px; width: 624px; height: 1091px; transform: scale(1.3); transform-origin: 0 0; }
+      #pw { opacity: 0; color: #fff; position: absolute; left: 134px; top: 170px; width: 624px; height: 1091px; transform: scale(1.3); transform-origin: 0 0; }
       #phone { position: absolute; left: 0; top: 0; width: 624px; height: 1091px; padding: 12px; border-radius: 62px; background: #2a3550; box-shadow: 0 24px 60px rgba(40,60,110,.35), 0 0 0 3px #3b4a70 inset; }
       #screen { position: relative; width: 600px; height: 1067px; border-radius: 50px; overflow: hidden; background: linear-gradient(180deg, #0f1a36 0, #0a1226 55%, #080d1c 100%); }
       #appbar { position: absolute; left: 0; right: 0; top: 0; height: 74px; background: #0c1428; border-bottom: 2px solid #1d2c4d; }
@@ -106,14 +106,52 @@
       #endcard .next { position: absolute; top: 1090px; left: 60px; right: 140px; text-align: center; }
       #endcard .next span { display: inline-block; background: var(--orange2); color: #fff; font-size: 40px; font-weight: 800; padding: 14px 36px; border-radius: 26px; }
     
+
+      #intro { position: absolute; inset: 0; opacity: 0; z-index: 3; }
+      #intro .glow { position: absolute; left: -200px; top: 500px; width: 1480px; height: 1100px; background: radial-gradient(ellipse at 50% 50%, rgba(255,140,40,.28) 0, rgba(140,60,220,.22) 40%, transparent 70%); }
+      #intro .logo { position: absolute; left: 0; right: 0; top: 66px; display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 92px; font-weight: 800; letter-spacing: -0.03em; color: #fff; }
+      #intro .logo i { width: 104px; height: 104px; border-radius: 28px; background: #202327 url(assets/endcard/icon.png) center/cover no-repeat; border: 3px solid var(--orange); }
+      #intro .logo b { color: var(--orange); font-weight: 800; }
+      #intro .ttl { position: absolute; left: 0; right: 0; top: 200px; text-align: center; font-size: 132px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; background: linear-gradient(180deg, #fff3b8 0, #ffc43a 45%, #f08410 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 4px #8a3a08; paint-order: stroke fill; filter: drop-shadow(0 8px 0 rgba(90,30,0,.5)) drop-shadow(0 0 30px rgba(255,150,40,.6)); }
+      #intro .sub { position: absolute; left: 130px; right: 130px; top: 390px; height: 150px; border-radius: 30px; border: 6px solid #55e0ff; background: rgba(12,20,60,.75); box-shadow: 0 0 40px rgba(85,224,255,.6), inset 0 0 30px rgba(85,224,255,.2); text-align: center; line-height: 138px; font-size: 100px; font-weight: 800; letter-spacing: -0.01em; color: #ffd24d; -webkit-text-stroke: 3px #7a3a00; paint-order: stroke fill; }
+      #iwheel { position: absolute; left: 90px; top: 560px; width: 900px; height: 900px; }
+      #iwheel .band { position: absolute; left: 20px; top: 20px; width: 860px; height: 860px; border-radius: 50%; border: 10px solid #2b4580; background: radial-gradient(circle, #0d1636 0, #101c44 100%); box-shadow: 0 0 50px rgba(110,140,255,.45), inset 0 0 60px rgba(0,0,0,.5); }
+      #iwheel .core { position: absolute; left: 150px; top: 150px; width: 600px; height: 600px; border-radius: 50%; border: 8px solid var(--orange); background: radial-gradient(circle at 50% 40%, #16254a, #0a1228); box-shadow: 0 0 40px rgba(255,122,26,.55), inset 0 0 40px rgba(255,122,26,.15); }
+      #iwheel .tm { position: absolute; left: 150px; width: 300px; top: 125px; height: 96px; border: 5px solid #4fb6ff; border-radius: 26px; background: rgba(8,20,50,.9); text-align: center; line-height: 84px; font-size: 62px; font-weight: 800; color: #ffb43a; letter-spacing: .02em; }
+      #iwheel .pl { position: absolute; padding: 0 18px; height: 76px; border-radius: 20px; font-size: 34px; font-weight: 800; line-height: 70px; border: 4px solid; white-space: nowrap; }
+      #iwheel .pl.g { left: 60px; top: 245px; color: #3fe08f; border-color: var(--green); background: rgba(23,178,106,.18); }
+      #iwheel .pl.r { left: 310px; top: 245px; color: #ff6b6e; border-color: var(--red); background: rgba(229,56,59,.18); }
+      #iwheel .pl.y { left: 190px; top: 340px; color: #ffc23d; border-color: var(--yellow); background: rgba(245,163,10,.18); }
+      .it { position: absolute; width: 78px; height: 78px; border-radius: 16px; border: 3px solid #5a76c4; background: linear-gradient(180deg, #2a3f78, #1a2a58); color: #e4ecff; font-size: 44px; font-weight: 800; text-align: center; line-height: 70px; box-shadow: 0 4px 0 #0c1632; }
+      .it.g { background: linear-gradient(180deg, #25c97f, #118a50); border-color: #5af0a6; color: #fff; }
+      .it.r { background: linear-gradient(180deg, #ef4a4d, #b82326); border-color: #ff8d90; color: #fff; }
+      .it.y { background: linear-gradient(180deg, #ffa21f, #d9740a); border-color: #ffd37a; color: #fff; }
+      .it.act { border-radius: 50%; border: 6px solid #ffd24d; background: radial-gradient(circle, #ff9a2a 0, #d65d06 100%); color: #fff; width: 112px; height: 112px; font-size: 68px; line-height: 98px; box-shadow: 0 0 40px rgba(255,200,60,.95); z-index: 4; }
+      .it .bd { position: absolute; right: -10px; top: -14px; font-size: 30px; font-weight: 800; color: #fff; text-shadow: 0 0 6px #000; }
+      #intro .turn { position: absolute; left: 450px; top: 1195px; width: 360px; text-align: center; font-size: 52px; font-weight: 800; color: #ffd24d; -webkit-text-stroke: 8px #4a2200; paint-order: stroke fill; z-index: 5; }
+      #intro .pg { position: absolute; left: 70px; top: 1486px; width: 470px; height: 24px; border-radius: 12px; background: #1d2c4d; border: 3px solid #3a4f7c; overflow: hidden; }
+      #intro .pg i { display: block; width: 42.3%; height: 100%; background: linear-gradient(90deg, #ff5a1a, #ffc23a); }
+      #intro .pgl { position: absolute; left: 560px; top: 1476px; font-size: 40px; font-weight: 700; color: #c6d4f6; }
+      #intro .pas { position: absolute; left: 60px; top: 1540px; width: 560px; height: 92px; border-radius: 26px; background: linear-gradient(180deg, #ffb13a, #ee6d0b); border: 4px solid #ffd58a; box-shadow: 0 0 30px rgba(255,122,26,.6); text-align: center; line-height: 84px; font-size: 54px; font-weight: 800; color: #fff; -webkit-text-stroke: 2px #8a3a08; paint-order: stroke fill; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="32.52" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32.3" data-width="1080" data-height="1920">
       <div id="bg"><div class="rings"></div><div class="rings r2"></div></div>
 
-      <div id="main-scene" class="clip" data-start="0" data-duration="29.3" data-track-index="0">
+      <div id="main-scene" class="clip" data-start="0" data-duration="29.08" data-track-index="0">
         <div id="banner" data-layout-allow-safe-zone><div class="t">Kelime Çarkı, L'den devam</div></div>
+        <div id="intro"><div class="glow"></div>
+          <div class="logo"><i></i><span>Voca<b>Bigo</b></span></div>
+          <div class="ttl">KELİME ÇARKI</div>
+          <div class="sub">L'DEN DEVAM!</div>
+          <div id="iwheel"><div class="band"></div><div class="core"></div>
+            <div class="tm" style="left:300px">⏱ 01:58</div>
+            <div class="pl g" style="left:170px;top:345px">✓ 8 DOĞRU</div><div class="pl r" style="left:445px;top:345px">✗ 2 YANLIŞ</div><div class="pl y" style="left:340px;top:445px">↷ 1 PAS</div></div>
+          <div class="turn">SIRA L'DE!</div>
+          <div class="pg"><i></i></div><div class="pgl">11 / 26</div>
+          <div class="pas">▷ PAS GEÇ</div>
+        </div>
         <div id="pw"><div id="phone">
           <div id="screen">
             <div id="appbar"><div class="x">✕</div><div class="nm">Voca<b>Bigo</b></div></div>
@@ -128,9 +166,9 @@
         </div></div>
       </div>
 
-      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="32.52" data-track-index="1" data-volume="1"></audio>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="32.3" data-track-index="1" data-volume="1"></audio>
 
-      <div id="endcard" class="clip" data-start="29.3" data-duration="3.22" data-track-index="2">
+      <div id="endcard" class="clip" data-start="29.08" data-duration="3.22" data-track-index="2">
         <div class="sheet">
           <div class="rw">
             <div class="icon"></div>
@@ -140,9 +178,9 @@
         <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
         <div class="next"><span>İndir ve sen de oyna</span></div>
       </div>
-      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="29.5" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="29.28" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
 
-      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="32.52" data-track-index="4" data-layout-allow-safe-zone>
+      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="32.3" data-track-index="4" data-layout-allow-safe-zone>
         <div id="avs"><div id="av">
           <div class="face" id="face">
             <img class="m0" src="assets/avatar/m0.png" alt="" /><img class="m1" src="assets/avatar/m1.png" alt="" /><img class="m2" src="assets/avatar/m2.png" alt="" /><img class="m3" src="assets/avatar/m3.png" alt="" />
@@ -152,7 +190,7 @@
         </div></div>
       </div>
 
-      <div id="capsw" class="clip" data-start="0" data-duration="32.52" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+      <div id="capsw" class="clip" data-start="0" data-duration="32.3" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -215,12 +253,39 @@
         tl.to(`#qa${q.k}, #cl${q.k}`, { opacity: 0, duration: 0.2 }, nxt - 0.25);
       });
 
-      tl.fromTo("#pw", { y: 160, opacity: 0, scale: 1.2 }, { y: 0, opacity: 1, scale: 1.3, duration: 0.5, ease: "back.out(1.4)", immediateRender: false }, S.hook + 0.05);
-      tl.fromTo("#banner .t", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)", immediateRender: false }, S.hook + 0.05);
-      tl.to("#ring", { rotation: 360, duration: 1.8, ease: "power2.inOut" }, S.hook + 0.4);
-      tl.to(".lt", { rotation: -360, duration: 1.8, ease: "power2.inOut" }, S.hook + 0.4);
-      tl.fromTo("#timer", { scale: 1 }, { scale: 1.18, duration: 0.2, yoyo: true, repeat: 3, immediateRender: false }, S.risk);
+      tl.fromTo("#pw", { y: 160, opacity: 0, scale: 1.2 }, { y: 0, opacity: 1, scale: 1.3, duration: 0.5, ease: "back.out(1.4)", immediateRender: false }, S.introEnd);
+      tl.fromTo("#banner .t", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)", immediateRender: false }, S.introEnd);
+      tl.to("#ring", { rotation: 360, duration: 1.8, ease: "power2.inOut" }, S.introEnd + 0.2);
+      tl.to(".lt", { rotation: -360, duration: 1.8, ease: "power2.inOut" }, S.introEnd + 0.2);
+      tl.fromTo("#timer", { scale: 1 }, { scale: 1.18, duration: 0.2, yoyo: true, repeat: 3, immediateRender: false }, S.introEnd + 0.5);
 
+
+
+      // === Açılış kapağı ===
+      const iw = document.getElementById("iwheel"), ST = { A: "g", B: "g", C: "r", D: "g", E: "g", F: "g", G: "g", H: "r", I: "y", J: "g", K: "g" }, BD = { g: "✓", r: "✗", y: "~" };
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach((ch, i) => {
+        const deg = -90 + (i * 360) / 26, a = deg * Math.PI / 180, d = document.createElement("div");
+        const act = ch === "L"; d.className = "it" + (ST[ch] ? " " + ST[ch] : "") + (act ? " act" : ""); d.id = "it" + ch;
+        const sz = act ? 112 : 78;
+        d.style.left = 450 + 392 * Math.cos(a) - sz / 2 + "px"; d.style.top = 450 + 392 * Math.sin(a) - sz / 2 + "px";
+        d.style.transform = "rotate(" + (act ? 0 : deg + 90) + "deg)";
+        d.innerHTML = ch + (ST[ch] ? `<span class="bd">${BD[ST[ch]]}</span>` : "");
+        iw.appendChild(d);
+      });
+      tl.fromTo("#intro", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 0.05);
+      tl.fromTo("#intro .logo", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 0.1);
+      tl.fromTo("#intro .ttl", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)", immediateRender: false }, 0.25);
+      tl.fromTo("#intro .sub", { x: -300, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, 0.55);
+      tl.fromTo("#iwheel .it", { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, stagger: 0.025, ease: "back.out(2)", immediateRender: false }, 0.8);
+      tl.fromTo("#iwheel .core, #iwheel .tm, #iwheel .pl", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.05, immediateRender: false }, 1.0);
+      tl.fromTo("#intro .turn", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false }, 2.2);
+      tl.fromTo("#itL", { boxShadow: "0 0 30px rgba(255,200,60,.7)" }, { boxShadow: "0 0 70px rgba(255,220,90,1)", duration: 0.3, yoyo: true, repeat: 5, immediateRender: false }, 2.3);
+      tl.fromTo("#intro .turn", { y: 0 }, { y: -12, duration: 0.3, yoyo: true, repeat: 5, immediateRender: false }, 2.6);
+      tl.fromTo("#intro .pg, #intro .pgl, #intro .pas", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.08, immediateRender: false }, 1.6);
+      tl.to("#intro", { opacity: 0, duration: 0.3 }, S.introEnd - 0.1);
+      // avatar: büyük (açılışta) → köşeye küçülür
+      tl.set("#avs", { transformOrigin: "0 0", scale: 0.85, x: -88, y: -100 }, 0);
+      tl.to("#avs", { scale: 0.52, x: 0, y: 0, duration: 0.6, ease: "power2.inOut" }, S.introEnd - 0.1);
 
       const capsEl = document.getElementById("caps");
       window.CAPTIONS.forEach((c, i) => {

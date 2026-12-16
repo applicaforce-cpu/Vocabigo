@@ -31,13 +31,13 @@ def A(k, w, n=0, d=-0.08): return wt(k, w, n, d)
 S = {"hook": pl["k01"], "end": round(pl["k08"] - 0.1, 3)}
 end = S["end"]; root = round(vo_end + 1.3, 2)
 QS = []; okc = 0
-for k, L, w, extra in [("k02", "L", "lenient", {}), ("k03", "M", "migrate", {"wrong": 1}), ("k04", "N", "negligible", {}), ("k05", "O", "obsolete", {}), ("k06", "P", "pas", {"pas": 1}), ("k07", "Q", "quell", {})]:
+for k, L, w, extra in [("k02", "L", "lenient", {}), ("k03", "M", "migrate", {"wrong": 1}), ("k04", "N", "negligible", {}), ("k05", "O", "obsolete", {}), ("k06", "P", "pas", {"pas": 1}), ("k07", "Kü", "quell", {})]:
     q = {"act": A(k, L, 0, 0.0), "pick": A(k, w, 0, 0.0)}
     q.update(extra)
     if "wrong" in extra: q["right"] = A("k03", "mitigate", 0, 0.0)
     if not extra: okc += 1; q["okN"] = okc
     QS.append(q)
-S.update(Q=QS, risk=round(pl["k01"] + 0.6, 3), recap=S["end"], brand=A("k08", "Vokabigo'yu", 0, -0.1))
+S.update(introEnd=round(pl["k02"] - 0.1, 3), Q=QS, risk=round(pl["k01"] + 0.6, 3), recap=S["end"], brand=A("k08", "Vokabigo'yu", 0, -0.1))
 
 # dudak senkronu
 nf = int(root * FPS) + 2; lv = np.zeros(nf, dtype=int)
@@ -77,7 +77,7 @@ open("data/timing.js", "w").write("window.T = " + json.dumps({"S": S, "mouth": m
 json.dump(pl, open("data/place.json", "w"), indent=1)
 
 # altyazı: okunuşla yazılanlar doğru yazımla (sıraya göre ezmeler)
-GEN = {}
+GEN = {"kü": "Q"}
 POS = {}
 def disp(k, w, seen):
     key = trl(w["text"]); n = seen.get(key, 0); seen[key] = n + 1
