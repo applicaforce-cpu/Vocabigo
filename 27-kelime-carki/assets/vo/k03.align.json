@@ -1,54 +1,34 @@
 {
 "words": [
 {
-"text": "Harf",
+"text": "B",
 "start": 0.0,
 "end": 0.24
 },
 {
-"text": "R,",
+"text": "harfi,",
 "start": 0.24,
-"end": 0.48
+"end": 0.7
 },
 {
 "text": "ipucu",
-"start": 0.48,
-"end": 1.26
+"start": 0.7,
+"end": 1.28
 },
 {
-"text": "isteksiz.",
-"start": 1.26,
-"end": 1.8
+"text": "şaşırtmak.",
+"start": 1.28,
+"end": 1.76
 },
 {
-"text": "reluctant,",
-"start": 1.983,
-"end": 2.662
+"text": "bewilder,",
+"start": 1.981,
+"end": 2.728
 },
 {
-"text": "reliable,",
-"start": 2.692,
-"end": 3.657
-},
-{
-"text": "relevant,",
-"start": 3.687,
-"end": 4.382
-},
-{
-"text": "reliant.",
-"start": 4.412,
-"end": 5.184
-},
-{
-"text": "Doğrusu",
-"start": 5.214,
-"end": 5.634
-},
-{
-"text": "reluctant.",
-"start": 5.896,
-"end": 6.664
+"text": "doğru.",
+"start": 2.758,
+"end": 3.138
 }
 ]
 }

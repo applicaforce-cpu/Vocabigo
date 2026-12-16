@@ -1,7 +1,8 @@
-k01	Çark dönüyor, süre akıyor, sıra senin harfinde. Bilmiyorsan ne yaparsın?
-k02	Vokabigo'ya yeni oyun geldi, Kelime Çarkı. Her harfe bir kelime.
-k03	Harf R, ipucu isteksiz. {{reluctant}}, {{reliable}}, {{relevant}}, {{reliant}}. Doğrusu {{reluctant}}.
-k04	Sıra S'de, ipucu kıt. Emin değilsen pas geç. Doğrusu {{scarce}}, {{scare}} değil.
-k05	T harfinde ipucu sıkıcı. {{tedious}}, {{tenuous}}, {{tentative}}, {{tenacious}}. Zor olan, benzerleri ayırmak.
-k06	Sen hangi harfte takılıyorsan yoruma yaz, bir sonraki bölümde o harfe bakalım.
-k07	Kaydetmeyi de unutma. Vokabigo'yu indir, kelimeleri en kolay ve en hızlı yoldan öğren.
+k01	Kelimeyi gördün ama anlamı aklına gelmedi, hiç oldu mu? Çark A harfinden başlıyor.
+k02	A harfi, ipucu terk etmek. {{abandon}}, doğru.
+k03	B harfi, ipucu şaşırtmak. {{bewilder}}, doğru.
+k04	C harfi, ipucu gizlemek. {{concede}}, yanlış. Doğrusu {{conceal}}, benzerlere dikkat.
+k05	D harfi, ipucu kötüleşmek. {{deteriorate}}, doğru.
+k06	E harfi, ipucu onaylamak. {{endorse}}, doğru.
+k07	Sen hangi kelimede takıldıysan yoruma yaz, sıradaki bölümde ona bakalım.
+k08	Kaydetmeyi de unutma. Vokabigo'yu indir, kelimeleri en kolay ve en hızlı yoldan öğren.

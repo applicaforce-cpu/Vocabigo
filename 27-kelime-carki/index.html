@@ -20,7 +20,7 @@
         unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF;
       }
       
-      :root { --font: "Plus Jakarta Sans", sans-serif; --navy: #140f2e; --navy2: #0a0719; --orange: #ff7a1a; --orange2: #e8550c; --green: #17b26a; --red: #e5383b; --yellow: #f5a30a; --card: #1b2b4d; --line: #3a4f7c; }
+      :root { --font: "Plus Jakarta Sans", sans-serif; --navy: #140f2e; --navy2: #0a0719; --orange: #ff7a1a; --orange2: #e8550c; --green: #17b26a; --red: #e5383b; --yellow: #f5a30a; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0a1020; }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: #0a1020; color: #fff; }
@@ -28,78 +28,61 @@
       #bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 28%, #1a2a52 0, #0f1a36 45%, #070b17 100%); overflow: hidden; }
       #bg .rings { position: absolute; left: -300px; top: 300px; width: 1680px; height: 1680px; border-radius: 50%; border: 3px dashed rgba(255,122,26,.12); }
       #bg .rings.r2 { left: -60px; top: 540px; width: 1200px; height: 1200px; border-color: rgba(120,160,255,.10); }
-
-      #banner { position: absolute; left: 40px; right: 40px; top: 70px; height: 96px; text-align: center; }
+      #banner { position: absolute; left: 40px; right: 40px; top: 56px; height: 96px; text-align: center; }
       #banner .t { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 62px; font-weight: 800; letter-spacing: -0.02em; }
       #banner .t em { font-style: normal; color: var(--orange); }
 
-      /* Telefon */
-      #phone { position: absolute; left: 30px; top: 200px; width: 624px; height: 1091px; padding: 12px; border-radius: 62px; background: #2a3550; box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 3px #3b4a70 inset; }
+      #pw { position: absolute; left: 134px; top: 170px; width: 624px; height: 1091px; transform: scale(1.3); transform-origin: 0 0; }
+      #phone { position: absolute; left: 0; top: 0; width: 624px; height: 1091px; padding: 12px; border-radius: 62px; background: #2a3550; box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 3px #3b4a70 inset; }
       #screen { position: relative; width: 600px; height: 1067px; border-radius: 50px; overflow: hidden; background: linear-gradient(180deg, #0f1a36 0, #0a1226 55%, #080d1c 100%); }
-      #sb { position: absolute; left: 34px; right: 34px; top: 14px; display: flex; justify-content: space-between; font-size: 17px; font-weight: 700; color: #e9eefc; }
-      #hdr { position: absolute; left: 0; right: 0; top: 42px; height: 118px; border-bottom: 2px solid #1d2c4d; }
-      #hdr .back { position: absolute; left: 24px; top: 16px; font-size: 30px; color: #9fb2da; }
-      #hdr .tt { position: absolute; left: 70px; top: 10px; font-size: 36px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; }
-      #hdr .ss { position: absolute; left: 70px; top: 50px; font-size: 17px; color: #aab8d8; }
-      #timer { position: absolute; right: 22px; top: 12px; width: 120px; height: 44px; border: 3px solid var(--orange); border-radius: 14px; background: rgba(255,122,26,.12); box-shadow: 0 0 18px rgba(255,122,26,.35); font-size: 24px; font-weight: 800; text-align: center; line-height: 38px; }
-      #gc { position: absolute; left: 150px; right: 150px; top: 72px; height: 28px; border: 2px solid #2c3d63; border-radius: 14px; background: #16223f; text-align: center; font-size: 13px; color: #aab8d8; line-height: 24px; }
-      #cnts { position: absolute; left: 0; right: 0; top: 172px; display: flex; justify-content: center; gap: 12px; }
-      .cnt { position: relative; width: 168px; height: 42px; border: 3px solid; border-radius: 12px; font-size: 19px; font-weight: 800; text-align: center; line-height: 36px; }
+      #appbar { position: absolute; left: 0; right: 0; top: 0; height: 74px; background: #0c1428; border-bottom: 2px solid #1d2c4d; }
+      #appbar .x { position: absolute; left: 22px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: #2a3550; text-align: center; line-height: 42px; font-size: 24px; color: #e9eefc; }
+      #appbar .nm { position: absolute; left: 82px; top: 15px; font-size: 32px; font-weight: 800; letter-spacing: -0.02em; line-height: 46px; }
+      #appbar .nm b { color: var(--orange); font-weight: 800; }
+      #hdr { position: absolute; left: 0; right: 0; top: 80px; height: 90px; }
+      #hdr .back { position: absolute; left: 24px; top: 22px; font-size: 30px; color: #9fb2da; }
+      #hdr .tt { position: absolute; left: 70px; top: 8px; font-size: 34px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
+      #hdr .ss { position: absolute; left: 70px; top: 48px; font-size: 18px; color: #aab8d8; }
+      #timer { position: absolute; right: 22px; top: 10px; width: 130px; height: 50px; border: 3px solid var(--orange); border-radius: 14px; background: rgba(255,122,26,.12); box-shadow: 0 0 18px rgba(255,122,26,.35); font-size: 26px; font-weight: 800; text-align: center; line-height: 44px; color: #ff9a3d; }
+      #cnts { position: absolute; left: 0; right: 0; top: 176px; display: flex; justify-content: center; gap: 12px; }
+      .cnt { position: relative; width: 168px; height: 44px; border: 3px solid; border-radius: 14px; font-size: 20px; font-weight: 800; text-align: center; line-height: 38px; }
       .cnt .v { position: absolute; left: 0; right: 0; top: 0; opacity: 0; }
       .cnt .v.on { opacity: 1; }
-      .cnt.g { color: #3fe08f; border-color: var(--green); background: rgba(23,178,106,.14); box-shadow: 0 0 14px rgba(23,178,106,.35); }
-      .cnt.r { color: #ff6b6e; border-color: var(--red); background: rgba(229,56,59,.14); box-shadow: 0 0 14px rgba(229,56,59,.3); }
-      .cnt.y { color: #ffc23d; border-color: var(--yellow); background: rgba(245,163,10,.14); box-shadow: 0 0 14px rgba(245,163,10,.3); }
-      #sep { position: absolute; left: 0; right: 0; top: 232px; height: 2px; background: #1d2c4d; }
+      .cnt.g { color: #3fe08f; border-color: var(--green); background: rgba(23,178,106,.12); }
+      .cnt.r { color: #ff6b6e; border-color: var(--red); background: rgba(229,56,59,.12); }
+      .cnt.y { color: #ffc23d; border-color: var(--yellow); background: rgba(245,163,10,.12); }
 
-      #ring { position: absolute; left: 100px; top: 235px; width: 400px; height: 400px; }
-      .lt { position: absolute; width: 38px; height: 38px; border-radius: 50%; border: 2px solid #3a4f7c; background: #1c2c4e; color: #dfe8ff; font-size: 19px; font-weight: 800; text-align: center; line-height: 34px; }
-      #center { position: absolute; left: 163px; top: 298px; width: 274px; height: 274px; border-radius: 50%; border: 5px solid var(--orange); background: radial-gradient(circle at 50% 40%, #16254a, #0c1530); box-shadow: 0 0 26px rgba(255,122,26,.4), inset 0 0 30px rgba(255,122,26,.12); }
-      .clue { position: absolute; left: 0; right: 0; top: 0; bottom: 0; opacity: 0; }
-      .clue .pill { position: absolute; left: 50%; top: 32px; transform: translateX(-50%); white-space: nowrap; padding: 8px 18px; border-radius: 16px; border: 2px solid #ff9a52; background: #9a4a17; color: #ffd9bd; font-size: 14px; font-weight: 800; letter-spacing: .02em; }
-      .clue .tr { position: absolute; left: 14px; right: 14px; top: 92px; text-align: center; font-size: 42px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
-      .clue .en { position: absolute; left: 0; right: 0; top: 188px; text-align: center; font-size: 24px; font-style: italic; color: #9fb2da; }
-      .clue .ic { position: absolute; left: 0; right: 0; top: 218px; text-align: center; font-size: 26px; color: #9fb2da; letter-spacing: 20px; }
+      #ring { position: absolute; left: 100px; top: 245px; width: 400px; height: 400px; }
+      .lt { position: absolute; width: 40px; height: 40px; border-radius: 50%; border: 2px solid #3a4f7c; background: #1c2c4e; color: #dfe8ff; font-size: 20px; font-weight: 800; text-align: center; line-height: 36px; }
+      #center { position: absolute; left: 163px; top: 308px; width: 274px; height: 274px; border-radius: 50%; border: 5px solid var(--orange); background: radial-gradient(circle at 50% 40%, #16254a, #0c1530); box-shadow: 0 0 26px rgba(255,122,26,.4), inset 0 0 30px rgba(255,122,26,.12); }
+      .clue { position: absolute; inset: 0; opacity: 0; }
+      .clue .tr { position: absolute; left: 20px; right: 20px; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 40px; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; }
+      .clue .en { position: absolute; left: 0; right: 0; top: 196px; text-align: center; font-size: 26px; font-weight: 800; color: #3fe08f; opacity: 0; }
+      .clue .en.bad { color: #ff7a7d; }
 
       .qa { position: absolute; left: 0; top: 0; width: 600px; height: 400px; opacity: 0; }
-      .ans { position: absolute; width: 262px; height: 64px; border-radius: 16px; border: 2px solid #3a4f7c; background: linear-gradient(180deg, #25365c, #1a2848); font-size: 28px; font-weight: 700; text-align: center; line-height: 60px; box-shadow: 0 4px 0 #0d1630; opacity: 0; }
-      .ans:nth-child(1) { left: 29px; top: 668px; } .ans:nth-child(2) { left: 309px; top: 668px; } .ans:nth-child(3) { left: 29px; top: 746px; } .ans:nth-child(4) { left: 309px; top: 746px; }
-      #skip { position: absolute; left: 29px; width: 542px; top: 836px; height: 66px; border-radius: 18px; background: linear-gradient(180deg, #ff8a2a, #f06a0c); font-size: 28px; font-weight: 800; text-align: center; line-height: 66px; letter-spacing: .01em; box-shadow: 0 0 26px rgba(255,122,26,.5); }
-      #pbar { position: absolute; left: 34px; width: 470px; top: 934px; height: 12px; border-radius: 6px; background: #1d2c4d; overflow: hidden; }
-      #pfill { height: 100%; width: 65%; background: var(--orange); border-radius: 6px; }
-      #plab { position: absolute; right: 30px; top: 922px; width: 70px; height: 34px; font-size: 21px; color: #aab8d8; }
+      .ans { position: absolute; width: 262px; height: 64px; border-radius: 18px; border: 2px solid #3a4f7c; background: linear-gradient(180deg, #25365c, #1a2848); font-size: 28px; font-weight: 700; text-align: center; line-height: 60px; box-shadow: 0 4px 0 #0d1630; opacity: 0; }
+      .ans:nth-child(1) { left: 29px; top: 678px; } .ans:nth-child(2) { left: 309px; top: 678px; } .ans:nth-child(3) { left: 29px; top: 756px; } .ans:nth-child(4) { left: 309px; top: 756px; }
+      #skip { position: absolute; left: 29px; width: 542px; top: 846px; height: 66px; border-radius: 18px; background: linear-gradient(180deg, #ff8a2a, #f06a0c); font-size: 28px; font-weight: 800; text-align: center; line-height: 66px; box-shadow: 0 0 26px rgba(255,122,26,.5); }
+      #pbar { position: absolute; left: 34px; width: 470px; top: 944px; height: 12px; border-radius: 6px; background: #1d2c4d; overflow: hidden; }
+      #pfill { height: 100%; width: 0%; background: var(--orange); border-radius: 6px; }
+      #plab { position: absolute; right: 30px; top: 932px; width: 70px; height: 34px; font-size: 21px; color: #aab8d8; }
       #plab .v { position: absolute; right: 0; top: 0; opacity: 0; white-space: nowrap; } #plab .v.on { opacity: 1; }
       #home { position: absolute; left: 190px; right: 190px; bottom: 22px; height: 6px; border-radius: 3px; background: #4a5a82; }
-      #newtag { position: absolute; left: 22px; top: 188px; padding: 8px 20px; border-radius: 12px; background: #ffe14d; color: #1b1a17; font-size: 26px; font-weight: 800; transform: rotate(-8deg); box-shadow: 0 8px 20px rgba(0,0,0,.45); opacity: 0; z-index: 5; }
 
-      /* Yan panel */
-      #side { position: absolute; left: 668px; width: 384px; top: 200px; }
-      .sh { font-size: 20px; font-weight: 800; letter-spacing: .14em; color: var(--orange); margin-bottom: 12px; }
-      .step { height: 88px; margin-bottom: 14px; border-radius: 22px; background: rgba(27,43,77,.85); border: 3px solid #2c3d63; display: flex; align-items: center; gap: 16px; padding: 0 18px; font-size: 29px; font-weight: 800; line-height: 1.1; opacity: 0; }
-      .step b { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #2c3d63; text-align: center; line-height: 46px; font-size: 26px; }
-      .step.on { border-color: var(--orange); background: rgba(255,122,26,.16); }
-      #learn { margin-top: 38px; }
-      .lw { margin-bottom: 14px; padding: 14px 20px; border-radius: 22px; background: #fff; color: #17213c; border-bottom: 7px solid var(--orange); opacity: 0; }
-      .lw .e { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
-      .lw .m { font-size: 30px; font-weight: 800; color: var(--orange2); }
-      .lw .x { margin-top: 4px; font-size: 22px; font-weight: 700; color: #6d7691; }
-
-      /* Yorum kartı */
       #comment { position: absolute; left: 60px; width: 960px; top: 470px; padding: 54px 40px; text-align: center; border-radius: 56px; background: linear-gradient(180deg, #1b2b4d, #101b38); border: 6px solid var(--orange); box-shadow: 0 0 70px rgba(255,122,26,.45), 0 30px 80px rgba(0,0,0,.6); opacity: 0; }
-      #comment .q { font-size: 84px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; }
+      #comment .q { font-size: 88px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; }
       #comment .q em { font-style: normal; color: var(--orange); }
       #comment .s { margin-top: 24px; font-size: 44px; font-weight: 700; color: #ffcfa8; }
-      #comment .mini { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-      #comment .mini i { width: 54px; height: 54px; border-radius: 50%; border: 2px solid #3a4f7c; background: #1c2c4e; font-style: normal; font-size: 26px; font-weight: 800; line-height: 50px; color: #dfe8ff; }
-      #comment .mini i.hot { background: var(--orange); border-color: #ffb27a; color: #fff; }
+      #comment .mini { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+      #comment .mini i { padding: 8px 22px; border-radius: 30px; border: 2px solid #3a4f7c; background: #1c2c4e; font-style: normal; font-size: 34px; font-weight: 800; color: #dfe8ff; }
 
-      /* Altyazı */
-      #caps { position: absolute; left: 30px; width: 600px; top: 1360px; height: 170px; }
+      #caps { position: absolute; left: 40px; width: 780px; top: 1630px; height: 170px; }
       .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; }
       .cap .w { display: inline-block; margin: 0 6px; font-size: 62px; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em; color: #fff; -webkit-text-stroke: 14px #0a1020; paint-order: stroke fill; }
 
-      /* Avatar */
-      #av { position: absolute; left: 650px; top: 1215px; width: 400px; height: 500px; border-radius: 60px; overflow: hidden; border: 6px solid var(--orange); background: linear-gradient(180deg, #ffffff, #f3f5fa); box-shadow: 0 0 40px rgba(255,122,26,.35), 0 20px 50px rgba(0,0,0,.55); }
+      #avs { position: absolute; left: 848px; top: 1500px; width: 400px; height: 500px; transform: scale(0.52); transform-origin: 0 0; }
+      #av { position: absolute; left: 0; top: 0; width: 400px; height: 500px; border-radius: 60px; overflow: hidden; border: 8px solid var(--orange); background: linear-gradient(180deg, #ffffff, #f3f5fa); box-shadow: 0 0 40px rgba(255,122,26,.35); }
       #av .face { position: absolute; left: -80px; top: 0; width: 560px; height: 560px; transform-origin: 50% 90%; }
       #av img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
       #av img.m0 { opacity: 1; }
@@ -126,32 +109,29 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="40.64" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35.81" data-width="1080" data-height="1920">
       <div id="bg"><div class="rings"></div><div class="rings r2"></div></div>
 
-      <div id="main-scene" class="clip" data-start="0" data-duration="34.43" data-track-index="0">
-        <div id="banner" data-layout-allow-safe-zone><div class="t">Hangi harfte takılırsın<em>?</em></div></div>
-        <div id="phone">
+      <div id="main-scene" class="clip" data-start="0" data-duration="30.02" data-track-index="0">
+        <div id="banner" data-layout-allow-safe-zone><div class="t">Hangi kelimede takılırsın<em>?</em></div></div>
+        <div id="pw"><div id="phone">
           <div id="screen">
-            <div id="sb"><span>10:24</span><span>5G ▂▄▆ 98%</span></div>
-            <div id="hdr"><span class="back">←</span><div class="tt">ALPHA RING</div><div class="ss">Word Wheel • Kelime Çarkı</div><div id="timer">⏱ 01:42</div><div id="gc">Global Challenge • English Vocabulary</div></div>
+            <div id="appbar"><div class="x">✕</div><div class="nm">Voca<b>Bigo</b></div></div>
+            <div id="hdr"><span class="back">←</span><div class="tt">Kelime Çarkı</div><div class="ss">Word Wheel</div><div id="timer">⏱ 3:00</div></div>
             <div id="cnts"><div class="cnt g" id="cOk"></div><div class="cnt r" id="cBad"></div><div class="cnt y" id="cPas"></div></div>
-            <div id="sep"></div>
             <div id="ring"></div>
             <div id="center"></div>
-            <div id="skip">▷ PAS GEÇ ↷ (SKIP)</div>
+            <div id="skip">▷| PAS GEÇ</div>
             <div id="pbar"><div id="pfill"></div></div><div id="plab"></div>
             <div id="home"></div>
-            <div id="newtag">YENİ OYUN</div>
           </div>
-        </div>
-        <div id="side"><div class="sh">NASIL OYNANIR</div><div id="steps"></div><div id="learn"><div class="sh">ÇARKTA GÖRDÜĞÜMÜZ</div><div id="lw"></div></div></div>
-        <div id="comment"><div class="q">Hangi harfte<br />takılıyorsun<em>?</em></div><div class="s">Yoruma yaz, sıradaki bölümde ona bakalım</div><div class="mini" id="mini"></div></div>
+        </div></div>
+        <div id="comment"><div class="q">Hangi kelimede<br />takıldın<em>?</em></div><div class="s">Yoruma yaz, sıradaki bölümde ona bakalım</div><div class="mini" id="mini"></div></div>
       </div>
 
-      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="40.64" data-track-index="1" data-volume="1"></audio>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="35.81" data-track-index="1" data-volume="1"></audio>
 
-      <div id="endcard" class="clip" data-start="34.43" data-duration="6.21" data-track-index="2">
+      <div id="endcard" class="clip" data-start="30.02" data-duration="5.79" data-track-index="2">
         <div class="sheet">
           <div class="rw">
             <div class="icon"></div>
@@ -161,125 +141,90 @@
         <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
         <div class="next"><span>Kaydet ve indir 🔖</span></div>
       </div>
-      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="34.63" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="30.22" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
 
-      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="40.64" data-track-index="4" data-layout-allow-safe-zone>
-        <div id="av">
+      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="35.81" data-track-index="4" data-layout-allow-safe-zone>
+        <div id="avs"><div id="av">
           <div class="face" id="face">
             <img class="m0" src="assets/avatar/m0.png" alt="" /><img class="m1" src="assets/avatar/m1.png" alt="" /><img class="m2" src="assets/avatar/m2.png" alt="" /><img class="m3" src="assets/avatar/m3.png" alt="" />
           </div>
           <div class="hand" id="hL"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
           <div class="hand" id="hR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
-        </div>
+        </div></div>
       </div>
 
-      <div id="capsw" class="clip" data-start="0" data-duration="40.64" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+      <div id="capsw" class="clip" data-start="0" data-duration="35.81" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
       const S = window.T.S;
-      document.getElementById("mini").innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((c) => `<i${c === "S" ? ' class="hot"' : ""}>${c}</i>`).join("");
-      
-
       const $ = (s) => document.querySelector(s);
-      // Çark: 26 harf (başlangıç durumu: A–Q çözülmüş)
-      const ring = $("#ring");
-      const LET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-      const pre = { A: "g", B: "g", C: "y", D: "g", E: "r", F: "g", G: "g", H: "g", I: "y", J: "g", K: "g", L: "r", M: "g", N: "g", O: "g", P: "y", Q: "g" };
-      const COL = { g: ["#17b26a", "#3fe08f", "#fff"], r: ["#e5383b", "#ff7a7d", "#fff"], y: ["#f5a30a", "#ffd166", "#fff"], o: ["#ff7a1a", "#ffb27a", "#fff"] };
+      document.getElementById("mini").innerHTML = ["abandon", "bewilder", "conceal", "deteriorate", "endorse"].map((c) => `<i>${c}</i>`).join("");
+      const ring = $("#ring"), LET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const COL = { g: ["#17b26a", "#3fe08f", "#fff"], r: ["#e5383b", "#ff7a7d", "#fff"], o: ["#ff7a1a", "#ffb27a", "#fff"] };
       LET.split("").forEach((ch, i) => {
         const a = (-90 + (i * 360) / 26) * Math.PI / 180, d = document.createElement("div");
         d.className = "lt"; d.id = "lt" + ch; d.textContent = ch;
-        d.style.left = 200 + 187 * Math.cos(a) - 19 + "px"; d.style.top = 200 + 187 * Math.sin(a) - 19 + "px";
-        if (pre[ch]) { const c = COL[pre[ch]]; d.style.background = c[0]; d.style.borderColor = c[1]; d.style.color = c[2]; }
+        d.style.left = 200 + 187 * Math.cos(a) - 20 + "px"; d.style.top = 200 + 187 * Math.sin(a) - 20 + "px";
         ring.appendChild(d);
       });
       const setL = (ch, k, t) => tl.set("#lt" + ch, { backgroundColor: COL[k][0], borderColor: COL[k][1], color: COL[k][2], scale: 1, boxShadow: "none" }, t);
-      const actL = (ch, t) => { tl.set("#lt" + ch, { backgroundColor: COL.o[0], borderColor: COL.o[1], color: "#fff" }, t); tl.fromTo("#lt" + ch, { scale: 1 }, { scale: 1.45, boxShadow: "0 0 24px rgba(255,122,26,.9)", duration: 0.3, ease: "back.out(2.4)", immediateRender: false }, t); };
-
-      // Sayaçlar (üst üste dizili değerler)
-      const stack = (sel, vals, prefix, suffix) => { const el = $(sel); el.innerHTML = vals.map((v, i) => `<span class="v${i ? "" : " on"}">${prefix}${v}${suffix}</span>`).join(""); };
-      stack("#cOk", [12, 13, 14], "✓ ", " Doğru"); stack("#cBad", [2], "✗ ", " Yanlış"); stack("#cPas", [3, 4], "↷ ", " Pas"); stack("#plab", [17, 18, 19, 20], "", " / 26");
+      const actL = (ch, t) => { tl.set("#lt" + ch, { backgroundColor: COL.o[0], borderColor: COL.o[1], color: "#fff" }, t); tl.fromTo("#lt" + ch, { scale: 1 }, { scale: 1.4, boxShadow: "0 0 24px rgba(255,122,26,.9)", duration: 0.3, ease: "back.out(2.4)", immediateRender: false }, t); };
+      const stack = (sel, vals, prefix, suffix) => { $(sel).innerHTML = vals.map((v, i) => `<span class="v${i ? "" : " on"}">${prefix}${v}${suffix}</span>`).join(""); };
+      stack("#cOk", [0, 1, 2, 3, 4], "✓ ", " Doğru"); stack("#cBad", [0, 1], "✗ ", " Yanlış"); stack("#cPas", [0], "↷ ", " Pas"); stack("#plab", [0, 1, 2, 3, 4, 5], "", " / 26");
       const bump = (sel, i, t) => { const v = document.querySelectorAll(sel + " .v"); tl.set(v[i - 1], { opacity: 0 }, t); tl.set(v[i], { opacity: 1 }, t); tl.fromTo(sel, { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1, immediateRender: false }, t); };
-      const prog = (pct, t) => tl.to("#pfill", { width: pct + "%", duration: 0.3, ease: "power2.out" }, t);
-      // Süre (deterministik)
-      const clock = { v: 102 };
-      tl.to(clock, { v: 66, duration: S.end, ease: "none", onUpdate() { const s = Math.round(clock.v); $("#timer").textContent = "⏱ " + String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); } }, 0);
+      const prog = (n, t) => tl.to("#pfill", { width: (n / 26) * 100 + "%", duration: 0.3, ease: "power2.out" }, t);
+      const clock = { v: 180 };
+      tl.to(clock, { v: 180 - S.end, duration: S.end, ease: "none", onUpdate() { const s = Math.round(clock.v); $("#timer").textContent = "⏱ " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); } }, 0);
 
-      // Soru grupları
-      const Q = {
-        r: { letter: "R", clue: "İsteksiz", opts: ["reluctant", "reliable", "relevant", "reliant"], ok: 0 },
-        s: { letter: "S", clue: "Kıt, az bulunan", opts: ["scarce", "scare", "scarcely", "scatter"], ok: 0 },
-        t: { letter: "T", clue: "Sıkıcı, bıktırıcı", opts: ["tedious", "tenuous", "tentative", "tenacious"], ok: 0 },
-      };
-      Object.entries(Q).forEach(([k, q]) => {
-        $("#center").insertAdjacentHTML("beforeend", `<div class="clue" id="cl${k}"><div class="pill">${q.letter} İLE BAŞLAR • STARTS WITH ${q.letter}</div><div class="tr" style="font-size:${q.clue.length > 12 ? 31 : 40}px">${q.clue}</div><div class="en">( ? )</div><div class="ic">🔊 💡</div></div>`);
-        $("#screen").insertAdjacentHTML("beforeend", `<div class="qa" id="qa${k}">${q.opts.map((o, i) => `<div class="ans" id="an${k}${i}">${o}</div>`).join("")}</div>`);
+      const Q = [
+        { k: "a", L: "A", clue: "terk etmek", opts: ["abolish", "abandon", "abbreviate", "abstain"], ok: 1 },
+        { k: "b", L: "B", clue: "şaşırtmak, afallatmak", opts: ["betray", "bestow", "bewilder", "besiege"], ok: 2 },
+        { k: "c", L: "C", clue: "gizlemek, saklamak", opts: ["conceive", "concede", "conceit", "conceal"], ok: 3 },
+        { k: "d", L: "D", clue: "kötüleşmek, bozulmak", opts: ["determine", "detest", "deter", "deteriorate"], ok: 3 },
+        { k: "e", L: "E", clue: "onaylamak, desteklemek", opts: ["enforce", "endorse", "endure", "enroll"], ok: 1 },
+      ];
+      const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+      Q.forEach((q) => {
+        $("#center").insertAdjacentHTML("beforeend", `<div class="clue" id="cl${q.k}"><div class="tr" style="font-size:${q.clue.length > 14 ? 34 : 42}px">${cap(q.clue)}</div><div class="en" id="en${q.k}">${q.opts[q.ok]}</div></div>`);
+        $("#screen").insertAdjacentHTML("beforeend", `<div class="qa" id="qa${q.k}">${q.opts.map((o, i) => `<div class="ans" id="an${q.k}${i}">${o}</div>`).join("")}</div>`);
       });
-      const optIn = (k, i, t) => tl.fromTo(`#an${k}${i}`, { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(2)", immediateRender: false }, t);
-      const clueIn = (k, t) => { tl.set("#cl" + k, { opacity: 1 }, t); tl.from(`#cl${k} .tr`, { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, t); tl.from(`#cl${k} .pill`, { y: -20, opacity: 0, duration: 0.25 }, t - 0.2); };
-      const showQ = (k, t) => { tl.set("#qa" + k, { opacity: 1 }, t); };
-      const hideQ = (k, t) => { tl.to("#qa" + k, { opacity: 0, duration: 0.2 }, t); tl.to("#cl" + k, { opacity: 0, duration: 0.2 }, t); };
-      const right = (k, i, t) => { tl.to(`#an${k}${i}`, { backgroundColor: "#17b26a", borderColor: "#3fe08f", scale: 1.06, duration: 0.2, ease: "back.out(2.4)" }, t); tl.set(`#an${k}${i}`, { background: "linear-gradient(180deg,#1fc57a,#12985a)" }, t); };
+      const grad = { g: "linear-gradient(180deg,#1fc57a,#12985a)", r: "linear-gradient(180deg,#f0484b,#c42a2d)" };
+      const mark = (id, k, t) => { tl.set(id, { background: grad[k], borderColor: k === "g" ? "#3fe08f" : "#ff7a7d" }, t); tl.fromTo(id, { scale: 1 }, { scale: 1.07, duration: 0.2, ease: "back.out(2.4)", immediateRender: false }, t); };
       const tap = (sel, t) => tl.fromTo(sel, { scale: 1 }, { scale: 0.93, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }, t);
+      const D = window.T.S.Q;
+      Q.forEach((q, n) => {
+        const d = D[n], nxt = D[n + 1] ? D[n + 1].act : S.recap;
+        actL(q.L, d.act);
+        tl.set("#cl" + q.k, { opacity: 1 }, d.act + 0.1); tl.from(`#cl${q.k} .tr`, { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, d.act + 0.1);
+        tl.set("#qa" + q.k, { opacity: 1 }, d.act + 0.15);
+        q.opts.forEach((o, i) => tl.fromTo(`#an${q.k}${i}`, { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, d.act + 0.3 + i * 0.1));
+        const pick = d.wrong === undefined ? q.ok : d.wrong;
+        tap(`#an${q.k}${pick}`, d.pick);
+        if (d.wrong === undefined) {
+          mark(`#an${q.k}${q.ok}`, "g", d.pick + 0.08); setL(q.L, "g", d.pick + 0.12);
+          bump("#cOk", d.okN, d.pick + 0.12);
+        } else {
+          mark(`#an${q.k}${pick}`, "r", d.pick + 0.08); setL(q.L, "r", d.pick + 0.12); bump("#cBad", 1, d.pick + 0.12);
+          mark(`#an${q.k}${q.ok}`, "g", d.right);
+        }
+        prog(n + 1, d.pick + 0.12); bump("#plab", n + 1, d.pick + 0.12);
+        tl.fromTo("#en" + q.k, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, d.wrong === undefined ? d.pick + 0.2 : d.right);
+        tl.to(`#qa${q.k}, #cl${q.k}`, { opacity: 0, duration: 0.2 }, nxt - 0.25);
+      });
 
-      // Steps
-      const STEPS = ["İpucunu oku", "Dört şıktan seç", "Bilemezsen pas geç"];
-      $("#steps").innerHTML = STEPS.map((s, i) => `<div class="step" id="st${i}"><b>${i + 1}</b>${s}</div>`).join("");
-      const LW = [["reluctant", "isteksiz", "reliable = güvenilir"], ["scarce", "kıt", "scare = korkutmak"], ["tedious", "sıkıcı", "tenacious = azimli"]];
-      $("#lw").innerHTML = LW.map((w, i) => `<div class="lw" id="lw${i}"><div class="e">${w[0]}</div><div class="m">${w[1]}</div><div class="x">${w[2]}</div></div>`).join("");
-      const stepOn = (i, t) => { for (let k = 0; k < 3; k++) tl.set("#st" + k, { className: "step" + (k === i ? " on" : "") }, t); };
-      const lwIn = (i, t) => tl.fromTo("#lw" + i, { opacity: 0, x: 70, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 0.35, ease: "back.out(1.8)", immediateRender: false }, t);
-
-      // === Kanca ===
-      tl.fromTo("#phone", { y: 160, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)", immediateRender: false }, S.hook + 0.05);
+      tl.fromTo("#pw", { y: 160, opacity: 0, scale: 1.2 }, { y: 0, opacity: 1, scale: 1.3, duration: 0.5, ease: "back.out(1.4)", immediateRender: false }, S.hook + 0.05);
       tl.fromTo("#banner .t", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)", immediateRender: false }, S.hook + 0.05);
-      tl.to("#ring", { rotation: 360, duration: 2.0, ease: "power2.inOut" }, S.spin);
-      tl.to(".lt", { rotation: -360, duration: 2.0, ease: "power2.inOut" }, S.spin);
-      tl.fromTo("#center", { scale: 0.9 }, { scale: 1.05, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, S.mine);
+      tl.to("#ring", { rotation: 360, duration: 1.8, ease: "power2.inOut" }, S.hook + 0.4);
+      tl.to(".lt", { rotation: -360, duration: 1.8, ease: "power2.inOut" }, S.hook + 0.4);
       tl.fromTo("#timer", { scale: 1 }, { scale: 1.18, duration: 0.2, yoyo: true, repeat: 3, immediateRender: false }, S.risk);
 
-      // === Yeni oyun ===
-      tl.fromTo("#newtag", { opacity: 0, scale: 2, rotation: -20 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.3, ease: "power3.in", immediateRender: false }, S.newgame);
-      tl.to("#newtag", { opacity: 0, y: -20, duration: 0.25 }, S.wheel + 1.9);
-      tl.fromTo("#side", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.4, immediateRender: false }, S.newgame);
-      tl.fromTo(".step", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.14, ease: "back.out(1.6)", immediateRender: false }, S.wheel);
-      // 26 harf sırayla parlar (Her harfe bir kelime)
-      LET.split("").forEach((ch, i) => tl.fromTo("#lt" + ch, { y: 0 }, { y: -8, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }, S.perLetter + i * 0.03));
-
-      // === R ===
-      actL("R", S.r_act); stepOn(0, S.r_act);
-      clueIn("r", S.r_clue - 0.15); showQ("r", S.r_clue); stepOn(1, S.r_opts[0] - 0.2);
-      S.r_opts.forEach((t, i) => optIn("r", i, t - 0.15));
-      tap("#anr0", S.r_ans); right("r", 0, S.r_ans + 0.05);
-      setL("R", "g", S.r_ans + 0.1); bump("#cOk", 1, S.r_ans + 0.1); bump("#plab", 1, S.r_ans + 0.1); prog(69, S.r_ans + 0.1); lwIn(0, S.r_ans + 0.2);
-      hideQ("r", S.s_act - 0.25);
-
-      // === S (pas geç) ===
-      actL("S", S.s_act); stepOn(0, S.s_act);
-      clueIn("s", S.s_clue - 0.5); showQ("s", S.s_clue - 0.4);
-      ["#ans0", 0, 1, 2, 3].slice(1).forEach((i) => optIn("s", i, S.s_opts + i * 0.12));
-      stepOn(2, S.s_pas - 0.1); tap("#skip", S.s_pas);
-      tl.fromTo("#skip", { boxShadow: "0 0 26px rgba(255,122,26,.5)" }, { boxShadow: "0 0 60px rgba(255,200,80,1)", duration: 0.2, yoyo: true, repeat: 1, immediateRender: false }, S.s_pas);
-      setL("S", "y", S.s_pas + 0.15); bump("#cPas", 1, S.s_pas + 0.15); bump("#plab", 2, S.s_pas + 0.15); prog(73, S.s_pas + 0.15);
-      lwIn(1, S.s_word);
-      hideQ("s", S.t_act - 0.25);
-
-      // === T ===
-      actL("T", S.t_act); stepOn(0, S.t_act);
-      clueIn("t", S.t_clue - 0.15); showQ("t", S.t_clue); stepOn(1, S.t_opts[0] - 0.2);
-      S.t_opts.forEach((t, i) => optIn("t", i, t - 0.15));
-      tap("#ant0", S.t_ans); right("t", 0, S.t_ans + 0.05);
-      setL("T", "g", S.t_ans + 0.1); bump("#cOk", 2, S.t_ans + 0.1); bump("#plab", 3, S.t_ans + 0.1); prog(77, S.t_ans + 0.1); lwIn(2, S.t_ans + 0.2);
-
-      // === Yorum çağrısı ===
-      tl.to("#phone, #side", { opacity: 0.12, duration: 0.3 }, S.recap);
+      tl.to("#pw", { opacity: 0.12, duration: 0.3 }, S.recap);
       tl.fromTo("#comment", { opacity: 0, y: 120, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, S.comment);
-      tl.fromTo("#comment .mini i", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, stagger: 0.02, ease: "back.out(2)", immediateRender: false }, S.comment + 0.2);
-      tl.fromTo("#comment .mini i.hot", { scale: 1 }, { scale: 1.4, duration: 0.3, yoyo: true, repeat: 5, immediateRender: false }, S.yoruma);
+      tl.fromTo("#comment .mini i", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, stagger: 0.08, ease: "back.out(2)", immediateRender: false }, S.comment + 0.2);
+      tl.fromTo("#comment .mini i", { scale: 1 }, { scale: 1.12, duration: 0.2, yoyo: true, repeat: 1, stagger: 0.06, immediateRender: false }, S.yoruma);
       tl.fromTo("#comment", { y: 0 }, { y: -10, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, S.comment + 1.2);
 
-      // Altyazılar
       const capsEl = document.getElementById("caps");
       window.CAPTIONS.forEach((c, i) => {
         const el = document.createElement("div");
@@ -294,8 +239,7 @@
         });
       });
 
-      
-// Avatar: ağız (T.mouth), baş sallanması, eller (T.gest)
+      // Avatar: ağız (T.mouth), baş sallanması, eller (T.gest)
       const imgs = [0, 1, 2, 3].map((k) => "#av .m" + k);
       window.T.mouth.forEach(([t, v]) => { if (t === 0) return; imgs.forEach((sel, k) => tl.set(sel, { opacity: k === v ? 1 : 0 }, t)); });
       tl.fromTo("#av", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 0.05);
@@ -327,12 +271,12 @@
       });
 
       
-      // Kapanış kartı
       tl.from("#endcard .sheet", { y: -400, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, S.end + 0.05);
       tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, S.end + 0.2);
       tl.from("#endcard .next", { scale: 0.6, opacity: 0, duration: 0.3, ease: "back.out(2)" }, S.end + 0.1);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
+
     </script>
   </body>
 </html>

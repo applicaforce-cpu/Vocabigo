@@ -1,64 +1,54 @@
 {
 "words": [
 {
-"text": "Sıra",
+"text": "C",
 "start": 0.0,
-"end": 0.32
+"end": 0.18
 },
 {
-"text": "S'de,",
-"start": 0.32,
-"end": 0.82
+"text": "harfi,",
+"start": 0.18,
+"end": 0.54
 },
 {
 "text": "ipucu",
-"start": 0.82,
-"end": 1.24
+"start": 0.54,
+"end": 1.2
 },
 {
-"text": "kıt.",
-"start": 1.24,
-"end": 1.92
+"text": "gizlemek.",
+"start": 1.2,
+"end": 1.66
 },
 {
-"text": "Emin",
-"start": 1.92,
-"end": 2.28
+"text": "concede,",
+"start": 1.822,
+"end": 2.541
 },
 {
-"text": "değilsen",
-"start": 2.28,
-"end": 2.78
-},
-{
-"text": "pas",
-"start": 2.78,
-"end": 3.04
-},
-{
-"text": "geç.",
-"start": 3.04,
-"end": 3.24
+"text": "yanlış.",
+"start": 2.571,
+"end": 3.031
 },
 {
 "text": "Doğrusu",
-"start": 3.8,
-"end": 4.58
+"start": 3.371,
+"end": 4.011
 },
 {
-"text": "scarce,",
-"start": 4.632,
-"end": 5.675
+"text": "conceal,",
+"start": 4.134,
+"end": 4.826
 },
 {
-"text": "scare",
-"start": 5.705,
-"end": 6.293
+"text": "benzerlere",
+"start": 4.856,
+"end": 5.476
 },
 {
-"text": "değil.",
-"start": 6.323,
-"end": 6.543
+"text": "dikkat.",
+"start": 5.476,
+"end": 5.876
 }
 ]
 }
