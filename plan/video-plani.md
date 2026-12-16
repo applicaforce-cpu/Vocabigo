@@ -64,3 +64,4 @@ actually, eventually, sympathetic, fabric, give (up/in/away/back), run (koşmak/
 subject to, adversely affect, affect, arise, comprehensive, absorb, accordingly, remember, forget, try, stop (gerund/infinitive)
 accept, except, lose, loose, later, latter, proceed, precede
 borrow, lend, bring, take, say, tell, learn, teach
+reluctant, reliable, relevant, reliant, scarce, scare, scarcely, scatter, tedious, tenuous, tentative, tenacious (27 - Kelime çarkı, bonus)
