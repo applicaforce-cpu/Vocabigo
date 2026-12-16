@@ -31,13 +31,13 @@ def A(k, w, n=0, d=-0.08): return wt(k, w, n, d)
 S = {"hook": pl["k01"], "end": round(pl["k08"] - 0.1, 3)}
 end = S["end"]; root = round(vo_end + 1.3, 2)
 QS = []; okc = 0
-for k, L, w, extra in [("k02", "Çift-ve", "withstand", {}), ("k03", "İks", "xenon", {"wrong": 1}), ("k04", "Ye", "pas", {"pas": 1}), ("k05", "Ze", "zealous", {})]:
+for k, L, w, extra in [("k02", "Çift-ve", "withstand", {}), ("k03", "X", "xenon", {"wrong": 1}), ("k04", "Ye", "pas", {"pas": 1}), ("k05", "Ze", "zealous", {})]:
     q = {"act": A(k, L, 0, 0.0), "pick": A(k, w, 0, 0.0)}
     q.update(extra)
     if "wrong" in extra: q["right"] = A("k03", "xenophobia", 0, 0.0)
     if not extra: okc += 1; q["okN"] = okc
     QS.append(q)
-S.update(introEnd=round(pl["k02"] - 0.1, 3), Q=QS, risk=round(pl["k01"] + 0.6, 3), result=round(pl["k06"] - 0.1, 3), rehook=A("k07", "Pas", 0, -0.1), recap=round(pl["k06"] - 0.1, 3), brand=A("k08", "Vokabigo'yu", 0, -0.1))
+S.update(introEnd=round(pl["k02"] - 0.1, 3), Q=QS, risk=round(pl["k01"] + 0.6, 3), result=round(pl["k06"] - 0.1, 3), rehook=round(pl["k07"] - 0.1, 3), recap=round(pl["k06"] - 0.1, 3), brand=A("k08", "Vokabigo'yu", 0, -0.1))
 
 # dudak senkronu
 nf = int(root * FPS) + 2; lv = np.zeros(nf, dtype=int)

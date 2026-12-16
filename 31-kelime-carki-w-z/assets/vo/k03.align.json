@@ -1,84 +1,84 @@
 {
 "words": [
 {
-"text": "İks",
+"text": "X",
 "start": 0.0,
-"end": 0.78
+"end": 0.16
 },
 {
 "text": "harfi,",
-"start": 0.78,
-"end": 1.32
+"start": 0.16,
+"end": 0.6
 },
 {
 "text": "ipucu",
-"start": 1.64,
-"end": 2.0
+"start": 0.8,
+"end": 1.22
 },
 {
 "text": "yabancı",
-"start": 2.0,
-"end": 2.42
+"start": 1.22,
+"end": 1.64
 },
 {
 "text": "düşmanlığı.",
-"start": 2.42,
-"end": 2.98
+"start": 1.64,
+"end": 2.22
 },
 {
 "text": "xenon,",
-"start": 3.12,
-"end": 3.665
+"start": 2.373,
+"end": 3.243
 },
 {
 "text": "yanlış.",
-"start": 3.695,
-"end": 4.155
+"start": 3.273,
+"end": 3.693
 },
 {
 "text": "Doğrusu",
-"start": 4.495,
-"end": 5.135
+"start": 4.193,
+"end": 4.833
 },
 {
 "text": "xenophobia.",
-"start": 5.259,
-"end": 5.966
+"start": 4.967,
+"end": 5.674
 },
 {
 "text": "Zor",
-"start": 5.996,
-"end": 6.276
+"start": 5.704,
+"end": 6.004
 },
 {
 "text": "sanılan",
-"start": 6.276,
-"end": 6.696
+"start": 6.004,
+"end": 6.424
 },
 {
 "text": "harf",
-"start": 6.696,
-"end": 7.056
+"start": 6.424,
+"end": 6.844
 },
 {
 "text": "değil,",
-"start": 7.056,
-"end": 7.256
+"start": 6.844,
+"end": 7.044
 },
 {
 "text": "benzeyen",
-"start": 7.496,
-"end": 8.076
+"start": 7.384,
+"end": 8.004
 },
 {
 "text": "şık",
-"start": 8.076,
-"end": 8.376
+"start": 8.004,
+"end": 8.324
 },
 {
 "text": "yanıltıyor.",
-"start": 8.376,
-"end": 8.916
+"start": 8.324,
+"end": 8.884
 }
 ]
 }
