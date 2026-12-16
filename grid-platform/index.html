@@ -50,6 +50,7 @@
   #lvGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:90%;max-height:62vh;overflow-y:auto;padding:4px}
   #lvGrid .wh{grid-column:1/-1;text-align:left;font-size:14px;font-weight:800;opacity:.85;margin-top:6px}
   #lvGrid button.boss{border-style:dashed}
+  #lvGrid button.locked{opacity:.4;filter:grayscale(.7)}
   #lvGrid button.done small{color:#ffd54f;opacity:1}
   #lvGrid button{background:rgba(255,255,255,.06);color:#fff;border:2px solid var(--c);border-radius:14px;padding:8px 2px;font-size:16px;box-shadow:0 0 16px -4px var(--c);text-align:center}
   #lvGrid button small{display:block;opacity:.7;margin-top:3px;font-size:12px}
@@ -64,7 +65,7 @@
   <div id="fwrap"><div id="frame"><div id="fi"><canvas id="c"></canvas>
     <div id="msg"><div id="msgText"></div><button id="msgBtn">Devam</button></div>
     <div id="perks"></div>
-    <div id="levels"><div style="font-size:22px;margin-bottom:4px">Bölüm seç</div><div id="lvInfo" style="font-size:14px;opacity:.8"></div><div id="lvGrid"></div><button class="tg" id="lvClose" style="background:#fff;color:#000;min-width:160px">Kapat</button></div>
+    <div id="levels"><div style="font-size:22px;margin-bottom:4px">Bölüm seç</div><div id="lvInfo" style="font-size:14px;opacity:.8"></div><div id="lvMsg" style="font-size:14px;color:#ffd54f;min-height:18px;padding:0 14px"></div><div id="lvGrid"></div><button class="tg" id="lvClose" style="background:#fff;color:#000;min-width:160px">Kapat</button></div>
     <div id="settings"><div style="font-size:22px;margin-bottom:6px">Ayarlar</div>
       <button class="tg" data-s="sound">Ses: açık</button>
       <button class="tg" data-s="vib">Titreşim: açık</button>
@@ -269,7 +270,15 @@ let pkArm=false, perks=[], pkOffered=-1; try{ perks=JSON.parse(localStorage.getI
 const hasPk=id=>perks.includes(id);
 let RULES=new Set(), HOLE=null, STRIPS=[], lavas=[], lavaT=4, regrows=[], shrinkT=0, iceV=0;
 let CUR=diffOf(0), lostN=0, fails={};
-let levelIdx=Math.min(TOTAL-1,parseInt(store('get')||'0',10)||0);
+/* ---- Bölüm kilitleri: sırayla açılır; yeni dünya için yıldız eşiği gerekir ---- */
+const STAR_PER_WORLD=13;
+function maxClear(){ let m=-1; for(const k in stars) if(stars[k]) m=Math.max(m,+k); for(const k in lb) m=Math.max(m,+k); return m; }
+function starsOf(k){ return stars[k]||(lb[k]?1:0); }
+function totalStars(){ let t=0; const m=maxClear(); for(let k=0;k<=m;k++) t+=starsOf(k); return t; }
+const worldNeed=w=>w*STAR_PER_WORLD;
+function lockReason(i){ const m=maxClear(); if(i<=m) return ''; if(i>m+1) return 'Önce önceki bölümü bitir'; if(i%10===0&&i>0&&totalStars()<worldNeed(i/10)) return (i/10+1)+'. dünya için '+worldNeed(i/10)+' ★ gerekli (şu an '+totalStars()+'). Eski bölümleri tekrar oynayıp yıldız topla'; return ''; }
+const canPlay=i=>!lockReason(i);
+let levelIdx=Math.min(TOTAL-1,parseInt(store('get')||'0',10)||0); while(levelIdx>0&&!canPlay(levelIdx)) levelIdx--;
 let grid,hp,og,flash,left,spare,idleT=0,state='play',stateT=0,cell=10,parts=[];
 let pipe={x:20,v:0,sq:0}, orbs=[], caps=[], texts=[], bolts=[], movers=[], bm=[];
 let laserT=0, laserCd=0, fireT=0, descT=0, gameT=0, flashA=0;
@@ -365,14 +374,14 @@ function buildLevels(){
   const gr=document.getElementById('lvGrid'); gr.innerHTML='';
   let cleared=0; for(let k=0;k<TOTAL;k++) if(stars[k]) cleared++;
   document.getElementById('lvInfo').textContent=(perks.length?perks.map(id=>PERKS.find(p=>p.id===id).i).join(' ')+' · ':'')+cleared+' / '+TOTAL+' tamamlandı · ★ '+Object.values(stars).reduce((a,b)=>a+b,0)+' / '+TOTAL*3;
-  let curBtn=null;
+  let curBtn=null; document.getElementById('lvMsg').textContent='';
   for(let w=0;w<TOTAL/10;w++){
-    const h=document.createElement('div'); h.className='wh'; h.textContent=(w+1)+'. Dünya · '+WORLD_NAMES[w]+' · '+WORLD_RULE_NAMES[w]; gr.appendChild(h);
+    const h=document.createElement('div'); h.className='wh'; h.textContent=(w+1)+'. Dünya · '+WORLD_NAMES[w]+' · '+WORLD_RULE_NAMES[w]+(w>0&&maxClear()<w*10?' · 🔒 '+worldNeed(w)+' ★':''); gr.appendChild(h);
     for(let j=0;j<10;j++){ const i=w*10+j, boss=(j===9), th=makeTheme(CARD_HUES[(w*3+j)%CARD_HUES.length]+w*20);
       const b=document.createElement('button'); b.style.setProperty('--c',th.acc2);
-      b.className=(i===levelIdx?'cur ':'')+(boss?'boss ':'')+(stars[i]?'done':'');
-      b.innerHTML='<b>'+(boss?'👑':i+1)+'</b><small>'+(stars[i]?'★'.repeat(stars[i])+'☆'.repeat(3-stars[i]):'—')+'</small>';
-      b.addEventListener('click',()=>{ audio(); lvEl.style.display='none'; loadLevel(i); });
+      const lr=lockReason(i); b.className=(i===levelIdx?'cur ':'')+(boss?'boss ':'')+(stars[i]?'done ':'')+(lr?'locked':'');
+      b.innerHTML='<b>'+(boss?'👑':i+1)+'</b><small>'+(lr?'🔒':stars[i]?'★'.repeat(stars[i])+'☆'.repeat(3-stars[i]):'—')+'</small>';
+      b.addEventListener('click',()=>{ audio(); const r=lockReason(i); if(r){ document.getElementById('lvMsg').textContent='🔒 '+r; return; } lvEl.style.display='none'; loadLevel(i); });
       gr.appendChild(b); if(i===levelIdx) curBtn=b; } }
   if(curBtn) setTimeout(()=>curBtn.scrollIntoView({block:'center'}),0);
 }
@@ -385,7 +394,9 @@ document.querySelectorAll('.tg[data-s]').forEach(b=>b.addEventListener('click',(
 document.getElementById('setClose').addEventListener('click',()=>{ setEl.style.display='none'; });
 document.getElementById('rst').addEventListener('click',()=>{ setEl.style.display='none'; loadLevel(levelIdx); });
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&state==='play'&&!paused) setPaused(true); });
-msgBtn.addEventListener('click',()=>{ audio(); const a=msgBtn.dataset.act; if(a==='resume'){ paused=false; hideMsg(); return; } loadLevel(a==='next'?levelIdx+1:a==='retry'?levelIdx:0); });
+msgBtn.addEventListener('click',()=>{ audio(); const a=msgBtn.dataset.act; if(a==='resume'){ paused=false; hideMsg(); return; }
+  if(a==='next'&&!canPlay(levelIdx+1)){ hideMsg(); buildLevels(); document.getElementById('lvMsg').textContent='🔒 '+lockReason(levelIdx+1); lvEl.style.display='flex'; return; }
+  loadLevel(a==='next'?levelIdx+1:a==='retry'?levelIdx:0); });
 function showMsg(t,btn,act){ msgText.innerHTML=t; msgBtn.textContent=btn; msgBtn.dataset.act=act; msg.style.display='flex'; }
 function hideMsg(){ msg.style.display='none'; }
 
