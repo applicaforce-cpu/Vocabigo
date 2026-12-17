@@ -70,6 +70,7 @@
       <button class="tg" data-s="sound">Ses: açık</button>
       <button class="tg" data-s="vib">Titreşim: açık</button>
       <button class="tg" id="rst">↻ Bölümü yenile</button>
+      <button class="tg" id="wipe" style="background:linear-gradient(180deg,#ff6b6b,#b3261e);color:#fff">🗑 Oyun verilerini sil</button>
       <button class="tg" id="setClose" style="background:#fff;color:#000">Kapat</button></div>
   </div></div></div>
   <div id="help">Parmağını / fareni kaydır: paddle hareket eder · Dokun / tıkla: topu fırlat · ← → / A D · Space · P: duraklat · R: yenile</div>
@@ -392,6 +393,12 @@ function labels(){ document.querySelectorAll('.tg[data-s]').forEach(b=>{ const k
 document.getElementById('setBtn').addEventListener('click',()=>{ audio(); labels(); setEl.style.display='flex'; if(state==='play'&&!paused) setPaused(true); });
 document.querySelectorAll('.tg[data-s]').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.s; settings[k]=!settings[k]; saveSettings(); labels(); if(k==='vib'&&settings.vib) vibrate(30); }));
 document.getElementById('setClose').addEventListener('click',()=>{ setEl.style.display='none'; });
+{ const w=document.getElementById('wipe'); let armed=0, tm=0;
+  w.addEventListener('click',()=>{ audio();
+    if(!armed){ armed=1; w.textContent='Emin misin? Tekrar dokun'; clearTimeout(tm); tm=setTimeout(()=>{ armed=0; w.textContent='🗑 Oyun verilerini sil'; },4000); return; }
+    armed=0; clearTimeout(tm); w.textContent='🗑 Oyun verilerini sil';
+    try{ ['bz_lb','bz_st','bz_pk','bz_pko','bz_level'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
+    lb={}; stars={}; perks=[]; pkOffered=-1; fails={}; setEl.style.display='none'; loadLevel(0); }); }
 document.getElementById('rst').addEventListener('click',()=>{ setEl.style.display='none'; loadLevel(levelIdx); });
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&state==='play'&&!paused) setPaused(true); });
 msgBtn.addEventListener('click',()=>{ audio(); const a=msgBtn.dataset.act; if(a==='resume'){ paused=false; hideMsg(); return; }
