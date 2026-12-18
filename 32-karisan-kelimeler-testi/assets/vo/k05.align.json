@@ -1,59 +1,34 @@
 {
 "words": [
 {
-"text": "Dördüncü",
+"text": "Karıştırdığın",
 "start": 0.0,
-"end": 0.2
+"end": 0.64
 },
 {
-"text": "boşluk",
-"start": 0.46,
-"end": 0.9
+"text": "kelimeleri",
+"start": 0.64,
+"end": 1.12
 },
 {
-"text": "isim.",
-"start": 0.9,
-"end": 1.18
+"text": "yorumlara",
+"start": 1.12,
+"end": 1.58
 },
 {
-"text": "personnel,",
-"start": 1.292,
-"end": 2.011
+"text": "yaz,",
+"start": 1.58,
+"end": 1.82
 },
 {
-"text": "doğru.",
-"start": 2.041,
-"end": 2.341
+"text": "birlikte",
+"start": 1.98,
+"end": 2.18
 },
 {
-"text": "İki",
-"start": 2.761,
-"end": 2.961
-},
-{
-"text": "n",
-"start": 2.961,
-"end": 3.161
-},
-{
-"text": "var,",
-"start": 3.161,
-"end": 3.361
-},
-{
-"text": "iki",
-"start": 3.481,
-"end": 3.621
-},
-{
-"text": "kişilik",
-"start": 3.621,
-"end": 4.021
-},
-{
-"text": "ekip.",
-"start": 4.021,
-"end": 4.301
+"text": "bakalım.",
+"start": 2.18,
+"end": 2.52
 }
 ]
 }

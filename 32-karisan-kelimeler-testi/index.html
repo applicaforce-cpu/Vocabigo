@@ -48,6 +48,10 @@
       #segs i { flex: 1; height: 12px; border-radius: 6px; background: #1d2c4d; }
       .qs { position: absolute; left: 0; top: 0; width: 600px; height: 1067px; opacity: 0; }
       .card { position: absolute; left: 28px; top: 206px; width: 544px; height: 300px; border-radius: 28px; border: 2px solid #2c3d63; background: linear-gradient(180deg, #16254a, #0f1a38); padding: 30px 28px; font-size: 35px; font-weight: 700; line-height: 1.5; color: #f1f5ff; }
+      .cp { font-size: 20px; font-weight: 800; letter-spacing: .16em; color: #8fa6d6; }
+      .trw { margin-top: 20px; font-size: 52px; font-weight: 800; line-height: 1.12; color: #fff; letter-spacing: -0.02em; }
+      .ty { margin-top: 10px; font-size: 26px; font-style: italic; color: #aab8d8; }
+      .rv { position: absolute; left: 0; right: 0; bottom: 24px; text-align: center; font-size: 40px; font-weight: 800; color: #3fe08f; opacity: 0; }
       .bl { display: inline-block; position: relative; min-width: 210px; height: 1.3em; vertical-align: bottom; border-bottom: 5px solid var(--orange); margin: 0 4px; }
       .bl em { position: absolute; left: 0; right: 0; top: -2px; text-align: center; font-style: normal; font-weight: 800; opacity: 0; }
       .bl em.good { color: #3fe08f; } .bl em.bad { color: #ff6b6e; }
@@ -68,7 +72,7 @@
       #intro .row { position: absolute; left: 50px; right: 50px; height: 170px; display: flex; align-items: center; justify-content: center; gap: 22px; opacity: 0; }
       #intro .w { flex: 1; height: 150px; border-radius: 34px; background: #fff; border: 5px solid var(--teal); box-shadow: 0 8px 0 rgba(15,122,94,.35); text-align: center; line-height: 140px; font-size: 62px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
       #intro .ne { font-size: 90px; font-weight: 800; color: var(--orange2); }
-      #intro .ask { position: absolute; left: 60px; right: 60px; top: 1190px; text-align: center; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); opacity: 0; }
+      #intro .ask { position: absolute; left: 60px; right: 60px; top: 1130px; text-align: center; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); opacity: 0; }
       #intro .ask em { font-style: normal; color: var(--orange2); }
 
       #result { position: absolute; left: 60px; width: 960px; top: 420px; padding: 54px 36px; text-align: center; border-radius: 56px; background: linear-gradient(180deg, #ffffff, #e4faf0); border: 6px solid var(--teal); box-shadow: 0 0 60px rgba(15,122,94,.3), 0 30px 80px rgba(15,60,50,.25); opacity: 0; z-index: 4; }
@@ -111,10 +115,10 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="35" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35.42" data-width="1080" data-height="1920">
       <div id="bg"><div class="rings"></div><div class="rings r2"></div></div>
 
-      <div id="main-scene" class="clip" data-start="0" data-duration="32.03" data-track-index="0">
+      <div id="main-scene" class="clip" data-start="0" data-duration="32.45" data-track-index="0">
         <div id="intro"><div class="head">Şu kelimeleri <em>hep</em> karıştırıyorsun</div><div class="ask">Peki <em>hangisini</em> seçeceksin?</div></div>
         <div id="banner" data-layout-allow-safe-zone><div class="t">Karışan kelimeler testi</div></div>
         <div id="pw"><div id="phone">
@@ -125,12 +129,12 @@
             <div id="home"></div>
           </div>
         </div></div>
-        <div id="result"><div class="big">3<small> / 4</small></div><div class="s1">doğru</div><div class="q">Karıştırdığın kelimeleri <em>yoruma yaz</em></div><div class="s2">Birlikte bakalım</div></div>
+        <div id="result"><div class="big">2<small> / 3</small></div><div class="s1">doğru</div><div class="q">Karıştırdığın kelimeleri <em>yoruma yaz</em></div><div class="s2">Birlikte bakalım</div></div>
       </div>
 
-      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="35" data-track-index="1" data-volume="1"></audio>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="35.42" data-track-index="1" data-volume="1"></audio>
 
-      <div id="endcard" class="clip" data-start="32.03" data-duration="2.97" data-track-index="2">
+      <div id="endcard" class="clip" data-start="32.45" data-duration="2.97" data-track-index="2">
         <div class="sheet">
           <div class="rw">
             <div class="icon"></div>
@@ -140,9 +144,9 @@
         <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
         <div class="next"><span>İndir ve sen de oyna</span></div>
       </div>
-      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="32.23" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="32.66" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
 
-      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="35" data-track-index="4" data-layout-allow-safe-zone>
+      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="35.42" data-track-index="4" data-layout-allow-safe-zone>
         <div id="avs"><div id="av">
           <div class="face" id="face">
             <img class="m0" src="assets/avatar/m0.png" alt="" /><img class="m1" src="assets/avatar/m1.png" alt="" /><img class="m2" src="assets/avatar/m2.png" alt="" /><img class="m3" src="assets/avatar/m3.png" alt="" />
@@ -152,25 +156,23 @@
         </div></div>
       </div>
 
-      <div id="capsw" class="clip" data-start="0" data-duration="35" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+      <div id="capsw" class="clip" data-start="0" data-duration="35.42" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
       const S = window.T.S, D = S.Q;
       const $ = (s) => document.querySelector(s);
       const Q = [
-        { s1: "The detective tried to", s2: "more information from the witness.", opts: ["illicit", "elicit"], ok: 1, pick: 0, hint: "Boşluk: FİİL", mem: [["elicit", "bilgi çıkarmak", "e = exit → dışarı çıkarır"], ["illicit", "yasa dışı", "ill = kötü"]] },
-        { s1: "Traffic was so heavy that the cars remained", s2: "for an hour.", opts: ["stationary", "stationery"], ok: 0, pick: 0, hint: "Boşluk: SIFAT", mem: [["stationary", "hareketsiz", "a = duran araba"], ["stationery", "kırtasiye", "e = envelope (zarf)"]] },
-        { s1: "Engineers managed to", s2: "a simple method to reduce energy costs.", opts: ["device", "devise"], ok: 1, pick: 1, hint: "Boşluk: FİİL", mem: [["devise", "tasarlamak, bulmak", "s ile biter → fiil"], ["device", "cihaz", "c ile biter → isim"]] },
-        { s1: "Only authorised", s2: "are allowed to enter the laboratory.", opts: ["personnel", "personal"], ok: 0, pick: 0, hint: "Boşluk: İSİM", mem: [["personnel", "çalışanlar, personel", "iki n = iki kişilik ekip"], ["personal", "kişisel", "tek n"]] },
+        { tr: "Ağızdan bilgi çıkarmak", ty: "fiil", opts: ["illicit", "elicit"], ok: 1, pick: 0, mem: [["elicit", "bilgi çıkarmak", "e = exit → dışarı çıkarır"], ["illicit", "yasa dışı", "ill = kötü"]] },
+        { tr: "Hareketsiz, duran", ty: "sıfat", opts: ["stationary", "stationery"], ok: 0, pick: 0, mem: [["stationary", "hareketsiz", "a = duran araba"], ["stationery", "kırtasiye", "e = envelope (zarf)"]] },
+        { tr: "Çalışanlar, personel", ty: "isim", opts: ["personnel", "personal"], ok: 0, pick: 0, mem: [["personnel", "çalışanlar, personel", "iki n = iki kişilik ekip"], ["personal", "kişisel", "tek n"]] },
       ];
       const L = ["A", "B"];
       Q.forEach((q, i) => {
-        const blank = `<span class="bl"><em class="bad" id="c1b${i}">${q.opts[q.pick]}</em><em class="good" id="c1g${i}">${q.opts[q.pick]}</em><em class="good" id="c2${i}">${q.opts[q.ok]}</em></span>`;
         const mem = q.mem.map((m, k) => `<p><b>${m[0]}</b> = ${m[1]}<i>${m[2]}</i></p>`).join("");
-        $("#screen").insertAdjacentHTML("beforeend", `<div class="qs" id="qs${i}"><div class="card">${q.s1} ${blank} ${q.s2}</div><div class="hint" id="hint${i}">${q.hint}</div>${q.opts.map((o, k) => `<div class="opt o${k}" id="op${i}${k}"><b>${L[k]}</b>${o}</div>`).join("")}<div class="mem" id="mem${i}"><h4>HAFIZA İPUCU</h4>${mem}</div></div>`);
+        $("#screen").insertAdjacentHTML("beforeend", `<div class="qs" id="qs${i}"><div class="card"><div class="cp">TÜRKÇESİ</div><div class="trw">${q.tr}</div><div class="ty">${q.ty}</div><div class="rv" id="rv${i}">${q.opts[q.ok]}</div></div><div class="hint" id="hint${i}">Hangisi?</div>${q.opts.map((o, k) => `<div class="opt o${k}" id="op${i}${k}"><b>${L[k]}</b>${o}</div>`).join("")}<div class="mem" id="mem${i}"><h4>HAFIZA İPUCU</h4>${mem}</div></div>`);
       });
-      $("#qn").innerHTML = Q.map((q, i) => `<span class="v${i ? "" : " on"}">${i + 1} / 4</span>`).join("");
+      $("#qn").innerHTML = Q.map((q, i) => `<span class="v${i ? "" : " on"}">${i + 1} / 3</span>`).join("");
       const segs = $("#segs"); segs.innerHTML = Q.map((q, i) => `<i id="sg${i}"></i>`).join("");
       const grad = { g: "linear-gradient(180deg,#1fc57a,#12985a)", r: "linear-gradient(180deg,#f0484b,#c42a2d)" };
       const mark = (id, k, t) => { tl.set(id, { background: grad[k], borderColor: k === "g" ? "#3fe08f" : "#ff7a7d" }, t); tl.fromTo(id, { scale: 1 }, { scale: 1.05, duration: 0.2, ease: "back.out(2.4)", immediateRender: false }, t); };
@@ -179,9 +181,9 @@
       const pop = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, t);
 
       // === Açılış: karışan çiftler ===
-      const PAIRS = [["elicit", "illicit"], ["stationary", "stationery"], ["device", "devise"], ["personnel", "personal"]];
+      const PAIRS = [["elicit", "illicit"], ["stationary", "stationery"], ["personnel", "personal"]];
       const intro = $("#intro");
-      intro.insertAdjacentHTML("beforeend", PAIRS.map((p, i) => `<div class="row" id="rw${i}" style="top:${330 + i * 190}px"><div class="w">${p[0]}</div><div class="ne">≠</div><div class="w">${p[1]}</div></div>`).join(""));
+      intro.insertAdjacentHTML("beforeend", PAIRS.map((p, i) => `<div class="row" id="rw${i}" style="top:${360 + i * 210}px"><div class="w">${p[0]}</div><div class="ne">≠</div><div class="w">${p[1]}</div></div>`).join(""));
       tl.fromTo("#intro", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 0.05);
       tl.fromTo("#intro .head", { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(2)", immediateRender: false }, 0.15);
       PAIRS.forEach((p, i) => {
@@ -201,14 +203,14 @@
         tl.set("#qs" + n, { opacity: 1 }, d.act);
         if (n > 0) { const v = document.querySelectorAll("#qn .v"); tl.set(v[n - 1], { opacity: 0 }, d.act); tl.set(v[n], { opacity: 1 }, d.act); }
         tl.fromTo(`#qs${n} .card`, { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }, d.act);
-        q.opts.forEach((o, k) => pop(`#op${n}${k}`, d.act + 0.35 + k * 0.12));
-        pop("#hint" + n, d.hint);
+        pop("#hint" + n, d.act + 0.5);
+        q.opts.forEach((o, k) => pop(`#op${n}${k}`, d.act + 0.45 + k * 0.12));
         tap(`#op${n}${q.pick}`, d.pick);
         if (d.wrong) {
-          mark(`#op${n}${q.pick}`, "r", d.verdict); show("#c1b" + n, d.verdict); tl.set("#sg" + n, { backgroundColor: "#e5383b" }, d.verdict);
-          tl.to("#c1b" + n, { opacity: 0, duration: 0.15 }, d.right); mark(`#op${n}${q.ok}`, "g", d.right); show("#c2" + n, d.right);
+          mark(`#op${n}${q.pick}`, "r", d.verdict); tl.set("#sg" + n, { backgroundColor: "#e5383b" }, d.verdict);
+          mark(`#op${n}${q.ok}`, "g", d.right); show("#rv" + n, d.right);
         } else {
-          mark(`#op${n}${q.pick}`, "g", d.verdict); show("#c1g" + n, d.verdict); tl.set("#sg" + n, { backgroundColor: "#17b26a" }, d.verdict);
+          mark(`#op${n}${q.pick}`, "g", d.verdict); show("#rv" + n, d.verdict); tl.set("#sg" + n, { backgroundColor: "#17b26a" }, d.verdict);
         }
         pop("#mem" + n, d.mem);
         tl.to("#qs" + n, { opacity: 0, duration: 0.2 }, nxt - 0.25);

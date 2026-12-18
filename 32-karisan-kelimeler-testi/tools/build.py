@@ -5,8 +5,8 @@ Kullanım: python3 tools/build.py   (önce: python3 ../tools/tts_google.py data/
 import json, os, re, subprocess, sys, wave
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); os.chdir(ROOT)
-KEYS = ["k01", "k02", "k03", "k04", "k05", "k06", "k07"]
-GAP = {"k02": 0.3, "k03": 0.3, "k04": 0.3, "k05": 0.3, "k06": 0.35, "k07": 0.4}
+KEYS = ["k01", "k02", "k03", "k04", "k05", "k06"]
+GAP = {"k02": 0.3, "k03": 0.3, "k04": 0.3, "k05": 0.35, "k06": 0.4}
 FPS = 30
 
 def trl(s): return re.sub(r"[^\wçğıöşü]", "", s.replace("İ", "i").replace("I", "ı").lower())
@@ -28,15 +28,14 @@ def wt(k, w, n=0, d=0.0):
     return round(pl[k] + xs[n]["start"] + d, 3)
 
 def A(k, w, n=0, d=-0.08): return wt(k, w, n, d)
-S = {"hook": pl["k01"], "end": round(pl["k07"] - 0.1, 3)}
+S = {"hook": pl["k01"], "end": round(pl["k06"] - 0.1, 3)}
 end = S["end"]; root = round(vo_end + 0.9, 2)
 QS = [
-    {"act": A("k02", "Birinci", 0, 0.0), "hint": A("k02", "fiil", 0, -0.05), "pick": A("k02", "illicit", 0, 0.0), "verdict": A("k02", "yanlış", 0, 0.0), "right": A("k02", "elicit", 0, 0.0), "mem": A("k02", "içinde", 0, 0.0), "wrong": 1},
-    {"act": A("k03", "İkinci", 0, 0.0), "hint": A("k03", "sıfat", 0, -0.05), "pick": A("k03", "stationary", 0, 0.0), "verdict": A("k03", "doğru", 0, 0.0), "mem": A("k03", "içinde", 0, 0.0)},
-    {"act": A("k04", "Üçüncü", 0, 0.0), "hint": A("k04", "fiil", 0, -0.05), "pick": A("k04", "devise", 0, 0.0), "verdict": A("k04", "doğru", 0, 0.0), "mem": A("k04", "Sonu", 0, 0.0)},
-    {"act": A("k05", "Dördüncü", 0, 0.0), "hint": A("k05", "isim", 0, -0.05), "pick": A("k05", "personnel", 0, 0.0), "verdict": A("k05", "doğru", 0, 0.0), "mem": A("k05", "iki", 0, 0.0)},
+    {"act": A("k02", "Ağızdan", 0, 0.0), "pick": A("k02", "illicit", 1, 0.0), "verdict": A("k02", "yanlış", 0, 0.0), "right": A("k02", "elicit", 1, 0.0), "mem": A("k02", "içinde", 0, 0.0), "wrong": 1},
+    {"act": A("k03", "Hareketsiz", 0, 0.0), "pick": A("k03", "stationary", 1, 0.0), "verdict": A("k03", "doğru", 0, 0.0), "mem": A("k03", "içinde", 0, 0.0)},
+    {"act": A("k04", "Çalışanlar", 0, 0.0), "pick": A("k04", "personnel", 1, 0.0), "verdict": A("k04", "doğru", 0, 0.0), "mem": A("k04", "iki", 0, 0.0)},
 ]
-S.update(introEnd=round(pl["k02"] - 0.1, 3), Q=QS, peki=A("k01", "Peki", 0, 0.0), result=round(pl["k06"] - 0.1, 3), recap=round(pl["k06"] - 0.1, 3), comment=A("k06", "Karıştırdığın", 0, 0.0), yorum=A("k06", "birlikte", 0, 0.0), brand=A("k07", "Vokabigo'yu", 0, -0.1))
+S.update(introEnd=round(pl["k02"] - 0.1, 3), Q=QS, peki=A("k01", "Peki", 0, 0.0), result=round(pl["k05"] - 0.1, 3), recap=round(pl["k05"] - 0.1, 3), comment=A("k05", "Karıştırdığın", 0, 0.0), yorum=A("k05", "birlikte", 0, 0.0), brand=A("k06", "Vokabigo'yu", 0, -0.1))
 
 # dudak senkronu
 nf = int(root * FPS) + 2; lv = np.zeros(nf, dtype=int)

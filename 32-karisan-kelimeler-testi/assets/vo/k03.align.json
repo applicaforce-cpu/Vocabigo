@@ -1,54 +1,64 @@
 {
 "words": [
 {
-"text": "İkinci",
+"text": "Hareketsiz.",
 "start": 0.0,
-"end": 0.34
+"end": 0.6
 },
 {
-"text": "boşluk",
-"start": 0.34,
-"end": 0.72
+"text": "stationary",
+"start": 0.848,
+"end": 1.621
 },
 {
-"text": "sıfat.",
-"start": 0.72,
-"end": 1.1
+"text": "mi,",
+"start": 1.651,
+"end": 1.711
+},
+{
+"text": "stationery",
+"start": 1.767,
+"end": 2.676
+},
+{
+"text": "mi?",
+"start": 2.706,
+"end": 2.807
 },
 {
 "text": "stationary,",
-"start": 1.314,
-"end": 2.053
+"start": 2.838,
+"end": 3.68
 },
 {
 "text": "doğru.",
-"start": 2.083,
-"end": 2.383
+"start": 3.71,
+"end": 4.07
 },
 {
 "text": "İçinde",
-"start": 2.743,
-"end": 3.223
+"start": 4.49,
+"end": 4.89
 },
 {
 "text": "a",
-"start": 3.223,
-"end": 3.423
+"start": 4.89,
+"end": 5.25
 },
 {
 "text": "var,",
-"start": 3.423,
-"end": 3.643
+"start": 5.25,
+"end": 5.49
 },
 {
 "text": "duran",
-"start": 3.903,
-"end": 4.123
+"start": 5.61,
+"end": 5.85
 },
 {
 "text": "araba.",
-"start": 4.123,
-"end": 4.403
+"start": 5.85,
+"end": 6.17
 }
 ]
 }

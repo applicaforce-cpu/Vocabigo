@@ -1,74 +1,69 @@
 {
 "words": [
 {
-"text": "Üçüncü",
+"text": "Çalışanlar.",
 "start": 0.0,
-"end": 0.38
+"end": 0.6
 },
 {
-"text": "boşluk",
-"start": 0.38,
-"end": 0.7
+"text": "personnel",
+"start": 0.824,
+"end": 1.544
 },
 {
-"text": "fiil.",
-"start": 0.7,
-"end": 1.06
+"text": "mi,",
+"start": 1.574,
+"end": 1.634
 },
 {
-"text": "devise,",
-"start": 1.116,
-"end": 1.926
+"text": "personal",
+"start": 1.69,
+"end": 2.4
+},
+{
+"text": "mi?",
+"start": 2.43,
+"end": 2.51
+},
+{
+"text": "personnel,",
+"start": 2.568,
+"end": 3.504
 },
 {
 "text": "doğru.",
-"start": 1.956,
-"end": 2.316
+"start": 3.534,
+"end": 3.894
 },
 {
-"text": "Sonu",
-"start": 2.576,
-"end": 2.896
+"text": "İki",
+"start": 4.194,
+"end": 4.554
 },
 {
-"text": "s",
-"start": 2.896,
-"end": 2.996
+"text": "n",
+"start": 4.554,
+"end": 4.694
 },
 {
-"text": "ile",
-"start": 2.996,
-"end": 3.096
+"text": "var,",
+"start": 4.694,
+"end": 4.914
 },
 {
-"text": "bitiyorsa",
-"start": 3.096,
-"end": 3.516
+"text": "iki",
+"start": 5.074,
+"end": 5.194
 },
 {
-"text": "fiil,",
-"start": 3.516,
-"end": 3.796
+"text": "kişilik",
+"start": 5.194,
+"end": 5.594
 },
 {
-"text": "c",
-"start": 4.096,
-"end": 4.336
-},
-{
-"text": "ile",
-"start": 4.336,
-"end": 4.516
-},
-{
-"text": "bitiyorsa",
-"start": 4.516,
-"end": 5.056
-},
-{
-"text": "isim.",
-"start": 5.056,
-"end": 5.416
+"text": "ekip.",
+"start": 5.594,
+"end": 5.834
 }
 ]
 }
