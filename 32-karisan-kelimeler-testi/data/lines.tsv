@@ -1,6 +1,6 @@
 k01	Şu kelimeleri sürekli karıştırıyorsun ve sınavda bunun bedelini ödüyorsun. Peki hangisini seçeceksin?
-k02	Ağızdan bilgi çıkarmak. Hangisi? {{elicit}}, {{illicit}}? {{illicit}}, yanlış. Doğrusu {{elicit}}. {{illicit}} içinde {{ill}}, yani kötü var.
-k03	Hareketsiz. Hangisi? {{stationary}}, {{stationery}}? {{stationery}}, yanlış. Doğrusu {{stationary}}. İçinde a var, duran araba.
-k04	Çalışanlar. Hangisi? {{personnel}}, {{personal}}? {{personal}}, yanlış. Doğrusu {{personnel}}. İki n var, iki kişilik ekip.
+k02	Ağızdan bilgi çıkarmak. Hangisi? {{elicit}}, {{illicit}}? Ben ikincisini seçtim, yanlış. Doğrusu {{elicit}}. İkincisinin içinde {{ill}} var, yani kötü.
+k03	Hareketsiz. Hangisi? {{stationary}}, {{stationery}}? Yine ikincisi, yanlış. Doğrusu {{stationary}}, içinde a var, duran araba.
+k04	Çalışanlar. Hangisi? {{personnel}}, {{personal}}? Yine ikincisi, yanlış. Doğrusu {{personnel}}, iki n var, iki kişilik ekip.
 k05	Üçte üç yanlış. Karıştırdığın kelimeleri yorumlara yaz, birlikte bakalım.
 k06	Vokabigo'yu indir, sen de oyna.
