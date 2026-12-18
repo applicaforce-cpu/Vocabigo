@@ -3,87 +3,87 @@
 {
 "text": "Ağızdan",
 "start": 0.0,
-"end": 0.46
+"end": 0.4
 },
 {
 "text": "bilgi",
-"start": 0.46,
-"end": 0.84
+"start": 0.4,
+"end": 0.76
 },
 {
 "text": "çıkarmak.",
-"start": 0.84,
-"end": 1.32
+"start": 0.76,
+"end": 1.26
 },
 {
 "text": "elicit",
-"start": 1.471,
-"end": 2.067
+"start": 1.412,
+"end": 2.261
 },
 {
 "text": "mi,",
-"start": 2.097,
-"end": 2.417
+"start": 2.261,
+"end": 2.544
 },
 {
 "text": "illicit",
-"start": 2.569,
-"end": 3.771
+"start": 2.574,
+"end": 3.347
 },
 {
 "text": "mi?",
-"start": 3.801,
-"end": 3.881
+"start": 3.347,
+"end": 3.568
 },
 {
 "text": "illicit,",
-"start": 3.939,
-"end": 4.595
+"start": 3.598,
+"end": 4.274
 },
 {
 "text": "yanlış.",
-"start": 4.625,
-"end": 5.065
+"start": 4.304,
+"end": 4.744
 },
 {
 "text": "Doğrusu",
-"start": 5.425,
-"end": 6.105
+"start": 5.104,
+"end": 5.784
 },
 {
 "text": "elicit.",
-"start": 6.218,
-"end": 6.864
+"start": 5.898,
+"end": 6.525
 },
 {
 "text": "illicit",
-"start": 6.894,
-"end": 7.57
+"start": 6.555,
+"end": 7.211
 },
 {
 "text": "içinde",
-"start": 7.6,
-"end": 7.92
+"start": 7.241,
+"end": 7.661
 },
 {
 "text": "ill,",
-"start": 8.147,
-"end": 8.55
+"start": 7.822,
+"end": 8.745
 },
 {
 "text": "yani",
-"start": 8.58,
-"end": 9.22
+"start": 8.775,
+"end": 8.955
 },
 {
 "text": "kötü",
-"start": 9.22,
-"end": 9.78
+"start": 8.955,
+"end": 9.175
 },
 {
 "text": "var.",
-"start": 9.78,
-"end": 9.92
+"start": 9.175,
+"end": 9.415
 }
 ]
 }

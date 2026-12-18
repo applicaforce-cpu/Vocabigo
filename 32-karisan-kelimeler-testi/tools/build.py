@@ -6,7 +6,7 @@ import json, os, re, subprocess, sys, wave
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); os.chdir(ROOT)
 KEYS = ["k01", "k02", "k03", "k04", "k05", "k06"]
-GAP = {"k02": 0.3, "k03": 0.3, "k04": 0.3, "k05": 0.35, "k06": 0.4}
+GAP = {"k02": 0.2, "k03": 0.2, "k04": 0.2, "k05": 0.25, "k06": 0.3}
 FPS = 30
 
 def trl(s): return re.sub(r"[^\wçğıöşü]", "", s.replace("İ", "i").replace("I", "ı").lower())
@@ -29,7 +29,7 @@ def wt(k, w, n=0, d=0.0):
 
 def A(k, w, n=0, d=-0.08): return wt(k, w, n, d)
 S = {"hook": pl["k01"], "end": round(pl["k06"] - 0.1, 3)}
-end = S["end"]; root = round(vo_end + 0.9, 2)
+end = S["end"]; root = round(vo_end + 0.5, 2)
 QS = [
     {"act": A("k02", "Ağızdan", 0, 0.0), "pick": A("k02", "illicit", 1, 0.0), "verdict": A("k02", "yanlış", 0, 0.0), "right": A("k02", "elicit", 1, 0.0), "mem": A("k02", "içinde", 0, 0.0), "wrong": 1},
     {"act": A("k03", "Hareketsiz", 0, 0.0), "pick": A("k03", "stationery", 1, 0.0), "verdict": A("k03", "yanlış", 0, 0.0), "right": A("k03", "stationary", 1, 0.0), "mem": A("k03", "içinde", 0, 0.0), "wrong": 1},

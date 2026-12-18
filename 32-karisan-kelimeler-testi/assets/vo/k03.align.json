@@ -3,72 +3,72 @@
 {
 "text": "Hareketsiz.",
 "start": 0.0,
-"end": 0.6
+"end": 0.58
 },
 {
 "text": "stationary",
-"start": 0.848,
-"end": 1.587
+"start": 0.746,
+"end": 1.936
 },
 {
 "text": "mi,",
-"start": 1.617,
-"end": 1.937
+"start": 1.936,
+"end": 2.174
 },
 {
 "text": "stationery",
-"start": 2.088,
-"end": 2.998
+"start": 2.204,
+"end": 3.227
 },
 {
 "text": "mi?",
-"start": 3.028,
-"end": 3.108
+"start": 3.227,
+"end": 3.432
 },
 {
 "text": "stationery,",
-"start": 3.166,
-"end": 3.931
+"start": 3.462,
+"end": 4.206
 },
 {
 "text": "yanlış.",
-"start": 3.961,
-"end": 4.441
+"start": 4.236,
+"end": 4.696
 },
 {
 "text": "Doğrusu",
-"start": 4.741,
-"end": 5.361
+"start": 5.036,
+"end": 5.676
 },
 {
 "text": "stationary.",
-"start": 5.49,
-"end": 6.253
+"start": 5.8,
+"end": 6.562
 },
 {
 "text": "İçinde",
-"start": 6.283,
-"end": 6.583
+"start": 6.592,
+"end": 6.932
 },
 {
 "text": "a",
-"start": 6.583,
-"end": 6.803
+"start": 6.932,
+"end": 7.212
 },
 {
 "text": "var,",
-"start": 6.803,
-"end": 6.983
+"start": 7.212,
+"end": 7.452
 },
 {
 "text": "duran",
-"start": 6.983,
-"end": 7.283
+"start": 7.712,
+"end": 7.992
 },
 {
 "text": "araba.",
-"start": 7.283,
-"end": 7.543
+"start": 7.992,
+"end": 8.292
 }
 ]
 }
