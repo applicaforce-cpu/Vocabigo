@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Boru ve Top">
 <meta name="format-detection" content="telephone=no">
-<title>Boru ve Top</title>
+<title>Pipe &amp; Ball: Neon Bricks</title>
 <meta name="claude:search" content="Minimalist brick breaker on a 50x50 tile grid: a small white ball bounces off a black pipe at the bottom that you slide left and right to catch and steer it upward into a field of red tile bricks. Swipe anywhere to slide the paddle, tap to launch. Glossy neon visuals with a blueprint grid and sci-fi paddle; colours and brick shapes randomise every game. Wall bumpers speed the ball up and diagonal deflectors redirect it; a level menu lets you pick any level. Tough neon bricks give an extra ball and power-ups; each of the five levels has its own colour theme. Glowing visuals, keyboard, mouse or touch controls and retro synthesized sounds. Similar to Breakout or Arkanoid.">
 <style>
   :root{--acc:#2f7bff;--acc2:#ff9a3c;--bgc:#0c1a33}
@@ -26,7 +26,8 @@
   body.land #help{display:none}
   .gl{background:linear-gradient(180deg,rgba(80,100,135,.5),rgba(22,32,52,.78));border:2px solid color-mix(in srgb,var(--acc2) 60%,transparent);border-radius:14px;box-shadow:0 0 14px -3px var(--acc2),inset 0 1px 0 rgba(255,255,255,.2);color:#fff}
   #hud{width:max(var(--fw),min(340px,calc(100vw - 24px)));display:flex;justify-content:space-between;align-items:center;gap:8px}
-  #lvl{background:none;border:0;color:#fff;font:700 clamp(13px,4vw,18px)/1.15 system-ui;padding:4px 2px;text-align:left;min-width:0;white-space:normal}
+  #lvl{background:none;border:0;color:#fff;font:700 clamp(13px,4vw,18px)/1.15 system-ui;padding:4px 2px;text-align:left;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 0}
+  #lvl b{display:block;overflow:hidden;text-overflow:ellipsis;font-size:.8em}
   #lvl b{color:var(--acc2)}
   .chip{font-weight:800;font-size:clamp(15px,5vw,24px);padding:4px clamp(8px,3vw,16px);white-space:nowrap;display:flex;align-items:center;gap:7px}
   .dot{width:.7em;height:.7em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--acc2) 55%,#c2570a);box-shadow:0 0 8px var(--acc2)}
@@ -63,26 +64,26 @@
 </head>
 <body>
 <div id="app">
-  <div id="hud"><button id="lvl">Bölüm 1/5</button><div id="hudr"><span class="chip gl"><i class="dot"></i><span id="balls">3</span></span><span class="chip gl"><span class="grid3">▦</span><span id="left">0</span></span><button class="ib gl" id="pauseBtn"><span class="bars"><i></i><i></i></span></button><button class="ib gl" id="setBtn">⚙</button></div></div>
+  <div id="hud"><button id="lvl">Level 1/5</button><div id="hudr"><span class="chip gl"><i class="dot"></i><span id="balls">3</span></span><span class="chip gl"><span class="grid3">▦</span><span id="left">0</span></span><button class="ib gl" id="pauseBtn"><span class="bars"><i></i><i></i></span></button><button class="ib gl" id="setBtn">⚙</button></div></div>
   <div id="fwrap"><div id="frame"><div id="fi"><canvas id="c"></canvas>
-    <div id="msg"><div id="msgText"></div><button id="msgBtn">Devam</button></div>
+    <div id="msg"><div id="msgText"></div><button id="msgBtn">Continue</button></div>
     <div id="perks"></div>
-    <div id="privacy"><div style="font-size:22px;font-weight:800">Gizlilik politikası</div>
+    <div id="privacy"><div style="font-size:22px;font-weight:800">Privacy Policy</div>
       <div style="max-width:86%;max-height:56vh;overflow-y:auto;font-size:15px;line-height:1.5;text-align:left;opacity:.92">
-        <p><b>Boru ve Top kişisel veri toplamaz, saklamaz, paylaşmaz ve satmaz.</b></p>
-        <p>• Hesap gerekmez, oyun çevrimdışı çalışır.<br>• Bölüm ilerlemen, yıldızların, skorların, seçtiğin güçlendirmeler ve ses/titreşim ayarların yalnızca bu cihazda saklanır; uygulamayı kaldırınca silinir (Ayarlar'dan da silebilirsin).<br>• Reklam, izleme veya analiz aracı yoktur.<br>• Tek özel izin: titreşim. Oyun internete veri göndermez.</p>
+        <p><b>Pipe &amp; Ball does not collect, store, share or sell any personal data.</b></p>
+        <p>• No account needed; the game works offline.<br>• Your level progress, stars, scores, chosen perks and sound/vibration settings are stored only on this device. They are deleted when you uninstall the app (you can also erase them in Settings).<br>• There are no ads, trackers or analytics.<br>• The only special permission is vibration. The game does not send any data over the internet.</p>
       </div>
-      <button class="tg" id="prvClose" style="background:#fff;color:#000">Kapat</button></div>
-    <div id="levels"><div style="font-size:22px;margin-bottom:4px">Bölüm seç</div><div id="lvInfo" style="font-size:14px;opacity:.8"></div><div id="lvMsg" style="font-size:14px;color:#ffd54f;min-height:18px;padding:0 14px"></div><div id="lvGrid"></div><button class="tg" id="lvClose" style="background:#fff;color:#000;min-width:160px">Kapat</button></div>
-    <div id="settings"><div style="font-size:22px;margin-bottom:6px">Ayarlar</div>
-      <button class="tg" data-s="sound">Ses: açık</button>
-      <button class="tg" data-s="vib">Titreşim: açık</button>
-      <button class="tg" id="rst">↻ Bölümü yenile</button>
-      <button class="tg" data-s-open="privacy" id="prvBtn" style="background:linear-gradient(180deg,rgba(80,100,135,.5),rgba(22,32,52,.78));color:#fff;border:2px solid color-mix(in srgb,var(--acc2) 60%,transparent);min-width:230px;font-weight:600;font-size:16px">🔒 Gizlilik politikası</button>
-      <button class="tg" id="wipe" style="background:linear-gradient(180deg,#ff6b6b,#b3261e);color:#fff">🗑 Oyun verilerini sil</button>
-      <button class="tg" id="setClose" style="background:#fff;color:#000">Kapat</button></div>
+      <button class="tg" id="prvClose" style="background:#fff;color:#000">Close</button></div>
+    <div id="levels"><div style="font-size:22px;margin-bottom:4px">Select level</div><div id="lvInfo" style="font-size:14px;opacity:.8"></div><div id="lvMsg" style="font-size:14px;color:#ffd54f;min-height:18px;padding:0 14px"></div><div id="lvGrid"></div><button class="tg" id="lvClose" style="background:#fff;color:#000;min-width:160px">Close</button></div>
+    <div id="settings"><div style="font-size:22px;margin-bottom:6px">Settings</div>
+      <button class="tg" data-s="sound">Sound: on</button>
+      <button class="tg" data-s="vib">Vibration: on</button>
+      <button class="tg" id="rst">↻ Restart level</button>
+      <button class="tg" data-s-open="privacy" id="prvBtn" style="background:linear-gradient(180deg,rgba(80,100,135,.5),rgba(22,32,52,.78));color:#fff;border:2px solid color-mix(in srgb,var(--acc2) 60%,transparent);min-width:230px;font-weight:600;font-size:16px">🔒 Privacy Policy</button>
+      <button class="tg" id="wipe" style="background:linear-gradient(180deg,#ff6b6b,#b3261e);color:#fff">🗑 Erase game data</button>
+      <button class="tg" id="setClose" style="background:#fff;color:#000">Close</button></div>
   </div></div></div>
-  <div id="help">Parmağını / fareni kaydır: paddle hareket eder · Dokun / tıkla: topu fırlat · ← → / A D · Space · P: duraklat · R: yenile</div>
+  <div id="help">Swipe / move mouse: move the pipe · Tap / click: launch ball · ← → / A D · Space · P: pause · R: restart</div>
 </div>
 <script>
 'use strict';
@@ -95,10 +96,10 @@
 /* ===== 100 bölümlük prosedürel bölüm üretici (aynı numara = hep aynı bölüm) ===== */
 const TOTAL=100, LNX=24, LNY=36;
 function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
-const WORLD_RULE_NAMES=['Kural yok','Hızlandırıcı şeritler','Çatlayan tuğlalar','Çift hareketli bar','Lav yağmuru','Rüzgâr','Yeniden büyüyen tuğlalar','Kara delik','Her bölüm farklı kural','İki kural birden'];
-const RULE_LABEL={strip:['⚡','Hızlandırıcı şerit'],crack:['🔨','Çatlayan tuğla'],bars:['🧱','Çift bar'],lava:['🌋','Lav yağmuru'],ice:['❄️','Kaygan boru'],regrow:['🌱','Tuğla yeniden büyür'],hole:['🌀','Kara delik'],wind:['💨','Rüzgâr']};
-const WORLD_NAMES=['Çırak','Neon Şerit','Kristal','Demir Kale','Lav','Buz','Orman','Galaksi','Kaos','Final'];
-const BOSS_NAMES=['Bekçi','Dev Kapı','Kalp','Zırh','Yanardağ','Buzul','Kök','Yıldız','Girdap','Efendi'];
+const WORLD_RULE_NAMES=['No rules','Speed strips','Cracking bricks','Double moving bars','Lava rain','Wind','Regrowing bricks','Black hole','A different rule each level','Two rules at once'];
+const RULE_LABEL={strip:['⚡','Speed strip'],crack:['🔨','Cracking brick'],bars:['🧱','Double bars'],lava:['🌋','Lava rain'],ice:['❄️','Slippery pipe'],regrow:['🌱','Bricks regrow'],hole:['🌀','Black hole'],wind:['💨','Wind']};
+const WORLD_NAMES=['Apprentice','Neon Strip','Crystal','Iron Fortress','Lava','Ice','Forest','Galaxy','Chaos','Finale'];
+const BOSS_NAMES=['Guardian','Giant Gate','Heart','Armor','Volcano','Glacier','Root','Star','Whirlpool','Master'];
 /* Zorluk eğrisi: t=0 (1. bölüm) → t=1 (100. bölüm) */
 function pickRules(i){
   const w=Math.floor(i/10), r=mulberry(i*131+7), pool=['strip','crack','lava','regrow','hole','wind'];
@@ -187,26 +188,26 @@ function genLevel(i){
     let ok=true; for(const [x,y] of bricks) if(g[y][x]!=='.'&&!seen[y][x]){ ok=false; break; }
     if(!ok) continue;
     const wi=Math.floor(i/10);
-    return { name: boss?'Patron: '+(art?art[0]:BOSS_NAMES[wi]):D.reward?'Ödül: '+(art?art[0]:WORLD_NAMES[wi]):(art?art[0]:WORLD_NAMES[wi]+' '+(i%10+1)), world:wi, boss, D, balls:D.balls, movers, hole:{x:R(8,15),y:R(23,27)}, strips:[R(21,23),R(26,28)], rows:g.map(r=>r.join('')) };
+    return { name: boss?'Boss: '+(art?art[0]:BOSS_NAMES[wi]):D.reward?'Bonus: '+(art?art[0]:WORLD_NAMES[wi]):(art?art[0]:WORLD_NAMES[wi]+' '+(i%10+1)), world:wi, boss, D, balls:D.balls, movers, hole:{x:R(8,15),y:R(23,27)}, strips:[R(21,23),R(26,28)], rows:g.map(r=>r.join('')) };
   }
   // yedek: düz bölüm
   const g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
   for(let y=4;y<10;y++) for(let x=2;x<LNX-2;x++) g[y][x]='1';
-  return { name:'Bölüm '+(i+1), world:Math.floor(i/10), boss:false, D:diffOf(i), balls:3, movers:[], rows:g.map(r=>r.join('')) };
+  return { name:'Level '+(i+1), world:Math.floor(i/10), boss:false, D:diffOf(i), balls:3, movers:[], rows:g.map(r=>r.join('')) };
 }
 const ART=[
-['Kalp',['.###..###.','##########','##########','.########.','..######..','...####...','....##....']],
-['Yıldız',['....##....','...####...','##########','.########.','..######..','..######..','.###..###.','.##....##.']],
-['Yüz',['..######..','.########.','##########','##..##..##','##########','#.######.#','.##....##.','..######..']],
-['İstilacı',['..#....#..','...#..#...','..######..','.##.##.##.','##########','#.######.#','#.#....#.#','...##.##..']],
-['Mantar',['..######..','.########.','####..####','##########','##.####.##','....##....','...####...','...####...']],
-['Roket',['....##....','...####...','...#..#...','..######..','..######..','.########.','.##.##.##.','##..##..##']],
-['Ev',['....##....','...####...','..######..','.########.','##########','##.####.##','##.#..#.##','##########']],
-['Taç',['#...##...#','##..##..##','###.##.###','##########','##########','.########.']],
-['Kedi',['##......##','###....###','##########','#.######.#','##########','##########','.###..###.','..######..']],
-['Kuru kafa',['..######..','.########.','##########','##..##..##','##..##..##','##########','..#.##.#..','..######..']],
-['Yılan',['..########','.##....#.#','.##.......','..######..','.......##.','.##....##.','..######..']]];
-const LETTERS=[["Harf A", [".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"], 3, 2], ["Harf B", ["####.", "#...#", "#...#", "####.", "#...#", "#...#", "####."], 3, 2], ["Harf C", [".####", "#....", "#....", "#....", "#....", "#....", ".####"], 3, 2], ["Harf D", ["####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."], 3, 2], ["Harf E", ["#####", "#....", "#....", "####.", "#....", "#....", "#####"], 3, 2], ["Harf F", ["#####", "#....", "#....", "####.", "#....", "#....", "#...."], 3, 2], ["Harf G", [".####", "#....", "#....", "#..##", "#...#", "#...#", ".###."], 3, 2], ["Harf H", ["#...#", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"], 3, 2], ["Harf I", ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "#####"], 3, 2], ["Harf J", ["..###", "...#.", "...#.", "...#.", "...#.", "#..#.", ".##.."], 3, 2], ["Harf K", ["#...#", "#..#.", "#.#..", "##...", "#.#..", "#..#.", "#...#"], 3, 2], ["Harf L", ["#....", "#....", "#....", "#....", "#....", "#....", "#####"], 3, 2], ["Harf M", ["#...#", "##.##", "#.#.#", "#.#.#", "#...#", "#...#", "#...#"], 3, 2], ["Harf N", ["#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#", "#...#"], 3, 2], ["Harf O", [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], 3, 2], ["Harf P", ["####.", "#...#", "#...#", "####.", "#....", "#....", "#...."], 3, 2], ["Harf Q", [".###.", "#...#", "#...#", "#...#", "#.#.#", "#..#.", ".##.#"], 3, 2], ["Harf R", ["####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#"], 3, 2], ["Harf S", [".####", "#....", "#....", ".###.", "....#", "....#", "####."], 3, 2], ["Sayı 27", [".##..####", "#..#....#", "...#....#", "..#....#.", ".#....#..", "#.....#..", "####..#.."], 2, 2], ["Harf U", ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], 3, 2], ["Harf V", ["#...#", "#...#", "#...#", "#...#", "#...#", ".#.#.", "..#.."], 3, 2], ["Harf W", ["#...#", "#...#", "#...#", "#.#.#", "#.#.#", "##.##", "#...#"], 3, 2], ["Harf X", ["#...#", "#...#", ".#.#.", "..#..", ".#.#.", "#...#", "#...#"], 3, 2], ["Harf Y", ["#...#", "#...#", ".#.#.", "..#..", "..#..", "..#..", "..#.."], 3, 2], ["Harf Z", ["#####", "....#", "...#.", "..#..", ".#...", "#....", "#####"], 3, 2], ["Harf Ç", [".####", "#....", "#....", "#....", "#....", ".####", "..#.."], 3, 2], ["Harf Ğ", [".#.#.", ".####", "#....", "#....", "#..##", "#...#", "#...#", ".###."], 3, 2], ["Harf İ", ["..#..", "#####", "..#..", "..#..", "..#..", "..#..", "..#..", "#####"], 3, 2], ["Harf Ö", [".#.#.", ".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], 3, 2], ["Harf Ş", [".####", "#....", "#....", ".###.", "....#", "....#", "####.", ".#..."], 3, 2], ["Harf Ü", [".#.#.", "#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], 3, 2]];
+['Heart',['.###..###.','##########','##########','.########.','..######..','...####...','....##....']],
+['Star',['....##....','...####...','##########','.########.','..######..','..######..','.###..###.','.##....##.']],
+['Face',['..######..','.########.','##########','##..##..##','##########','#.######.#','.##....##.','..######..']],
+['Invader',['..#....#..','...#..#...','..######..','.##.##.##.','##########','#.######.#','#.#....#.#','...##.##..']],
+['Mushroom',['..######..','.########.','####..####','##########','##.####.##','....##....','...####...','...####...']],
+['Rocket',['....##....','...####...','...#..#...','..######..','..######..','.########.','.##.##.##.','##..##..##']],
+['House',['....##....','...####...','..######..','.########.','##########','##.####.##','##.#..#.##','##########']],
+['Crown',['#...##...#','##..##..##','###.##.###','##########','##########','.########.']],
+['Cat',['##......##','###....###','##########','#.######.#','##########','##########','.###..###.','..######..']],
+['Skull',['..######..','.########.','##########','##..##..##','##..##..##','##########','..#.##.#..','..######..']],
+['Snake',['..########','.##....#.#','.##.......','..######..','.......##.','.##....##.','..######..']]];
+const LETTERS=[["Letter A", [".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"], 3, 2], ["Letter B", ["####.", "#...#", "#...#", "####.", "#...#", "#...#", "####."], 3, 2], ["Letter C", [".####", "#....", "#....", "#....", "#....", "#....", ".####"], 3, 2], ["Letter D", ["####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."], 3, 2], ["Letter E", ["#####", "#....", "#....", "####.", "#....", "#....", "#####"], 3, 2], ["Letter F", ["#####", "#....", "#....", "####.", "#....", "#....", "#...."], 3, 2], ["Letter G", [".####", "#....", "#....", "#..##", "#...#", "#...#", ".###."], 3, 2], ["Letter H", ["#...#", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"], 3, 2], ["Letter I", ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "#####"], 3, 2], ["Letter J", ["..###", "...#.", "...#.", "...#.", "...#.", "#..#.", ".##.."], 3, 2], ["Letter K", ["#...#", "#..#.", "#.#..", "##...", "#.#..", "#..#.", "#...#"], 3, 2], ["Letter L", ["#....", "#....", "#....", "#....", "#....", "#....", "#####"], 3, 2], ["Letter M", ["#...#", "##.##", "#.#.#", "#.#.#", "#...#", "#...#", "#...#"], 3, 2], ["Letter N", ["#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#", "#...#"], 3, 2], ["Letter O", [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], 3, 2], ["Letter P", ["####.", "#...#", "#...#", "####.", "#....", "#....", "#...."], 3, 2], ["Letter Q", [".###.", "#...#", "#...#", "#...#", "#.#.#", "#..#.", ".##.#"], 3, 2], ["Letter R", ["####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#"], 3, 2], ["Letter S", [".####", "#....", "#....", ".###.", "....#", "....#", "####."], 3, 2], ["Number 27", [".##..####", "#..#....#", "...#....#", "..#....#.", ".#....#..", "#.....#..", "####..#.."], 2, 2], ["Letter U", ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], 3, 2], ["Letter V", ["#...#", "#...#", "#...#", "#...#", "#...#", ".#.#.", "..#.."], 3, 2], ["Letter W", ["#...#", "#...#", "#...#", "#.#.#", "#.#.#", "##.##", "#...#"], 3, 2], ["Letter X", ["#...#", "#...#", ".#.#.", "..#..", ".#.#.", "#...#", "#...#"], 3, 2], ["Letter Y", ["#...#", "#...#", ".#.#.", "..#..", "..#..", "..#..", "..#.."], 3, 2], ["Letter Z", ["#####", "....#", "...#.", "..#..", ".#...", "#....", "#####"], 3, 2], ["Letter Ç", [".####", "#....", "#....", "#....", "#....", ".####", "..#.."], 3, 2], ["Letter Ğ", [".#.#.", ".####", "#....", "#....", "#..##", "#...#", "#...#", ".###."], 3, 2], ["Letter İ", ["..#..", "#####", "..#..", "..#..", "..#..", "..#..", "..#..", "#####"], 3, 2], ["Letter Ö", [".#.#.", ".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], 3, 2], ["Letter Ş", [".####", "#....", "#....", ".###.", "....#", "....#", "####.", ".#..."], 3, 2], ["Letter Ü", [".#.#.", "#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], 3, 2]];
 const LV_CACHE={};
 function getLevel(i){ return LV_CACHE[i]||(LV_CACHE[i]=genLevel(i)); }
 
@@ -214,7 +215,7 @@ function getLevel(i){ return LV_CACHE[i]||(LV_CACHE[i]=genLevel(i)); }
 /* ---------------- Ayarlar ---------------- */
 const NX = 24, NY = 36;
 /* Renk teması rastgele üretilir: hb = tuğla ana tonu, çerçeve/arka plan ise tamamlayıcı tonda */
-const THEME_NAMES=['Kızıl','Altın','Orman','Zümrüt','Okyanus','Mor','Pembe'];
+const THEME_NAMES=['Crimson','Gold','Forest','Emerald','Ocean','Purple','Pink'];
 let SPR={}, firstRun=true, lastHue=-999, brickStyle=0, lastStyle=-1;
 function makeTheme(hb){
   const hf=(hb+230)%360, H=(v,s,l)=>'hsl('+(((v%360)+360)%360)+','+s+'%,'+l+'%)';
@@ -286,9 +287,10 @@ function maxClear(){ let m=-1; for(const k in stars) if(stars[k]) m=Math.max(m,+
 function starsOf(k){ return stars[k]||(lb[k]?1:0); }
 function totalStars(){ let t=0; const m=maxClear(); for(let k=0;k<=m;k++) t+=starsOf(k); return t; }
 const worldNeed=w=>w*STAR_PER_WORLD;
-function lockReason(i){ const m=maxClear(); if(i<=m) return ''; if(i>m+1) return 'Önce önceki bölümü bitir'; if(i%10===0&&i>0&&totalStars()<worldNeed(i/10)) return (i/10+1)+'. dünya için '+worldNeed(i/10)+' ★ gerekli (şu an '+totalStars()+'). Eski bölümleri tekrar oynayıp yıldız topla'; return ''; }
+function lockReason(i){ const m=maxClear(); if(i<=m) return ''; if(i>m+1) return 'Finish the previous level first'; if(i%10===0&&i>0&&totalStars()<worldNeed(i/10)) return 'World '+(i/10+1)+' needs '+worldNeed(i/10)+' ★ (you have '+totalStars()+'). Replay earlier levels to collect stars'; return ''; }
 const canPlay=i=>!lockReason(i);
 let levelIdx=Math.min(TOTAL-1,parseInt(store('get')||'0',10)||0); while(levelIdx>0&&!canPlay(levelIdx)) levelIdx--;
+let hintDone=(function(){ try{ return !!localStorage.getItem('bz_hint'); }catch(e){ return false; } })();
 let grid,hp,og,flash,left,spare,idleT=0,state='play',stateT=0,cell=10,parts=[];
 let pipe={x:20,v:0,sq:0}, orbs=[], caps=[], texts=[], bolts=[], movers=[], bm=[];
 let laserT=0, laserCd=0, fireT=0, descT=0, gameT=0, flashA=0;
@@ -323,7 +325,7 @@ function loadLevel(i){ pkEl.style.display='none'; lvEl.style.display='none'; set
     }
   });
   spare=getLevel(i).balls-1+(hasPk('life')?1:0); parts=[]; pkArm=true;
-  document.getElementById('lvl').innerHTML=`Bölüm ${i+1}/${TOTAL}<br><b>${getLevel(i).name}</b> ▾`;
+  document.getElementById('lvl').innerHTML=`Level ${i+1}<br><b>${getLevel(i).name} ▾</b>`;
   best=lb[i]||0; CUR=Object.assign({},getLevel(i).D); { const f=Math.min(fails[i]||0,4); if(f>=2){ CUR.cap=Math.min(0.6,CUR.cap+0.06*f); if(CUR.desc>0) CUR.desc*=1+0.1*f; CUR.speed*=1-0.02*f; } } CUR.pw+=hasPk('wide')?1:0; if(hasPk('cool')) CUR.maxHeat*=0.88; PIPE.base=CUR.pw; lostN=0; PIPE.w=PIPE.base; slowT=0; wideT=0; caps=[]; texts=[]; RULES=new Set(CUR.rules); HOLE=RULES.has('hole')?getLevel(i).hole:null; STRIPS=RULES.has('strip')?getLevel(i).strips:[]; lavas=[]; lavaT=4; regrows=[]; shrinkT=0; iceV=0; { const nm=[...RULES].map(k=>RULE_LABEL[k][0]+' '+RULE_LABEL[k][1]).join(' + '); if(nm) texts.push({x:NX/2,y:NY*0.34,t:2.6,s:nm}); } score=0; combo=0; trauma=0; paused=false;
   pipe.x=(NX-PIPE.w)/2; pipe.v=0; pipe.sq=0; resetBall(); setHud(); hideMsg(); state='play';
 }
@@ -331,12 +333,13 @@ function resetBall(){ orbs=[newOrb(true,pipe.x+PIPE.w/2,PIPE.top-BALL.r-0.01)]; 
 function launch(){
   if(state!=='play'||paused) return;
   if(pkArm){ pkArm=false; if(hasPk('laser')) laserT=5; if(hasPk('fire')) fireT=5; }
+  if(!hintDone){ hintDone=true; try{ localStorage.setItem('bz_hint','1'); }catch(e){} }
   let any=false;
   orbs.forEach(o=>{ if(!o.on) return; const sp=CUR.speed, a=(Math.random()*0.6-0.3);
     o.vx=Math.sin(a)*sp; o.vy=-Math.cos(a)*sp; o.on=false; any=true; });
   if(any) sfx.pipe();
 }
-function setPaused(p){ if(state!=='play') return; paused=p; if(p) showMsg('Duraklatıldı','Devam','resume'); else hideMsg(); }
+function setPaused(p){ if(state!=='play') return; paused=p; if(p) showMsg('Paused','Continue','resume'); else hideMsg(); }
 
 /* ---------------- Girdi ---------------- */
 const keys={left:false,right:false};
@@ -371,22 +374,22 @@ stage.addEventListener('pointercancel',()=>{ tPid=null; });
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.getElementById('pauseBtn').addEventListener('click',()=>{ audio(); setPaused(!paused); });
 const lvEl=document.getElementById('levels'), pkEl=document.getElementById('perks');
-const PERKS=[{id:'wide',i:'↔️',n:'Geniş boru',d:'Boru 1 hücre daha geniş'},{id:'life',i:'❤️',n:'Yedek top',d:'Her bölüme +1 top ile başla'},{id:'laser',i:'🔫',n:'Lazer başlangıcı',d:'Her bölüm 5 sn lazerle başlar'},{id:'boom',i:'💣',n:'Büyük patlama',d:'Bomba tuğlaları daha geniş patlar'},{id:'fire',i:'🔥',n:'Ateş başlangıcı',d:'Her bölüm 5 sn ateş topuyla başlar'},{id:'cool',i:'🧊',n:'Serin top',d:'Top daha yavaş hızlanır'}];
+const PERKS=[{id:'wide',i:'↔️',n:'Wide pipe',d:'Pipe is 1 cell wider'},{id:'life',i:'❤️',n:'Spare ball',d:'Start every level with +1 ball'},{id:'laser',i:'🔫',n:'Laser start',d:'Every level starts with 5 s of laser'},{id:'boom',i:'💣',n:'Big blast',d:'Bomb bricks explode wider'},{id:'fire',i:'🔥',n:'Fire start',d:'Every level starts with 5 s of fireball'},{id:'cool',i:'🧊',n:'Cool ball',d:'The ball speeds up more slowly'}];
 function savePerks(){ try{ localStorage.setItem('bz_pk',JSON.stringify(perks)); localStorage.setItem('bz_pko',String(pkOffered)); }catch(e){} }
 function showPerks(next){
   const pool=PERKS.filter(p=>!perks.includes(p.id)).sort(()=>Math.random()-0.5).slice(0,3); if(!pool.length){ loadLevel(next); return; }
-  pkEl.innerHTML='<div style="font-size:22px;font-weight:800">Güçlendirme seç</div><div style="font-size:14px;opacity:.8;margin-bottom:4px">'+(perks.length>=3?'3 slot dolu: en eskisi değişir':'Seçtiğin bölümlerde kalıcı ('+perks.length+'/3)')+'</div>';
+  pkEl.innerHTML='<div style="font-size:22px;font-weight:800">Choose a perk</div><div style="font-size:14px;opacity:.8;margin-bottom:4px">'+(perks.length>=3?'3 slots full: the oldest is replaced':'Stays active in later levels ('+perks.length+'/3)')+'</div>';
   pool.forEach(p=>{ const b=document.createElement('button'); b.className='pk'; b.innerHTML='<span class="i">'+p.i+'</span><span><b>'+p.n+'</b><small>'+p.d+'</small></span>'; b.addEventListener('click',()=>{ audio(); if(perks.length>=3) perks.shift(); perks.push(p.id); savePerks(); loadLevel(next); }); pkEl.appendChild(b); });
-  const sk=document.createElement('button'); sk.className='tg'; sk.textContent='Geç'; sk.style.cssText='background:#fff;color:#000;border:0;border-radius:12px;padding:8px 22px;font-size:16px'; sk.addEventListener('click',()=>{ audio(); loadLevel(next); }); pkEl.appendChild(sk);
+  const sk=document.createElement('button'); sk.className='tg'; sk.textContent='Skip'; sk.style.cssText='background:#fff;color:#000;border:0;border-radius:12px;padding:8px 22px;font-size:16px'; sk.addEventListener('click',()=>{ audio(); loadLevel(next); }); pkEl.appendChild(sk);
   pkEl.style.display='flex';
 }
 function buildLevels(){
   const gr=document.getElementById('lvGrid'); gr.innerHTML='';
   let cleared=0; for(let k=0;k<TOTAL;k++) if(stars[k]) cleared++;
-  document.getElementById('lvInfo').textContent=(perks.length?perks.map(id=>PERKS.find(p=>p.id===id).i).join(' ')+' · ':'')+cleared+' / '+TOTAL+' tamamlandı · ★ '+Object.values(stars).reduce((a,b)=>a+b,0)+' / '+TOTAL*3;
+  document.getElementById('lvInfo').textContent=(perks.length?perks.map(id=>PERKS.find(p=>p.id===id).i).join(' ')+' · ':'')+cleared+' / '+TOTAL+' completed · ★ '+Object.values(stars).reduce((a,b)=>a+b,0)+' / '+TOTAL*3;
   let curBtn=null; document.getElementById('lvMsg').textContent='';
   for(let w=0;w<TOTAL/10;w++){
-    const h=document.createElement('div'); h.className='wh'; h.textContent=(w+1)+'. Dünya · '+WORLD_NAMES[w]+' · '+WORLD_RULE_NAMES[w]+(w>0&&maxClear()<w*10?' · 🔒 '+worldNeed(w)+' ★':''); gr.appendChild(h);
+    const h=document.createElement('div'); h.className='wh'; h.textContent='World '+(w+1)+' · '+WORLD_NAMES[w]+' · '+WORLD_RULE_NAMES[w]+(w>0&&maxClear()<w*10?' · 🔒\u00a0'+worldNeed(w)+'\u00a0★':''); gr.appendChild(h);
     for(let j=0;j<10;j++){ const i=w*10+j, boss=(j===9), th=makeTheme(CARD_HUES[(w*3+j)%CARD_HUES.length]+w*20);
       const b=document.createElement('button'); b.style.setProperty('--c',th.acc2);
       const lr=lockReason(i); b.className=(i===levelIdx?'cur ':'')+(boss?'boss ':'')+(stars[i]?'done ':'')+(lr?'locked':'');
@@ -398,15 +401,15 @@ function buildLevels(){
 document.getElementById('lvl').addEventListener('click',()=>{ audio(); buildLevels(); lvEl.style.display='flex'; if(state==='play'&&!paused) setPaused(true); });
 document.getElementById('lvClose').addEventListener('click',()=>{ lvEl.style.display='none'; });
 const setEl=document.getElementById('settings');
-function labels(){ document.querySelectorAll('.tg[data-s]').forEach(b=>{ const k=b.dataset.s; const n={sound:'Ses',vib:'Titreşim',shake:'Ekran sarsıntısı'}[k]; b.textContent=n+': '+(settings[k]?'açık':'kapalı'); }); }
+function labels(){ document.querySelectorAll('.tg[data-s]').forEach(b=>{ const k=b.dataset.s; const n={sound:'Sound',vib:'Vibration',shake:'Screen shake'}[k]; b.textContent=n+': '+(settings[k]?'on':'off'); }); }
 document.getElementById('setBtn').addEventListener('click',()=>{ audio(); labels(); setEl.style.display='flex'; if(state==='play'&&!paused) setPaused(true); });
 document.querySelectorAll('.tg[data-s]').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.s; settings[k]=!settings[k]; saveSettings(); labels(); if(k==='vib'&&settings.vib) vibrate(30); }));
 document.getElementById('setClose').addEventListener('click',()=>{ setEl.style.display='none'; });
 { const w=document.getElementById('wipe'); let armed=0, tm=0;
   w.addEventListener('click',()=>{ audio();
-    if(!armed){ armed=1; w.textContent='Emin misin? Tekrar dokun'; clearTimeout(tm); tm=setTimeout(()=>{ armed=0; w.textContent='🗑 Oyun verilerini sil'; },4000); return; }
-    armed=0; clearTimeout(tm); w.textContent='🗑 Oyun verilerini sil';
-    try{ ['bz_lb','bz_st','bz_pk','bz_pko','bz_level'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
+    if(!armed){ armed=1; w.textContent='Are you sure? Tap again'; clearTimeout(tm); tm=setTimeout(()=>{ armed=0; w.textContent='🗑 Erase game data'; },4000); return; }
+    armed=0; clearTimeout(tm); w.textContent='🗑 Erase game data';
+    try{ ['bz_lb','bz_st','bz_pk','bz_pko','bz_level','bz_hint'].forEach(k=>localStorage.removeItem(k)); hintDone=false; }catch(e){}
     lb={}; stars={}; perks=[]; pkOffered=-1; fails={}; setEl.style.display='none'; loadLevel(0); }); }
 document.getElementById('prvBtn').addEventListener('click',()=>{ audio(); document.getElementById('privacy').style.display='flex'; });
 document.getElementById('prvClose').addEventListener('click',()=>{ document.getElementById('privacy').style.display='none'; });
@@ -500,7 +503,7 @@ function moveBall(ball,dt){
   if(ball.vy>0 && ball.y+r>=PIPE.top && ball.y-r<PIPE.top+1.2 && ball.x>=pipe.x-r && ball.x<=pipe.x+PIPE.w+r){
     const rel=Math.max(-1,Math.min(1,(ball.x-(pipe.x+PIPE.w/2))/(PIPE.w/2+r)));
     const sp=Math.hypot(ball.vx,ball.vy), a=Math.max(-1.25,Math.min(1.25,rel*1.05+Math.max(-26,Math.min(26,pipe.v))*0.022)); // yönlendirme + sürtme
-    if(Math.abs(pipe.v)>9){ burst(ball.x,PIPE.top,6,'#fff'); if(Math.abs(pipe.v)>16) texts.push({x:ball.x,y:PIPE.top-2,t:0.5,s:'Sürtme!'}); }
+    if(Math.abs(pipe.v)>9){ burst(ball.x,PIPE.top,6,'#fff'); if(Math.abs(pipe.v)>16) texts.push({x:ball.x,y:PIPE.top-2,t:0.5,s:'Spin!'}); }
     ball.vx=Math.sin(a)*sp; ball.vy=-Math.cos(a)*sp; ball.y=PIPE.top-r-0.001; ball.m=Math.min(CUR.maxHeat,ball.m+BALL.heatPipe); sfx.pipe(); combo=0; pipe.sq=0.18; addTrauma(0.06); vibrate(8);
   }
   // çok yatay gitmesin
@@ -516,7 +519,7 @@ function descend(){
     grid[y][x]=0; hp[y][x]=0; og[y][x]=0; bm[y][x]=false;
   }
   sfx.tick(); addTrauma(0.14);
-  for(let y=PIPE.top-2;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ state='over'; fails[levelIdx]=(fails[levelIdx]||0)+1; showMsg('Tuğlalar paddle\'a ulaştı!<br><small>Skor: '+score+'</small>','Tekrar dene','retry'); sfx.lose(); return; }
+  for(let y=PIPE.top-2;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ state='over'; fails[levelIdx]=(fails[levelIdx]||0)+1; showMsg('The bricks reached the pipe!<br><small>Score: '+score+'</small>','Try again','retry'); sfx.lose(); return; }
 }
 function ruleStep(dt){
   if(shrinkT>0){ shrinkT-=dt; if(shrinkT<=0){ PIPE.w=PIPE.base+(wideT>0?4:0); pipe.x=Math.min(pipe.x,NX-1-PIPE.w); } }
@@ -526,7 +529,7 @@ function ruleStep(dt){
     q.y+=10.5*dt; const cx=Math.floor(q.x), cy=Math.floor(q.y);
     if(cy>=0&&cy<NY&&grid[cy][cx]===2){ damage(cx,cy,true); burst(q.x,q.y,10,'#FF6D00'); lavas.splice(i,1); continue; }
     if(cy>=0&&cy<NY&&(grid[cy][cx]===1)){ lavas.splice(i,1); continue; }
-    if(q.y>=PIPE.top-0.3){ if(q.x>pipe.x-0.4&&q.x<pipe.x+PIPE.w+0.4){ PIPE.w=Math.max(4,PIPE.w-3); shrinkT=5; texts.push({x:q.x,y:PIPE.top-2,t:1,s:'Boru küçüldü!'}); sfx.lose(); burst(q.x,PIPE.top,14,'#FF6D00'); pipe.x=Math.min(pipe.x,NX-1-PIPE.w); } lavas.splice(i,1); } }
+    if(q.y>=PIPE.top-0.3){ if(q.x>pipe.x-0.4&&q.x<pipe.x+PIPE.w+0.4){ PIPE.w=Math.max(4,PIPE.w-3); shrinkT=5; texts.push({x:q.x,y:PIPE.top-2,t:1,s:'Pipe shrunk!'}); sfx.lose(); burst(q.x,PIPE.top,14,'#FF6D00'); pipe.x=Math.min(pipe.x,NX-1-PIPE.w); } lavas.splice(i,1); } }
   for(let i=regrows.length-1;i>=0;i--){ const q=regrows[i]; q.t-=dt; if(q.t>0) continue; regrows.splice(i,1);
     if(grid[q.y]&&grid[q.y][q.x]===0&&!orbs.some(o=>Math.abs(o.x-q.x-0.5)<1.6&&Math.abs(o.y-q.y-0.5)<1.6)){ grid[q.y][q.x]=2; hp[q.y][q.x]=1; og[q.y][q.x]=1; bm[q.y][q.x]=false; left++; flash[q.y][q.x]=0.3; burst(q.x+0.5,q.y+0.5,6,'#7CFC00'); } }
 }
@@ -551,7 +554,7 @@ function step(dt){
   if(CUR.desc>0&&orbs.some(o=>!o.on)){ descT+=dt; if(descT>=CUR.desc) { descT=0; descend(); } }
   if(wideT>0){ wideT-=dt; if(wideT<=0){ PIPE.w=PIPE.base; pipe.x=Math.min(pipe.x,NX-1-PIPE.w); } }
   if(spare===0&&orbs.length===1&&!orbs[0].on) idleT+=dt; else idleT=0;
-  if(idleT>=7&&state==='play'){ idleT=0; texts.push({x:NX/2,y:NY/2,t:1.5,s:'SÜRE DOLDU!'}); left=0; }
+  if(idleT>=7&&state==='play'){ idleT=0; texts.push({x:NX/2,y:NY/2,t:1.5,s:'TIME UP!'}); left=0; }
   for(let k=orbs.length-1;k>=0;k--){
     const ball=orbs[k];
     if(ball.on){ ball.x=pipe.x+PIPE.w/2; ball.y=PIPE.top-BALL.r-0.01; }
@@ -563,7 +566,7 @@ function step(dt){
   }
   if(orbs.length===0){
     spare--; lostN++; sfx.lose(); addTrauma(0.5); vibrate(60);
-    if(spare<0){ setHud(); state='over'; fails[levelIdx]=(fails[levelIdx]||0)+1; showMsg('Toplar bitti<br><small>Skor: '+score+'</small>','Tekrar dene','retry'); }
+    if(spare<0){ setHud(); state='over'; fails[levelIdx]=(fails[levelIdx]||0)+1; showMsg('Out of balls<br><small>Score: '+score+'</small>','Try again','retry'); }
     else { resetBall(); setHud(); }
   }
   // kapsüller
@@ -716,10 +719,11 @@ function draw(now){
       ctx.save(); ctx.translate(cx0,cy0); ctx.scale(sc,sc); ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*(0.5+k*2);
       rr(ctx,-pw/2,-ph/2,pw,ph,ph/2); ctx.fillStyle='hsla('+((TH.hf+k*80)%360)+',90%,'+(30+k*20)+'%,0.85)'; ctx.fill(); ctx.lineWidth=cell*0.12; ctx.strokeStyle='#fff'; ctx.stroke();
       ctx.shadowBlur=0; ctx.fillStyle='#fff'; ctx.font='bold '+Math.round(cell*(1.2+k*0.3))+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('x'+combo,0,cell*0.05); ctx.restore(); } }
-  ctx.fillStyle='hsl('+TH.hf+',90%,72%)'; ctx.font='bold '+Math.round(cell*1.3)+'px system-ui'; ctx.textBaseline='middle'; ctx.textAlign='left'; ctx.fillText('SKOR '+score,cell*2.4,cell*2.2);
-  ctx.textAlign='right'; ctx.fillText('EN İYİ '+Math.max(best,score),W-cell*2.4,cell*2.2);
-  if(idleT>2){ ctx.textAlign='center'; ctx.fillStyle='rgba(255,255,255,0.92)'; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell; ctx.font='bold '+Math.round(cell*2)+'px system-ui'; ctx.fillText('SON TOP · '+Math.ceil(7-idleT),W/2,H*0.62); ctx.shadowBlur=0; }
-  { const act=[['GENİŞ','#4FC3F7',wideT,12],['YAVAŞ','#A5D6A7',slowT,10],['LAZER','#FF5252',laserT,8],['ATEŞ','#FF9100',fireT,8]].filter(a=>a[2]>0);
+  ctx.fillStyle='hsl('+TH.hf+',90%,72%)'; ctx.font='bold '+Math.round(cell*1.3)+'px system-ui'; ctx.textBaseline='middle'; ctx.textAlign='left'; ctx.fillText('SCORE '+score,cell*2.4,cell*2.2);
+  ctx.textAlign='right'; ctx.fillText('BEST '+Math.max(best,score),W-cell*2.4,cell*2.2);
+  if(!hintDone&&state==='play'&&!paused&&levelIdx===0){ ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='rgba(255,255,255,'+(0.75+0.25*Math.sin(performance.now()/260))+')'; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*0.8; ctx.font='bold '+Math.round(cell*1.35)+'px system-ui'; ctx.fillText('Swipe to move the pipe',W/2,H*0.66); ctx.fillText('Tap to launch the ball',W/2,H*0.66+cell*2); ctx.restore(); }
+  if(idleT>2){ ctx.textAlign='center'; ctx.fillStyle='rgba(255,255,255,0.92)'; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell; ctx.font='bold '+Math.round(cell*2)+'px system-ui'; ctx.fillText('LAST BALL · '+Math.ceil(7-idleT),W/2,H*0.62); ctx.shadowBlur=0; }
+  { const act=[['WIDE','#4FC3F7',wideT,12],['SLOW','#A5D6A7',slowT,10],['LASER','#FF5252',laserT,8],['FIRE','#FF9100',fireT,8]].filter(a=>a[2]>0);
     if(act.length){ const pw=cell*5.4, ph=cell*1.5, gp=cell*0.3, tot=act.length*pw+(act.length-1)*gp, y0=cell*(NY-2.1);
       act.forEach((a,k)=>{ const x0=(W-tot)/2+k*(pw+gp); ctx.save(); ctx.shadowColor=a[1]; ctx.shadowBlur=cell*0.5; rr(ctx,x0,y0,pw,ph,ph/2); ctx.fillStyle='rgba(10,18,36,0.82)'; ctx.fill(); ctx.shadowBlur=0; ctx.lineWidth=cell*0.1; ctx.strokeStyle=a[1]; ctx.stroke();
         ctx.save(); rr(ctx,x0,y0,pw,ph,ph/2); ctx.clip(); ctx.globalAlpha=0.35; ctx.fillStyle=a[1]; ctx.fillRect(x0,y0,pw*Math.max(0,Math.min(1,a[2]/a[3])),ph); ctx.restore();
@@ -743,8 +747,8 @@ function frame(now){
     else if(state==='win'){
       stateT+=DT;
       if(stateT>0.8){ state='done';
-        if(levelIdx<TOTAL-1){ if((levelIdx+1)%5===0&&levelIdx>pkOffered&&perks.length+PERKS.length>0){ pkOffered=levelIdx; savePerks(); showPerks(levelIdx+1); } else showMsg('Bölüm tamamlandı!','Sonraki bölüm','next'); }
-        else{ showMsg('Tebrikler!<br>Tüm bölümleri bitirdin','Baştan oyna','restart'); store('set',0); }
+        if(levelIdx<TOTAL-1){ if((levelIdx+1)%5===0&&levelIdx>pkOffered&&perks.length+PERKS.length>0){ pkOffered=levelIdx; savePerks(); showPerks(levelIdx+1); } else showMsg('Level complete!','Next level','next'); }
+        else{ showMsg('Congratulations!<br>You finished every level','Play again','restart'); store('set',0); }
       }
     }
   }

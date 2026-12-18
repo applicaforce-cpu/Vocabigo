@@ -1,4 +1,4 @@
-# Boru ve Top – Mağaza yayın rehberi
+# Pipe & Ball – Mağaza yayın rehberi
 
 Bu klasör hem web oyunu hem de Capacitor (Android + iOS) projesidir.
 
@@ -14,7 +14,7 @@ Bu klasör hem web oyunu hem de Capacitor (Android + iOS) projesidir.
 
 ## Android (Google Play)
 1. `npm install && npm run sync`
-2. Android Studio ile `android/` aç (SDK 35 gerekir). `versionCode`/`versionName`: `android/app/build.gradle`.
+2. Android Studio ile `android/` aç (SDK 36 gerekir). `versionCode`/`versionName`: `android/app/build.gradle`.
 3. İmza: `android/keystore.properties.example` dosyasını `android/keystore.properties` olarak kopyalayıp doldur (repoya girmez). Anahtarı bir kez oluştur, güvenli sakla:
    `keytool -genkey -v -keystore boru.keystore -alias boru -keyalg RSA -keysize 2048 -validity 10000`
 4. Build › Generate Signed Bundle (AAB). Play Console'a yükle (Play App Signing aç).
@@ -32,7 +32,7 @@ Bu klasör hem web oyunu hem de Capacitor (Android + iOS) projesidir.
 
 ## Yayın öncesi kontrol
 - [ ] Gerçek cihazda dokunma/kaydırma ve ses (Android + iPhone + tablet) denendi
-- [ ] Uygulama kimliği, ad ("Boru ve Top") marka çakışması kontrol edildi
+- [ ] Uygulama kimliği, ad ("Pipe & Ball: Neon Bricks") marka çakışması kontrol edildi
 - [ ] Gizlilik URL'si canlı, e-posta dolduruldu
 - [ ] Keystore yedeklendi
 - [ ] Sürüm kodu artırıldı

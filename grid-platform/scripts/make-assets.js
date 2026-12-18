@@ -19,7 +19,7 @@ function drawIcon(S,pad,bg,fgOnly){
   return c; }`;
 (async()=>{
   const b=await chromium.launch(); const pg=await b.newPage(); await pg.goto('about:blank'); await pg.addScriptTag({content:ICON_JS});
-  const save=async(file,S,pad,bg,fg,w,h)=>{ const d=await pg.evaluate(([S,pad,bg,fg,w,h])=>{ const c=drawIcon(S,pad,bg,fg); if(w&&h){ const o=document.createElement('canvas'); o.width=w;o.height=h; const x=o.getContext('2d'); const g=x.createLinearGradient(0,0,w,h); g.addColorStop(0,'#14306b'); g.addColorStop(1,'#050a14'); x.fillStyle=g; x.fillRect(0,0,w,h); x.drawImage(c,w*0.04,(h-S*0.9)/2,S*0.9,S*0.9); x.fillStyle='#fff'; x.font='800 '+Math.round(h*0.16)+'px system-ui,sans-serif'; x.textAlign='left'; x.textBaseline='middle'; x.shadowColor='#4aa3ff'; x.shadowBlur=24; x.fillText('Boru ve Top',w*0.04+S*0.95,h*0.42); x.shadowBlur=0; x.fillStyle='#ffb55c'; x.font='600 '+Math.round(h*0.075)+'px system-ui,sans-serif'; x.fillText('100 bölüm · neon tuğla kırma',w*0.04+S*0.95,h*0.62); return o.toDataURL('image/png'); } return c.toDataURL('image/png'); },[S,pad,bg,fg,w,h]); fs.writeFileSync(path.join(root,file),Buffer.from(d.split(',')[1],'base64')); console.log('✓',file); };
+  const save=async(file,S,pad,bg,fg,w,h)=>{ const d=await pg.evaluate(([S,pad,bg,fg,w,h])=>{ const c=drawIcon(S,pad,bg,fg); if(w&&h){ const o=document.createElement('canvas'); o.width=w;o.height=h; const x=o.getContext('2d'); const g=x.createLinearGradient(0,0,w,h); g.addColorStop(0,'#14306b'); g.addColorStop(1,'#050a14'); x.fillStyle=g; x.fillRect(0,0,w,h); x.drawImage(c,w*0.04,(h-S*0.9)/2,S*0.9,S*0.9); x.fillStyle='#fff'; x.font='800 '+Math.round(h*0.16)+'px system-ui,sans-serif'; x.textAlign='left'; x.textBaseline='middle'; x.shadowColor='#4aa3ff'; x.shadowBlur=24; x.fillText('Pipe & Ball',w*0.04+S*0.95,h*0.42); x.shadowBlur=0; x.fillStyle='#ffb55c'; x.font='600 '+Math.round(h*0.075)+'px system-ui,sans-serif'; x.fillText('100 levels · neon brick breaker',w*0.04+S*0.95,h*0.62); return o.toDataURL('image/png'); } return c.toDataURL('image/png'); },[S,pad,bg,fg,w,h]); fs.writeFileSync(path.join(root,file),Buffer.from(d.split(',')[1],'base64')); console.log('✓',file); };
   fs.mkdirSync(path.join(root,'icons'),{recursive:true}); fs.mkdirSync(path.join(root,'resources'),{recursive:true}); fs.mkdirSync(path.join(root,'store/screenshots'),{recursive:true});
   for(const S of [48,72,96,144,180,192,256,512]) await save('icons/icon-'+S+'.png',S,0.07);
   await save('icons/maskable-512.png',512,0.17);
@@ -29,17 +29,17 @@ function drawIcon(S,pad,bg,fgOnly){
   await save('store/feature-graphic-1024x500.png',420,0.06,undefined,false,1024,500);
   await b.close();
   // ---- ekran görüntüleri
-  const sizes=[['android-phone',360,640,3],['iphone-6.7',430,932,3],['iphone-6.5',414,896,3],['android-7in-tablet',600,960,2],['android-10in-tablet',800,1280,2],['ipad-12.9',1024,1366,2]];
+  const sizes=[['android-phone',360,640,3],['android-7in-tablet',600,960,2],['android-10in-tablet',800,1280,2]];
   const br=await chromium.launch();
   for(const [name,w,h,dsf] of sizes){
     const ctx=await br.newContext({viewport:{width:w,height:h},deviceScaleFactor:dsf,hasTouch:true,isMobile:true}); const p=await ctx.newPage(); await p.goto(url); await p.waitForTimeout(400);
     const shot=async(n)=>{ await p.waitForTimeout(250); await p.screenshot({path:path.join(root,'store/screenshots',name+'-'+n+'.png')}); };
     const play=async(i,secs)=>p.evaluate(([i,secs])=>{ loadLevel(i); launch(); for(let k=0;k<secs*120;k++){ if(state!=='play') break; if(orbs.some(o=>o.on)) launch(); freezeUntil=0; const tg=orbs.filter(o=>!o.on).sort((a,b)=>b.y-a.y)[0]; if(tg) dragTarget=tg.x-PIPE.w/2; step(1/120);} },[i,secs]);
-    await play(0,5); await shot('1-oyun');
-    await play(7,3); await shot('2-sekil');
-    await play(41,4); await shot('3-lav');
-    await p.evaluate(()=>{ loadLevel(9); }); await shot('4-patron');
-    await p.evaluate(()=>{ try{ localStorage.setItem('bz_st',JSON.stringify({0:3,1:3,2:2,3:3,4:1,5:3,6:2,7:3,8:3})); }catch(e){} stars={0:3,1:3,2:2,3:3,4:1,5:3,6:2,7:3,8:3}; buildLevels(); lvEl.style.display='flex'; }); await shot('5-bolumler');
+    await play(0,5); await shot('1-play');
+    await play(7,3); await shot('2-shapes');
+    await play(41,4); await shot('3-lava');
+    await p.evaluate(()=>{ loadLevel(9); }); await shot('4-boss');
+    await p.evaluate(()=>{ try{ localStorage.setItem('bz_st',JSON.stringify({0:3,1:3,2:2,3:3,4:1,5:3,6:2,7:3,8:3})); }catch(e){} stars={0:3,1:3,2:2,3:3,4:1,5:3,6:2,7:3,8:3}; buildLevels(); lvEl.style.display='flex'; }); await shot('5-levels');
     await ctx.close();
   }
   await br.close(); console.log('bitti');

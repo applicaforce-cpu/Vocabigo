@@ -2,7 +2,7 @@
   "name": "boru-ve-top",
   "version": "1.0.0",
   "private": true,
-  "description": "Boru ve Top – neon tuğla kırma oyunu (Capacitor ile Android/iOS)",
+  "description": "Pipe & Ball – neon brick-breaker game (Capacitor Android/iOS)",
   "scripts": {
     "build": "node scripts/build-www.js",
     "assets": "node scripts/make-assets.js",

@@ -1,16 +1,13 @@
-# Gizlilik Politikası – Boru ve Top
-Son güncelleme: 2026-12-15
+# Privacy Policy – Pipe & Ball: Neon Bricks
+Last updated: 2026-12-18
 
-Boru ve Top ("uygulama") kişisel veri **toplamaz, saklamaz, paylaşmaz ve satmaz**.
+Pipe & Ball ("the app") **does not collect, store, share or sell personal data**.
 
-- **Hesap yok:** Kayıt veya giriş gerekmez.
-- **Çevrimdışı:** Oyun çevrimdışı çalışır; hiçbir sunucuya veri göndermez.
-- **Cihazda saklananlar:** Bölüm ilerlemen, yıldızların, en iyi skorların, seçtiğin güçlendirmeler ve ses/titreşim ayarları yalnızca cihazındaki uygulama deposunda tutulur. Uygulamayı kaldırdığında silinir.
-- **Reklam ve analiz yok:** Üçüncü taraf reklam, izleme veya analiz aracı kullanılmaz. Reklam kimliği kullanılmaz.
-- **İzinler:** Titreşim (oyun hissi için). Konum, kamera, mikrofon, rehber, depolama izni istenmez.
-- **Çocuklar:** Uygulama herhangi bir kişisel veri toplamadığı için çocuklar için de güvenlidir.
+- **No accounts:** no sign-up or login.
+- **Offline:** the game works offline and does not send any data to any server.
+- **Stored on your device:** level progress, stars, best scores, chosen perks and sound/vibration settings are kept only in the app's local storage on your device. They are deleted when you uninstall the app, or you can erase them in Settings → "Erase game data".
+- **No ads or analytics:** no third-party ads, trackers or analytics tools. No advertising ID is used.
+- **Permissions:** vibration (for game feel). No location, camera, microphone, contacts or storage permissions are requested.
+- **Children:** because the app collects no personal data, it is safe for children as well.
 
-Sorular için: [E-POSTA ADRESİ]
-
-# Privacy Policy – Pipe & Ball (EN)
-The app collects, stores, shares or sells **no personal data**. No accounts, no data sent over the network, no ads, no analytics. Progress, stars, best scores, perks and settings are stored only locally on your device and are removed when you uninstall the app. The only permission used is vibration. Contact: [E-MAIL]
+Questions: [CONTACT EMAIL]

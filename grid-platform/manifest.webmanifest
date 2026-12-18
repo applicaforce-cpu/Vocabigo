@@ -1,8 +1,8 @@
 {
-  "name": "Boru ve Top",
-  "short_name": "Boru ve Top",
+  "name": "Pipe & Ball: Neon Bricks",
+  "short_name": "Pipe & Ball",
   "description": "Neon tuğla kırma oyunu: 100 bölüm, güçlendirmeler, dünya kuralları.",
-  "lang": "tr",
+  "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
