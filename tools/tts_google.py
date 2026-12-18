@@ -92,6 +92,15 @@ def align(text, wav, lang=None):
 
 
 
+def sib_ratio(path):
+    """İlk 180 ms'de 4-10 kHz (ıslık sesi, "s") enerji oranı; kelime başındaki "s" zayıf/yok ise düşük çıkar."""
+    a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", "44100", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
+    i0 = int(np.argmax(np.abs(a) > 0.004)); seg = a[i0:i0 + int(0.18 * 44100)]
+    if len(seg) < 1000: return 1.0
+    sp = np.abs(np.fft.rfft(seg * np.hanning(len(seg)))); f = np.fft.rfftfreq(len(seg), 1 / 44100)
+    return float(sp[(f > 4000) & (f < 10000)].sum() / (sp.sum() + 1e-9))
+
+
 SEG = re.compile(r"\{\{(.+?)\}\}|\(\((.+?)\)\)")
 
 
@@ -116,7 +125,10 @@ def segmented(k, text, wav):
             if not t: continue
         p = f"{wav}.{i}.wav"
         if kind == "en":
-            synth(t, p, voice=f"en-US-Chirp3-HD-{spk}", rate=rate)
+            for attempt in range(7):  # "st" ile başlayan kelimede başlangıç "s" sesi zayıfsa (TTS bazen yutuyor) yeniden üret
+                synth(t, p, voice=f"en-US-Chirp3-HD-{spk}", rate=rate)
+                if not t.lower().startswith("st") or sib_ratio(p) >= 0.4: break
+                print("  (s sesi zayıf, yeniden üretiliyor:", t, ")", file=sys.stderr)
         elif kind == "emph":
             synth(t, p, rate=rate * 0.97, gain_db=2, pitch=1.015)
         else:

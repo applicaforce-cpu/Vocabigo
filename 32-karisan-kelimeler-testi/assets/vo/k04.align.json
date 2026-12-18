@@ -3,77 +3,72 @@
 {
 "text": "Çalışanlar.",
 "start": 0.0,
-"end": 0.56
-},
-{
-"text": "Hangisi?",
-"start": 0.9,
-"end": 1.44
+"end": 0.54
 },
 {
 "text": "personnel,",
-"start": 1.728,
-"end": 2.408
+"start": 0.81,
+"end": 1.534
 },
 {
 "text": "personal?",
-"start": 2.728,
-"end": 3.314
+"start": 1.854,
+"end": 2.464
 },
 {
 "text": "Yine",
-"start": 3.434,
-"end": 3.654
+"start": 2.584,
+"end": 2.784
 },
 {
 "text": "ikincisi,",
-"start": 3.654,
-"end": 4.254
+"start": 2.784,
+"end": 3.384
 },
 {
 "text": "yanlış.",
-"start": 4.434,
-"end": 4.914
+"start": 3.544,
+"end": 3.944
 },
 {
 "text": "Doğrusu",
-"start": 5.214,
-"end": 5.774
+"start": 4.324,
+"end": 5.044
 },
 {
 "text": "personnel,",
-"start": 5.998,
-"end": 6.722
+"start": 5.284,
+"end": 5.902
 },
 {
 "text": "iki",
-"start": 6.842,
-"end": 7.052
+"start": 6.022,
+"end": 6.232
 },
 {
 "text": "n",
-"start": 7.052,
-"end": 7.262
+"start": 6.232,
+"end": 6.442
 },
 {
 "text": "var,",
-"start": 7.262,
-"end": 7.482
+"start": 6.442,
+"end": 6.662
 },
 {
 "text": "iki",
-"start": 7.482,
-"end": 7.922
+"start": 6.882,
+"end": 7.162
 },
 {
 "text": "kişilik",
-"start": 7.922,
-"end": 8.342
+"start": 7.162,
+"end": 7.582
 },
 {
 "text": "ekip.",
-"start": 8.342,
-"end": 8.642
+"start": 7.582,
+"end": 7.882
 }
 ]
 }

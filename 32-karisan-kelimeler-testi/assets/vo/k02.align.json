@@ -8,87 +8,87 @@
 {
 "text": "bilgi",
 "start": 0.4,
-"end": 0.7
+"end": 0.72
 },
 {
 "text": "çıkarmak.",
-"start": 0.7,
-"end": 1.22
+"start": 0.72,
+"end": 1.26
 },
 {
 "text": "Hangisi?",
-"start": 1.56,
-"end": 2.12
+"start": 1.52,
+"end": 2.06
 },
 {
 "text": "elicit,",
-"start": 2.479,
-"end": 3.019
+"start": 2.346,
+"end": 2.975
 },
 {
 "text": "illicit?",
-"start": 3.339,
-"end": 3.89
+"start": 3.295,
+"end": 3.931
 },
 {
 "text": "Ben",
-"start": 4.01,
-"end": 4.17
+"start": 4.051,
+"end": 4.211
 },
 {
 "text": "ikincisini",
-"start": 4.17,
-"end": 4.71
+"start": 4.211,
+"end": 4.751
 },
 {
 "text": "seçtim,",
-"start": 4.71,
-"end": 5.09
+"start": 4.751,
+"end": 5.131
 },
 {
 "text": "yanlış.",
-"start": 5.09,
-"end": 5.33
+"start": 5.131,
+"end": 5.371
 },
 {
 "text": "Doğrusu",
-"start": 5.33,
-"end": 6.39
+"start": 5.371,
+"end": 6.431
 },
 {
 "text": "elicit.",
-"start": 6.635,
-"end": 7.195
+"start": 6.676,
+"end": 7.804
 },
 {
 "text": "İkincisinin",
-"start": 7.315,
-"end": 7.835
+"start": 7.924,
+"end": 8.424
 },
 {
 "text": "içinde",
-"start": 7.835,
-"end": 8.055
+"start": 8.424,
+"end": 8.644
 },
 {
 "text": "ill",
-"start": 8.527,
-"end": 9.393
+"start": 9.081,
+"end": 9.434
 },
 {
 "text": "var,",
-"start": 9.513,
-"end": 9.653
+"start": 9.554,
+"end": 9.694
 },
 {
 "text": "yani",
-"start": 9.653,
-"end": 9.973
+"start": 9.694,
+"end": 10.014
 },
 {
 "text": "kötü.",
-"start": 10.453,
-"end": 10.873
+"start": 10.494,
+"end": 10.914
 }
 ]
 }
