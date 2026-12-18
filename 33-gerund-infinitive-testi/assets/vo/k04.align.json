@@ -3,72 +3,77 @@
 {
 "text": "Erken",
 "start": 0.0,
-"end": 0.3
+"end": 0.28
 },
 {
 "text": "ayrılmayı",
-"start": 0.3,
-"end": 0.78
+"start": 0.28,
+"end": 0.7
 },
 {
 "text": "önerdi.",
-"start": 0.78,
-"end": 1.24
+"start": 0.7,
+"end": 1.16
 },
 {
 "text": "leaving,",
-"start": 1.484,
-"end": 2.043
+"start": 1.396,
+"end": 2.039
 },
 {
 "text": "to",
-"start": 2.363,
-"end": 2.624
+"start": 2.359,
+"end": 2.627
 },
 {
 "text": "leave?",
-"start": 2.624,
-"end": 3.276
+"start": 2.627,
+"end": 3.295
 },
 {
-"text": "Birincisi,",
-"start": 3.396,
-"end": 3.916
+"text": "Yine",
+"start": 3.415,
+"end": 3.575
 },
 {
-"text": "doğru.",
-"start": 4.156,
-"end": 4.476
+"text": "ikincisi,",
+"start": 3.575,
+"end": 4.155
+},
+{
+"text": "yanlış.",
+"start": 4.155,
+"end": 4.595
 },
 {
 "text": "Öneren",
-"start": 4.936,
-"end": 5.336
+"start": 5.195,
+"end": 5.835
 },
 {
 "text": "fiilden",
-"start": 5.336,
-"end": 5.696
+"start": 5.835,
+"end": 6.235
 },
 {
 "text": "sonra",
-"start": 5.696,
-"end": 5.916
+"start": 6.235,
+"end": 6.515
 },
 {
 "text": "yine",
-"start": 5.916,
-"end": 6.376
+"start": 6.515,
+"end": 7.395
 },
 {
 "text": "gerund",
-"start": 6.529,
-"end": 7.077
+"start": 7.545,
+"end": 8.093
 },
 {
 "text": "gelir.",
-"start": 7.197,
-"end": 7.517
+"start": 8.213,
+"end": 8.553
 }
 ]
 }

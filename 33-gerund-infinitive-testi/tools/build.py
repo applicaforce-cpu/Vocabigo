@@ -32,10 +32,10 @@ S = {"hook": pl["k01"], "end": round(pl["k06"] - 0.1, 3)}
 end = S["end"]; root = round(vo_end + 0.3, 2)
 QS = [
     {"act": A("k02", "Soruyu", 0, 0.0), "pick": A("k02", "İkincisi", 0, 0.0), "verdict": A("k02", "yanlış", 0, 0.0), "right": A("k02", "birincisi", 0, 0.0), "mem": A("k02", "Kaçan", 0, 0.0), "wrong": 1},
-    {"act": A("k03", "Projeyi", 0, 0.0), "pick": A("k03", "birincisi", 0, 0.0), "verdict": A("k03", "doğru", 0, 0.0), "mem": A("k03", "Karar", 0, 0.0)},
-    {"act": A("k04", "Erken", 0, 0.0), "pick": A("k04", "birincisi", 0, 0.0), "verdict": A("k04", "doğru", 0, 0.0), "mem": A("k04", "Öneren", 0, 0.0)},
+    {"act": A("k03", "Projeyi", 0, 0.0), "pick": A("k03", "ikincisi", 0, 0.0), "verdict": A("k03", "yanlış", 0, 0.0), "right": A("k03", "yanlış", 0, 0.6), "mem": A("k03", "Karar", 0, 0.0), "wrong": 1},
+    {"act": A("k04", "Erken", 0, 0.0), "pick": A("k04", "ikincisi", 0, 0.0), "verdict": A("k04", "yanlış", 0, 0.0), "right": A("k04", "yanlış", 0, 0.6), "mem": A("k04", "Öneren", 0, 0.0), "wrong": 1},
 ]
-S.update(introEnd=round(pl["k02"] - 0.1, 3), Q=QS, peki=A("k01", "Doğruyu", 0, 0.0), result=round(pl["k05"] - 0.1, 3), recap=round(pl["k05"] - 0.1, 3), comment=A("k05", "Takıldığın", 0, 0.0), yorum=A("k05", "birlikte", 0, 0.0), brand=A("k06", "Vokabigo'yu", 0, -0.1))
+S.update(introEnd=round(pl["k02"] - 0.1, 3), Q=QS, peki=A("k01", "İşte", 0, 0.0), result=round(pl["k05"] - 0.1, 3), recap=round(pl["k05"] - 0.1, 3), comment=A("k05", "Takıldığın", 0, 0.0), yorum=A("k05", "birlikte", 0, 0.0), brand=A("k06", "Vokabigo'yu", 0, -0.1))
 
 # dudak senkronu
 nf = int(root * FPS) + 2; lv = np.zeros(nf, dtype=int)

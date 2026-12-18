@@ -1,49 +1,39 @@
 {
 "words": [
 {
-"text": "Gerund,",
+"text": "Hemen",
 "start": 0.0,
-"end": 0.545
+"end": 0.26
 },
 {
-"text": "infinitive,",
-"start": 0.865,
-"end": 1.506
+"text": "gerund,",
+"start": 0.516,
+"end": 1.09
 },
 {
-"text": "sınavda",
-"start": 1.626,
-"end": 2.046
+"text": "infinitive",
+"start": 1.41,
+"end": 2.559
 },
 {
-"text": "ikisi",
-"start": 2.046,
-"end": 2.366
+"text": "öğreniyoruz.",
+"start": 2.679,
+"end": 3.179
 },
 {
-"text": "arasında",
-"start": 2.366,
-"end": 2.706
+"text": "İşte",
+"start": 3.539,
+"end": 3.799
 },
 {
-"text": "kalıyorsun.",
-"start": 2.706,
-"end": 3.186
+"text": "üç",
+"start": 3.799,
+"end": 4.039
 },
 {
-"text": "Doğruyu",
-"start": 3.746,
-"end": 4.506
-},
-{
-"text": "nasıl",
-"start": 4.506,
-"end": 4.686
-},
-{
-"text": "seçeceksin?",
-"start": 4.686,
-"end": 5.246
+"text": "örnek.",
+"start": 4.039,
+"end": 4.319
 }
 ]
 }

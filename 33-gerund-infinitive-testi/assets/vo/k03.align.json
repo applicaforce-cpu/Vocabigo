@@ -3,77 +3,82 @@
 {
 "text": "Projeyi",
 "start": 0.0,
-"end": 0.44
+"end": 0.48
 },
 {
 "text": "erken",
-"start": 0.44,
-"end": 0.74
+"start": 0.48,
+"end": 0.78
 },
 {
 "text": "bitirmeye",
-"start": 0.74,
-"end": 1.12
+"start": 0.78,
+"end": 1.18
 },
 {
 "text": "karar",
-"start": 1.12,
-"end": 1.48
+"start": 1.18,
+"end": 1.54
 },
 {
 "text": "verdiler.",
-"start": 1.48,
-"end": 1.88
+"start": 1.54,
+"end": 1.9
 },
 {
 "text": "to",
-"start": 2.171,
-"end": 2.326
+"start": 2.193,
+"end": 2.435
 },
 {
 "text": "finish,",
-"start": 2.326,
-"end": 2.791
+"start": 2.435,
+"end": 3.162
 },
 {
 "text": "finishing?",
-"start": 3.111,
-"end": 3.641
+"start": 3.482,
+"end": 4.098
 },
 {
-"text": "Birincisi,",
-"start": 3.761,
-"end": 4.221
+"text": "Yine",
+"start": 4.218,
+"end": 4.358
 },
 {
-"text": "doğru.",
-"start": 4.221,
-"end": 4.501
+"text": "ikincisi,",
+"start": 4.358,
+"end": 4.798
+},
+{
+"text": "yanlış.",
+"start": 4.798,
+"end": 5.118
 },
 {
 "text": "Karar",
-"start": 4.861,
-"end": 5.161
+"start": 5.758,
+"end": 6.198
 },
 {
 "text": "fiilinden",
-"start": 5.161,
-"end": 5.561
+"start": 6.198,
+"end": 6.598
 },
 {
 "text": "sonra",
-"start": 5.561,
-"end": 6.061
+"start": 6.598,
+"end": 6.858
 },
 {
 "text": "infinitive",
-"start": 6.213,
-"end": 6.854
+"start": 7.229,
+"end": 8.126
 },
 {
 "text": "gelir.",
-"start": 6.974,
-"end": 7.294
+"start": 8.246,
+"end": 8.586
 }
 ]
 }
