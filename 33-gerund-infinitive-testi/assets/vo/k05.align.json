@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "İki",
+"start": 0.0,
+"end": 0.12
+},
+{
+"text": "doğru,",
+"start": 0.12,
+"end": 0.36
+},
+{
+"text": "bir",
+"start": 0.36,
+"end": 0.64
+},
+{
+"text": "yanlış.",
+"start": 0.64,
+"end": 0.96
+},
+{
+"text": "Takıldığın",
+"start": 1.3,
+"end": 1.9
+},
+{
+"text": "fiili",
+"start": 1.9,
+"end": 2.22
+},
+{
+"text": "yorumlara",
+"start": 2.22,
+"end": 2.66
+},
+{
+"text": "yaz,",
+"start": 2.66,
+"end": 2.88
+},
+{
+"text": "birlikte",
+"start": 2.88,
+"end": 3.18
+},
+{
+"text": "bakalım.",
+"start": 3.18,
+"end": 3.52
+}
+]
+}

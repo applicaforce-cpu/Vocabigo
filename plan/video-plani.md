@@ -70,3 +70,4 @@ lethal, lenient, lavish, lucrative, mediate, migrate, mitigate, meddle, negotiab
 resentful, residual, resilient, resolute, subsequent, substantial, subsidiary, sufficient, thrift, thwart, thrust, thrive, unravel, unveil, uphold, undermine, vulnerable, vigorous, vague, versatile (30 - Kelime çarkı R-V, bonus)
 withdraw, withstand, withhold, wither, xylophone, xenon, xerox, xenophobia, yearn, yawn, yield, yell, zenith, zealot, zealous, zeal (31 - Kelime çarkı W-Z, bonus)
 elicit, illicit, stationary, stationery, personnel, personal (32 - Karışan kelimeler testi, bonus)
+avoid, answer, answering, decide, finish, finishing, suggest, leave, leaving, postpone, deny, plan, hope, consider, admit (33 - Gerund infinitive testi, bonus)
