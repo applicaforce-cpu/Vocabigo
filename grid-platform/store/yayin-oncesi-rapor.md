@@ -2,6 +2,7 @@
 Tarih: 2026-12-18. Kapsam: yalnızca Android (iOS maddeleri bu sürüm için geçerli değil).
 
 ## ✅ Tamam
+- **Derleme doğrulandı:** Android SDK 35 kuruldu; debug APK (17 MB) ve release AAB (13,8 MB) başarıyla derlendi, imzalama yapılandırması test anahtarıyla doğrulandı (jar verified). Paket: com.applicaforce.borutop, v1.0.0 (1), minSdk 23, targetSdk 35
 - Sürüm: versionCode 1 / versionName 1.0.0 (ilk sürüm)
 - Debug log / test kodu yok (console, alert, debugger taraması temiz)
 - API anahtarı / gizli bilgi yok (anahtar gerektiren hiçbir hizmet kullanılmıyor)
@@ -23,7 +24,7 @@ Tarih: 2026-12-18. Kapsam: yalnızca Android (iOS maddeleri bu sürüm için ge�
 - Gizlilik metni "internet yok" diyordu ama manifestte INTERNET izni var → ifade "hiçbir sunucuya veri göndermez" olarak düzeltildi
 
 ## ❌ Senin kararın / işlemin gerekiyor (öncelik sırasıyla)
-1. **Android hedef sürümü (targetSdk 35).** Play, yeni uygulamalar ve güncellemeler için zamanla daha yeni hedef seviye ister (2026 ağustosundan itibaren API 36 bekleniyor). Play Console'da "target API level" uyarısını kontrol et. Gerekirse Capacitor'u 8+ sürüme yükseltip derleyeceğiz; bunun için bu ortamda Android SDK indirmek gerekiyor (dl.google.com izni).
+1. **Android hedef sürümü (targetSdk 35).** Play, yeni uygulamalar ve güncellemeler için zamanla daha yeni hedef seviye ister (2026 ağustosundan itibaren API 36 bekleniyor). Play Console'da "target API level" uyarısını kontrol et. Gerekirse Capacitor'u 8+ sürüme yükseltip derleyebilirim; derleme ortamı artık hazır.
 2. **İletişim e-postası.** Kontrol listesindeki "güncel e-posta" alanı boş. `store/privacy-policy.md`, `store/privacy.html` içindeki `[E-POSTA ADRESİ]` ve `[E-MAIL]` yerine yazılacak adresi bana ver; mağaza destek e-postası da aynı olmalı.
 3. **Gizlilik politikası URL'si.** Play Console zorunlu tutar. `store/privacy.html` bir adreste yayınlanmalı (ör. GitHub Pages).
 4. **Uygulama kimliği** `com.applicaforce.borutop` — benim uydurduğum; kendinle değiştir (yayından sonra değişmez).
