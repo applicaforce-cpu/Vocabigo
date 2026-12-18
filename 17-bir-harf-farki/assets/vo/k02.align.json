@@ -1,0 +1,69 @@
+{
+"words": [
+{
+"text": "Bir.",
+"start": 0.0,
+"end": 0.18
+},
+{
+"text": "accept,",
+"start": 0.429,
+"end": 0.79
+},
+{
+"text": "kabul",
+"start": 0.82,
+"end": 1.06
+},
+{
+"text": "etmek.",
+"start": 1.06,
+"end": 1.38
+},
+{
+"text": "except",
+"start": 1.586,
+"end": 2.12
+},
+{
+"text": "ise",
+"start": 2.15,
+"end": 2.31
+},
+{
+"text": "hariç",
+"start": 2.31,
+"end": 2.81
+},
+{
+"text": "demek.",
+"start": 2.81,
+"end": 3.01
+},
+{
+"text": "Ex,",
+"start": 3.29,
+"end": 3.53
+},
+{
+"text": "yani",
+"start": 3.53,
+"end": 3.95
+},
+{
+"text": "dışarı.",
+"start": 3.95,
+"end": 4.47
+},
+{
+"text": "Dışarıda",
+"start": 4.75,
+"end": 5.27
+},
+{
+"text": "bırakır.",
+"start": 5.27,
+"end": 5.65
+}
+]
+}

@@ -1,0 +1,69 @@
+{
+"words": [
+{
+"text": "Üç.",
+"start": 0.0,
+"end": 0.3
+},
+{
+"text": "say",
+"start": 0.453,
+"end": 0.752
+},
+{
+"text": "hello,",
+"start": 0.752,
+"end": 1.25
+},
+{
+"text": "merhaba",
+"start": 1.28,
+"end": 1.66
+},
+{
+"text": "demek.",
+"start": 1.66,
+"end": 2.04
+},
+{
+"text": "tell",
+"start": 2.199,
+"end": 2.589
+},
+{
+"text": "me,",
+"start": 2.589,
+"end": 2.783
+},
+{
+"text": "bana",
+"start": 2.813,
+"end": 3.013
+},
+{
+"text": "söylemek.",
+"start": 3.013,
+"end": 3.593
+},
+{
+"text": "Kişi",
+"start": 3.813,
+"end": 4.253
+},
+{
+"text": "yalnızca",
+"start": 4.253,
+"end": 4.693
+},
+{
+"text": "ikincisinde",
+"start": 4.693,
+"end": 5.353
+},
+{
+"text": "gelir.",
+"start": 5.353,
+"end": 5.573
+}
+]
+}

@@ -1,0 +1,59 @@
+{
+"words": [
+{
+"text": "İki.",
+"start": 0.0,
+"end": 0.22
+},
+{
+"text": "bring",
+"start": 0.488,
+"end": 0.852
+},
+{
+"text": "it",
+"start": 0.852,
+"end": 0.997
+},
+{
+"text": "here,",
+"start": 0.997,
+"end": 1.288
+},
+{
+"text": "buraya",
+"start": 1.318,
+"end": 1.558
+},
+{
+"text": "getir.",
+"start": 1.558,
+"end": 1.838
+},
+{
+"text": "take",
+"start": 2.089,
+"end": 2.391
+},
+{
+"text": "it",
+"start": 2.391,
+"end": 2.542
+},
+{
+"text": "there,",
+"start": 2.542,
+"end": 2.919
+},
+{
+"text": "oraya",
+"start": 2.949,
+"end": 3.209
+},
+{
+"text": "götür.",
+"start": 3.209,
+"end": 3.629
+}
+]
+}

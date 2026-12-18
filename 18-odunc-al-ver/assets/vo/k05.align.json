@@ -1,0 +1,64 @@
+{
+"words": [
+{
+"text": "Dört.",
+"start": 0.0,
+"end": 0.26
+},
+{
+"text": "learn",
+"start": 0.452,
+"end": 0.779
+},
+{
+"text": "English,",
+"start": 0.779,
+"end": 1.237
+},
+{
+"text": "İngilizce",
+"start": 1.267,
+"end": 1.887
+},
+{
+"text": "öğrenmek.",
+"start": 1.887,
+"end": 2.307
+},
+{
+"text": "teach",
+"start": 2.479,
+"end": 2.859
+},
+{
+"text": "English,",
+"start": 2.859,
+"end": 3.391
+},
+{
+"text": "öğretmek.",
+"start": 3.421,
+"end": 3.981
+},
+{
+"text": "Öğrenci",
+"start": 4.461,
+"end": 4.921
+},
+{
+"text": "öğrenir,",
+"start": 4.921,
+"end": 5.421
+},
+{
+"text": "öğretmen",
+"start": 5.601,
+"end": 6.101
+},
+{
+"text": "öğretir.",
+"start": 6.101,
+"end": 6.601
+}
+]
+}
