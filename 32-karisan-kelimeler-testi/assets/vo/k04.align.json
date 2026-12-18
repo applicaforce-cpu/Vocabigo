@@ -3,67 +3,77 @@
 {
 "text": "Çalışanlar.",
 "start": 0.0,
-"end": 0.6
+"end": 0.54
 },
 {
 "text": "personnel",
-"start": 0.824,
-"end": 1.544
+"start": 0.748,
+"end": 1.468
 },
 {
 "text": "mi,",
-"start": 1.574,
-"end": 1.634
+"start": 1.498,
+"end": 1.718
 },
 {
 "text": "personal",
-"start": 1.69,
-"end": 2.4
+"start": 1.885,
+"end": 2.499
 },
 {
 "text": "mi?",
-"start": 2.43,
-"end": 2.51
+"start": 2.529,
+"end": 2.589
 },
 {
-"text": "personnel,",
-"start": 2.568,
-"end": 3.504
+"text": "personal,",
+"start": 2.648,
+"end": 3.279
 },
 {
-"text": "doğru.",
-"start": 3.534,
-"end": 3.894
+"text": "yanlış.",
+"start": 3.309,
+"end": 3.749
+},
+{
+"text": "Doğrusu",
+"start": 4.109,
+"end": 4.789
+},
+{
+"text": "personnel.",
+"start": 4.902,
+"end": 5.557
 },
 {
 "text": "İki",
-"start": 4.194,
-"end": 4.554
+"start": 5.587,
+"end": 5.767
 },
 {
 "text": "n",
-"start": 4.554,
-"end": 4.694
+"start": 5.767,
+"end": 5.947
 },
 {
 "text": "var,",
-"start": 4.694,
-"end": 4.914
+"start": 5.947,
+"end": 6.167
 },
 {
 "text": "iki",
-"start": 5.074,
-"end": 5.194
+"start": 6.407,
+"end": 6.507
 },
 {
 "text": "kişilik",
-"start": 5.194,
-"end": 5.594
+"start": 6.507,
+"end": 6.907
 },
 {
 "text": "ekip.",
-"start": 5.594,
-"end": 5.834
+"start": 6.907,
+"end": 7.167
 }
 ]
 }

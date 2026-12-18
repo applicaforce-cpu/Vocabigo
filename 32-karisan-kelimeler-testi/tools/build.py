@@ -32,8 +32,8 @@ S = {"hook": pl["k01"], "end": round(pl["k06"] - 0.1, 3)}
 end = S["end"]; root = round(vo_end + 0.9, 2)
 QS = [
     {"act": A("k02", "Ağızdan", 0, 0.0), "pick": A("k02", "illicit", 1, 0.0), "verdict": A("k02", "yanlış", 0, 0.0), "right": A("k02", "elicit", 1, 0.0), "mem": A("k02", "içinde", 0, 0.0), "wrong": 1},
-    {"act": A("k03", "Hareketsiz", 0, 0.0), "pick": A("k03", "stationary", 1, 0.0), "verdict": A("k03", "doğru", 0, 0.0), "mem": A("k03", "içinde", 0, 0.0)},
-    {"act": A("k04", "Çalışanlar", 0, 0.0), "pick": A("k04", "personnel", 1, 0.0), "verdict": A("k04", "doğru", 0, 0.0), "mem": A("k04", "iki", 0, 0.0)},
+    {"act": A("k03", "Hareketsiz", 0, 0.0), "pick": A("k03", "stationery", 1, 0.0), "verdict": A("k03", "yanlış", 0, 0.0), "right": A("k03", "stationary", 1, 0.0), "mem": A("k03", "içinde", 0, 0.0), "wrong": 1},
+    {"act": A("k04", "Çalışanlar", 0, 0.0), "pick": A("k04", "personal", 1, 0.0), "verdict": A("k04", "yanlış", 0, 0.0), "right": A("k04", "personnel", 1, 0.0), "mem": A("k04", "iki", 0, 0.0), "wrong": 1},
 ]
 S.update(introEnd=round(pl["k02"] - 0.1, 3), Q=QS, peki=A("k01", "Peki", 0, 0.0), result=round(pl["k05"] - 0.1, 3), recap=round(pl["k05"] - 0.1, 3), comment=A("k05", "Karıştırdığın", 0, 0.0), yorum=A("k05", "birlikte", 0, 0.0), brand=A("k06", "Vokabigo'yu", 0, -0.1))
 

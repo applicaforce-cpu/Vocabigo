@@ -115,10 +115,10 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="35.42" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="39.66" data-width="1080" data-height="1920">
       <div id="bg"><div class="rings"></div><div class="rings r2"></div></div>
 
-      <div id="main-scene" class="clip" data-start="0" data-duration="32.45" data-track-index="0">
+      <div id="main-scene" class="clip" data-start="0" data-duration="36.69" data-track-index="0">
         <div id="intro"><div class="head">Şu kelimeleri <em>hep</em> karıştırıyorsun</div><div class="ask">Peki <em>hangisini</em> seçeceksin?</div></div>
         <div id="banner" data-layout-allow-safe-zone><div class="t">Karışan kelimeler testi</div></div>
         <div id="pw"><div id="phone">
@@ -129,12 +129,12 @@
             <div id="home"></div>
           </div>
         </div></div>
-        <div id="result"><div class="big">2<small> / 3</small></div><div class="s1">doğru</div><div class="q">Karıştırdığın kelimeleri <em>yoruma yaz</em></div><div class="s2">Birlikte bakalım</div></div>
+        <div id="result"><div class="big">0<small> / 3</small></div><div class="s1">doğru</div><div class="q">Karıştırdığın kelimeleri <em>yoruma yaz</em></div><div class="s2">Birlikte bakalım</div></div>
       </div>
 
-      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="35.42" data-track-index="1" data-volume="1"></audio>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="39.66" data-track-index="1" data-volume="1"></audio>
 
-      <div id="endcard" class="clip" data-start="32.45" data-duration="2.97" data-track-index="2">
+      <div id="endcard" class="clip" data-start="36.69" data-duration="2.97" data-track-index="2">
         <div class="sheet">
           <div class="rw">
             <div class="icon"></div>
@@ -144,9 +144,9 @@
         <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
         <div class="next"><span>İndir ve sen de oyna</span></div>
       </div>
-      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="32.66" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="36.89" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
 
-      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="35.42" data-track-index="4" data-layout-allow-safe-zone>
+      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="39.66" data-track-index="4" data-layout-allow-safe-zone>
         <div id="avs"><div id="av">
           <div class="face" id="face">
             <img class="m0" src="assets/avatar/m0.png" alt="" /><img class="m1" src="assets/avatar/m1.png" alt="" /><img class="m2" src="assets/avatar/m2.png" alt="" /><img class="m3" src="assets/avatar/m3.png" alt="" />
@@ -156,7 +156,7 @@
         </div></div>
       </div>
 
-      <div id="capsw" class="clip" data-start="0" data-duration="35.42" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+      <div id="capsw" class="clip" data-start="0" data-duration="39.66" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -164,8 +164,8 @@
       const $ = (s) => document.querySelector(s);
       const Q = [
         { tr: "Ağızdan bilgi çıkarmak", ty: "fiil", opts: ["illicit", "elicit"], ok: 1, pick: 0, mem: [["elicit", "bilgi çıkarmak", "e = exit → dışarı çıkarır"], ["illicit", "yasa dışı", "ill = kötü"]] },
-        { tr: "Hareketsiz, duran", ty: "sıfat", opts: ["stationary", "stationery"], ok: 0, pick: 0, mem: [["stationary", "hareketsiz", "a = duran araba"], ["stationery", "kırtasiye", "e = envelope (zarf)"]] },
-        { tr: "Çalışanlar, personel", ty: "isim", opts: ["personnel", "personal"], ok: 0, pick: 0, mem: [["personnel", "çalışanlar, personel", "iki n = iki kişilik ekip"], ["personal", "kişisel", "tek n"]] },
+        { tr: "Hareketsiz, duran", ty: "sıfat", opts: ["stationary", "stationery"], ok: 0, pick: 1, mem: [["stationary", "hareketsiz", "a = duran araba"], ["stationery", "kırtasiye", "e = envelope (zarf)"]] },
+        { tr: "Çalışanlar, personel", ty: "isim", opts: ["personnel", "personal"], ok: 0, pick: 1, mem: [["personnel", "çalışanlar, personel", "iki n = iki kişilik ekip"], ["personal", "kişisel", "tek n"]] },
       ];
       const L = ["A", "B"];
       Q.forEach((q, i) => {
