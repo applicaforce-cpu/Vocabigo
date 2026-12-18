@@ -6,7 +6,7 @@ import json, os, re, subprocess, sys, wave
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); os.chdir(ROOT)
 KEYS = ["k01", "k02", "k03", "k04", "k05", "k06"]
-GAP = {"k02": 0.2, "k03": 0.2, "k04": 0.2, "k05": 0.25, "k06": 0.3}
+GAP = {"k02": 0.3, "k03": 0.3, "k04": 0.3, "k05": 0.35, "k06": 0.4}
 FPS = 30
 
 def trl(s): return re.sub(r"[^\wçğıöşü]", "", s.replace("İ", "i").replace("I", "ı").lower())
