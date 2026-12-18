@@ -106,6 +106,7 @@ def segmented(k, text, wav):
     if pos < len(plain): parts.append(("tr", plain[pos:]))
     spk = voice.split("-")[-1]
     segs = []  # (wav yolu, [(kelime, başlangıç, bitiş)])
+    kinds = []
     for i, (kind, t) in enumerate(parts):
         t = re.sub(r"\s+", " ", t).strip()
         if not t: continue
@@ -127,13 +128,15 @@ def segmented(k, text, wav):
                 d = dur * len(w) / tot; ww.append((w, acc, acc + d)); acc += d
         else:
             ww = [(x["text"], x["start"], x["end"]) for x in align(t, p, voice[:2])["words"]]
-        segs.append((p, ww))
+        segs.append((p, ww)); kinds.append(kind)
     # birleştir: parçalar arası 30 ms boşluk
     cat = [];  off = 0.0; words = []
-    gap = 0.03
+    base_gap = float(os.environ.get("TTS_GAP", "0.03"))  # parçalar arası boşluk (sn)
+    en_gap = float(os.environ.get("TTS_EN_GAP", str(base_gap)))  # art arda iki İngilizce parça arası (kelimeler arası kısa duraklama)
     lst = os.path.join(out, k + ".list.txt")
     with open(lst, "w") as f:
-        for p, ww in segs:
+        for idx, (p, ww) in enumerate(segs):
+            gap = en_gap if kinds[idx] == "en" and idx + 1 < len(kinds) and kinds[idx + 1] == "en" else base_gap
             dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
             for w, a, b in ww: words.append({"text": w, "start": round(off + a, 3), "end": round(off + b, 3)})
             f.write(f"file '{os.path.abspath(p)}'\n"); off += dur + gap

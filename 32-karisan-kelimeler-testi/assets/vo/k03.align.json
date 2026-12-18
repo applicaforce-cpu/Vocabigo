@@ -3,72 +3,72 @@
 {
 "text": "Hareketsiz.",
 "start": 0.0,
-"end": 0.66
+"end": 0.62
 },
 {
 "text": "Hangisi?",
-"start": 0.9,
-"end": 1.72
+"start": 0.88,
+"end": 1.36
 },
 {
 "text": "stationary,",
-"start": 1.901,
-"end": 2.743
+"start": 1.688,
+"end": 2.423
 },
 {
 "text": "stationery?",
-"start": 2.773,
-"end": 3.591
+"start": 2.743,
+"end": 3.338
 },
 {
 "text": "Yine",
-"start": 3.621,
-"end": 3.861
+"start": 3.458,
+"end": 3.678
 },
 {
 "text": "ikincisi,",
-"start": 3.861,
-"end": 4.481
+"start": 3.678,
+"end": 4.278
 },
 {
 "text": "yanlış.",
-"start": 4.481,
-"end": 4.981
+"start": 4.458,
+"end": 4.938
 },
 {
 "text": "Doğrusu",
-"start": 5.421,
-"end": 6.181
+"start": 5.238,
+"end": 5.798
 },
 {
 "text": "stationary,",
-"start": 6.25,
-"end": 7.013
+"start": 6.022,
+"end": 6.905
 },
 {
 "text": "içinde",
-"start": 7.043,
-"end": 7.343
+"start": 7.025,
+"end": 7.285
 },
 {
 "text": "a",
-"start": 7.343,
-"end": 7.643
+"start": 7.285,
+"end": 7.505
 },
 {
 "text": "var,",
-"start": 7.643,
-"end": 7.823
+"start": 7.505,
+"end": 7.725
 },
 {
 "text": "duran",
-"start": 7.963,
-"end": 8.283
+"start": 7.725,
+"end": 8.005
 },
 {
 "text": "araba.",
-"start": 8.283,
-"end": 8.663
+"start": 8.005,
+"end": 8.265
 }
 ]
 }

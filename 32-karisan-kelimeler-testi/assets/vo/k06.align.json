@@ -3,27 +3,27 @@
 {
 "text": "Vokabigo'yu",
 "start": 0.0,
-"end": 0.6
+"end": 0.56
 },
 {
 "text": "indir,",
-"start": 0.6,
-"end": 1.02
+"start": 0.56,
+"end": 0.88
 },
 {
 "text": "sen",
-"start": 1.22,
-"end": 1.42
+"start": 1.02,
+"end": 1.24
 },
 {
 "text": "de",
-"start": 1.42,
-"end": 1.6
+"start": 1.24,
+"end": 1.38
 },
 {
 "text": "oyna.",
-"start": 1.6,
-"end": 1.84
+"start": 1.38,
+"end": 1.64
 }
 ]
 }
