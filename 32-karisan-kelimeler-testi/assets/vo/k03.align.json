@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "İkinci",
+"start": 0.0,
+"end": 0.34
+},
+{
+"text": "boşluk",
+"start": 0.34,
+"end": 0.72
+},
+{
+"text": "sıfat.",
+"start": 0.72,
+"end": 1.1
+},
+{
+"text": "stationary,",
+"start": 1.314,
+"end": 2.053
+},
+{
+"text": "doğru.",
+"start": 2.083,
+"end": 2.383
+},
+{
+"text": "İçinde",
+"start": 2.743,
+"end": 3.223
+},
+{
+"text": "a",
+"start": 3.223,
+"end": 3.423
+},
+{
+"text": "var,",
+"start": 3.423,
+"end": 3.643
+},
+{
+"text": "duran",
+"start": 3.903,
+"end": 4.123
+},
+{
+"text": "araba.",
+"start": 4.123,
+"end": 4.403
+}
+]
+}

@@ -1,0 +1,74 @@
+{
+"words": [
+{
+"text": "Üçüncü",
+"start": 0.0,
+"end": 0.38
+},
+{
+"text": "boşluk",
+"start": 0.38,
+"end": 0.7
+},
+{
+"text": "fiil.",
+"start": 0.7,
+"end": 1.06
+},
+{
+"text": "devise,",
+"start": 1.116,
+"end": 1.926
+},
+{
+"text": "doğru.",
+"start": 1.956,
+"end": 2.316
+},
+{
+"text": "Sonu",
+"start": 2.576,
+"end": 2.896
+},
+{
+"text": "s",
+"start": 2.896,
+"end": 2.996
+},
+{
+"text": "ile",
+"start": 2.996,
+"end": 3.096
+},
+{
+"text": "bitiyorsa",
+"start": 3.096,
+"end": 3.516
+},
+{
+"text": "fiil,",
+"start": 3.516,
+"end": 3.796
+},
+{
+"text": "c",
+"start": 4.096,
+"end": 4.336
+},
+{
+"text": "ile",
+"start": 4.336,
+"end": 4.516
+},
+{
+"text": "bitiyorsa",
+"start": 4.516,
+"end": 5.056
+},
+{
+"text": "isim.",
+"start": 5.056,
+"end": 5.416
+}
+]
+}

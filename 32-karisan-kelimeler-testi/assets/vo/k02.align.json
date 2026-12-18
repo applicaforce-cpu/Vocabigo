@@ -1,0 +1,74 @@
+{
+"words": [
+{
+"text": "Birinci",
+"start": 0.0,
+"end": 0.28
+},
+{
+"text": "soru.",
+"start": 0.28,
+"end": 0.62
+},
+{
+"text": "illicit,",
+"start": 0.742,
+"end": 1.322
+},
+{
+"text": "yanlış.",
+"start": 1.352,
+"end": 1.792
+},
+{
+"text": "Doğrusu",
+"start": 2.152,
+"end": 2.832
+},
+{
+"text": "elicit,",
+"start": 2.946,
+"end": 3.622
+},
+{
+"text": "boşluk",
+"start": 3.652,
+"end": 4.012
+},
+{
+"text": "fiil.",
+"start": 4.012,
+"end": 4.252
+},
+{
+"text": "illicit",
+"start": 4.45,
+"end": 5.219
+},
+{
+"text": "içinde",
+"start": 5.249,
+"end": 5.649
+},
+{
+"text": "ill,",
+"start": 5.649,
+"end": 6.009
+},
+{
+"text": "yani",
+"start": 6.349,
+"end": 6.569
+},
+{
+"text": "kötü",
+"start": 6.569,
+"end": 6.849
+},
+{
+"text": "var.",
+"start": 6.849,
+"end": 7.109
+}
+]
+}
