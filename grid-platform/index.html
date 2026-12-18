@@ -44,6 +44,8 @@
   #perks .pk{display:flex;align-items:center;gap:12px;width:86%;text-align:left;background:rgba(255,255,255,.07);color:#fff;border:2px solid var(--acc2);border-radius:16px;padding:12px 14px;box-shadow:0 0 18px -4px var(--acc2);font-size:17px}
   #perks .pk span.i{font-size:30px}
   #perks .pk small{display:block;opacity:.75;font-size:13px;margin-top:2px}
+  #privacy{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(4,8,18,.92);backdrop-filter:blur(3px);color:#fff;text-align:center;z-index:7}
+  #privacy .tg{border:0;border-radius:12px;padding:10px 22px;font-size:17px;font-weight:800}
   #msg,#levels,#settings{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(4,8,18,.82);backdrop-filter:blur(3px);color:#fff;text-align:center;font-size:22px;z-index:5}
   #msg button,#settings .tg,#levels .tg{background:linear-gradient(180deg,#ffb55c,var(--acc2));color:#1a0d00;border:0;border-radius:12px;padding:10px 22px;font-size:17px;font-weight:800;box-shadow:0 0 18px -2px var(--acc2)}
   #settings .tg[data-s]{background:linear-gradient(180deg,rgba(80,100,135,.5),rgba(22,32,52,.78));color:#fff;border:2px solid color-mix(in srgb,var(--acc2) 60%,transparent);min-width:230px;font-weight:600;font-size:16px}
@@ -65,11 +67,18 @@
   <div id="fwrap"><div id="frame"><div id="fi"><canvas id="c"></canvas>
     <div id="msg"><div id="msgText"></div><button id="msgBtn">Devam</button></div>
     <div id="perks"></div>
+    <div id="privacy"><div style="font-size:22px;font-weight:800">Gizlilik politikası</div>
+      <div style="max-width:86%;max-height:56vh;overflow-y:auto;font-size:15px;line-height:1.5;text-align:left;opacity:.92">
+        <p><b>Boru ve Top kişisel veri toplamaz, saklamaz, paylaşmaz ve satmaz.</b></p>
+        <p>• Hesap gerekmez, oyun çevrimdışı çalışır.<br>• Bölüm ilerlemen, yıldızların, skorların, seçtiğin güçlendirmeler ve ses/titreşim ayarların yalnızca bu cihazda saklanır; uygulamayı kaldırınca silinir (Ayarlar'dan da silebilirsin).<br>• Reklam, izleme veya analiz aracı yoktur.<br>• Tek özel izin: titreşim. Oyun internete veri göndermez.</p>
+      </div>
+      <button class="tg" id="prvClose" style="background:#fff;color:#000">Kapat</button></div>
     <div id="levels"><div style="font-size:22px;margin-bottom:4px">Bölüm seç</div><div id="lvInfo" style="font-size:14px;opacity:.8"></div><div id="lvMsg" style="font-size:14px;color:#ffd54f;min-height:18px;padding:0 14px"></div><div id="lvGrid"></div><button class="tg" id="lvClose" style="background:#fff;color:#000;min-width:160px">Kapat</button></div>
     <div id="settings"><div style="font-size:22px;margin-bottom:6px">Ayarlar</div>
       <button class="tg" data-s="sound">Ses: açık</button>
       <button class="tg" data-s="vib">Titreşim: açık</button>
       <button class="tg" id="rst">↻ Bölümü yenile</button>
+      <button class="tg" data-s-open="privacy" id="prvBtn" style="background:linear-gradient(180deg,rgba(80,100,135,.5),rgba(22,32,52,.78));color:#fff;border:2px solid color-mix(in srgb,var(--acc2) 60%,transparent);min-width:230px;font-weight:600;font-size:16px">🔒 Gizlilik politikası</button>
       <button class="tg" id="wipe" style="background:linear-gradient(180deg,#ff6b6b,#b3261e);color:#fff">🗑 Oyun verilerini sil</button>
       <button class="tg" id="setClose" style="background:#fff;color:#000">Kapat</button></div>
   </div></div></div>
@@ -343,7 +352,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{ const k=keyMap[e.code]; if(k) keys[k]=false; });
 addEventListener('blur',()=>{ keys.left=keys.right=false; });
 let dragTarget=null, tPid=null, tLast=0, tStart={x:0,t:0,moved:0};
-const stage=document.getElementById('app'), UI='button,#msg,#levels,#settings,#perks';
+const stage=document.getElementById('app'), UI='button,#msg,#levels,#settings,#perks,#privacy';
 function pointerX(e){ const r=canvas.getBoundingClientRect(); return (e.clientX-r.left)/r.width*NX; }
 stage.addEventListener('pointerdown',e=>{
   if(e.target.closest(UI)) return; audio();
@@ -399,6 +408,8 @@ document.getElementById('setClose').addEventListener('click',()=>{ setEl.style.d
     armed=0; clearTimeout(tm); w.textContent='🗑 Oyun verilerini sil';
     try{ ['bz_lb','bz_st','bz_pk','bz_pko','bz_level'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
     lb={}; stars={}; perks=[]; pkOffered=-1; fails={}; setEl.style.display='none'; loadLevel(0); }); }
+document.getElementById('prvBtn').addEventListener('click',()=>{ audio(); document.getElementById('privacy').style.display='flex'; });
+document.getElementById('prvClose').addEventListener('click',()=>{ document.getElementById('privacy').style.display='none'; });
 document.getElementById('rst').addEventListener('click',()=>{ setEl.style.display='none'; loadLevel(levelIdx); });
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&state==='play'&&!paused) setPaused(true); });
 msgBtn.addEventListener('click',()=>{ audio(); const a=msgBtn.dataset.act; if(a==='resume'){ paused=false; hideMsg(); return; }

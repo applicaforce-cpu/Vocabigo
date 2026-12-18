@@ -15,7 +15,7 @@ Bu klasör hem web oyunu hem de Capacitor (Android + iOS) projesidir.
 ## Android (Google Play)
 1. `npm install && npm run sync`
 2. Android Studio ile `android/` aç (SDK 35 gerekir). `versionCode`/`versionName`: `android/app/build.gradle`.
-3. İmza anahtarı (bir kez, güvenli sakla, repoya koyma):
+3. İmza: `android/keystore.properties.example` dosyasını `android/keystore.properties` olarak kopyalayıp doldur (repoya girmez). Anahtarı bir kez oluştur, güvenli sakla:
    `keytool -genkey -v -keystore boru.keystore -alias boru -keyalg RSA -keysize 2048 -validity 10000`
 4. Build › Generate Signed Bundle (AAB). Play Console'a yükle (Play App Signing aç).
 5. Mağaza girişi: `store/listing.md`, görseller `store/screenshots/android-*`, özellik grafiği `store/feature-graphic-1024x500.png`, simge 512: `icons/icon-512.png`, gizlilik URL'si (aşağı), veri güvenliği: `store/data-safety.md`.
@@ -36,3 +36,6 @@ Bu klasör hem web oyunu hem de Capacitor (Android + iOS) projesidir.
 - [ ] Gizlilik URL'si canlı, e-posta dolduruldu
 - [ ] Keystore yedeklendi
 - [ ] Sürüm kodu artırıldı
+
+
+Kontrol listesi sonucu: `store/yayin-oncesi-rapor.md`

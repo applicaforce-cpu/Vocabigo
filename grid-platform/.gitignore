@@ -7,3 +7,4 @@ android/local.properties
 ios/App/Pods/
 *.keystore
 *.jks
+android/keystore.properties

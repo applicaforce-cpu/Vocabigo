@@ -3,11 +3,28 @@
   "appName": "Boru ve Top",
   "webDir": "www",
   "backgroundColor": "#050a14",
-  "server": { "androidScheme": "https" },
-  "ios": { "contentInset": "never", "backgroundColor": "#050a14" },
-  "android": { "backgroundColor": "#050a14", "allowMixedContent": false },
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#050a14"
+  },
+  "android": {
+    "backgroundColor": "#050a14",
+    "allowMixedContent": false,
+    "adjustMarginsForEdgeToEdge": "auto"
+  },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#050a14", "showSpinner": false },
-    "StatusBar": { "style": "DARK", "backgroundColor": "#050a14", "overlaysWebView": true }
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#050a14",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#050a14",
+      "overlaysWebView": true
+    }
   }
 }
