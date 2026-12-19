@@ -75,7 +75,7 @@
       </div>
       <button class="tg" id="prvClose" style="background:#fff;color:#000">Close</button></div>
     <div id="levels"><div style="font-size:22px;margin-bottom:4px">Select level</div><div id="lvInfo" style="font-size:14px;opacity:.8"></div><div id="lvMsg" style="font-size:14px;color:#ffd54f;min-height:18px;padding:0 14px"></div><div id="lvGrid"></div><button class="tg" id="lvClose" style="background:#fff;color:#000;min-width:160px">Close</button></div>
-    <div id="settings"><div style="font-size:22px;margin-bottom:6px">Settings</div>
+    <div id="settings"><div id="setTitle" style="font-size:22px;margin-bottom:6px">Settings</div>
       <button class="tg" data-s="sound">Sound: on</button>
       <button class="tg" data-s="vib">Vibration: on</button>
       <button class="tg" id="rst">↻ Restart level</button>
@@ -122,7 +122,7 @@ function diffOf(i){
     rules: reward?[]:pickRules(i), wind: 0 };
 }
 /* Kanal bölümü: yoğun tuğla kütlesi içinde oyulmuş T biçimli koridorlar + iç içe metal çerçeve */
-const MAZE_AT=[14,44,84];
+const MAZE_AT=[100]; // gizli 101. bölüm
 function mazeLevel(i){
   const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.5; D.wind=0;
   const rng=mulberry(i*7919+77), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
@@ -142,7 +142,7 @@ function mazeLevel(i){
   put(2,21,23,28); clear(3,20,24,27);       // dış çerçeve
   put(5,18,25,27); clear(6,17,26,26);       // iç çerçeve
   clear(11,12,23,28);         // ortadaki boşluk: topun girişi/çıkışı
-  return { name:'Channels', world:Math.floor(i/10), boss:false, D, balls:D.balls, movers:[], hole:{x:12,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
+  return { name:'Channels', world:Math.min(9,Math.floor(i/10)), boss:false, D, balls:D.balls, movers:[], hole:{x:12,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
 }
 function genLevel(i){
   if(MAZE_AT.indexOf(i)>=0) return mazeLevel(i);
@@ -247,7 +247,7 @@ function makeTheme(hb){
     n2:H(hb+175,100,62), n3:H(hb+300,100,68), bg:H(hf,55,5), bg2:H(hf,62,13), acc:H(hf,92,58), acc2:H(hb+32,100,60), pipe:H(hb+32,100,62), hf:hf };
 }
 const WORLD_HUE=[345,200,280,30,10,190,125,255,320,50];
-function randomTheme(){ if(typeof levelIdx==='number'&&!firstRun){ const h=(WORLD_HUE[Math.floor(levelIdx/10)]+Math.random()*50-25+360)%360; lastHue=h; return makeTheme(h); } let h; do{ h=Math.random()*360; }while(Math.abs(((h-lastHue+540)%360)-180)<55); lastHue=h; return makeTheme(h); }
+function randomTheme(){ if(typeof levelIdx==='number'&&!firstRun){ const h=(WORLD_HUE[Math.min(9,Math.floor(levelIdx/10))]+Math.random()*50-25+360)%360; lastHue=h; return makeTheme(h); } let h; do{ h=Math.random()*360; }while(Math.abs(((h-lastHue+540)%360)-180)<55); lastHue=h; return makeTheme(h); }
 const CARD_HUES=[0,200,120,320,260];
 let TH=makeTheme(0);
 function brickColor(y,og){ return og>=4?'#9FB0C8': og===3?TH.n3: og===2?TH.n2 : 'hsl('+(((TH.h+y*TH.hs)%360+360)%360)+','+TH.s+'%,'+TH.l+'%)'; }
@@ -307,11 +307,12 @@ let RULES=new Set(), HOLE=null, STRIPS=[], lavas=[], lavaT=4, regrows=[], shrink
 let CUR=diffOf(0), lostN=0, fails={};
 /* ---- Bölüm kilitleri: sırayla açılır; yeni dünya için yıldız eşiği gerekir ---- */
 const STAR_PER_WORLD=13;
-function maxClear(){ let m=-1; for(const k in stars) if(stars[k]) m=Math.max(m,+k); for(const k in lb) m=Math.max(m,+k); return m; }
+function maxClear(){ let m=-1; for(const k in stars) if(stars[k]&&+k<TOTAL) m=Math.max(m,+k); for(const k in lb) if(+k<TOTAL) m=Math.max(m,+k); return m; }
 function starsOf(k){ return stars[k]||(lb[k]?1:0); }
 function totalStars(){ let t=0; const m=maxClear(); for(let k=0;k<=m;k++) t+=starsOf(k); return t; }
 const worldNeed=w=>w*STAR_PER_WORLD;
-function lockReason(i){ const m=maxClear(); if(i<=m) return ''; if(i>m+1) return 'Finish the previous level first'; if(i%10===0&&i>0&&totalStars()<worldNeed(i/10)) return 'World '+(i/10+1)+' needs '+worldNeed(i/10)+' ★ (you have '+totalStars()+'). Replay earlier levels to collect stars'; return ''; }
+let dev=false; try{ dev=localStorage.getItem('bz_dev')==='1'; }catch(e){}
+function lockReason(i){ if(i>=TOTAL) return dev?'':'Locked'; const m=maxClear(); if(i<=m) return ''; if(i>m+1) return 'Finish the previous level first'; if(i%10===0&&i>0&&totalStars()<worldNeed(i/10)) return 'World '+(i/10+1)+' needs '+worldNeed(i/10)+' ★ (you have '+totalStars()+'). Replay earlier levels to collect stars'; return ''; }
 const canPlay=i=>!lockReason(i);
 let levelIdx=Math.min(TOTAL-1,parseInt(store('get')||'0',10)||0); while(levelIdx>0&&!canPlay(levelIdx)) levelIdx--;
 let hintDone=(function(){ try{ return !!localStorage.getItem('bz_hint'); }catch(e){ return false; } })();
@@ -410,7 +411,7 @@ function showPerks(next){
 function buildLevels(){
   const gr=document.getElementById('lvGrid'); gr.innerHTML='';
   let cleared=0; for(let k=0;k<TOTAL;k++) if(stars[k]) cleared++;
-  document.getElementById('lvInfo').textContent=(perks.length?perks.map(id=>PERKS.find(p=>p.id===id).i).join(' ')+' · ':'')+cleared+' / '+TOTAL+' completed · ★ '+Object.values(stars).reduce((a,b)=>a+b,0)+' / '+TOTAL*3;
+  document.getElementById('lvInfo').textContent=(perks.length?perks.map(id=>PERKS.find(p=>p.id===id).i).join(' ')+' · ':'')+cleared+' / '+TOTAL+' completed · ★ '+Object.keys(stars).filter(k=>+k<TOTAL).reduce((a,k)=>a+stars[k],0)+' / '+TOTAL*3;
   let curBtn=null; document.getElementById('lvMsg').textContent='';
   for(let w=0;w<TOTAL/10;w++){
     const h=document.createElement('div'); h.className='wh'; h.textContent='World '+(w+1)+' · '+WORLD_NAMES[w]+' · '+WORLD_RULE_NAMES[w]+(w>0&&maxClear()<w*10?' · 🔒\u00a0'+worldNeed(w)+'\u00a0★':''); gr.appendChild(h);
@@ -420,11 +421,16 @@ function buildLevels(){
       b.innerHTML='<b>'+(boss?'👑':i+1)+'</b><small>'+(lr?'🔒':stars[i]?'★'.repeat(stars[i])+'☆'.repeat(3-stars[i]):'—')+'</small>';
       b.addEventListener('click',()=>{ audio(); const r=lockReason(i); if(r){ document.getElementById('lvMsg').textContent='🔒 '+r; return; } lvEl.style.display='none'; loadLevel(i); });
       gr.appendChild(b); if(i===levelIdx) curBtn=b; } }
+  if(dev){ const h=document.createElement('div'); h.className='wh'; h.textContent='Secret · Channels'; gr.appendChild(h);
+    const b=document.createElement('button'); b.style.setProperty('--c','#ffd54f'); b.className=(levelIdx===TOTAL?'cur ':'')+'boss'+(stars[TOTAL]?' done':'');
+    b.innerHTML='<b>101</b><small>'+(stars[TOTAL]?'★'.repeat(stars[TOTAL])+'☆'.repeat(3-stars[TOTAL]):'—')+'</small>';
+    b.addEventListener('click',()=>{ audio(); lvEl.style.display='none'; loadLevel(TOTAL); }); gr.appendChild(b); }
   if(curBtn) setTimeout(()=>curBtn.scrollIntoView({block:'center'}),0);
 }
 document.getElementById('lvl').addEventListener('click',()=>{ audio(); buildLevels(); lvEl.style.display='flex'; if(state==='play'&&!paused) setPaused(true); });
 document.getElementById('lvClose').addEventListener('click',()=>{ lvEl.style.display='none'; });
 const setEl=document.getElementById('settings');
+(function(){ let n=0,tm=0; document.getElementById('setTitle').addEventListener('click',()=>{ n++; clearTimeout(tm); tm=setTimeout(()=>{ n=0; },1500); if(n>=7){ n=0; dev=!dev; try{ localStorage.setItem('bz_dev',dev?'1':'0'); }catch(e){} const t=document.getElementById('setTitle'); t.textContent=dev?'Secret level unlocked':'Secret level locked'; setTimeout(()=>{ t.textContent='Settings'; },1800); } }); })();
 function labels(){ document.querySelectorAll('.tg[data-s]').forEach(b=>{ const k=b.dataset.s; const n={sound:'Sound',vib:'Vibration',shake:'Screen shake'}[k]; b.textContent=n+': '+(settings[k]?'on':'off'); }); }
 document.getElementById('setBtn').addEventListener('click',()=>{ audio(); labels(); setEl.style.display='flex'; if(state==='play'&&!paused) setPaused(true); });
 document.querySelectorAll('.tg[data-s]').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.s; settings[k]=!settings[k]; saveSettings(); labels(); if(k==='vib'&&settings.vib) vibrate(30); }));
@@ -772,6 +778,7 @@ function frame(now){
       stateT+=DT;
       if(stateT>0.8){ state='done';
         if(levelIdx<TOTAL-1){ if((levelIdx+1)%5===0&&levelIdx>pkOffered&&perks.length+PERKS.length>0){ pkOffered=levelIdx; savePerks(); showPerks(levelIdx+1); } else showMsg('Level complete!','Next level','next'); }
+        else if(levelIdx>=TOTAL){ showMsg('Secret level complete!','Play again','retry'); }
         else{ showMsg('Congratulations!<br>You finished every level','Play again','restart'); store('set',0); }
       }
     }
