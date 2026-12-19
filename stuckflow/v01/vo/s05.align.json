@@ -1,0 +1,69 @@
+{
+"words": [
+{
+"text": "So",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "make",
+"start": 0.1,
+"end": 0.28
+},
+{
+"text": "the",
+"start": 0.28,
+"end": 0.42
+},
+{
+"text": "step",
+"start": 0.42,
+"end": 0.64
+},
+{
+"text": "stupidly",
+"start": 0.64,
+"end": 1.12
+},
+{
+"text": "small.",
+"start": 1.12,
+"end": 1.4
+},
+{
+"text": "Open",
+"start": 1.82,
+"end": 2.26
+},
+{
+"text": "the",
+"start": 2.26,
+"end": 2.42
+},
+{
+"text": "doc.",
+"start": 2.42,
+"end": 2.72
+},
+{
+"text": "Write",
+"start": 3.16,
+"end": 3.34
+},
+{
+"text": "the",
+"start": 3.34,
+"end": 3.48
+},
+{
+"text": "title.",
+"start": 3.48,
+"end": 3.76
+},
+{
+"text": "Done.",
+"start": 4.26,
+"end": 4.46
+}
+]
+}

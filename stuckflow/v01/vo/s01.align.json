@@ -1,0 +1,44 @@
+{
+"words": [
+{
+"text": "You've",
+"start": 0.0,
+"end": 0.14
+},
+{
+"text": "stared",
+"start": 0.14,
+"end": 0.34
+},
+{
+"text": "at",
+"start": 0.34,
+"end": 0.52
+},
+{
+"text": "one",
+"start": 0.52,
+"end": 0.72
+},
+{
+"text": "task",
+"start": 0.72,
+"end": 1.1
+},
+{
+"text": "for",
+"start": 1.1,
+"end": 1.36
+},
+{
+"text": "three",
+"start": 1.36,
+"end": 1.58
+},
+{
+"text": "hours.",
+"start": 1.58,
+"end": 1.82
+}
+]
+}
