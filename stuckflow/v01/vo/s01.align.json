@@ -3,42 +3,42 @@
 {
 "text": "You've",
 "start": 0.0,
-"end": 0.2
+"end": 0.16
 },
 {
 "text": "been",
-"start": 0.2,
-"end": 0.32
+"start": 0.16,
+"end": 0.26
 },
 {
 "text": "about",
-"start": 0.32,
-"end": 0.48
+"start": 0.26,
+"end": 0.4
 },
 {
 "text": "to",
-"start": 0.48,
-"end": 0.66
+"start": 0.4,
+"end": 0.52
 },
 {
 "text": "start",
-"start": 0.66,
-"end": 0.94
+"start": 0.52,
+"end": 0.68
 },
 {
 "text": "for",
-"start": 0.94,
-"end": 1.16
+"start": 0.68,
+"end": 0.82
 },
 {
 "text": "three",
-"start": 1.16,
-"end": 1.44
+"start": 0.82,
+"end": 1.02
 },
 {
 "text": "hours.",
-"start": 1.44,
-"end": 1.74
+"start": 1.02,
+"end": 1.3
 }
 ]
 }

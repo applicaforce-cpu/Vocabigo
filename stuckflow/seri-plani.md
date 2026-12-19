@@ -35,7 +35,8 @@ Kaynak: yüklenen `index.html` ve güncel `live.html` (uygulama adı **StuckFlow
 - Pro fiyatı hiçbir videoda geçmez.
 - **Empati:** izleyicinin yaşadığını birlikte yaşayan bir dille anlatılır (suçlayıcı değil), tembel olmadığı vurgulanır.
 - **Bitiş:** her video izleyiciye bir soruyla biter ("Sen de … sorunu yaşıyor musun?"), ardından mağaza rozetli kart gelir.
-- **Ses:** kurumsal değil, sıcak ve samimi: Chirp3-HD "Sulafat", hız ~1.1–1.2; virgül ve cümle sonu duraklarını azaltmak için kısa cümleler.
+- **Ses:** kurumsal değil, samimi: Chirp3-HD **Achird** ve **Aoede** (kullanıcı seçti); bölümlerde sırayla kullanılır (v01 Achird, v02 Aoede…), hız ~1.1; kısa cümleler.
+- **Kişisel ifade yok:** "Bende DEHB var" gibi anlatıcı adına sağlık beyanı söylenmez.
 - **Kanca:** ilk cümle 12 kelimeyi geçmez, izleyicinin o an içinde olduğu bir durumu söyler ("üç saattir başlamak üzeresin"); ilk 2 sn içinde ekranda da görsel karşılığı vardır.
 
 ## Birbirine benzememe kuralları (her bölümde en az 4 şey değişir)

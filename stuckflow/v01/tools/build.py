@@ -33,7 +33,7 @@ C = dict(
     s04=pl["s04"], notl=wt("s04", "lazy"),
     s05=pl["s05"], first=wt("s05", "first"), wall=wt("s05", "wall"),
     s06=pl["s06"], tiny=wt("s06", "tiny"), open=wt("s06", "Open"), title=wt("s06", "title"), counts=wt("s06", "counts"),
-    s07=pl["s07"], adhd=wt("s07", "ADHD"), built=wt("s07", "built"), magic=wt("s07", "Magic"), tiny7=wt("s07", "tiny"),
+    s07=pl["s07"], built=wt("s07", "built"), magic=wt("s07", "Magic"), tiny7=wt("s07", "tiny"),
     tap=wt("s07", "tap"), startnow=wt("s07", "Start"), now=wt("s07", "now"),
     s08=pl["s08"], q=wt("s08", "stuck"), end=END,
 )
@@ -107,6 +107,13 @@ envv = np.convolve(np.abs(voice), np.ones(int(0.3 * SR)) / int(0.3 * SR), mode="
 music *= 1 - 0.65 * np.clip(envv / 0.04, 0, 1)
 fs = int((ROOT_DUR - 1.0) * SR); music[fs:] *= np.linspace(1, 0, N - fs)
 
+import re as _re
+_h = open("index.html").read(); _f = lambda x: f"{x:.2f}".rstrip("0").rstrip(".")
+_h = _re.sub(r'(id="(?:root|scene|mix)"[^>]*data-duration=")[\d.]+', lambda m: m.group(1) + _f(ROOT_DUR), _h)
+_h = _re.sub(r'(id="root"[^>]*data-duration=")[\d.]+', lambda m: m.group(1) + _f(ROOT_DUR), _h)
+_h = _re.sub(r'(id="endcard"[^>]*data-start=")[\d.]+(" data-duration=")[\d.]+', lambda m: m.group(1) + _f(END) + m.group(2) + _f(ROOT_DUR - END), _h)
+_h = _re.sub(r'(id="capsw"[^>]*data-duration=")[\d.]+', lambda m: m.group(1) + _f(END), _h)
+open("index.html", "w").write(_h)
 os.makedirs("assets/audio", exist_ok=True)
 mix = np.clip(np.stack([voice + sfx * 0.5 + music * 0.5] * 2, axis=1), -1, 1)
 raw = "assets/audio/_raw.wav"

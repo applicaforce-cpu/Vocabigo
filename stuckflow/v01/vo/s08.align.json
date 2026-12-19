@@ -3,72 +3,72 @@
 {
 "text": "Do",
 "start": 0.0,
-"end": 0.4
+"end": 0.16
 },
 {
 "text": "you",
-"start": 0.4,
-"end": 0.56
+"start": 0.16,
+"end": 0.28
 },
 {
 "text": "get",
-"start": 0.56,
-"end": 0.72
+"start": 0.28,
+"end": 0.42
 },
 {
 "text": "stuck",
-"start": 0.72,
-"end": 0.96
+"start": 0.42,
+"end": 0.64
 },
 {
 "text": "before",
-"start": 0.96,
-"end": 1.26
+"start": 0.64,
+"end": 0.96
 },
 {
 "text": "you",
-"start": 1.26,
-"end": 1.46
+"start": 0.96,
+"end": 1.14
 },
 {
 "text": "even",
-"start": 1.46,
-"end": 1.7
+"start": 1.14,
+"end": 1.32
 },
 {
 "text": "start,",
-"start": 1.7,
-"end": 1.96
+"start": 1.32,
+"end": 1.58
 },
 {
 "text": "too?",
-"start": 1.96,
-"end": 2.22
+"start": 1.58,
+"end": 1.88
 },
 {
 "text": "Tell",
-"start": 2.66,
-"end": 3.02
+"start": 2.28,
+"end": 2.56
 },
 {
 "text": "me",
-"start": 3.02,
-"end": 3.16
+"start": 2.56,
+"end": 2.7
 },
 {
 "text": "in",
-"start": 3.16,
-"end": 3.24
+"start": 2.7,
+"end": 2.78
 },
 {
 "text": "the",
-"start": 3.24,
-"end": 3.3
+"start": 2.78,
+"end": 2.86
 },
 {
 "text": "comments.",
-"start": 3.3,
-"end": 3.56
+"start": 2.86,
+"end": 3.12
 }
 ]
 }

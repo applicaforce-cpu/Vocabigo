@@ -3,62 +3,62 @@
 {
 "text": "And",
 "start": 0.0,
-"end": 0.4
+"end": 0.08
 },
 {
 "text": "that",
-"start": 0.4,
-"end": 0.56
+"start": 0.08,
+"end": 0.2
 },
 {
 "text": "voice",
-"start": 0.56,
-"end": 0.8
+"start": 0.2,
+"end": 0.42
 },
 {
 "text": "in",
-"start": 0.8,
-"end": 0.98
+"start": 0.42,
+"end": 0.54
 },
 {
 "text": "your",
-"start": 0.98,
-"end": 1.06
+"start": 0.54,
+"end": 0.62
 },
 {
 "text": "head",
-"start": 1.06,
-"end": 1.26
+"start": 0.62,
+"end": 0.8
 },
 {
 "text": "says:",
-"start": 1.26,
-"end": 1.62
+"start": 0.8,
+"end": 1.02
 },
 {
 "text": "why",
-"start": 1.9,
-"end": 2.32
+"start": 1.32,
+"end": 1.74
 },
 {
 "text": "are",
-"start": 2.32,
-"end": 2.66
+"start": 1.74,
+"end": 1.86
 },
 {
 "text": "you",
-"start": 2.66,
-"end": 2.84
+"start": 1.86,
+"end": 1.96
 },
 {
 "text": "so",
-"start": 2.84,
-"end": 3.06
+"start": 1.96,
+"end": 2.16
 },
 {
 "text": "lazy?",
-"start": 3.06,
-"end": 3.32
+"start": 2.16,
+"end": 2.36
 }
 ]
 }

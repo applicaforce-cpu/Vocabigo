@@ -3,57 +3,57 @@
 {
 "text": "Make",
 "start": 0.0,
-"end": 0.18
+"end": 0.24
 },
 {
 "text": "it",
-"start": 0.18,
-"end": 0.34
+"start": 0.24,
+"end": 0.38
 },
 {
 "text": "tiny.",
-"start": 0.34,
-"end": 0.7
+"start": 0.38,
+"end": 0.66
 },
 {
 "text": "Open",
-"start": 1.22,
-"end": 1.42
+"start": 1.02,
+"end": 1.24
 },
 {
 "text": "the",
-"start": 1.42,
-"end": 1.66
+"start": 1.24,
+"end": 1.4
 },
 {
 "text": "doc.",
-"start": 1.66,
-"end": 1.98
+"start": 1.4,
+"end": 1.66
 },
 {
 "text": "Write",
-"start": 2.38,
-"end": 2.62
+"start": 2.04,
+"end": 2.32
 },
 {
 "text": "the",
-"start": 2.62,
-"end": 2.8
+"start": 2.32,
+"end": 2.5
 },
 {
 "text": "title.",
-"start": 2.8,
-"end": 3.1
+"start": 2.5,
+"end": 2.76
 },
 {
 "text": "That",
-"start": 3.48,
-"end": 3.6
+"start": 3.24,
+"end": 3.4
 },
 {
 "text": "counts.",
-"start": 3.6,
-"end": 3.84
+"start": 3.4,
+"end": 3.64
 }
 ]
 }

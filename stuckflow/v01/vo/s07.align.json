@@ -1,109 +1,94 @@
 {
 "words": [
 {
-"text": "I",
+"text": "So",
 "start": 0.0,
-"end": 0.82
-},
-{
-"text": "have",
-"start": 0.82,
-"end": 1.14
-},
-{
-"text": "ADHD",
-"start": 1.14,
-"end": 2.12
-},
-{
-"text": "so",
-"start": 2.62,
-"end": 2.68
+"end": 0.08
 },
 {
 "text": "I",
-"start": 2.68,
-"end": 2.84
+"start": 0.08,
+"end": 0.16
 },
 {
 "text": "built",
-"start": 2.84,
-"end": 3.04
+"start": 0.16,
+"end": 0.3
 },
 {
 "text": "StuckFlow.",
-"start": 3.04,
-"end": 3.7
+"start": 0.3,
+"end": 0.74
 },
 {
 "text": "Magic",
-"start": 4.48,
-"end": 4.9
+"start": 1.0,
+"end": 1.28
 },
 {
 "text": "Split",
-"start": 4.9,
-"end": 5.22
+"start": 1.28,
+"end": 1.58
 },
 {
 "text": "cuts",
-"start": 5.22,
-"end": 5.48
+"start": 1.58,
+"end": 1.8
 },
 {
 "text": "the",
-"start": 5.48,
-"end": 5.7
+"start": 1.8,
+"end": 1.98
 },
 {
 "text": "wall",
-"start": 5.7,
-"end": 5.92
+"start": 1.98,
+"end": 2.18
 },
 {
 "text": "into",
-"start": 5.92,
-"end": 6.16
+"start": 2.18,
+"end": 2.38
 },
 {
 "text": "tiny",
-"start": 6.16,
-"end": 6.5
+"start": 2.38,
+"end": 2.72
 },
 {
 "text": "steps",
-"start": 6.5,
-"end": 6.9
+"start": 2.72,
+"end": 3.12
 },
 {
 "text": "and",
-"start": 7.36,
-"end": 7.6
+"start": 3.52,
+"end": 3.6
 },
 {
 "text": "you",
-"start": 7.6,
-"end": 7.78
+"start": 3.6,
+"end": 3.7
 },
 {
 "text": "just",
-"start": 7.78,
-"end": 8.04
+"start": 3.7,
+"end": 3.88
 },
 {
 "text": "tap",
-"start": 8.04,
-"end": 8.36
+"start": 3.88,
+"end": 4.18
 },
 {
 "text": "Start",
-"start": 8.92,
-"end": 9.24
+"start": 4.64,
+"end": 4.9
 },
 {
 "text": "now.",
-"start": 9.24,
-"end": 9.54
+"start": 4.9,
+"end": 5.16
 }
 ]
 }
