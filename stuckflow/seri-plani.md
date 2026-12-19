@@ -1,13 +1,13 @@
 # StuckFlow / DEHB Asistanı — video serisi planı (taslak)
 
-Kaynak: yüklenen `index.html` (uygulama başlığı "DEHB Asistanı", TR/EN arayüz). Aşağıdaki özellikler kodda doğrulandı; olmayan özellik yazılmaz.
+Kaynak: yüklenen `index.html` ve güncel `live.html` (uygulama adı **StuckFlow**, TR/EN arayüz). Güncel sürüm esas alınır; aşağıdaki özellikler kodda doğrulandı, olmayan özellik yazılmaz.
 
 ## Uygulamada doğrulanan özellikler
 - **Bugün:** tek öncelik + "Up next" kartı, **Magic Split / Sihirli Böl** (görevi 5–15 dk'lık adımlara böler, cihazda çalışır), **Start now / Şimdi Başla**, **"My day fell apart"** (günü en fazla 3 göreve indirir, kalanı yarına taşır, hiçbir şey kaybolmaz).
 - **Focus:** Pomodoro ve Flow (kronometre).
 - **Routines:** sabah/akşam rutinleri, **5 dakikalık rutinler** (5-min desk reset, brain dump, movement break).
 - **Notes:** **Impulse note / Dürtü notu**.
-- **Calm:** Brown noise, Slow Anchor, nefes (Neuro-Resonance), **Impulse Brake** (yeşilde dokun, turuncuda bekle), Cognitive Filter.
+- **Mind** (eski adı Calm/Sakinleş): Brown noise, Slow Anchor, nefes (Neuro-Resonance), **Impulse Brake** (yeşilde dokun, turuncuda bekle), Cognitive Filter ve yeni oyunlar: **Chronos Calibration** (zaman algısı), **Neural Echo** (çalışma belleği, sıralı dikkat), **Peripheral Focus** (görsel tarama matrisi). Oyunlar eğlence/alıştırma olarak anlatılır, tedavi denmez.
 - **Wins:** yalnızca kazanımlar görünür; kaçırılan günler aleyhine sayılmaz.
 - Uygulama kendi metninde "tıbbi tavsiye/teşhis/tedavi değildir" diyor. Pro: aylık 1,99 $, yıllık 11,99 $, ömür boyu 29,99 $ (kodda "prototip" notu var; videoda fiyat söylenmez).
 
@@ -15,7 +15,7 @@ Kaynak: yüklenen `index.html` (uygulama başlığı "DEHB Asistanı", TR/EN ara
 - Tanı koyma, tedavi/iyileşme vaadi yok; "ADHD'n var" denmez, "sana tanıdık geliyorsa" denir. Uygulama tıbbi araç değil, dedik.
 - Doğrulanamayan istatistik / "araştırmalar gösteriyor" yok. Gerekirse `[gerçek rakam]` yer tutucu.
 - Cümle sonunda ünlem yok; her video farklı görsel tarz; 25–40 sn; kanca ilk 3 sn; kapanışta yorum çağrısı + "kaydet" + indir.
-- Kriz / "Acute Regulation Protocol" ekranı reklam videolarında gösterilmez.
+- Kriz ekranı (güncel adı "Quick Reset") reklam videolarında gösterilmez.
 - Ses: `en-US-Chirp3-HD-Charon`, 1.08. Altyazı zamanları whisper, kurulum HyperFrames.
 
 ## Bölümler (story-loop: Risk → Büyük soru → Ters köşe → Yeniden kanca)
@@ -28,6 +28,10 @@ Kaynak: yüklenen `index.html` (uygulama başlığı "DEHB Asistanı", TR/EN ara
 7. **Sabah kaosu:** risk "Keys, phone, mood: all missing." → ters köşe: karar sayısını azalt → sabah rutini + 5-min rutinler → kanca: suçluluk.
 8. **Suçluluk döngüsü:** risk "Missed one day, quit the whole thing." → ters köşe: Wins yalnızca kazanımı gösterir → seri sonu, yorum çağrısı.
 
+## Ek bölüm fikirleri (yeni oyunlar)
+9. **Zaman körlüğü:** risk "Five minutes felt like one hour." → Chronos Calibration → kanca.
+10. **Aklında tutamıyorsun:** risk "You read it twice and still forgot." → Neural Echo → kanca.
+
 ## Açık sorular
-- Uygulama adı: yüklenen dosyada **DEHB Asistanı**, v01 metninde **StuckFlow**. Hangisi videolarda geçecek? (v01 sesi "StuckFlow" diyor.)
+- Uygulama adı çözüldü: **StuckFlow**; v01 sesi geçerli.
 - Fiyat/Pro videolarda anılsın mı?
