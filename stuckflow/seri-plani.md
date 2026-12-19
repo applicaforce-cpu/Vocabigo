@@ -76,3 +76,10 @@ Kuralların ayrıntıları değişir; yüklemeden önce her platformun güncel s
 ## Açık sorular
 - Uygulama adı çözüldü: **StuckFlow**; v01 sesi geçerli.
 - Karar: Pro fiyatı hiçbir videoda geçmez.
+
+
+## Güncelleme: v02 ve v03
+- v02 "Saat gece 11" (Aoede, lacivert/turuncu gece stili): gece verimlilik patlaması, 5 dk beyin boşaltma rutini (Routines).
+- v03 "Sabah söz vermiştin" (Achird, mor/amber yapışkan not stili): söz tutulmamasının 3 nedeni, Today kartı (tek görev, sonraki adım, Start now).
+- "Günüm dağıldı" düğmesi canlı uygulamada erişilebilir değil (yalnızca işleyici kaldı); hiçbir videoda gösterilmeyecek.
+- Standart: Pro fiyatı yok, kapanışta App Store/Google Play, veda cümlesi yok, soruyla bitiş, Türkçe metin her videoda.

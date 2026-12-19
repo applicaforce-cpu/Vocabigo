@@ -1,0 +1,44 @@
+{
+"words": [
+{
+"text": "It's",
+"start": 0.0,
+"end": 0.14
+},
+{
+"text": "4",
+"start": 0.14,
+"end": 0.36
+},
+{
+"text": "PM.",
+"start": 0.36,
+"end": 0.58
+},
+{
+"text": "The",
+"start": 1.04,
+"end": 1.16
+},
+{
+"text": "file",
+"start": 1.16,
+"end": 1.44
+},
+{
+"text": "is",
+"start": 1.44,
+"end": 1.6
+},
+{
+"text": "still",
+"start": 1.6,
+"end": 1.78
+},
+{
+"text": "closed.",
+"start": 1.78,
+"end": 2.08
+}
+]
+}

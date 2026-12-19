@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; src: url(assets/fonts/pjs-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+      :root { --font: "Plus Jakarta Sans", sans-serif; --bg: #1a1024; --card: #271737; --line: #4a2f66; --ink: #fff6ea; --mute: #c0a8d8; --amber: #ffc247; --coral: #ff6f61; --teal: #2fd9c4; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: var(--bg); color: var(--ink); }
+      .clip { position: absolute; inset: 0; }
+      #bg { position: absolute; inset: 0; background: linear-gradient(180deg, #3a1d4d 0%, #1a1024 55%); }
+      #sun { position: absolute; left: -200px; top: -240px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(255,194,71,.55), rgba(255,194,71,0) 68%); }
+      #t { position: absolute; left: 70px; top: 250px; font-size: 56px; font-weight: 800; color: var(--amber); letter-spacing: .02em; }
+      /* yapışkan not */
+      #note { position: absolute; left: 130px; top: 420px; width: 820px; height: 620px; padding: 70px 64px; background: #ffd966; color: #3a2a00; border-radius: 12px; box-shadow: 0 30px 60px rgba(0,0,0,.45); transform: rotate(-3deg); opacity: 0; }
+      #note small { display: block; font-size: 46px; font-weight: 800; letter-spacing: .08em; color: #8a6a00; }
+      #note h2 { margin-top: 24px; font-size: 104px; font-weight: 800; line-height: 1.02; letter-spacing: -0.04em; }
+      #note p { margin-top: 34px; font-size: 50px; font-weight: 700; color: #6b5200; }
+      #clk { position: absolute; left: 70px; top: 1120px; font-size: 200px; font-weight: 800; letter-spacing: -0.05em; opacity: 0; }
+      #clk small { font-size: 90px; color: var(--amber); margin-left: 10px; }
+      #file { position: absolute; left: 110px; right: 110px; top: 1000px; height: 170px; border-radius: 40px; background: var(--card); border: 4px dashed var(--line); padding: 0 56px; display: flex; align-items: center; gap: 36px; font-size: 62px; font-weight: 800; letter-spacing: -0.02em; opacity: 0; }
+      #file em { margin-left: auto; font-style: normal; font-size: 40px; color: var(--coral); }
+      /* neden kartları */
+      .num { position: absolute; font-size: 520px; font-weight: 800; line-height: 1; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 6px rgba(255,194,71,.55); opacity: 0; }
+      #r1num { left: 40px; top: 300px; } #r2num { right: 40px; top: 300px; } #r3num { left: 40px; top: 300px; }
+      .rc { position: absolute; left: 90px; right: 90px; border-radius: 52px; padding: 54px 60px; background: var(--card); border: 4px solid var(--line); opacity: 0; }
+      .rc h3 { font-size: 84px; font-weight: 800; line-height: 1.04; letter-spacing: -0.04em; }
+      .rc h3 em { font-style: normal; color: var(--amber); }
+      .rc p { margin-top: 24px; font-size: 52px; font-weight: 700; color: var(--mute); line-height: 1.2; }
+      #rc1 { top: 780px; } #rc2 { top: 780px; } #rc3 { top: 780px; }
+      #wallrow { margin-top: 36px; display: flex; gap: 12px; }
+      #wallrow i { flex: 1; height: 56px; border-radius: 10px; background: #3b2a52; border: 3px solid #5a4180; }
+      #pin { position: absolute; left: 130px; top: 470px; width: 560px; padding: 50px 50px; background: #ffd966; color: #3a2a00; border-radius: 10px; font-size: 62px; font-weight: 800; letter-spacing: -0.03em; transform: rotate(-4deg); opacity: 0; box-shadow: 0 24px 50px rgba(0,0,0,.5); }
+      #ping { position: absolute; right: 70px; top: 440px; width: 640px; padding: 40px 50px; border-radius: 44px; background: var(--coral); color: #2a0600; font-size: 66px; font-weight: 800; letter-spacing: -0.03em; transform: rotate(3deg); opacity: 0; box-shadow: 0 24px 60px rgba(255,111,97,.5); }
+      /* s07 uygulama kartı */
+      #zoomtitle { position: absolute; left: 70px; right: 70px; top: 300px; font-size: 100px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.04; opacity: 0; }
+      #zoomtitle em { font-style: normal; color: var(--amber); }
+      #zoom { position: absolute; left: 60px; width: 960px; top: 640px; height: 520px; border-radius: 48px; overflow: hidden; border: 5px solid var(--teal); box-shadow: 0 0 70px rgba(47,217,196,.3); opacity: 0; background: #071113; }
+      #zoom img { position: absolute; width: 1014px; left: -26px; top: -750px; max-width: none; }
+      #zoom .tap { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); opacity: 0; }
+      #zoom .hl { position: absolute; border: 6px solid var(--amber); border-radius: 30px; opacity: 0; }
+      #tags { position: absolute; left: 60px; right: 60px; top: 1210px; display: flex; flex-wrap: wrap; gap: 18px; }
+      #tags span { padding: 20px 36px; border-radius: 34px; background: var(--card); border: 4px solid var(--teal); font-size: 50px; font-weight: 800; opacity: 0; }
+      /* s08 */
+      #ask { position: absolute; left: 70px; right: 70px; top: 360px; font-size: 118px; font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; opacity: 0; }
+      #ask em { font-style: normal; color: var(--amber); }
+      #cbox { position: absolute; left: 70px; right: 70px; top: 1080px; height: 170px; border-radius: 44px; background: var(--card); border: 4px solid var(--amber); opacity: 0; padding: 0 50px; display: flex; align-items: center; gap: 22px; font-size: 52px; font-weight: 700; color: var(--mute); }
+      #cbox i { width: 22px; height: 22px; border-radius: 50%; background: var(--amber); display: inline-block; flex: none; }
+      /* kapanış */
+      #endcard { background: radial-gradient(ellipse at 50% 35%, #4a2560 0, #1a1024 70%); opacity: 0; }
+      #endcard .w { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-size: 150px; font-weight: 800; letter-spacing: -0.05em; }
+      #endcard .w b { color: var(--teal); font-weight: 800; }
+      #endcard .f { position: absolute; left: 0; right: 0; top: 860px; text-align: center; }
+      #endcard .f span { display: inline-block; padding: 28px 70px; border-radius: 60px; background: var(--amber); color: #2a1a00; font-size: 68px; font-weight: 800; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 1060px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1290px; text-align: center; font-size: 34px; font-weight: 600; color: var(--mute); }
+      /* altyazı: kutulu */
+      #caps { position: absolute; left: 60px; right: 60px; top: 1500px; height: 220px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; font-size: 92px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
+      .cap b { display: inline-block; padding: 8px 30px 14px; border-radius: 28px; background: rgba(15,6,24,.82); font-weight: 800; }
+      .cap span { display: inline-block; margin: 0 .1em; }
+      .cap span.on { color: var(--amber); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35.79" data-width="1080" data-height="1920">
+      <div id="bg"><div id="sun"></div></div>
+      <div id="scene" class="clip" data-start="0" data-duration="35.79" data-track-index="0">
+        <div id="t">MORNING</div>
+        <div id="note"><small>9:00 AM</small><h2>Start the project</h2><p>I promise.</p></div>
+        <div id="clk">4:00<small>PM</small></div>
+        <div id="file">📄 project.docx <em>not opened</em></div>
+        <div class="num" id="r1num">1</div>
+        <div class="rc" id="rc1"><h3>No <em>first step</em></h3><p>“Work on the project” is a wall, not a step.</p><div id="wallrow"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="num" id="r2num">2</div>
+        <div id="pin">Start the project</div>
+        <div class="rc" id="rc2"><h3>It only lived <em>in your head</em></h3><p>Out of sight, out of mind.</p></div>
+        <div class="num" id="r3num">3</div>
+        <div id="ping">New message from someone</div>
+        <div class="rc" id="rc3"><h3>Something <em>louder</em> showed up</h3><p>And your brain followed it.</p></div>
+        <div id="zoomtitle">Make it <em>tiny</em>.<br>Keep it <em>visible</em>.</div>
+        <div id="zoom"><img src="assets/app/a2.png" alt="" /><div class="hl" id="hl1" style="left:30px;top:150px;width:900px;height:110px"></div><div class="hl" id="hl2" style="left:30px;top:330px;width:380px;height:130px"></div><div class="tap" id="tapz"></div></div>
+        <div id="tags"><span>one task</span><span>one next step</span><span>Start now</span></div>
+        <div id="ask">Do you <em>decide</em> to start, and then never quite do?</div>
+        <div id="cbox"><i></i><span>Tell me below</span></div>
+      </div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="35.79" data-track-index="1" data-volume="1"></audio>
+      <div id="endcard" class="clip" data-start="33.39" data-duration="2.4" data-track-index="2">
+        <div class="w">Stuck<b>Flow</b></div>
+        <div class="f"><span>Get StuckFlow</span></div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="d">A productivity tool. Not medical advice.</div>
+      </div>
+      <div id="capsw" class="clip" data-start="0" data-duration="33.39" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const C = window.T.C, $ = (s) => document.querySelector(s);
+      const hide = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.25 }, t);
+      tl.set(["#note", "#clk", "#file", ".num", ".rc", "#pin", "#ping", "#zoomtitle", "#zoom", "#tags span", "#ask", "#cbox"], { opacity: 0 }, 0);
+      tl.from("#sun", { scale: 0.7, y: 120, duration: 3, ease: "power2.out" }, 0);
+      // s01: söz
+      tl.fromTo("#note", { opacity: 0, y: -300, rotation: 8 }, { opacity: 1, y: 0, rotation: -3, duration: 0.6, ease: "back.out(1.4)", immediateRender: false }, 0.1);
+      // s02: öğleden sonra, dosya kapalı
+      tl.to("#note", { y: -90, scale: 0.7, opacity: 0.35, duration: 0.5 }, C.s02);
+      tl.to("#t", { opacity: 0, duration: 0.2 }, C.s02);
+      tl.fromTo("#clk", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, C.pm - 0.1);
+      tl.fromTo("#file", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.5)", immediateRender: false }, C.closed - 0.4);
+      // s03: iradesizlik değil
+      hide(["#note", "#clk", "#file"], C.s03 - 0.05);
+      // s04: 1
+      tl.fromTo("#r1num", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, C.one);
+      tl.fromTo("#rc1", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)", immediateRender: false }, C.one + 0.3);
+      [...document.querySelectorAll("#wallrow i")].forEach((el, i) => tl.from(el, { y: -60, opacity: 0, duration: 0.25, ease: "bounce.out" }, C.wall - 0.4 + i * 0.07));
+      hide(["#r1num", "#rc1"], C.s05 - 0.05);
+      // s05: 2
+      tl.fromTo("#r2num", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, C.two);
+      tl.fromTo("#pin", { opacity: 0, y: -200, rotation: 10 }, { opacity: 1, y: 0, rotation: -4, duration: 0.5, ease: "back.out(1.5)", immediateRender: false }, C.two + 0.2);
+      tl.fromTo("#rc2", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)", immediateRender: false }, C.two + 0.5);
+      tl.to("#pin", { opacity: 0.0, scale: 0.6, y: -40, duration: 0.7, ease: "power2.in" }, C.mind - 0.3);
+      hide(["#r2num", "#rc2"], C.s06 - 0.05);
+      // s06: 3
+      tl.fromTo("#r3num", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, C.three2);
+      tl.fromTo("#rc3", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)", immediateRender: false }, C.three2 + 0.4);
+      tl.fromTo("#ping", { opacity: 0, x: 400, rotation: 12 }, { opacity: 1, x: 0, rotation: 3, duration: 0.4, ease: "back.out(2)", immediateRender: false }, C.louder - 0.2);
+      tl.to("#ping", { scale: 1.06, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, C.louder + 0.3);
+      hide(["#r3num", "#rc3", "#ping"], C.s07 - 0.05);
+      // s07: uygulama
+      tl.fromTo("#zoomtitle", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, C.s07);
+      tl.fromTo("#zoom", { opacity: 0, y: 100, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.3)", immediateRender: false }, C.tiny);
+      tl.fromTo("#hl1", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.3, immediateRender: false }, C.nextstep - 0.1);
+      tl.fromTo("#hl2", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.3, immediateRender: false }, C.start - 0.3);
+      tl.set("#tapz", { left: 200, top: 400 }, 0);
+      tl.fromTo("#tapz", { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.5, duration: 0.5, ease: "power2.out", immediateRender: false }, C.start + 0.2);
+      [...document.querySelectorAll("#tags span")].forEach((el, i) => tl.fromTo(el, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }, C.nextstep - 0.9 + i * 0.5));
+      hide(["#zoomtitle", "#zoom", "#tags span"], C.s08 - 0.05);
+      // s08: soru
+      tl.fromTo("#ask", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)", immediateRender: false }, C.s08);
+      tl.fromTo("#cbox", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, C.never);
+      tl.fromTo("#cbox i", { scale: 0.6 }, { scale: 1.3, duration: 0.35, yoyo: true, repeat: 5, ease: "sine.inOut" }, C.never + 0.2);
+      // kapanış
+      tl.to("#scene", { opacity: 0, duration: 0.3 }, C.end);
+      tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.3 }, C.end);
+      tl.from("#endcard .w", { y: 60, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, C.end + 0.1);
+      tl.from("#endcard .f span", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, C.end + 0.35);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, C.end + 0.55);
+      tl.from("#endcard .d", { opacity: 0, duration: 0.3 }, C.end + 0.9);
+      // altyazı (kutulu)
+      const caps = $("#caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div"); el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = "<b>" + c.words.map((w, k) => `<span id="cw${i}_${k}">${w.t}</span>`).join(" ") + "</b>";
+        caps.appendChild(el);
+        tl.set(el, { opacity: 1 }, c.start); tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, k) => { const s = `#cw${i}_${k}`; tl.call(() => $(s).classList.add("on"), null, w.s); tl.call(() => $(s).classList.remove("on"), null, w.e); });
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

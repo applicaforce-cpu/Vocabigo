@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "But",
+"start": 0.0,
+"end": 0.3
+},
+{
+"text": "a",
+"start": 0.3,
+"end": 0.4
+},
+{
+"text": "late",
+"start": 0.4,
+"end": 0.56
+},
+{
+"text": "burst",
+"start": 0.56,
+"end": 0.78
+},
+{
+"text": "costs",
+"start": 0.78,
+"end": 1.08
+},
+{
+"text": "sleep,",
+"start": 1.08,
+"end": 1.42
+},
+{
+"text": "and",
+"start": 1.64,
+"end": 1.86
+},
+{
+"text": "tomorrow",
+"start": 1.86,
+"end": 2.14
+},
+{
+"text": "starts",
+"start": 2.14,
+"end": 2.46
+},
+{
+"text": "tired.",
+"start": 2.46,
+"end": 2.82
+}
+]
+}

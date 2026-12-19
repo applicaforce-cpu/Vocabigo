@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; src: url(assets/fonts/pjs-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+      :root { --font: "Plus Jakarta Sans", sans-serif; --bg: #0a0d1f; --card: #121634; --line: #2a3066; --ink: #f1f2ff; --mute: #9aa1d6; --orange: #ff9a3c; --lilac: #8f9bff; --teal: #2fd9c4; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: var(--bg); color: var(--ink); }
+      .clip { position: absolute; inset: 0; }
+      #bg { position: absolute; inset: 0; background: radial-gradient(90% 50% at 80% 0%, #1b2160 0%, #0a0d1f 65%); }
+      #bg i { position: absolute; border-radius: 50%; background: #fff; opacity: .6; }
+
+      /* s01-02 */
+      #clock { position: absolute; left: 70px; top: 250px; }
+      #clock .v { font-size: 250px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+      #clock .v small { font-size: 110px; color: var(--orange); margin-left: 12px; letter-spacing: -0.02em; }
+      #moon { position: absolute; right: 90px; top: 240px; width: 200px; height: 200px; }
+      #list { position: absolute; left: 70px; right: 70px; top: 640px; }
+      #list div { height: 150px; margin-bottom: 26px; border-radius: 40px; background: var(--card); border: 4px solid var(--line); padding: 0 50px; display: flex; align-items: center; gap: 34px; font-size: 62px; font-weight: 800; letter-spacing: -0.02em; opacity: 0; }
+      #list div b { width: 70px; height: 70px; border-radius: 22px; border: 6px solid var(--orange); flex: none; }
+      /* s03 */
+      #chart { position: absolute; left: 60px; right: 60px; top: 560px; height: 700px; opacity: 0; }
+      #chart svg { width: 960px; height: 560px; overflow: visible; }
+      #chart .ax { display: flex; justify-content: space-between; margin-top: 16px; padding: 0 10px; font-size: 38px; font-weight: 700; color: var(--mute); }
+      #chart .il { margin-top: 18px; text-align: center; font-size: 32px; color: var(--mute); }
+      #whyq { position: absolute; right: 90px; top: 520px; font-size: 220px; font-weight: 800; color: var(--orange); opacity: 0; line-height: 1; }
+      /* s04 */
+      #pings { position: absolute; inset: 0; opacity: 0; }
+      #pings div { position: absolute; padding: 26px 44px; border-radius: 36px; background: var(--card); border: 4px solid var(--lilac); font-size: 50px; font-weight: 800; color: var(--lilac); }
+      #quiet { position: absolute; left: 0; right: 0; top: 1020px; text-align: center; font-size: 190px; font-weight: 800; letter-spacing: -0.04em; color: var(--ink); opacity: 0; }
+      /* s05 */
+      #late { position: absolute; left: 70px; right: 70px; top: 420px; opacity: 0; }
+      #late .t { font-size: 200px; font-weight: 800; letter-spacing: -0.05em; color: var(--ink); line-height: 1; }
+      #late .t small { font-size: 100px; color: var(--orange); margin-left: 12px; }
+      #late .a { margin-top: 36px; display: inline-block; padding: 24px 50px; border-radius: 36px; background: var(--card); border: 4px solid var(--line); font-size: 58px; font-weight: 800; color: var(--mute); }
+      #tired { position: absolute; left: 70px; right: 70px; top: 960px; font-size: 120px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; opacity: 0; }
+      #tired em { font-style: normal; color: var(--orange); }
+      /* s06 */
+      #steps { position: absolute; left: 70px; right: 70px; top: 400px; }
+      #steps .h { font-size: 150px; font-weight: 800; letter-spacing: -0.04em; color: var(--orange); opacity: 0; margin-bottom: 40px; }
+      #steps .s { height: 160px; margin-bottom: 30px; border-radius: 44px; background: var(--card); border: 4px solid var(--orange); padding: 0 56px; display: flex; align-items: center; font-size: 64px; font-weight: 800; letter-spacing: -0.02em; opacity: 0; }
+      /* s07 phone */
+      #pw { position: absolute; left: 236px; top: 250px; width: 608px; height: 1283px; opacity: 0; transform-origin: 50% 0; }
+      #phone { position: absolute; inset: 0; border-radius: 76px; background: #1b2058; box-shadow: 0 30px 90px rgba(0,0,0,.6), 0 0 0 3px #343c86, 0 0 80px rgba(255,154,60,.2); }
+      #screen { position: absolute; left: 14px; top: 14px; width: 580px; height: 1255px; border-radius: 62px; overflow: hidden; background: #071113; }
+      #screen img { position: absolute; left: 0; top: 0; width: 580px; height: 1255px; opacity: 0; }
+      #screen img.b1 { opacity: 1; }
+      .tap { position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; background: rgba(255,255,255,.5); opacity: 0; z-index: 5; }
+      #logo { position: absolute; left: 0; right: 0; top: 130px; text-align: center; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; opacity: 0; }
+      #logo b { color: var(--teal); font-weight: 800; }
+      /* s08 */
+      #ask { position: absolute; left: 80px; right: 80px; top: 420px; text-align: left; font-size: 112px; font-weight: 800; line-height: 1.06; letter-spacing: -0.04em; opacity: 0; }
+      #ask em { font-style: normal; color: var(--orange); }
+      #moon2 { position: absolute; right: 100px; top: 1020px; width: 220px; height: 220px; opacity: 0; }
+      #cbox { position: absolute; left: 80px; right: 360px; top: 1050px; height: 170px; border-radius: 44px; background: var(--card); border: 4px solid var(--orange); opacity: 0; padding: 0 44px; display: flex; align-items: center; gap: 20px; font-size: 46px; font-weight: 700; color: var(--mute); }
+      #cbox i { width: 20px; height: 20px; border-radius: 50%; background: var(--orange); display: inline-block; flex: none; }
+      /* kapanış */
+      #endcard { background: radial-gradient(ellipse at 50% 35%, #2a2250 0, #0a0d1f 70%); opacity: 0; }
+      #endcard .w { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-size: 150px; font-weight: 800; letter-spacing: -0.05em; }
+      #endcard .w b { color: var(--teal); font-weight: 800; }
+      #endcard .f { position: absolute; left: 0; right: 0; top: 860px; text-align: center; }
+      #endcard .f span { display: inline-block; padding: 28px 70px; border-radius: 60px; background: var(--orange); color: #2a1400; font-size: 68px; font-weight: 800; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 1060px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1290px; text-align: center; font-size: 34px; font-weight: 600; color: var(--mute); }
+      /* altyazı: turuncu vurgu */
+      #caps { position: absolute; left: 60px; right: 60px; top: 1500px; height: 200px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; font-size: 100px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: #fff; -webkit-text-stroke: 14px #05061a; paint-order: stroke fill; }
+      .cap span { display: inline-block; margin: 0 .12em; }
+      .cap span.on { color: var(--orange); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="34.9" data-width="1080" data-height="1920">
+      <div id="bg"></div>
+      <div id="scene" class="clip" data-start="0" data-duration="34.9" data-track-index="0">
+        <svg id="moon" viewBox="0 0 100 100"><path d="M62 10a42 42 0 1 0 28 66A34 34 0 0 1 62 10z" fill="#f2c27a"/></svg>
+        <div id="clock"><div class="v">11:00<small>PM</small></div></div>
+        <div id="list"><div id="l1"><b></b>Inbox</div><div id="l2"><b></b>Laundry</div><div id="l3"><b></b>Email from last week</div></div>
+        <div id="chart">
+          <svg viewBox="0 0 960 560"><line x1="0" y1="500" x2="960" y2="500" stroke="#2a3066" stroke-width="4"/><path id="line" d="M10 470 L120 478 L240 468 L360 480 L480 470 L600 478 L720 472 L800 476 L860 120 L950 90" fill="none" stroke="#ff9a3c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="ax"><span>8 AM</span><span>2 PM</span><span>8 PM</span><span>11 PM</span></div>
+          <div class="il">your day, illustrated</div>
+        </div>
+        <div id="whyq">?</div>
+        <div id="pings"><div style="left:90px;top:520px">Slack</div><div style="left:560px;top:600px">Mom</div><div style="left:140px;top:760px">Boss</div><div style="left:600px;top:880px">News</div><div style="left:300px;top:1000px">Group chat</div></div>
+        <div id="quiet">Quiet.</div>
+        <div id="late"><div class="t">2:00<small>AM</small></div><div class="a">alarm 7:00</div></div>
+        <div id="tired">Tomorrow starts <em>tired</em></div>
+        <div id="steps"><div class="h">5 min</div><div class="s" id="st1">Write it all down</div><div class="s" id="st2">Pick one thing</div><div class="s" id="st3">Phone away</div></div>
+        <div id="logo">Stuck<b>Flow</b></div>
+        <div id="pw"><div id="phone"><div id="screen">
+          <img class="b1" src="assets/app/b1.png" alt="" /><img class="b2" src="assets/app/b2.png" alt="" />
+          <div class="tap" id="tapS"></div>
+        </div></div></div>
+        <div id="ask">Is <em>11 PM</em> your only productive hour, too?</div>
+        <svg id="moon2" viewBox="0 0 100 100"><path d="M62 10a42 42 0 1 0 28 66A34 34 0 0 1 62 10z" fill="#f2c27a"/></svg>
+        <div id="cbox"><i></i><span>Tell me below</span></div>
+      </div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="34.9" data-track-index="1" data-volume="1"></audio>
+      <div id="endcard" class="clip" data-start="32.5" data-duration="2.4" data-track-index="2">
+        <div class="w">Stuck<b>Flow</b></div>
+        <div class="f"><span>Get StuckFlow</span></div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="d">A productivity tool. Not medical advice.</div>
+      </div>
+      <div id="capsw" class="clip" data-start="0" data-duration="32.5" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const C = window.T.C, $ = (s) => document.querySelector(s);
+      const set0 = (sel) => tl.set(sel, { opacity: 0 }, 0);
+      // yıldızlar
+      [[120,180,5],[400,90,4],[760,300,6],[950,140,4],[200,520,4],[880,640,5],[60,820,4],[980,980,5]].forEach(([x,y,d],i)=>$("#bg").insertAdjacentHTML("beforeend",`<i style="left:${x}px;top:${y}px;width:${d}px;height:${d}px" id="star${i}"></i>`));
+      for (let i=0;i<8;i++) tl.to("#star"+i,{opacity:0.15,duration:1.6+i*0.2,yoyo:true,repeat:12,ease:"sine.inOut"},0);
+
+      // s01-s02: saat + liste
+      tl.from("#clock", { x: -60, duration: 0.5, ease: "power3.out" }, 0);
+      tl.from("#moon", { y: -60, rotation: -25, duration: 0.6, ease: "back.out(1.6)" }, 0.1);
+      [["#l1", C.inbox], ["#l2", C.laundry], ["#l3", C.email]].forEach(([el, t]) => tl.fromTo(el, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, t - 0.1));
+      tl.to(["#list", "#moon"], { opacity: 0, duration: 0.25 }, C.s03 - 0.05);
+      tl.to("#clock", { opacity: 0, y: -40, duration: 0.25 }, C.s03 - 0.05);
+      // s03: grafik
+      tl.fromTo("#chart", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, C.s03);
+      const L = $("#line"), len = L.getTotalLength();
+      tl.set(L, { strokeDasharray: len, strokeDashoffset: len }, 0);
+      tl.to(L, { strokeDashoffset: len * 0.2, duration: C.unstop - C.s03 - 0.3, ease: "none" }, C.s03 + 0.1);
+      tl.to(L, { strokeDashoffset: 0, duration: 0.5, ease: "power3.out" }, C.unstop - 0.2);
+      tl.fromTo("#whyq", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)", immediateRender: false }, C.why);
+      tl.to(["#chart", "#whyq"], { opacity: 0, duration: 0.25 }, C.s04 - 0.05);
+      // s04: sessizlik
+      tl.fromTo("#pings", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, C.s04);
+      [...document.querySelectorAll("#pings div")].forEach((el, i) => tl.to(el, { opacity: 0, scale: 0.5, duration: 0.3 }, C.s04 + 1.0 + i * 0.55));
+      tl.fromTo("#quiet", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, C.compete + 0.3);
+      tl.to(["#quiet", "#pings"], { opacity: 0, duration: 0.25 }, C.s05 - 0.05);
+      // s05: gece 2
+      tl.fromTo("#late", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, C.s05);
+      tl.fromTo("#tired", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, C.tired - 0.6);
+      tl.to(["#late", "#tired"], { opacity: 0, y: -30, duration: 0.25 }, C.s06 - 0.05);
+      tl.set("#steps .h, #steps .s", { opacity: 0 }, 0);
+      // s06: üç adım
+      tl.fromTo("#steps .h", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out", immediateRender: false }, C.five - 0.1);
+      [["#st1", C.down - 0.8], ["#st2", C.one - 0.4], ["#st3", C.s07 - 0.2]].forEach(([el, t]) => tl.fromTo(el, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, t));
+      tl.to("#steps", { opacity: 0, y: -40, duration: 0.3 }, C.s07 + 0.9);
+      // s07: telefon
+      const PH = 580 / 390;
+      tl.fromTo("#pw", { opacity: 0, x: 300, scale: 0.8 }, { opacity: 1, x: 0, scale: 0.86, duration: 0.5, ease: "power3.out", immediateRender: false }, C.s07 + 0.9);
+      tl.fromTo("#logo", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, C.s07 + 1.0);
+      tl.set("#tapS", { left: 195 * PH, top: 731 * PH }, 0);
+      tl.fromTo("#tapS", { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.5, duration: 0.5, ease: "power2.out", immediateRender: false }, C.task - 0.5);
+      tl.set(".b2", { opacity: 1 }, C.task - 0.35); tl.set(".b1", { opacity: 0 }, C.task - 0.35);
+      tl.to(["#pw", "#logo"], { opacity: 0, y: -60, duration: 0.3, ease: "power2.in" }, C.s08 - 0.1);
+      // s08: soru
+      tl.fromTo("#ask", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.5)", immediateRender: false }, C.s08);
+      tl.fromTo("#moon2", { opacity: 0, rotate: -30, scale: 0.5 }, { opacity: 1, rotate: 0, scale: 1, duration: 0.5, ease: "back.out(2)", immediateRender: false }, C.q);
+      tl.fromTo("#cbox", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, C.q + 0.5);
+      tl.fromTo("#cbox i", { scale: 0.6 }, { scale: 1.3, duration: 0.35, yoyo: true, repeat: 5, ease: "sine.inOut" }, C.q + 0.7);
+
+      // kapanış
+      tl.to("#scene", { opacity: 0, duration: 0.3 }, C.end);
+      tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.3 }, C.end);
+      tl.from("#endcard .w", { y: 60, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, C.end + 0.1);
+      tl.from("#endcard .f span", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, C.end + 0.35);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, C.end + 0.55);
+      tl.from("#endcard .d", { opacity: 0, duration: 0.3 }, C.end + 0.9);
+
+      // altyazı
+      const caps = $("#caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div"); el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = c.words.map((w, k) => `<span id="cw${i}_${k}">${w.t}</span>`).join(" ");
+        caps.appendChild(el);
+        tl.set(el, { opacity: 1 }, c.start); tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, k) => { const s = `#cw${i}_${k}`; tl.call(() => $(s).classList.add("on"), null, w.s); tl.call(() => $(s).classList.remove("on"), null, w.e); });
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

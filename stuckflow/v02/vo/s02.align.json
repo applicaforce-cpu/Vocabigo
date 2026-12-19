@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "The",
+"start": 0.0,
+"end": 0.12
+},
+{
+"text": "inbox.",
+"start": 0.12,
+"end": 0.46
+},
+{
+"text": "The",
+"start": 1.18,
+"end": 1.34
+},
+{
+"text": "laundry.",
+"start": 1.34,
+"end": 1.68
+},
+{
+"text": "That",
+"start": 2.18,
+"end": 2.4
+},
+{
+"text": "email",
+"start": 2.4,
+"end": 2.68
+},
+{
+"text": "from",
+"start": 2.68,
+"end": 3.0
+},
+{
+"text": "last",
+"start": 3.0,
+"end": 3.22
+},
+{
+"text": "week.",
+"start": 3.22,
+"end": 3.46
+}
+]
+}
