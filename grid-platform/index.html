@@ -465,7 +465,7 @@ let levelIdx=Math.min(TOTAL-1,parseInt(store('get')||'0',10)||0); while(levelIdx
 let hintDone=(function(){ try{ return !!localStorage.getItem('bz_hint'); }catch(e){ return false; } })();
 let grid,hp,og,flash,left,spare,idleT=0,state='play',stateT=0,cell=10,parts=[];
 let pipe={x:20,v:0,sq:0}, orbs=[], caps=[], texts=[], bolts=[], movers=[], bm=[], xm=[];
-let aimA=0, aimTouch=false, capsMade=0;
+let aimA=0, aimTouch=false, capsMade=0, fireMade=0;
 let laserT=0, laserCd=0, fireT=0, descT=0, gameT=0, flashA=0;
 let comboPop=0, comboShow=0, score=0, combo=0, trauma=0, shakeLast=performance.now(), freezeUntil=0, paused=false, slowT=0, wideT=0;
 const MAX_SPARE=Infinity; // üst sınır yok
@@ -502,7 +502,7 @@ function loadLevel(i){ pkEl.style.display='none'; lvEl.style.display='none'; set
   spare=getLevel(i).balls-1+(hasPk('life')?1:0); parts=[]; pkArm=true;
   document.getElementById('lvl').innerHTML=`Level ${i+1}<br><b>${getLevel(i).name} ▾</b>`;
   best=lb[i]||0; CUR=Object.assign({},getLevel(i).D); { const f=Math.min(fails[i]||0,4); if(f>=2){ CUR.cap=Math.min(0.6,CUR.cap+0.06*f); if(CUR.desc>0) CUR.desc*=1+0.1*f; CUR.speed*=1-0.02*f; } } CUR.pw+=hasPk('wide')?1:0; if(hasPk('cool')) CUR.maxHeat*=0.88; PIPE.base=CUR.pw; lostN=0; PIPE.w=PIPE.base; slowT=0; wideT=0; caps=[]; texts=[]; RULES=new Set(CUR.rules); HOLE=RULES.has('hole')?getLevel(i).hole:null; STRIPS=RULES.has('strip')?getLevel(i).strips:[]; lavas=[]; lavaT=4; regrows=[]; shrinkT=0; iceV=0; { const nm=[...RULES].map(k=>RULE_LABEL[k][0]+' '+RULE_LABEL[k][1]).join(' + '); if(nm) texts.push({x:NX/2,y:NY*0.34,t:2.6,s:nm}); } score=0; combo=0; trauma=0; paused=false;
-  aimA=0; capsMade=0; pipe.x=(NX-PIPE.w)/2; pipe.v=0; pipe.sq=0; resetBall(); setHud(); hideMsg(); state='play';
+  aimA=0; capsMade=0; fireMade=0; pipe.x=(NX-PIPE.w)/2; pipe.v=0; pipe.sq=0; resetBall(); setHud(); hideMsg(); state='play';
 }
 function resetBall(){  orbs=[newOrb(true,pipe.x+PIPE.w/2,PIPE.top-BALL.r-0.01)]; combo=0; }
 function launch(){
@@ -637,7 +637,7 @@ function damage(cx,cy,force){
     if(combo>=5&&combo%5===0){ comboPop=1; flashA=Math.max(flashA,0.2); addTrauma(0.25); burst(cx+0.5,cy+0.5,26,TH.acc2); sfx.combo(); vibrate(30); }
     if(hard){ if(spare<MAX_SPARE){ spare++; texts.push({x:cx+0.5,y:cy-1,t:1,s:'+1 ●'}); } else { score+=500; texts.push({x:cx+0.5,y:cy-1,t:1,s:'MAX +500'}); } sfx.bonus(); addTrauma(0.35); freezeUntil=performance.now()+55; vibrate(25); }
     else if(!isBomb){ sfx.break(combo); addTrauma(0.1); }
-    if(orig>=2&&(orig===3||Math.random()<CUR.cap)){ const ks=['W','S','M','L','F','P']; capsMade++; caps.push({x:cx+0.5,y:cy+0.5,k:ks[(Math.random()*ks.length)|0]}); }
+    if(orig>=2&&(orig===3||Math.random()<CUR.cap)){ const ks=['W','W','S','S','M','M','L','L','P','P','F']; let k=ks[(Math.random()*ks.length)|0]; if(k==='F'){ if(fireMade>=1) k='M'; else fireMade++; } capsMade++; caps.push({x:cx+0.5,y:cy+0.5,k}); }
     setHud();
     if(isBomb) explode(cx,cy);
   } else sfx.hit();
