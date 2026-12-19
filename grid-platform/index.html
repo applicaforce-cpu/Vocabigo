@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050a14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Boru ve Top">
+<meta name="format-detection" content="telephone=no">
+<title>Pipe &amp; Ball: Neon Bricks</title>
+<meta name="claude:search" content="Minimalist brick breaker on a 50x50 tile grid: a small white ball bounces off a black pipe at the bottom that you slide left and right to catch and steer it upward into a field of red tile bricks. Swipe anywhere to slide the paddle, tap to launch. Glossy neon visuals with a blueprint grid and sci-fi paddle; colours and brick shapes randomise every game. Wall bumpers speed the ball up and diagonal deflectors redirect it; a level menu lets you pick any level. Tough neon bricks give an extra ball and power-ups; each of the five levels has its own colour theme. Glowing visuals, keyboard, mouse or touch controls and retro synthesized sounds. Similar to Breakout or Arkanoid.">
+<style>
+  :root{--acc:#2f7bff;--acc2:#ff9a3c;--bgc:#0c1a33}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  html,body{margin:0;height:100%;overscroll-behavior:none;-webkit-text-size-adjust:100%;background:radial-gradient(ellipse at 50% 0%,var(--bgc),#050a14 70%);color:#e6eefc;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;touch-action:none;transition:background .8s}
+  #app{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom));padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+  body.land #app{flex-direction:row;gap:14px}
+  body.land #hud{width:168px;flex-direction:column;align-items:stretch;gap:10px}
+  body.land #hudr{flex-wrap:wrap;justify-content:center}
+  body.land #lvl{text-align:center}
+  body.land #help{display:none}
+  .gl{background:linear-gradient(180deg,rgba(80,100,135,.5),rgba(22,32,52,.78));border:2px solid color-mix(in srgb,var(--acc2) 60%,transparent);border-radius:14px;box-shadow:0 0 14px -3px var(--acc2),inset 0 1px 0 rgba(255,255,255,.2);color:#fff}
+  #hud{width:max(var(--fw),min(340px,calc(100vw - 24px)));display:flex;justify-content:space-between;align-items:center;gap:8px}
+  #lvl{background:none;border:0;color:#fff;font:700 clamp(13px,4vw,18px)/1.15 system-ui;padding:4px 2px;text-align:left;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 0}
+  #lvl b{display:block;overflow:hidden;text-overflow:ellipsis;font-size:.8em}
+  #lvl b{color:var(--acc2)}
+  .chip{font-weight:800;font-size:clamp(15px,5vw,24px);padding:4px clamp(8px,3vw,16px);white-space:nowrap;display:flex;align-items:center;gap:7px}
+  .dot{width:.7em;height:.7em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--acc2) 55%,#c2570a);box-shadow:0 0 8px var(--acc2)}
+  .grid3{color:var(--acc2);font-size:.9em}
+  .ib{width:clamp(38px,11vw,50px);height:clamp(38px,11vw,50px);display:flex;align-items:center;justify-content:center;font-size:clamp(18px,5.5vw,26px);color:var(--acc2);padding:0}
+  .bars{display:flex;gap:4px}.bars i{display:block;width:5px;height:18px;border-radius:2px;background:var(--acc2);box-shadow:0 0 6px var(--acc2)}
+  #hudr{display:flex;gap:8px;align-items:center}
+  #fwrap{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--acc) 70%,transparent)) drop-shadow(0 0 26px color-mix(in srgb,var(--acc) 35%,transparent))}
+  #frame{width:var(--fw);height:var(--fh);padding:3px;background:linear-gradient(180deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#000) 50%,var(--acc));
+    clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
+  #fi{position:relative;width:100%;height:100%;background:#050a14;overflow:hidden;
+    clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
+  canvas{display:block;width:100%;height:100%}
+  #perks{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(4,8,18,.88);backdrop-filter:blur(3px);color:#fff;text-align:center;z-index:6}
+  #perks .pk{display:flex;align-items:center;gap:12px;width:86%;text-align:left;background:rgba(255,255,255,.07);color:#fff;border:2px solid var(--acc2);border-radius:16px;padding:12px 14px;box-shadow:0 0 18px -4px var(--acc2);font-size:17px}
+  #perks .pk span.i{font-size:30px}
+  #perks .pk small{display:block;opacity:.75;font-size:13px;margin-top:2px}
+  #privacy{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(4,8,18,.92);backdrop-filter:blur(3px);color:#fff;text-align:center;z-index:7}
+  #privacy .tg{border:0;border-radius:12px;padding:10px 22px;font-size:17px;font-weight:800}
+  #msg,#levels,#settings{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(4,8,18,.82);backdrop-filter:blur(3px);color:#fff;text-align:center;font-size:22px;z-index:5}
+  #msg button,#settings .tg,#levels .tg{background:linear-gradient(180deg,#ffb55c,var(--acc2));color:#1a0d00;border:0;border-radius:12px;padding:10px 22px;font-size:17px;font-weight:800;box-shadow:0 0 18px -2px var(--acc2)}
+  #settings .tg[data-s]{background:linear-gradient(180deg,rgba(80,100,135,.5),rgba(22,32,52,.78));color:#fff;border:2px solid color-mix(in srgb,var(--acc2) 60%,transparent);min-width:230px;font-weight:600;font-size:16px}
+  #lvGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:90%;max-height:62vh;overflow-y:auto;padding:4px}
+  #lvGrid .wh{grid-column:1/-1;text-align:left;font-size:14px;font-weight:800;opacity:.85;margin-top:6px}
+  #lvGrid button.boss{border-style:dashed}
+  #lvGrid button.locked{opacity:.4;filter:grayscale(.7)}
+  #lvGrid button.done small{color:#ffd54f;opacity:1}
+  #lvGrid button{background:rgba(255,255,255,.06);color:#fff;border:2px solid var(--c);border-radius:14px;padding:8px 2px;font-size:16px;box-shadow:0 0 16px -4px var(--c);text-align:center}
+  #lvGrid button small{display:block;opacity:.7;margin-top:3px;font-size:12px}
+  #lvGrid button.cur{background:var(--c);color:#000}
+  #help{font-size:12px;color:#7d8ba6}
+  @media (hover:none){#help{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud"><button id="lvl">Level 1/5</button><div id="hudr"><span class="chip gl"><i class="dot"></i><span id="balls">3</span></span><span class="chip gl"><span class="grid3">▦</span><span id="left">0</span></span><button class="ib gl" id="pauseBtn"><span class="bars"><i></i><i></i></span></button><button class="ib gl" id="setBtn">⚙</button></div></div>
+  <div id="fwrap"><div id="frame"><div id="fi"><canvas id="c"></canvas>
+    <div id="msg"><div id="msgText"></div><button id="msgBtn">Continue</button></div>
+    <div id="perks"></div>
+    <div id="privacy"><div style="font-size:22px;font-weight:800">Privacy Policy</div>
+      <div style="max-width:86%;max-height:56vh;overflow-y:auto;font-size:15px;line-height:1.5;text-align:left;opacity:.92">
+        <p><b>Pipe &amp; Ball does not collect, store, share or sell any personal data.</b></p>
+        <p>• No account needed; the game works offline.<br>• Your level progress, stars, scores, chosen perks and sound/vibration settings are stored only on this device. They are deleted when you uninstall the app (you can also erase them in Settings).<br>• There are no ads, trackers or analytics.<br>• The only special permission is vibration. The game does not send any data over the internet.</p>
+      </div>
+      <button class="tg" id="prvClose" style="background:#fff;color:#000">Close</button></div>
+    <div id="levels"><div style="font-size:22px;margin-bottom:4px">Select level</div><div id="lvInfo" style="font-size:14px;opacity:.8"></div><div id="lvMsg" style="font-size:14px;color:#ffd54f;min-height:18px;padding:0 14px"></div><div id="lvGrid"></div><button class="tg" id="lvClose" style="background:#fff;color:#000;min-width:160px">Close</button></div>
+    <div id="settings"><div id="setTitle" style="font-size:22px;margin-bottom:6px">Settings</div>
+      <button class="tg" data-s="sound">Sound: on</button>
+      <button class="tg" data-s="vib">Vibration: on</button>
+      <button class="tg" id="rst">↻ Restart level</button>
+      <button class="tg" data-s-open="privacy" id="prvBtn" style="background:linear-gradient(180deg,rgba(80,100,135,.5),rgba(22,32,52,.78));color:#fff;border:2px solid color-mix(in srgb,var(--acc2) 60%,transparent);min-width:230px;font-weight:600;font-size:16px">🔒 Privacy Policy</button>
+      <button class="tg" id="wipe" style="background:linear-gradient(180deg,#ff6b6b,#b3261e);color:#fff">🗑 Erase game data</button>
+      <button class="tg" id="setClose" style="background:#fff;color:#000">Close</button></div>
+  </div></div></div>
+  <div id="help">Swipe / move mouse: move the pipe · Drag above the pipe (or Q/E, wheel): aim · Release / tap / Space: launch · P: pause · R: restart</div>
+</div>
+<script>
+'use strict';
+/* =========================================================
+   BÖLÜMLER — 50x50 matris. Kolayca düzenleyebilirsiniz.
+   '.' = boş   '#' = kırılmaz gri duvar
+   '1' '2' '3' = tuğla (sayı = kaç vuruşta kırılır; 3 kırılınca +1 top verir)
+   balls = bölümün başındaki top sayısı
+   ========================================================= */
+/* ===== 100 bölümlük prosedürel bölüm üretici (aynı numara = hep aynı bölüm) ===== */
+const TOTAL=100, LNX=24, LNY=36;
+function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+const WORLD_RULE_NAMES=['No rules','Speed strips','Cracking bricks','Double moving bars','Lava rain','Wind','Regrowing bricks','Black hole','A different rule each level','Two rules at once'];
+const RULE_LABEL={strip:['⚡','Speed strip'],crack:['🔨','Cracking brick'],bars:['🧱','Double bars'],lava:['🌋','Lava rain'],ice:['❄️','Slippery pipe'],regrow:['🌱','Bricks regrow'],hole:['🌀','Black hole'],wind:['💨','Wind']};
+const WORLD_NAMES=['Apprentice','Neon Strip','Crystal','Iron Fortress','Lava','Ice','Forest','Galaxy','Chaos','Finale'];
+const BOSS_NAMES=['Guardian','Giant Gate','Heart','Armor','Volcano','Glacier','Root','Star','Whirlpool','Master'];
+/* Zorluk eğrisi: t=0 (1. bölüm) → t=1 (100. bölüm) */
+function pickRules(i){
+  const w=Math.floor(i/10), r=mulberry(i*131+7), pool=['strip','crack','lava','regrow','hole','wind'];
+  const base=[[],['strip'],['crack'],['bars'],['lava'],['wind'],['regrow'],['hole']];
+  if(w<8) return base[w];
+  const a=pool.splice(Math.floor(r()*pool.length),1)[0];
+  return w===8?[a]:[a,pool[Math.floor(r()*pool.length)]];
+}
+function diffOf(i){
+  const tb=i/(TOTAL-1), boss=(i%10===9), j=i%10, reward=(j===8);
+  // 10'lu dalga: ısınma → yükseliş → ödül → patron
+  const t=Math.min(1,tb*[0.7,0.8,0.9,0.95,1,1.05,1.1,1.15,0.55,1.2][j]);
+  return { t, boss, reward,
+    speed: (20+8*t)*0.8*(reward?0.95:1),                       // başlangıç top hızı (hücre/sn)
+    maxHeat: 1.7+0.5*t,                  // ısınma tavanı
+    pw: 7-Math.floor(t*1.99),            // boru genişliği 8 → 6
+    desc: i<2?0:(24-17*Math.pow(t,0.8))*0.85*(boss?1.3:1)*(reward?1.6:1), // tuğla inme aralığı (sn), 0 = kapalı
+    cap: reward?0.5:0.27-0.12*t,                     // kapsül düşme şansı
+    balls: i<15?2:i<40?3:i<70?4:5, // toplam top hakkı (aktif top dahil)
+    rules: reward?[]:pickRules(i), wind: 0 };
+}
+/* Kanal bölümü: yoğun tuğla kütlesi içinde oyulmuş T biçimli koridorlar + iç içe metal çerçeve */
+const MAZE_AT=[100,101,102,103,104,105]; // gizli 101. bölüm
+function sprinkleX(g,n,seed){
+  const rng=mulberry(seed), cells=[]; for(let y=1;y<LNY;y++) for(let x=1;x<LNX-1;x++) if(g[y][x]==='2'||g[y][x]==='1') cells.push([x,y]);
+  for(let k=0;k<n&&cells.length;k++){ const j=Math.floor(rng()*cells.length), [x,y]=cells.splice(j,1)[0]; g[y][x]='X'; }
+}
+/* 106. bölüm: spiral (sarmal) koridor, tek tuğlalık giriş */
+function spiralLevel(i){
+  const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
+  const rng=mulberry(i*7919+177), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
+  const p2=0.16+0.25*t, p3=0.02+0.03*t, pB=0.015; let n3=0;
+  for(let y=3;y<=21;y++) for(let x=1;x<=LNX-2;x++){
+    const r=rng(); let c='1';
+    if(r<pB) c='B'; else if(r<pB+p3&&n3<3){ c='3'; n3++; } else if(r<pB+p3+p2) c='2';
+    g[y][x]=c;
+  }
+  const open=[]; for(let y=0;y<LNY;y++) open.push(new Array(LNX).fill(false));
+  const cor=(x0,x1,y0,y1)=>{ for(let y=Math.min(y0,y1);y<=Math.max(y0,y1);y++) for(let x=Math.min(x0,x1);x<=Math.max(x0,x1);x++){ open[y][x]=true; g[y][x]='.'; } };
+  cor(11,11,19,21);              // tek tuğlalık giriş
+  cor(3,11,19,19); cor(3,3,5,19); cor(3,20,5,5); cor(20,20,5,15);   // dış sarmal
+  cor(7,20,15,15); cor(7,7,9,15); cor(7,16,9,9); cor(16,16,9,12);   // iç sarmal
+  cor(11,16,12,12);              // merkez
+  const wall=[]; for(let y=3;y<=21;y++) for(let x=1;x<=LNX-2;x++) if(!open[y][x]){
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(ny>=1&&ny<LNY&&nx>=1&&nx<LNX-1&&open[ny][nx]){ wall.push([x,y]); break; } }
+  }
+  for(const [x,y] of wall) g[y][x]='N';
+  sprinkleX(g,10,i*31+17);
+  return { name:'Spiral', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
+}
+/* 105. bölüm: çapraz koridorlar, tek giriş (alt orta) */
+function diagLevel(i){
+  const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
+  const rng=mulberry(i*7919+131), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
+  const p2=0.16+0.25*t, p3=0.02+0.03*t, pB=0.015; let n3=0;
+  for(let y=3;y<=21;y++) for(let x=1;x<=LNX-2;x++){
+    const r=rng(); let c='1';
+    if(r<pB) c='B'; else if(r<pB+p3&&n3<3){ c='3'; n3++; } else if(r<pB+p3+p2) c='2';
+    g[y][x]=c;
+  }
+  const open=[]; for(let y=0;y<LNY;y++) open.push(new Array(LNX).fill(false));
+  const cor=(x0,x1,y0,y1)=>{ for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++){ open[y][x]=true; g[y][x]='.'; } };
+  const diag=(xa,ya,xb,yb)=>{ const n=yb-ya, m=(xb-xa)/n; for(let k=0;k<=n;k++){ const xs=Math.round(xa+k*m), xe=Math.round(xa+Math.min(n,k+1)*m); cor(Math.max(1,Math.min(xs,xe)),Math.min(22,Math.max(xs,xe)+1),ya+k,ya+k); } };
+  diag(2,4,20,18); diag(20,4,2,18);          // büyük X
+  diag(11,4,20,12); diag(11,4,2,12);         // üst V
+  diag(2,12,10,18); diag(20,12,13,18);       // alt kollar
+  cor(11,12,13,21);                          // tek giriş: alt ortadaki dikey geçit
+  const wall=[]; for(let y=3;y<=21;y++) for(let x=1;x<=LNX-2;x++) if(!open[y][x]){
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(ny>=1&&ny<LNY&&nx>=1&&nx<LNX-1&&open[ny][nx]){ wall.push([x,y]); break; } }
+  }
+  for(const [x,y] of wall) g[y][x]='N';
+  sprinkleX(g,10,i*31+13);
+  return { name:'Diagonals', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
+}
+/* 104. bölüm: ince yatay koridorlar (yılan düzeni + orta merdiven) */
+function horizLevel(i){
+  const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
+  const rng=mulberry(i*7919+97), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
+  const p2=0.16+0.25*t, p3=0.02+0.03*t, pB=0.015; let n3=0;
+  for(let y=3;y<=21;y++) for(let x=1;x<=LNX-2;x++){
+    const r=rng(); let c='1';
+    if(r<pB) c='B'; else if(r<pB+p3&&n3<3){ c='3'; n3++; } else if(r<pB+p3+p2) c='2';
+    g[y][x]=c;
+  }
+  const open=[]; for(let y=0;y<LNY;y++) open.push(new Array(LNX).fill(false));
+  const cor=(x0,x1,y0,y1)=>{ for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++){ open[y][x]=true; g[y][x]='.'; } };
+  const YS=[5,9,13,17,21];
+  YS.forEach((y,k)=>{ cor(2,21,y,y); if(k<YS.length-1) cor(k%2?2:21,k%2?2:21,y,YS[k+1]); }); // yatay koridorlar + yılan bağlantıları
+  cor(11,11,5,21);                                           // orta merdiven (altta açık)
+  cor(6,6,9,13); cor(16,16,13,17);                           // ek kısa geçitler
+  const wall=[]; for(let y=3;y<=21;y++) for(let x=1;x<=LNX-2;x++) if(!open[y][x]){
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(ny>=1&&ny<LNY&&nx>=1&&nx<LNX-1&&open[ny][nx]){ wall.push([x,y]); break; } }
+  }
+  for(const [x,y] of wall) g[y][x]='N';
+  sprinkleX(g,10,i*31+11);
+  return { name:'Long Lanes', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
+}
+/* 103. bölüm: ince (1 hücrelik) koridorlar, tarak/merdiven düzeni */
+function thinLevel(i){
+  const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
+  const rng=mulberry(i*7919+53), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
+  const p2=0.16+0.25*t, p3=0.02+0.03*t, pB=0.015; let n3=0;
+  for(let y=3;y<=21;y++) for(let x=1;x<=LNX-2;x++){
+    const r=rng(); let c='1';
+    if(r<pB) c='B'; else if(r<pB+p3&&n3<3){ c='3'; n3++; } else if(r<pB+p3+p2) c='2';
+    g[y][x]=c;
+  }
+  const open=[]; for(let y=0;y<LNY;y++) open.push(new Array(LNX).fill(false));
+  const cor=(x0,x1,y0,y1)=>{ for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++){ open[y][x]=true; g[y][x]='.'; } };
+  const XS=[3,7,11,15,19];
+  for(const x of XS) cor(x,x,5,21);          // dikey ince koridorlar (altta açık)
+  cor(3,19,5,5);                              // üst bağlantı
+  cor(3,19,11,11);                            // orta bağlantı
+  cor(7,15,16,16);                            // alt-orta bağlantı
+  cor(3,7,8,8); cor(15,19,8,8);               // yan köprüler
+  cor(11,19,14,14); cor(3,11,18,18);          // zikzak köprüler
+  const wall=[]; for(let y=3;y<=21;y++) for(let x=1;x<=LNX-2;x++) if(!open[y][x]){
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(ny>=1&&ny<LNY&&nx>=1&&nx<LNX-1&&open[ny][nx]){ wall.push([x,y]); break; } }
+  }
+  for(const [x,y] of wall) g[y][x]='N';
+  sprinkleX(g,10,i*31+7);
+  return { name:'Thin Lanes', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
+}
+/* 102. bölüm: iç içe halka koridorlar + orta artı */
+function ringsLevel(i){
+  const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
+  const rng=mulberry(i*7919+31), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
+  const p2=0.16+0.25*t, p3=0.02+0.03*t, pB=0.015; let n3=0;
+  for(let y=3;y<=21;y++) for(let x=1;x<=LNX-2;x++){
+    const r=rng(); let c='1';
+    if(r<pB) c='B'; else if(r<pB+p3&&n3<3){ c='3'; n3++; } else if(r<pB+p3+p2) c='2';
+    g[y][x]=c;
+  }
+  const open=[]; for(let y=0;y<LNY;y++) open.push(new Array(LNX).fill(false));
+  const cor=(x0,x1,y0,y1)=>{ for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++){ open[y][x]=true; g[y][x]='.'; } };
+  // dış halka A
+  cor(1,2,3,21); cor(21,22,3,21); cor(1,22,3,4); cor(1,22,20,21);
+  // iç halka B
+  cor(6,7,8,16); cor(16,17,8,16); cor(6,17,8,9); cor(6,17,15,16);
+  // orta artı
+  cor(8,15,12,13); cor(11,12,10,14);
+  // halkalar arası geçitler (dönüşümlü)
+  cor(3,5,11,12);   // A sol → B sol
+  cor(18,20,9,10);  // A sağ → B sağ
+  cor(11,12,17,19); // A alt → B alt
+  cor(5,6,5,7);     // A üst → B üst (sol)
+  cor(17,18,5,7);   // A üst → B üst (sağ)
+  const wall=[]; for(let y=3;y<=21;y++) for(let x=1;x<=LNX-2;x++) if(!open[y][x]){
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(ny>=1&&ny<LNY&&nx>=1&&nx<LNX-1&&open[ny][nx]){ wall.push([x,y]); break; } }
+  }
+  for(const [x,y] of wall) g[y][x]='N';
+  sprinkleX(g,6,i*31+7);
+  return { name:'Rings', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:12,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
+}
+function mazeLevel(i){
+  if(i===101) return ringsLevel(i);
+  if(i===102) return thinLevel(i);
+  if(i===103) return horizLevel(i);
+  if(i===104) return diagLevel(i);
+  if(i===105) return spiralLevel(i);
+  const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
+  const rng=mulberry(i*7919+77), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
+  const p2=0.14+0.25*t, p3=0.02+0.03*t, pB=0.012; let n3=0;
+  for(let y=3;y<=19;y++) for(let x=1;x<=LNX-2;x++){
+    const r=rng(); let c='1';
+    if(r<pB) c='B'; else if(r<pB+p3&&n3<3){ c='3'; n3++; } else if(r<pB+p3+p2) c='2';
+    g[y][x]=c;
+  }
+  // koridor maskesi (2 hücre genişliğinde)
+  const open=[]; for(let y=0;y<LNY;y++) open.push(new Array(LNX).fill(false));
+  const cor=(x0,x1,y0,y1)=>{ for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++){ open[y][x]=true; g[y][x]='.'; } };
+  cor(3,20,5,6);            // üst bar
+  cor(11,12,5,22);          // orta gövde
+  cor(4,5,5,17); cor(18,19,5,17);     // yan dikey kanallar
+  cor(4,10,11,12); cor(13,19,11,12);  // orta yatay kollar
+  cor(4,10,16,17); cor(13,19,16,17);  // alt yatay kollar
+  cor(1,22,20,22);          // alt şerit
+  // koridor duvarları: çok sert metal (hp 6)
+  const wall=[]; for(let y=3;y<=19;y++) for(let x=1;x<=LNX-2;x++) if(!open[y][x]){
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(ny>=1&&ny<LNY&&nx>=1&&nx<LNX-1&&open[ny][nx]){ wall.push([x,y]); break; } }
+  }
+  for(const [x,y] of wall) g[y][x]='N';
+  const put=(x0,x1,y0,y1)=>{ for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) g[y][x]='N'; };
+  const clear=(x0,x1,y0,y1)=>{ for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) g[y][x]='.'; };
+  put(2,21,23,28); clear(3,20,24,27);       // dış çerçeve
+  put(5,18,25,27); clear(6,17,26,26);       // iç çerçeve
+  clear(11,12,23,28);         // ortadaki giriş/çıkış boşluğu
+  sprinkleX(g,6,i*31+7);
+  return { name:'Channels', world:Math.min(9,Math.floor(i/10)), boss:false, D, balls:D.balls, movers:[], hole:{x:12,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
+}
+function genLevel(i){
+  if(MAZE_AT.indexOf(i)>=0) return mazeLevel(i);
+  const D=diffOf(i), t=D.t, boss=D.boss; if(D.rules.includes('wind')) D.wind=((i%2?1:-1)*(5+7*t));
+  for(let attempt=0;attempt<12;attempt++){
+    const rng=mulberry(i*7919+13+attempt*104729), R=(a,b)=>a+Math.floor(rng()*(b-a+1));
+    const g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); }
+    for(let y=0;y<LNY;y++){ g[y][0]='#'; g[y][LNX-1]='#'; } for(let x=0;x<LNX;x++) g[0][x]='#';
+    const isArt=boss||(i>=3&&R(0,9)<7), isLet=isArt&&!boss&&R(0,9)<3;
+    const art=isLet?LETTERS[(i*7+Math.floor(i/5))%LETTERS.length]:isArt?ART[(i*5+Math.floor(i/11))%ART.length]:null;
+    const W=LNX-4, H=art?art[1].length*(art[3]||2):Math.round(6+7*t+R(0,2)), X0=2, Y0=4, cx=(W-1)/2;
+    const kind=art?-2:(i<5?(i%3):R(0,9));
+    const inPat=(u,v)=>{
+      switch(kind){
+        case -2: { const sx=art[2]||2, sy=art[3]||2, ox=Math.floor((W-sx*art[1][0].length)/2), uu=u-ox; if(uu<0||uu>=sx*art[1][0].length) return false; return art[1][Math.floor(v/sy)][Math.floor(uu/sx)]==='#'; }
+        case -1: return true;
+        case 0: return true;
+        case 1: return v%2===0||v<2;
+        case 2: return Math.abs(u-cx)<=(v+1)*cx/H;
+        case 3: return Math.abs(u-cx)<=(H-v)*cx/H;
+        case 4: return Math.abs(u-cx)+Math.abs(v-(H-1)/2)*1.6<=cx*0.9;
+        case 5: return (u+v)%2===0;
+        case 6: return u%3!==2;
+        case 7: return u<3||u>=W-3||v<2||v>=H-2||(u>=8&&u<W-8&&v>=4&&v<H-4);
+        case 8: return ((v+Math.round(3*Math.sin(u/2.5)))%3+3)%3!==2;
+        default: return !(u>=W/2-2&&u<W/2+2&&v>=3);
+      }
+    };
+    let bricks=[];
+    for(let v=0;v<H;v++) for(let u=0;u<W;u++) if(inPat(u,v)){ g[Y0+v][X0+u]='1'; bricks.push([X0+u,Y0+v]); }
+    if(i>=2&&!art){
+      const lowest=(x)=>{ for(let yy=Y0+H+4;yy>=Y0;yy--) if(g[yy][x]==='1') return yy; return -1; };
+      const nn=1+Math.floor(t*4)+(boss?1:0), nt=1+R(0,1)+Math.floor(t*3);
+      for(let k=0;k<nn;k++){ const x=R(X0+1,X0+W-3), d=R(3,5); for(let dx=0;dx<2;dx++){ const y=lowest(x+dx); if(y<0) continue; for(let dd=0;dd<d;dd++) if(g[y-dd][x+dx]==='1') g[y-dd][x+dx]='.'; } }
+      for(let k=0;k<nt;k++){ const x=R(X0,X0+W-1), y=lowest(x), len=R(2,3); if(y<0) continue; for(let d=1;d<=len;d++) if(g[y+d]&&g[y+d][x]==='.') g[y+d][x]='1'; }
+      bricks=[]; for(let y=1;y<LNY;y++) for(let x=1;x<LNX-1;x++) if(g[y][x]==='1') bricks.push([x,y]);
+    }
+    if(bricks.length<20){ continue; }
+    // dayanıklı (neon) tuğlalar
+    const p2=i>=2?(0.10+0.42*t)*(D.reward?0.4:1):0, p3=i>=4?0.02+0.12*t:0, pM=(i>=25&&!D.reward)?0.02+0.10*t:0; let n3=0; const max3=boss?6:3+Math.floor(t*4);
+    if(boss){
+      const dep=(x,y)=>{ for(let r=1;r<6;r++) for(let dy=-r;dy<=r;dy++) for(let dx=-r;dx<=r;dx++){ const xx=x+dx,yy=y+dy; if(yy<Y0||xx<X0||xx>=X0+W||yy>=Y0+H||g[yy][xx]==='.') return r-1; } return 5; };
+      for(const [x,y] of bricks){ const d=dep(x,y); g[y][x]=d>=3?'3':d>=1?'2':'1'; if(d>=3) n3++; }
+      // çekirdek +1 top vermesin diye sınırla
+      let seen=0; for(const [x,y] of bricks){ if(g[y][x]==='3'){ seen++; if(seen>max3) g[y][x]='2'; } }
+    } else for(const [x,y] of bricks){ const r=rng(); if(r<p3&&n3<max3){ g[y][x]='3'; n3++; } else if(r<p3+pM) g[y][x]='M'; else if(r<p3+pM+p2) g[y][x]='2'; }
+    // bombalar
+    const nb=i<3?0:Math.min(9,1+Math.floor(8*t))+(boss?3:0)+(D.reward?5:0);
+    for(let k=0;k<nb;k++){ const [x,y]=bricks[R(0,bricks.length-1)]; if(g[y][x]!=='3') g[y][x]='B'; }
+    // duvar parçaları (kırılmaz gri)
+    if(i>=8||boss){
+      const segs=boss?3:1+Math.floor(t*3.2), maxL=Math.round(3+4*t);
+      for(let s=0;s<segs;s++){ const L=R(2,maxL), y=Y0+H+R(1,3)+(s%2), x=R(2,LNX-2-L); for(let k=0;k<L;k++) if(g[y][x+k]==='.') g[y][x+k]=(i<50?'M':'N'); }
+    }
+    // yan duvar bumper'ları
+    const nbump=i<1?1:Math.min(4,1+Math.floor(t*4));
+    for(let k=0;k<nbump;k++){ const y=R(Y0+3,24); g[y][1]='o'; g[y][LNX-2]='o'; }
+    // saptırıcılar
+    if(i>=6){ const nd=Math.min(5,1+Math.floor(t*5)); for(let k=0;k<nd;k++){ const y=R(Y0+H+4,27), x=R(4,LNX-6); if(g[y][x]==='.') g[y][x]=rng()<0.5?'/':'\\'; } }
+    // hareketli barlar
+    const nm=Math.min(4,(boss?Math.min(3,(i<30?1:2)+1):(i<6?0:i<25?1:i<60?2:3))+(D.rules.includes('bars')?1:0)), movers=[], mw=Math.round(4-1.5*t);
+    for(let k=0;k<nm;k++) movers.push({x0:2,y:21.5+k*2.6+(rng()*0.6),w:mw,h:0.8,range:LNX-6-mw,sp:+(1.1+1.4*t+rng()*0.5).toFixed(2),ph:+(rng()*6).toFixed(2)});
+    // ulaşılabilirlik: alt boşluktan '#' dışı her hücreye yol olmalı
+    const seen=Array.from({length:LNY},()=>new Array(LNX).fill(false)), q=[];
+    for(let x=1;x<LNX-1;x++){ seen[27][x]=true; q.push([x,27]); }
+    while(q.length){ const [x,y]=q.pop(); for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(nx<1||ny<1||nx>=LNX-1||ny>=LNY||seen[ny][nx]||g[ny][nx]==='#') continue; seen[ny][nx]=true; q.push([nx,ny]); } }
+    let ok=true; for(const [x,y] of bricks) if(g[y][x]!=='.'&&!seen[y][x]){ ok=false; break; }
+    if(!ok) continue;
+    if(i>=4&&!D.reward) sprinkleX(g,1+Math.floor(2*t),i*17+5);
+    const wi=Math.floor(i/10);
+    return { name: boss?'Boss: '+(art?art[0]:BOSS_NAMES[wi]):D.reward?'Bonus: '+(art?art[0]:WORLD_NAMES[wi]):(art?art[0]:WORLD_NAMES[wi]+' '+(i%10+1)), world:wi, boss, D, balls:D.balls, movers, hole:{x:R(8,15),y:R(23,27)}, strips:[R(21,23),R(26,28)], rows:g.map(r=>r.join('')) };
+  }
+  // yedek: düz bölüm
+  const g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
+  for(let y=4;y<10;y++) for(let x=2;x<LNX-2;x++) g[y][x]='1';
+  return { name:'Level '+(i+1), world:Math.floor(i/10), boss:false, D:diffOf(i), balls:3, movers:[], rows:g.map(r=>r.join('')) };
+}
+const ART=[
+['Heart',['.###..###.','##########','##########','.########.','..######..','...####...','....##....']],
+['Star',['....##....','...####...','##########','.########.','..######..','..######..','.###..###.','.##....##.']],
+['Face',['..######..','.########.','##########','##..##..##','##########','#.######.#','.##....##.','..######..']],
+['Invader',['..#....#..','...#..#...','..######..','.##.##.##.','##########','#.######.#','#.#....#.#','...##.##..']],
+['Mushroom',['..######..','.########.','####..####','##########','##.####.##','....##....','...####...','...####...']],
+['Rocket',['....##....','...####...','...#..#...','..######..','..######..','.########.','.##.##.##.','##..##..##']],
+['House',['....##....','...####...','..######..','.########.','##########','##.####.##','##.#..#.##','##########']],
+['Crown',['#...##...#','##..##..##','###.##.###','##########','##########','.########.']],
+['Cat',['##......##','###....###','##########','#.######.#','##########','##########','.###..###.','..######..']],
+['Skull',['..######..','.########.','##########','##..##..##','##..##..##','##########','..#.##.#..','..######..']],
+['Snake',['..########','.##....#.#','.##.......','..######..','.......##.','.##....##.','..######..']]];
+const LETTERS=[["Letter A", [".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"], 3, 2], ["Letter B", ["####.", "#...#", "#...#", "####.", "#...#", "#...#", "####."], 3, 2], ["Letter C", [".####", "#....", "#....", "#....", "#....", "#....", ".####"], 3, 2], ["Letter D", ["####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."], 3, 2], ["Letter E", ["#####", "#....", "#....", "####.", "#....", "#....", "#####"], 3, 2], ["Letter F", ["#####", "#....", "#....", "####.", "#....", "#....", "#...."], 3, 2], ["Letter G", [".####", "#....", "#....", "#..##", "#...#", "#...#", ".###."], 3, 2], ["Letter H", ["#...#", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"], 3, 2], ["Letter I", ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "#####"], 3, 2], ["Letter J", ["..###", "...#.", "...#.", "...#.", "...#.", "#..#.", ".##.."], 3, 2], ["Letter K", ["#...#", "#..#.", "#.#..", "##...", "#.#..", "#..#.", "#...#"], 3, 2], ["Letter L", ["#....", "#....", "#....", "#....", "#....", "#....", "#####"], 3, 2], ["Letter M", ["#...#", "##.##", "#.#.#", "#.#.#", "#...#", "#...#", "#...#"], 3, 2], ["Letter N", ["#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#", "#...#"], 3, 2], ["Letter O", [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], 3, 2], ["Letter P", ["####.", "#...#", "#...#", "####.", "#....", "#....", "#...."], 3, 2], ["Letter Q", [".###.", "#...#", "#...#", "#...#", "#.#.#", "#..#.", ".##.#"], 3, 2], ["Letter R", ["####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#"], 3, 2], ["Letter S", [".####", "#....", "#....", ".###.", "....#", "....#", "####."], 3, 2], ["Number 27", [".##..####", "#..#....#", "...#....#", "..#....#.", ".#....#..", "#.....#..", "####..#.."], 2, 2], ["Letter U", ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], 3, 2], ["Letter V", ["#...#", "#...#", "#...#", "#...#", "#...#", ".#.#.", "..#.."], 3, 2], ["Letter W", ["#...#", "#...#", "#...#", "#.#.#", "#.#.#", "##.##", "#...#"], 3, 2], ["Letter X", ["#...#", "#...#", ".#.#.", "..#..", ".#.#.", "#...#", "#...#"], 3, 2], ["Letter Y", ["#...#", "#...#", ".#.#.", "..#..", "..#..", "..#..", "..#.."], 3, 2], ["Letter Z", ["#####", "....#", "...#.", "..#..", ".#...", "#....", "#####"], 3, 2], ["Letter Ç", [".####", "#....", "#....", "#....", "#....", ".####", "..#.."], 3, 2], ["Letter Ğ", [".#.#.", ".####", "#....", "#....", "#..##", "#...#", "#...#", ".###."], 3, 2], ["Letter İ", ["..#..", "#####", "..#..", "..#..", "..#..", "..#..", "..#..", "#####"], 3, 2], ["Letter Ö", [".#.#.", ".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], 3, 2], ["Letter Ş", [".####", "#....", "#....", ".###.", "....#", "....#", "####.", ".#..."], 3, 2], ["Letter Ü", [".#.#.", "#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], 3, 2]];
+const LV_CACHE={};
+function getLevel(i){ return LV_CACHE[i]||(LV_CACHE[i]=genLevel(i)); }
+
+
+/* ---------------- Ayarlar ---------------- */
+const NX = 24, NY = 36;
+/* Renk teması rastgele üretilir: hb = tuğla ana tonu, çerçeve/arka plan ise tamamlayıcı tonda */
+const THEME_NAMES=['Crimson','Gold','Forest','Emerald','Ocean','Purple','Pink'];
+let SPR={}, firstRun=true, lastHue=-999, brickStyle=0, lastStyle=-1;
+function makeTheme(hb){
+  const hf=(hb+230)%360, H=(v,s,l)=>'hsl('+(((v%360)+360)%360)+','+s+'%,'+l+'%)';
+  return { id:Math.round(hb), name:THEME_NAMES[Math.floor(((hb%360)/360)*THEME_NAMES.length)], h:hb, hs:4, s:88, l:52,
+    n2:H(hb+175,100,62), n3:H(hb+300,100,68), bg:H(hf,55,5), bg2:H(hf,62,13), acc:H(hf,92,58), acc2:H(hb+32,100,60), pipe:H(hb+32,100,62), hf:hf };
+}
+const WORLD_HUE=[345,200,280,30,10,190,125,255,320,50];
+function randomTheme(){ if(typeof levelIdx==='number'&&!firstRun){ const h=(WORLD_HUE[Math.min(9,Math.floor(levelIdx/10))]+Math.random()*50-25+360)%360; lastHue=h; return makeTheme(h); } let h; do{ h=Math.random()*360; }while(Math.abs(((h-lastHue+540)%360)-180)<55); lastHue=h; return makeTheme(h); }
+const CARD_HUES=[0,200,120,320,260];
+let TH=makeTheme(0);
+function brickColor(y,og){ return og>=4?'#9FB0C8': og===3?TH.n3: og===2?TH.n2 : 'hsl('+(((TH.h+y*TH.hs)%360+360)%360)+','+TH.s+'%,'+TH.l+'%)'; }
+const PIPE = { w:7, base:7, top:NY-4, speed:27 };
+const BALL = { r:0.38, speed:22, speedPerLevel:1, sub:1/240, heat:0.006, heatWall:0.003, heatPipe:0.008, maxHeat:2.4 };
+
+/* ---------------- Ses (Web Audio) ---------------- */
+let actx=null;
+function audio(){
+  if(!actx){ const A=window.AudioContext||window.webkitAudioContext; if(A) actx=new A(); }
+  if(actx&&actx.state==='suspended') actx.resume();
+  return actx;
+}
+function tone(f0,f1,dur,type='square',vol=0.07,delay=0){
+  if(!settings.sound) return; const a=audio(); if(!a) return;
+  const t=a.currentTime+delay, o=a.createOscillator(), g=a.createGain();
+  o.type=type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t+dur);
+  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t+dur+0.02);
+}
+let lastTick=0;
+const sfx={
+  wall(){ tone(220,200,0.05,'square',0.04); },
+  pipe(){ tone(330,520,0.09,'square',0.07); },
+  hit(){ const n=performance.now(); if(n-lastTick<40) return; lastTick=n; tone(420,300,0.05,'square',0.05); },
+  break(c=1){ const n=performance.now(); if(n-lastTick<40) return; lastTick=n; const f=500+Math.min(c,20)*45; tone(f,f*1.5,0.07,'square',0.05); },
+  bump(){ tone(180,520,0.1,'sine',0.09); tone(90,60,0.06,'square',0.05); },
+  deflect(){ tone(700,1000,0.05,'triangle',0.06); },
+  boom(){ tone(220,35,0.35,'sawtooth',0.1); tone(90,30,0.3,'square',0.07); },
+  laser(){ tone(1400,500,0.07,'square',0.03); },
+  tick(){ tone(140,110,0.08,'square',0.05); },
+  combo(){ [660,880,1175,1568].forEach((f,i)=>tone(f,f,0.07,'square',0.06,i*0.05)); },
+  power(){ [880,1175,1568].forEach((f,i)=>tone(f,f,0.07,'square',0.06,i*0.05)); },
+  bonus(){ [660,880,1175].forEach((f,i)=>tone(f,f,0.09,'square',0.07,i*0.07)); },
+  lose(){ tone(300,70,0.35,'sawtooth',0.07); },
+  win(){ [523,659,784,1047].forEach((f,i)=>tone(f,f,0.14,'square',0.08,i*0.11)); },
+  finish(){ [523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,f,0.16,'square',0.08,i*0.12)); }
+};
+const settings={sound:true,vib:true,shake:true};
+try{ Object.assign(settings,JSON.parse(localStorage.getItem('bz_set')||'{}')); }catch(e){}
+function saveSettings(){ try{ localStorage.setItem('bz_set',JSON.stringify(settings)); }catch(e){} }
+function vibrate(ms){ if(!settings.vib) return;
+  try{ const H=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics; if(H){ H.vibrate({duration:Math.min(80,Math.max(10,ms))}); return; } }catch(e){}
+  if(navigator.vibrate) try{ navigator.vibrate(ms); }catch(e){} }
+let best=0, lb={}; try{ lb=JSON.parse(localStorage.getItem('bz_lb')||'{}')||{}; }catch(e){}
+let stars={}; try{ stars=JSON.parse(localStorage.getItem('bz_st')||'{}')||{}; }catch(e){}
+function saveStars(){ try{ localStorage.setItem('bz_st',JSON.stringify(stars)); }catch(e){} }
+function saveLb(){ try{ localStorage.setItem('bz_lb',JSON.stringify(lb)); }catch(e){} }
+function store(m,v){ try{ return m==='get'?localStorage.getItem('bz_level'):localStorage.setItem('bz_level',v); }catch(e){ return null; } }
+
+/* ---------------- Durum ---------------- */
+const canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
+const msg=document.getElementById('msg'), msgText=document.getElementById('msgText'), msgBtn=document.getElementById('msgBtn');
+let pkArm=false, perks=[], pkOffered=-1; try{ perks=JSON.parse(localStorage.getItem('bz_pk')||'[]')||[]; pkOffered=parseInt(localStorage.getItem('bz_pko')||'-1',10); }catch(e){}
+const hasPk=id=>perks.includes(id);
+let RULES=new Set(), HOLE=null, STRIPS=[], lavas=[], lavaT=4, regrows=[], shrinkT=0, iceV=0;
+let CUR=diffOf(0), lostN=0, fails={};
+/* ---- Bölüm kilitleri: sırayla açılır; yeni dünya için yıldız eşiği gerekir ---- */
+const STAR_PER_WORLD=13;
+function maxClear(){ let m=-1; for(const k in stars) if(stars[k]&&+k<TOTAL) m=Math.max(m,+k); for(const k in lb) if(+k<TOTAL) m=Math.max(m,+k); return m; }
+function starsOf(k){ return stars[k]||(lb[k]?1:0); }
+function totalStars(){ let t=0; const m=maxClear(); for(let k=0;k<=m;k++) t+=starsOf(k); return t; }
+const worldNeed=w=>w*STAR_PER_WORLD;
+let dev=false; try{ dev=localStorage.getItem('bz_dev')==='1'; }catch(e){}
+function lockReason(i){ if(i>=TOTAL) return dev?'':'Locked'; const m=maxClear(); if(i<=m) return ''; if(i>m+1) return 'Finish the previous level first'; if(i%10===0&&i>0&&totalStars()<worldNeed(i/10)) return 'World '+(i/10+1)+' needs '+worldNeed(i/10)+' ★ (you have '+totalStars()+'). Replay earlier levels to collect stars'; return ''; }
+const canPlay=i=>!lockReason(i);
+let levelIdx=Math.min(TOTAL-1,parseInt(store('get')||'0',10)||0); while(levelIdx>0&&!canPlay(levelIdx)) levelIdx--;
+let hintDone=(function(){ try{ return !!localStorage.getItem('bz_hint'); }catch(e){ return false; } })();
+let grid,hp,og,flash,left,spare,idleT=0,state='play',stateT=0,cell=10,parts=[];
+let pipe={x:20,v:0,sq:0}, orbs=[], caps=[], texts=[], bolts=[], movers=[], bm=[], xm=[];
+let aimA=0, aimTouch=false, capsMade=0, fireMade=0;
+let laserT=0, laserCd=0, fireT=0, descT=0, gameT=0, flashA=0;
+let comboPop=0, comboShow=0, score=0, combo=0, trauma=0, shakeLast=performance.now(), freezeUntil=0, paused=false, slowT=0, wideT=0;
+const MAX_SPARE=Infinity; // üst sınır yok
+const CAP_MAX=6;
+const POW={ P:{c:'#69F0AE',l:'+1'}, W:{c:'#4FC3F7',l:'W'}, S:{c:'#A5D6A7',l:'S'}, M:{c:'#FFD54F',l:'M'}, L:{c:'#FF5252',l:'L'}, F:{c:'#FF9100',l:'F'} };
+function addTrauma(a){}
+function newOrb(on,x,y,vx,vy,m){ return {x:x,y:y,vx:vx||0,vy:vy||0,on:!!on,trail:[],m:m||1}; }
+
+function setHud(){
+  document.getElementById('balls').textContent=Math.max(0,spare+1); // aktif top dahil
+  document.getElementById('left').textContent=left;
+}
+function loadLevel(i){ pkEl.style.display='none'; lvEl.style.display='none'; setEl.style.display='none';
+  levelIdx=i; CUR=getLevel(i).D; RULES=new Set(CUR.rules); store('set',i);
+  grid=[]; hp=[]; og=[]; bm=[]; xm=[]; flash=[]; left=0; idleT=0; bolts=[]; laserT=0; laserCd=0; fireT=0; descT=0; gameT=0; flashA=0;
+  movers=(getLevel(i).movers||[]).map(m=>Object.assign({x:m.x0,vx:0},m)); if(firstRun){ firstRun=false; lastHue=345; TH=makeTheme(345); brickStyle=0; } else { TH=randomTheme(); do{ brickStyle=(Math.random()*4)|0; }while(brickStyle===lastStyle); }
+  lastStyle=brickStyle; SPR={};
+  const rs=document.documentElement.style; rs.setProperty('--acc',TH.acc); rs.setProperty('--acc2',TH.acc2); rs.setProperty('--bgc',TH.bg2);
+  getLevel(i).rows.forEach((row,y)=>{
+    grid[y]=[]; hp[y]=[]; og[y]=[]; bm[y]=[]; xm[y]=[]; flash[y]=[];
+    for(let x=0;x<NX;x++){
+      const c=row[x]||'.'; flash[y][x]=0; hp[y][x]=0; og[y][x]=0; bm[y][x]=false; xm[y][x]=false;
+      if(c==='#') grid[y][x]=1;
+      else if(c==='M'||c==='N'){ const h=c==='M'?4:6; grid[y][x]=2; hp[y][x]=h; og[y][x]=h; left++; }
+      else if(c==='X'){ grid[y][x]=2; hp[y][x]=2; og[y][x]=2; xm[y][x]=true; left++; }
+      else if(c==='B'){ grid[y][x]=2; hp[y][x]=1; og[y][x]=1; bm[y][x]=true; left++; }
+      else if(c==='o') grid[y][x]=5;
+      else if(c==='/') grid[y][x]=3;
+      else if(c==='\\') grid[y][x]=4;
+      else if(c>='1'&&c<='3'){ grid[y][x]=2; hp[y][x]=+c; og[y][x]=+c; left++; }
+      else grid[y][x]=0;
+    }
+  });
+  spare=getLevel(i).balls-1+(hasPk('life')?1:0); parts=[]; pkArm=true;
+  document.getElementById('lvl').innerHTML=`Level ${i+1}<br><b>${getLevel(i).name} ▾</b>`;
+  best=lb[i]||0; CUR=Object.assign({},getLevel(i).D); { const f=Math.min(fails[i]||0,4); if(f>=2){ CUR.cap=Math.min(0.6,CUR.cap+0.06*f); if(CUR.desc>0) CUR.desc*=1+0.1*f; CUR.speed*=1-0.02*f; } } CUR.pw+=hasPk('wide')?1:0; if(hasPk('cool')) CUR.maxHeat*=0.88; PIPE.base=CUR.pw; lostN=0; PIPE.w=PIPE.base; slowT=0; wideT=0; caps=[]; texts=[]; RULES=new Set(CUR.rules); HOLE=RULES.has('hole')?getLevel(i).hole:null; STRIPS=RULES.has('strip')?getLevel(i).strips:[]; lavas=[]; lavaT=4; regrows=[]; shrinkT=0; iceV=0; { const nm=[...RULES].map(k=>RULE_LABEL[k][0]+' '+RULE_LABEL[k][1]).join(' + '); if(nm) texts.push({x:NX/2,y:NY*0.34,t:2.6,s:nm}); } score=0; combo=0; trauma=0; paused=false;
+  aimA=0; capsMade=0; fireMade=0; pipe.x=(NX-PIPE.w)/2; pipe.v=0; pipe.sq=0; resetBall(); setHud(); hideMsg(); state='play';
+}
+function resetBall(){  orbs=[newOrb(true,pipe.x+PIPE.w/2,PIPE.top-BALL.r-0.01)]; combo=0; }
+function launch(){
+  if(state!=='play'||paused) return;
+  if(pkArm){ pkArm=false; if(hasPk('laser')) laserT=2; if(hasPk('fire')) fireT=2; }
+  if(!hintDone){ hintDone=true; try{ localStorage.setItem('bz_hint','1'); }catch(e){} }
+  let any=false;
+  orbs.forEach(o=>{ if(!o.on) return; const sp=CUR.speed, a=aimA+(Math.random()-0.5)*0.04;
+    o.vx=Math.sin(a)*sp; o.vy=-Math.cos(a)*sp; o.on=false; any=true; });
+  if(any) sfx.pipe();
+}
+function setPaused(p){ if(state!=='play') return; paused=p; if(p) showMsg('Paused','Continue','resume'); else hideMsg(); }
+
+/* ---------------- Girdi ---------------- */
+const keys={left:false,right:false};
+const keyMap={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
+addEventListener('keydown',e=>{
+  const k=keyMap[e.code];
+  if(k){ e.preventDefault(); audio(); keys[k]=true; }
+  else if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){ e.preventDefault(); audio(); if(msg.style.display==='flex') msgBtn.click(); else launch(); }
+  else if(e.code==='KeyQ') aimA=Math.max(-0.95,aimA-0.08);
+  else if(e.code==='KeyE') aimA=Math.min(0.95,aimA+0.08);
+  else if(e.code==='KeyR') loadLevel(levelIdx);
+  else if(e.code==='KeyP') setPaused(!paused);
+  else if(e.code==='Enter'&&msg.style.display==='flex') msgBtn.click();
+});
+addEventListener('keyup',e=>{ const k=keyMap[e.code]; if(k) keys[k]=false; });
+addEventListener('blur',()=>{ keys.left=keys.right=false; });
+let dragTarget=null, tPid=null, tLast=0, tStart={x:0,t:0,moved:0};
+const stage=document.getElementById('app'), UI='button,#msg,#levels,#settings,#perks,#privacy';
+function pointerX(e){ const r=canvas.getBoundingClientRect(); return (e.clientX-r.left)/r.width*NX; }
+stage.addEventListener('pointerdown',e=>{
+  if(e.target.closest(UI)) return; audio();
+  if(e.pointerType==='mouse') dragTarget=pointerX(e)-PIPE.w/2;
+  else if(dragTarget===null) dragTarget=pipe.x;
+  tPid=e.pointerId; tLast=e.clientX; tStart={x:e.clientX,t:performance.now(),moved:0};
+  aimTouch=false;
+  if(e.pointerType!=='mouse'&&state==='play'&&!paused){ const ob=orbs.find(o=>o.on); const r=canvas.getBoundingClientRect(); if(ob&&(e.clientY-r.top)/r.height*NY<PIPE.top-4){ aimTouch=true; aimFrom(e); } }
+});
+function aimFrom(e){ const ob=orbs.find(o=>o.on); if(!ob) return; const r=canvas.getBoundingClientRect(), fx=(e.clientX-r.left)/r.width*NX, fy=(e.clientY-r.top)/r.height*NY, dx=fx-ob.x, dy=ob.y-fy; if(dy<2) return; aimA=Math.max(-0.95,Math.min(0.95,Math.atan2(dx,dy))); }
+stage.addEventListener('pointermove',e=>{
+  if(e.pointerType==='mouse'){ if(!e.target.closest(UI)) dragTarget=pointerX(e)-PIPE.w/2; return; }
+  if(e.pointerId!==tPid) return;
+  if(aimTouch){ aimFrom(e); return; }
+  const r=canvas.getBoundingClientRect(), dx=e.clientX-tLast; tLast=e.clientX; tStart.moved+=Math.abs(dx);
+  dragTarget=Math.max(1,Math.min(NX-1-PIPE.w,(dragTarget===null?pipe.x:dragTarget)+dx/r.width*NX*1.4));
+});
+stage.addEventListener('pointerup',e=>{ if(e.pointerId!==tPid) return; tPid=null; if(aimTouch){ aimTouch=false; launch(); return; } if(performance.now()-tStart.t<400&&tStart.moved<12) launch(); });
+stage.addEventListener('pointercancel',()=>{ tPid=null; aimTouch=false; });
+stage.addEventListener('wheel',e=>{ if(orbs.some(o=>o.on)){ aimA=Math.max(-0.95,Math.min(0.95,aimA+Math.sign(e.deltaY)*0.06)); } },{passive:true});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.getElementById('pauseBtn').addEventListener('click',()=>{ audio(); setPaused(!paused); });
+const lvEl=document.getElementById('levels'), pkEl=document.getElementById('perks');
+const PERKS=[{id:'wide',i:'↔️',n:'Wide pipe',d:'Pipe is 1 cell wider'},{id:'life',i:'❤️',n:'Spare ball',d:'Start every level with +1 ball'},{id:'laser',i:'🔫',n:'Laser start',d:'Every level starts with 2 s of laser'},{id:'boom',i:'💣',n:'Big blast',d:'Bomb bricks explode wider'},{id:'fire',i:'🔥',n:'Fire start',d:'Every level starts with 2 s of fireball'},{id:'cool',i:'🧊',n:'Cool ball',d:'The ball speeds up more slowly'}];
+function savePerks(){ try{ localStorage.setItem('bz_pk',JSON.stringify(perks)); localStorage.setItem('bz_pko',String(pkOffered)); }catch(e){} }
+function showPerks(next){
+  const pool=PERKS.filter(p=>!perks.includes(p.id)).sort(()=>Math.random()-0.5).slice(0,3); if(!pool.length){ loadLevel(next); return; }
+  pkEl.innerHTML='<div style="font-size:22px;font-weight:800">Choose a perk</div><div style="font-size:14px;opacity:.8;margin-bottom:4px">'+(perks.length>=3?'3 slots full: the oldest is replaced':'Stays active in later levels ('+perks.length+'/3)')+'</div>';
+  pool.forEach(p=>{ const b=document.createElement('button'); b.className='pk'; b.innerHTML='<span class="i">'+p.i+'</span><span><b>'+p.n+'</b><small>'+p.d+'</small></span>'; b.addEventListener('click',()=>{ audio(); if(perks.length>=3) perks.shift(); perks.push(p.id); savePerks(); loadLevel(next); }); pkEl.appendChild(b); });
+  const sk=document.createElement('button'); sk.className='tg'; sk.textContent='Skip'; sk.style.cssText='background:#fff;color:#000;border:0;border-radius:12px;padding:8px 22px;font-size:16px'; sk.addEventListener('click',()=>{ audio(); loadLevel(next); }); pkEl.appendChild(sk);
+  pkEl.style.display='flex';
+}
+function buildLevels(){
+  const gr=document.getElementById('lvGrid'); gr.innerHTML='';
+  let cleared=0; for(let k=0;k<TOTAL;k++) if(stars[k]) cleared++;
+  document.getElementById('lvInfo').textContent=(perks.length?perks.map(id=>PERKS.find(p=>p.id===id).i).join(' ')+' · ':'')+cleared+' / '+TOTAL+' completed · ★ '+Object.keys(stars).filter(k=>+k<TOTAL).reduce((a,k)=>a+stars[k],0)+' / '+TOTAL*3;
+  let curBtn=null; document.getElementById('lvMsg').textContent='';
+  for(let w=0;w<TOTAL/10;w++){
+    const h=document.createElement('div'); h.className='wh'; h.textContent='World '+(w+1)+' · '+WORLD_NAMES[w]+' · '+WORLD_RULE_NAMES[w]+(w>0&&maxClear()<w*10?' · 🔒\u00a0'+worldNeed(w)+'\u00a0★':''); gr.appendChild(h);
+    for(let j=0;j<10;j++){ const i=w*10+j, boss=(j===9), th=makeTheme(CARD_HUES[(w*3+j)%CARD_HUES.length]+w*20);
+      const b=document.createElement('button'); b.style.setProperty('--c',th.acc2);
+      const lr=lockReason(i); b.className=(i===levelIdx?'cur ':'')+(boss?'boss ':'')+(stars[i]?'done ':'')+(lr?'locked':'');
+      b.innerHTML='<b>'+(boss?'👑':i+1)+'</b><small>'+(lr?'🔒':stars[i]?'★'.repeat(stars[i])+'☆'.repeat(3-stars[i]):'—')+'</small>';
+      b.addEventListener('click',()=>{ audio(); const r=lockReason(i); if(r){ document.getElementById('lvMsg').textContent='🔒 '+r; return; } lvEl.style.display='none'; loadLevel(i); });
+      gr.appendChild(b); if(i===levelIdx) curBtn=b; } }
+  if(dev){ const h=document.createElement('div'); h.className='wh'; h.textContent='Secret levels'; gr.appendChild(h);
+    for(const si of MAZE_AT){ const b=document.createElement('button'); b.style.setProperty('--c','#ffd54f'); b.className=(levelIdx===si?'cur ':'')+'boss'+(stars[si]?' done':'');
+      b.innerHTML='<b>'+(si+1)+'</b><small>'+(stars[si]?'★'.repeat(stars[si])+'☆'.repeat(3-stars[si]):'—')+'</small>';
+      b.addEventListener('click',()=>{ audio(); lvEl.style.display='none'; loadLevel(si); }); gr.appendChild(b); } }
+  if(curBtn) setTimeout(()=>curBtn.scrollIntoView({block:'center'}),0);
+}
+document.getElementById('lvl').addEventListener('click',()=>{ audio(); buildLevels(); lvEl.style.display='flex'; if(state==='play'&&!paused) setPaused(true); });
+document.getElementById('lvClose').addEventListener('click',()=>{ lvEl.style.display='none'; });
+const setEl=document.getElementById('settings');
+(function(){ let n=0,tm=0; document.getElementById('setTitle').addEventListener('click',()=>{ n++; clearTimeout(tm); tm=setTimeout(()=>{ n=0; },1500); if(n>=7){ n=0; dev=!dev; try{ localStorage.setItem('bz_dev',dev?'1':'0'); }catch(e){} const t=document.getElementById('setTitle'); t.textContent=dev?'Secret level unlocked':'Secret level locked'; setTimeout(()=>{ t.textContent='Settings'; },1800); } }); })();
+function labels(){ document.querySelectorAll('.tg[data-s]').forEach(b=>{ const k=b.dataset.s; const n={sound:'Sound',vib:'Vibration',shake:'Screen shake'}[k]; b.textContent=n+': '+(settings[k]?'on':'off'); }); }
+document.getElementById('setBtn').addEventListener('click',()=>{ audio(); labels(); setEl.style.display='flex'; if(state==='play'&&!paused) setPaused(true); });
+document.querySelectorAll('.tg[data-s]').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.s; settings[k]=!settings[k]; saveSettings(); labels(); if(k==='vib'&&settings.vib) vibrate(30); }));
+document.getElementById('setClose').addEventListener('click',()=>{ setEl.style.display='none'; });
+{ const w=document.getElementById('wipe'); let armed=0, tm=0;
+  w.addEventListener('click',()=>{ audio();
+    if(!armed){ armed=1; w.textContent='Are you sure? Tap again'; clearTimeout(tm); tm=setTimeout(()=>{ armed=0; w.textContent='🗑 Erase game data'; },4000); return; }
+    armed=0; clearTimeout(tm); w.textContent='🗑 Erase game data';
+    try{ ['bz_lb','bz_st','bz_pk','bz_pko','bz_level','bz_hint'].forEach(k=>localStorage.removeItem(k)); hintDone=false; }catch(e){}
+    lb={}; stars={}; perks=[]; pkOffered=-1; fails={}; setEl.style.display='none'; loadLevel(0); }); }
+document.getElementById('prvBtn').addEventListener('click',()=>{ audio(); document.getElementById('privacy').style.display='flex'; });
+document.getElementById('prvClose').addEventListener('click',()=>{ document.getElementById('privacy').style.display='none'; });
+document.getElementById('rst').addEventListener('click',()=>{ setEl.style.display='none'; loadLevel(levelIdx); });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&state==='play'&&!paused) setPaused(true); });
+msgBtn.addEventListener('click',()=>{ audio(); const a=msgBtn.dataset.act; if(a==='resume'){ paused=false; hideMsg(); return; }
+  if(a==='next'&&!canPlay(levelIdx+1)){ hideMsg(); buildLevels(); document.getElementById('lvMsg').textContent='🔒 '+lockReason(levelIdx+1); lvEl.style.display='flex'; return; }
+  loadLevel(a==='next'?levelIdx+1:a==='retry'?levelIdx:0); });
+function showMsg(t,btn,act){ msgText.innerHTML=t; msgBtn.textContent=btn; msgBtn.dataset.act=act; msg.style.display='flex'; }
+function hideMsg(){ msg.style.display='none'; }
+
+/* ---------------- Fizik ---------------- */
+const cellSolid=(cx,cy)=> cx<0||cx>=NX||cy<0 ? true : cy>=NY ? false : (grid[cy][cx]===1||grid[cy][cx]===2||grid[cy][cx]===5);
+function burst(x,y,n,color){ for(let i=0;i<n;i++){ const a=Math.random()*6.283,s=2+Math.random()*6; parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,life:0.35+Math.random()*0.3,c:color}); } }
+function explode(cx,cy){
+  addTrauma(0.55); flashA=0.32; sfx.boom(); vibrate(40); freezeUntil=performance.now()+45;
+  burst(cx+0.5,cy+0.5,34,'#FFB300'); burst(cx+0.5,cy+0.5,16,'#FFFFFF');
+  texts.push({x:cx+0.5,y:cy-1,t:0.9,s:'BOOM!'});
+  for(let dy=-3;dy<=3;dy++) for(let dx=-3;dx<=3;dx++){ if((dx||dy)&&dx*dx+dy*dy<=(hasPk('boom')?8:5)) damage(cx+dx,cy+dy,true); }
+}
+function tripleBalls(x,y){
+  const src=orbs.filter(o=>!o.on); if(!src.length) return; let made=0;
+  for(const o of src){ const sp=Math.hypot(o.vx,o.vy)||CUR.speed;
+    for(const a of [-0.45,0.45]){ if(orbs.length>=12) break; const c=Math.cos(a), sn=Math.sin(a); orbs.push(newOrb(false,o.x,o.y,o.vx*c-o.vy*sn,o.vx*sn+o.vy*c,o.m)); made++; } }
+  if(made){ texts.push({x:x,y:y-1,t:1,s:'x3 ●'}); burst(x,y,22,'#FFD54F'); sfx.bonus(); vibrate(25); }
+}
+function damage(cx,cy,force){
+  if(cx<0||cx>=NX||cy<0||cy>=NY||grid[cy][cx]!==2) return false;
+  hp[cy][cx]=force?0:hp[cy][cx]-1; flash[cy][cx]=0.12; idleT=0;
+  if(hp[cy][cx]<=0){
+    const orig=og[cy][cx], hard=orig===3, isBomb=bm[cy][cx];
+    if(RULES.has('crack')){ for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=cx+dx, ny=cy+dy; if(grid[ny]&&grid[ny][nx]===2&&hp[ny][nx]>=2&&Math.random()<0.4){ hp[ny][nx]--; flash[ny][nx]=0.2; } } }
+    if(RULES.has('regrow')&&!hard&&!isBomb&&state==='play'&&Math.random()<0.3) regrows.push({x:cx,y:cy,t:8+Math.random()*4});
+    const isX=xm[cy][cx]; grid[cy][cx]=0; bm[cy][cx]=false; xm[cy][cx]=false; left--; combo++;
+    if(isX) tripleBalls(cx+0.5,cy+0.5);
+    const gain=orig*10*Math.max(1,Math.floor(combo/3)+1); score+=gain;
+    burst(cx+0.5,cy+0.5,hard?18:8,isBomb?'#FFB300':brickColor(cy,orig));
+    if(combo>=5&&combo%5===0){ comboPop=1; flashA=Math.max(flashA,0.2); addTrauma(0.25); burst(cx+0.5,cy+0.5,26,TH.acc2); sfx.combo(); vibrate(30); }
+    if(hard){ if(spare<MAX_SPARE){ spare++; texts.push({x:cx+0.5,y:cy-1,t:1,s:'+1 ●'}); } else { score+=500; texts.push({x:cx+0.5,y:cy-1,t:1,s:'MAX +500'}); } sfx.bonus(); addTrauma(0.35); freezeUntil=performance.now()+55; vibrate(25); }
+    else if(!isBomb){ sfx.break(combo); addTrauma(0.1); }
+    if(orig>=2&&(orig===3||Math.random()<CUR.cap)){ const ks=['W','W','S','S','M','M','L','L','P','P','F']; let k=ks[(Math.random()*ks.length)|0]; if(k==='F'){ if(fireMade>=1) k='M'; else fireMade++; } capsMade++; caps.push({x:cx+0.5,y:cy+0.5,k}); }
+    setHud();
+    if(isBomb) explode(cx,cy);
+  } else sfx.hit();
+  return true;
+}
+function bump(ball,cx,cy){
+  ball.m=Math.min(CUR.maxHeat,ball.m+0.18);
+  const base=(CUR.speed)*ball.m, sp=Math.hypot(ball.vx,ball.vy), ns=Math.min(Math.max(sp*1.55,base*1.25),base*2.1);
+  ball.vx*=ns/sp; ball.vy*=ns/sp; flash[cy][cx]=0.2; score+=5; sfx.bump(); addTrauma(0.18); vibrate(18); flashA=Math.max(flashA,0.06);
+  burst(cx+0.5,cy+0.5,10,TH.acc2);
+}
+function hitCells(x0,x1,y0,y1,ball){ // çarpışan hücrelere hasar ver, çarpışma var mı döndür
+  let hit=false;
+  for(let cy=Math.floor(y0);cy<=Math.floor(y1);cy++) for(let cx=Math.floor(x0);cx<=Math.floor(x1);cx++){
+    if(fireT>0&&grid[cy]&&grid[cy][cx]===2){ damage(cx,cy,true); continue; }
+        if(cellSolid(cx,cy)){ if(ball) ball.m=Math.min(CUR.maxHeat,ball.m+(grid[cy]&&grid[cy][cx]===2?BALL.heat:BALL.heatWall)); if(grid[cy]&&grid[cy][cx]===5){ hit=true; bump(ball,cx,cy); continue; } damage(cx,cy); if(cellSolid(cx,cy)) hit=true; } // kırılan tuğlada top durmadan devam eder
+  }
+  return hit;
+}
+function boost(ball,k,heat){ ball.m=Math.min(CUR.maxHeat,ball.m+heat); const base=CUR.speed*ball.m, sp=Math.hypot(ball.vx,ball.vy), ns=Math.min(Math.max(sp*k,base*1.15),base*1.9); ball.vx*=ns/sp; ball.vy*=ns/sp; }
+function moveBall(ball,dt){
+  const r=BALL.r; dt*=slowT>0?0.7:1;
+  if(HOLE){ const dx=HOLE.x+0.5-ball.x, dy=HOLE.y+0.5-ball.y, d2=dx*dx+dy*dy+6, a=420/d2/Math.sqrt(d2); ball.vx+=dx*a*dt; ball.vy+=dy*a*dt; }
+  if(STRIPS.length){ let inn=-1; STRIPS.forEach((y,k)=>{ if(ball.y>y&&ball.y<y+1) inn=k; }); if(inn>=0&&ball.strip!==inn){ boost(ball,1.3,0.06); sfx.bump(); burst(ball.x,ball.y,6,TH.acc2); } ball.strip=inn; }
+  // x
+  if(CUR.wind) ball.vx+=CUR.wind*dt;
+  ball.x+=ball.vx*dt;
+  if(hitCells(ball.x-r,ball.x+r-1e-6,ball.y-r,ball.y+r-1e-6,ball)){
+    ball.x-=ball.vx*dt; ball.vx=-ball.vx; if(left>=0) sfx.wall();
+  }
+  // y
+  ball.y+=ball.vy*dt;
+  if(hitCells(ball.x-r,ball.x+r-1e-6,ball.y-r,ball.y+r-1e-6,ball)){
+    ball.y-=ball.vy*dt; ball.vy=-ball.vy;
+  }
+  // hareketli engeller
+  for(const m of movers){
+    if(ball.x+r>m.x&&ball.x-r<m.x+m.w&&ball.y+r>m.y&&ball.y-r<m.y+m.h){
+      const dT=ball.y+r-m.y, dB=m.y+m.h-(ball.y-r), dL=ball.x+r-m.x, dR=m.x+m.w-(ball.x-r), mn=Math.min(dT,dB,dL,dR);
+      if(mn===dT){ ball.vy=-Math.abs(ball.vy); ball.y=m.y-r-0.001; } else if(mn===dB){ ball.vy=Math.abs(ball.vy); ball.y=m.y+m.h+r+0.001; }
+      else if(mn===dL){ ball.vx=-Math.abs(ball.vx); ball.x=m.x-r-0.001; } else { ball.vx=Math.abs(ball.vx); ball.x=m.x+m.w+r+0.001; }
+      ball.vx+=m.vx*0.4; ball.m=Math.min(CUR.maxHeat,ball.m+0.01); sfx.hit(); addTrauma(0.05);
+    }
+  }
+  // saptırıcı: top merkezi çapraz hücreye girince 45° yansır
+  const dcx=Math.floor(ball.x), dcy=Math.floor(ball.y), dv=(dcy>=0&&dcy<NY&&dcx>=0&&dcx<NX)?grid[dcy][dcx]:0;
+  if(dv===3||dv===4){
+    if(ball.def!==dcx+','+dcy){ ball.def=dcx+','+dcy;
+      const vx=ball.vx, vy=ball.vy;
+      if(dv===3){ ball.vx=-vy; ball.vy=-vx; } else { ball.vx=vy; ball.vy=vx; }
+      ball.m=Math.min(CUR.maxHeat,ball.m+0.1);
+      { const base=(CUR.speed)*ball.m, sp1=Math.hypot(ball.vx,ball.vy), ns1=Math.min(Math.max(sp1*1.4,base*1.15),base*1.9); ball.vx*=ns1/sp1; ball.vy*=ns1/sp1; }
+      flash[dcy][dcx]=0.2; sfx.deflect(); score+=2; addTrauma(0.1); burst(dcx+0.5,dcy+0.5,8,TH.acc2); vibrate(10); }
+  } else ball.def=null;
+  { const tgt=(CUR.speed)*ball.m, sp0=Math.hypot(ball.vx,ball.vy), ns=sp0+(tgt-sp0)*Math.min(1,(sp0>tgt?1.6:6)*dt); ball.vx*=ns/sp0; ball.vy*=ns/sp0; }
+  // boru
+  if(ball.vy>0 && ball.y+r>=PIPE.top && ball.y-r<PIPE.top+1.2 && ball.x>=pipe.x-r && ball.x<=pipe.x+PIPE.w+r){
+    const rel=Math.max(-1,Math.min(1,(ball.x-(pipe.x+PIPE.w/2))/(PIPE.w/2+r)));
+    const sp=Math.hypot(ball.vx,ball.vy), a=Math.max(-1.25,Math.min(1.25,rel*1.05+Math.max(-26,Math.min(26,pipe.v))*0.022)); // yönlendirme + sürtme
+    if(Math.abs(pipe.v)>9){ burst(ball.x,PIPE.top,6,'#fff'); if(Math.abs(pipe.v)>16) texts.push({x:ball.x,y:PIPE.top-2,t:0.5,s:'Spin!'}); }
+    ball.vx=Math.sin(a)*sp; ball.vy=-Math.cos(a)*sp; ball.y=PIPE.top-r-0.001; ball.m=Math.min(CUR.maxHeat,ball.m+BALL.heatPipe); sfx.pipe(); combo=0; pipe.sq=0.18; addTrauma(0.06); vibrate(8);
+  }
+  // çok yatay gitmesin
+  const sp=Math.hypot(ball.vx,ball.vy), min=sp*0.3;
+  if(Math.abs(ball.vy)<min){ ball.vy=(ball.vy<0?-1:1)*min; const k=Math.sqrt(sp*sp-min*min); ball.vx=(ball.vx<0?-1:1)*k; }
+}
+function descend(){
+  // tuğlalar bir satır iner; engelle karşılaşan tuğla yerinde kalır
+  for(let y=NY-3;y>=1;y--) for(let x=1;x<NX-1;x++){
+    if(grid[y][x]!==2) continue;
+    const tg=grid[y+1][x]; if(tg!==0&&tg!==3&&tg!==4) continue;
+    grid[y+1][x]=2; hp[y+1][x]=hp[y][x]; og[y+1][x]=og[y][x]; bm[y+1][x]=bm[y][x]; xm[y+1][x]=xm[y][x]; flash[y+1][x]=flash[y][x];
+    grid[y][x]=0; hp[y][x]=0; og[y][x]=0; bm[y][x]=false; xm[y][x]=false;
+  }
+  sfx.tick(); addTrauma(0.14);
+  for(let y=PIPE.top-2;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ state='over'; fails[levelIdx]=(fails[levelIdx]||0)+1; showMsg('The bricks reached the pipe!<br><small>Score: '+score+'</small>','Try again','retry'); sfx.lose(); return; }
+}
+function ruleStep(dt){
+  if(shrinkT>0){ shrinkT-=dt; if(shrinkT<=0){ PIPE.w=PIPE.base+(wideT>0?4:0); pipe.x=Math.min(pipe.x,NX-1-PIPE.w); } }
+  if(RULES.has('lava')&&orbs.some(o=>!o.on)){ lavaT-=dt; if(lavaT<=0){ lavaT=6.5-2*(CUR.t||0); lavas.push({x:2+Math.random()*(NX-5),y:1,w:1.1}); } }
+  for(let i=lavas.length-1;i>=0;i--){ const q=lavas[i];
+    if(q.w>0){ q.w-=dt; continue; }
+    q.y+=10.5*dt; const cx=Math.floor(q.x), cy=Math.floor(q.y);
+    if(cy>=0&&cy<NY&&grid[cy][cx]===2){ damage(cx,cy,true); burst(q.x,q.y,10,'#FF6D00'); lavas.splice(i,1); continue; }
+    if(cy>=0&&cy<NY&&(grid[cy][cx]===1)){ lavas.splice(i,1); continue; }
+    if(q.y>=PIPE.top-0.3){ if(q.x>pipe.x-0.4&&q.x<pipe.x+PIPE.w+0.4){ PIPE.w=Math.max(4,PIPE.w-3); shrinkT=5; texts.push({x:q.x,y:PIPE.top-2,t:1,s:'Pipe shrunk!'}); sfx.lose(); burst(q.x,PIPE.top,14,'#FF6D00'); pipe.x=Math.min(pipe.x,NX-1-PIPE.w); } lavas.splice(i,1); } }
+  for(let i=regrows.length-1;i>=0;i--){ const q=regrows[i]; q.t-=dt; if(q.t>0) continue; regrows.splice(i,1);
+    if(grid[q.y]&&grid[q.y][q.x]===0&&!orbs.some(o=>Math.abs(o.x-q.x-0.5)<1.6&&Math.abs(o.y-q.y-0.5)<1.6)){ grid[q.y][q.x]=2; hp[q.y][q.x]=1; og[q.y][q.x]=1; bm[q.y][q.x]=false; left++; flash[q.y][q.x]=0.3; burst(q.x+0.5,q.y+0.5,6,'#7CFC00'); } }
+}
+function step(dt){
+  const dir=(keys.right?1:0)-(keys.left?1:0), old=pipe.x;
+  if(dir) dragTarget=null;
+  if(dir) pipe.x+=dir*PIPE.speed*dt;
+  else if(dragTarget!==null){ const d=dragTarget-pipe.x, m=PIPE.speed*4*dt; pipe.x+=Math.abs(d)<m?d:Math.sign(d)*m; }
+  if(RULES.has('ice')){ const want=(pipe.x-old)/dt; iceV+=(want-iceV)*Math.min(1,dt*3.2); pipe.x=old+iceV*dt; }
+  pipe.x=Math.max(1,Math.min(NX-1-PIPE.w,pipe.x)); pipe.v=(pipe.x-old)/dt;
+  pipe.sq=Math.max(0,pipe.sq-dt);
+  if(slowT>0) slowT-=dt;
+  gameT+=dt;
+  ruleStep(dt);
+  if(left>0&&left<=3){ for(const o of orbs){ if(o.on||o.vy>=0) continue; let bd=1e9,bx=0,by=0; for(let y=1;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ const d=(x+0.5-o.x)**2+(y+0.5-o.y)**2; if(d<bd){ bd=d; bx=x+0.5; by=y+0.5; } }
+    if(bd<1e9&&bd>2.5){ const a=Math.atan2(o.vy,o.vx), w=Math.atan2(by-o.y,bx-o.x); let df=w-a; while(df>Math.PI) df-=2*Math.PI; while(df<-Math.PI) df+=2*Math.PI; const da=Math.max(-1,Math.min(1,df))*Math.min(Math.abs(df),(left<=2?0.7:0.38)*dt), sp=Math.hypot(o.vx,o.vy), na=a+da; if(Math.sin(na)<-0.2){ o.vx=Math.cos(na)*sp; o.vy=Math.sin(na)*sp; } } } }
+  for(const m of movers){ const nx=m.x0+(0.5+0.5*Math.sin(gameT*m.sp+m.ph))*m.range; m.vx=(nx-m.x)/dt; m.x=nx; }
+  if(fireT>0) fireT-=dt;
+  if(left>0&&left<=2&&state==='play'&&!orbs.every(o=>o.on)) laserT=Math.max(laserT,0.6);
+  if(laserT>0){ laserT-=dt; laserCd-=dt; if(laserCd<=0){ laserCd=0.28; bolts.push({x:pipe.x+0.9,y:PIPE.top-0.3},{x:pipe.x+PIPE.w-0.9,y:PIPE.top-0.3}); sfx.laser(); } }
+  for(let i=bolts.length-1;i>=0;i--){ const b=bolts[i]; b.y-=34*dt; const cx=Math.floor(b.x), cy=Math.floor(b.y);
+    if(b.y<0||cellSolid(cx,cy)){ if(grid[cy]&&grid[cy][cx]===2){ damage(cx,cy); } bolts.splice(i,1); } }
+  if(CUR.desc>0&&orbs.some(o=>!o.on)){ descT+=dt; if(descT>=CUR.desc) { descT=0; descend(); } }
+  if(wideT>0){ wideT-=dt; if(wideT<=0){ PIPE.w=PIPE.base; pipe.x=Math.min(pipe.x,NX-1-PIPE.w); } }
+  if(spare===0&&orbs.length===1&&!orbs[0].on) idleT+=dt; else idleT=0;
+  if(idleT>=7&&state==='play'){ idleT=0; texts.push({x:NX/2,y:NY/2,t:1.5,s:'TIME UP!'}); left=0; }
+  for(let k=orbs.length-1;k>=0;k--){
+    const ball=orbs[k];
+    if(ball.on){ ball.x=pipe.x+PIPE.w/2; ball.y=PIPE.top-BALL.r-0.01; }
+    else{
+      const n=Math.ceil(dt/BALL.sub); for(let i=0;i<n;i++) moveBall(ball,dt/n);
+      ball.trail.push({x:ball.x,y:ball.y}); if(ball.trail.length>9) ball.trail.shift();
+      if(ball.y>NY+1) orbs.splice(k,1);
+    }
+  }
+  if(orbs.length===0){
+    spare--; lostN++; sfx.lose(); addTrauma(0.5); vibrate(60);
+    if(spare<0){ setHud(); state='over'; fails[levelIdx]=(fails[levelIdx]||0)+1; showMsg('Out of balls<br><small>Score: '+score+'</small>','Try again','retry'); }
+    else { resetBall(); setHud(); }
+  }
+  // kapsüller
+  for(let i=caps.length-1;i>=0;i--){ const c=caps[i]; c.y+=5*dt;
+    if(c.y>NY+1){ caps.splice(i,1); continue; }
+    if(c.y+0.5>=PIPE.top&&c.y-0.5<=PIPE.top+2&&c.x>=pipe.x-0.5&&c.x<=pipe.x+PIPE.w+0.5){
+      caps.splice(i,1); sfx.power(); score+=50; vibrate(15);
+      if(c.k==='W'){ PIPE.w=PIPE.base+4; wideT=6; pipe.x=Math.min(pipe.x,NX-1-PIPE.w); }
+      else if(c.k==='S') slowT=4;
+      else if(c.k==='L') laserT=3;
+      else if(c.k==='F') fireT=2.5;
+      else if(c.k==='P'){ if(spare<MAX_SPARE){ spare++; texts.push({x:c.x,y:PIPE.top-2,t:1,s:'+1 ●'}); setHud(); } else { score+=500; texts.push({x:c.x,y:PIPE.top-2,t:1,s:'MAX +500'}); } sfx.bonus(); }
+      else if(c.k==='M'){ const src=orbs.find(o=>!o.on); if(src&&orbs.length<5){ for(let j=-1;j<=1;j+=2){ const sp=Math.hypot(src.vx,src.vy), a=j*0.4; orbs.push(newOrb(false,src.x,src.y,Math.sin(a)*sp+src.vx*0.2,-Math.abs(Math.cos(a)*sp),src.m)); } } }
+    }
+  }
+  for(let i=texts.length-1;i>=0;i--){ texts[i].t-=dt; texts[i].y-=2*dt; if(texts[i].t<=0) texts.splice(i,1); }
+  for(let i=parts.length-1;i>=0;i--){ const q=parts[i]; q.life-=dt; q.vy+=40*dt; q.x+=q.vx*dt; q.y+=q.vy*dt; if(q.life<=0) parts.splice(i,1); }
+  if(left<=0&&state==='play'){ state='win'; stateT=0; score+=spare*100; if(score>best){ best=score; lb[levelIdx]=best; saveLb(); } fails[levelIdx]=0; { const st=lostN===0?3:lostN<=1?2:1; if(st>(stars[levelIdx]||0)){ stars[levelIdx]=st; saveStars(); } } if(levelIdx<TOTAL-1) sfx.win(); else sfx.finish(); }
+}
+
+/* ---------------- Çizim ---------------- */
+function resize(){
+  const hud=document.getElementById('hud'), help=document.getElementById('help');
+  const helpH=getComputedStyle(help).display==='none'?0:22;
+  const land=innerWidth>innerHeight*1.15&&innerHeight<720; document.body.classList.toggle('land',land);
+  const app=document.getElementById('app'), cs=getComputedStyle(app), padV=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom), padH=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight);
+  const maxW=land?innerWidth-168-14-padH-8:innerWidth-padH-8, maxH=land?innerHeight-padV-8:innerHeight-(hud.offsetHeight||44)-helpH-padV-18;
+  let fw=Math.floor(Math.min(maxW,(maxH-6)*NX/NY+6)); fw=Math.max(180,fw);
+  const fh=Math.round((fw-6)*NY/NX+6), rs=document.documentElement.style;
+  rs.setProperty('--fw',fw+'px'); rs.setProperty('--fh',fh+'px');
+  const inner=fw-6, dpr=Math.min(window.devicePixelRatio||1,3);
+  cell=Math.max(4,Math.floor(inner*dpr/NX)); canvas.width=cell*NX; canvas.height=cell*NY; SPR={};
+}
+addEventListener('resize',resize); addEventListener('orientationchange',()=>setTimeout(resize,200)); resize();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){ addEventListener('load',()=>{ try{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){} }); }
+
+function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+// tuğla şekli: 0 cam yuvarlak kare, 1 balon, 2 çipli kare, 3 elmas
+function shapePath(c,x,y,w,h){ c.beginPath(); c.rect(x,y,w,h); }
+const padOf=()=>Math.ceil(cell*0.8);
+function makeSprite(col,neon){
+  const pad=neon?padOf():0, S=cell+pad*2, c=document.createElement('canvas'); c.width=c.height=S; const k=c.getContext('2d');
+  const g=Math.max(1,cell*0.08), x=pad+g, y=pad+g, w=cell-2*g, h=cell-2*g;
+  if(neon){ k.shadowColor=col; k.shadowBlur=cell*0.9; }
+  shapePath(k,x,y,w,h); k.fillStyle=col; k.fill(); k.shadowBlur=0;
+  k.save(); shapePath(k,x,y,w,h); k.clip();
+  const gr=k.createLinearGradient(0,y,0,y+h);
+  gr.addColorStop(0,'rgba(255,255,255,0.6)'); gr.addColorStop(0.42,'rgba(255,255,255,0.1)'); gr.addColorStop(0.5,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,0.4)');
+  k.fillStyle=gr; k.fillRect(x-1,y-1,w+2,h+2);
+  
+  if(neon){ k.fillStyle='rgba(255,255,255,0.6)'; const d=cell*0.26; k.fillRect(pad+cell/2-d/2,pad+cell/2-d/2,d,d); }
+  k.restore();
+  shapePath(k,x,y,w,h); k.strokeStyle='rgba(0,0,0,0.45)'; k.lineWidth=Math.max(1,cell*0.05); k.stroke();
+  return c;
+}
+function sprite(col,neon){ const k=col+(neon?'n':''); return SPR[k]||(SPR[k]=makeSprite(col,neon)); }
+function metalSprite(){
+  if(SPR.metal) return SPR.metal;
+  const c=document.createElement('canvas'); c.width=c.height=cell; const k=c.getContext('2d'), g=Math.max(1,cell*0.07);
+  rr(k,g,g,cell-2*g,cell-2*g,cell*0.18); const gr=k.createLinearGradient(0,0,0,cell); gr.addColorStop(0,'#7d8a9e'); gr.addColorStop(0.5,'#4a5568'); gr.addColorStop(1,'#262d3a'); k.fillStyle=gr; k.fill();
+  k.strokeStyle='rgba(255,255,255,0.3)'; k.lineWidth=Math.max(1,cell*0.06); k.stroke();
+  return SPR.metal=c;
+}
+function draw(now){
+  const W=cell*NX, H=cell*NY;
+  const nowT=performance.now(); trauma=Math.max(0,trauma-(nowT-shakeLast)/1000*1.6); flashA=Math.max(0,flashA-(nowT-shakeLast)/1000*0.9); shakeLast=nowT;
+  ctx.setTransform(1,0,0,1,0,0);
+  const bgG=ctx.createLinearGradient(0,0,0,H); bgG.addColorStop(0,TH.bg); bgG.addColorStop(1,TH.bg2); ctx.fillStyle=bgG; ctx.fillRect(0,0,W,H);
+  if(false){ const s=trauma*trauma*cell*1.2, tt=nowT/25; ctx.translate(Math.sin(tt*1.7)*s,Math.sin(tt*2.3)*s); }
+  // çizim kâğıdı ızgarası
+  ctx.lineWidth=1;
+  for(let i=1;i<NX;i++){ ctx.strokeStyle=i%5===0?'rgba(120,170,255,0.16)':'rgba(120,170,255,0.07)'; ctx.beginPath(); ctx.moveTo(i*cell+0.5,0); ctx.lineTo(i*cell+0.5,H); ctx.stroke(); }
+  for(let i=1;i<NY;i++){ ctx.strokeStyle=i%5===0?'rgba(120,170,255,0.16)':'rgba(120,170,255,0.07)'; ctx.beginPath(); ctx.moveTo(0,i*cell+0.5); ctx.lineTo(W,i*cell+0.5); ctx.stroke(); }
+  // çerçeve içi kenar şeritleri
+  ctx.fillStyle='rgba(0,0,0,0.35)'; ctx.fillRect(0,0,W,cell); ctx.fillRect(0,0,cell,H); ctx.fillRect(W-cell,0,cell,H);
+  const pad=padOf();
+  for(let y=0;y<NY;y++) for(let x=0;x<NX;x++){
+    const v=grid[y][x];
+    if(v===0||v===3||v===4){
+      if(v){ const f=flash[y][x]>0; ctx.strokeStyle=f?'#fff':TH.acc2; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*(f?1.6:0.9); ctx.lineWidth=Math.max(2,cell*0.26); ctx.lineCap='round';
+        ctx.beginPath(); if(v===3){ ctx.moveTo(x*cell+cell*0.14,y*cell+cell*0.86); ctx.lineTo(x*cell+cell*0.86,y*cell+cell*0.14); } else { ctx.moveTo(x*cell+cell*0.14,y*cell+cell*0.14); ctx.lineTo(x*cell+cell*0.86,y*cell+cell*0.86); }
+        ctx.stroke(); ctx.shadowBlur=0; ctx.lineCap='butt'; }
+    }
+    else if(v===5){
+      const f=flash[y][x]>0, cx=x*cell+cell/2, cy=y*cell+cell/2;
+      ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*(f?2.2:1.1);
+      const rg=ctx.createRadialGradient(cx-cell*0.12,cy-cell*0.15,cell*0.05,cx,cy,cell*0.5); rg.addColorStop(0,'#fff'); rg.addColorStop(0.5,f?'#fff':TH.acc2); rg.addColorStop(1,'rgba(0,0,0,0.4)');
+      ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(cx,cy,cell*0.47,0,6.283); ctx.fill(); ctx.shadowBlur=0;
+      ctx.strokeStyle='rgba(0,0,0,0.5)'; ctx.lineWidth=Math.max(1,cell*0.06); ctx.beginPath(); ctx.arc(cx,cy,cell*0.26,0,6.283); ctx.stroke();
+    }
+    else if(v===1){
+      if(x===0||x===NX-1||y===0) continue;
+      ctx.drawImage(metalSprite(),x*cell,y*cell);
+    }
+    else{
+      const f=flash[y][x]>0, o=og[y][x], neon=o>=2, col=f?'#FFFFFF':brickColor(y,o);
+      if(neon) ctx.globalAlpha=0.78+0.22*Math.sin(now/230+x*0.7+y*0.45);
+      const isX=xm[y][x]; const isB=bm[y][x]; const spr=isX?sprite('#C2185B',true):isB?sprite('#2b2b33',true):sprite(col,neon), off=(neon||isB||isX)?pad:0;
+      ctx.drawImage(spr,x*cell-off,y*cell-off); ctx.globalAlpha=1;
+      if(isX){ ctx.fillStyle='#FFE082'; ctx.font='900 '+Math.round(cell*0.78)+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('×3',x*cell+cell/2,y*cell+cell*0.55); }
+      if(isB){ ctx.fillStyle=(Math.sin(now/120+x)>0)?'#FFB300':'#FF5722'; ctx.beginPath(); ctx.arc(x*cell+cell/2,y*cell+cell*0.55,cell*0.26,0,6.283); ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=Math.max(1,cell*0.07); ctx.beginPath(); ctx.moveTo(x*cell+cell*0.6,y*cell+cell*0.32); ctx.lineTo(x*cell+cell*0.75,y*cell+cell*0.18); ctx.stroke(); }
+      if(o>hp[y][x]&&!f){ ctx.fillStyle='rgba(0,0,0,'+(0.2*(o-hp[y][x]))+')'; const g=Math.max(1,cell*0.08); shapePath(ctx,x*cell+g,y*cell+g,cell-2*g,cell-2*g); ctx.fill(); }
+      if(neon&&!f&&Math.sin(now/90+x*13.7+y*7.1)>0.96){ ctx.strokeStyle='rgba(255,255,255,0.9)'; ctx.lineWidth=Math.max(1,cell*0.07); ctx.beginPath(); const bx=x*cell,by=y*cell; ctx.moveTo(bx+cell*0.2,by+cell*0.3); ctx.lineTo(bx+cell*0.45,by+cell*0.55); ctx.lineTo(bx+cell*0.35,by+cell*0.6); ctx.lineTo(bx+cell*0.8,by+cell*0.8); ctx.stroke(); }
+    }
+    if(flash[y][x]>0) flash[y][x]=Math.max(0,flash[y][x]-0.016);
+  }
+  // çerçevenin iç çizgileri (düz + noktalı)
+  ctx.strokeStyle=TH.acc; ctx.globalAlpha=0.55; ctx.lineWidth=Math.max(1,cell*0.1); ctx.strokeRect(cell+0.5,cell+0.5,W-cell*2-1,H);
+  ctx.setLineDash([cell*0.25,cell*0.4]); ctx.globalAlpha=0.35; ctx.strokeRect(cell*1.5,cell*1.5,W-cell*3,H); ctx.setLineDash([]); ctx.globalAlpha=1;
+
+  // boru / paddle: metal gövde, uçlarda ışıklar, alta neon çizgi
+  const sq=pipe.sq>0?pipe.sq/0.18:0, ex=cell*0.5*sq;
+  const px=pipe.x*cell-ex, pw=PIPE.w*cell+ex*2, ph=cell*(1.7-0.3*sq), py=PIPE.top*cell+cell*0.15+cell*0.3*sq;
+  ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*1.3;
+  rr(ctx,px,py,pw,ph,ph*0.42); const pg=ctx.createLinearGradient(0,py,0,py+ph); pg.addColorStop(0,'#8fa0b8'); pg.addColorStop(0.35,'#55657d'); pg.addColorStop(1,'#1c2433'); ctx.fillStyle=pg; ctx.fill(); ctx.shadowBlur=0;
+  rr(ctx,px,py,pw,ph,ph*0.42); ctx.strokeStyle='rgba(255,255,255,0.35)'; ctx.lineWidth=Math.max(1,cell*0.07); ctx.stroke();
+  const lw=pw*0.16, lh=Math.max(2,ph*0.16);
+  ctx.fillStyle=TH.acc2; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*0.6;
+  for(let k=0;k<3;k++){ ctx.fillRect(px+pw*0.08+k*lw*0.38,py+ph*0.3,lw*0.26,lh); ctx.fillRect(px+pw*0.92-lw*0.26-k*lw*0.38,py+ph*0.3,lw*0.26,lh); }
+  const sg=ctx.createLinearGradient(px+pw*0.25,0,px+pw*0.75,0); sg.addColorStop(0,'rgba(255,255,255,0)'); sg.addColorStop(0.5,TH.acc2); sg.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=sg; ctx.fillRect(px+pw*0.2,py+ph*0.78,pw*0.6,Math.max(2,ph*0.12)); ctx.shadowBlur=0;
+  // hareketli engeller
+  { const tt=performance.now()/1000;
+    if(left>0&&left<=4){ ctx.save(); ctx.strokeStyle='#fff'; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*0.8; ctx.lineWidth=cell*0.12; ctx.globalAlpha=0.45+0.4*Math.sin(tt*6); for(let y=1;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ ctx.beginPath(); ctx.arc((x+0.5)*cell,(y+0.5)*cell,cell*(0.85+0.15*Math.sin(tt*6)),0,7); ctx.stroke(); } ctx.restore(); }
+    STRIPS.forEach(y=>{ ctx.save(); ctx.globalAlpha=0.35; ctx.fillStyle=TH.acc2; ctx.fillRect(cell*1,y*cell,cell*(NX-2),cell); ctx.globalAlpha=0.9; ctx.fillStyle='#fff'; ctx.font='bold '+Math.round(cell*0.9)+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; for(let x=2;x<NX-1;x+=3) ctx.fillText('»',(x+((tt*4)%3))*cell,(y+0.5)*cell); ctx.restore(); });
+    if(HOLE){ const hx=(HOLE.x+0.5)*cell, hy=(HOLE.y+0.5)*cell, R=cell*2.6; ctx.save(); const g=ctx.createRadialGradient(hx,hy,0,hx,hy,R); g.addColorStop(0,'rgba(0,0,0,1)'); g.addColorStop(0.45,'rgba(10,0,30,0.9)'); g.addColorStop(1,'rgba(120,60,255,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(hx,hy,R,0,7); ctx.fill(); ctx.strokeStyle='rgba(200,170,255,0.7)'; ctx.lineWidth=cell*0.12; for(let k=0;k<3;k++){ ctx.beginPath(); ctx.arc(hx,hy,R*(0.35+k*0.2),tt*(2-k*0.6)+k*2,tt*(2-k*0.6)+k*2+2.2); ctx.stroke(); } ctx.restore(); }
+    lavas.forEach(q=>{ ctx.save(); if(q.w>0){ ctx.globalAlpha=0.25+0.25*Math.sin(tt*20); ctx.fillStyle='#FF3D00'; ctx.fillRect((q.x-0.4)*cell,cell*1,cell*0.8,cell*(NY-6)); } else { ctx.shadowColor='#FF6D00'; ctx.shadowBlur=cell*1.2; ctx.fillStyle='#FFAB00'; ctx.beginPath(); ctx.arc(q.x*cell,q.y*cell,cell*0.7,0,7); ctx.fill(); ctx.fillStyle='#FF3D00'; ctx.beginPath(); ctx.arc(q.x*cell,(q.y-0.6)*cell,cell*0.45,0,7); ctx.fill(); } ctx.restore(); });
+  }
+  movers.forEach(m=>{ ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*0.9; rr(ctx,m.x*cell,m.y*cell,m.w*cell,m.h*cell,m.h*cell*0.45); const mg=ctx.createLinearGradient(0,m.y*cell,0,(m.y+m.h)*cell); mg.addColorStop(0,'#c5d0e0'); mg.addColorStop(1,'#56637a'); ctx.fillStyle=mg; ctx.fill(); ctx.shadowBlur=0; ctx.fillStyle=TH.acc2; ctx.fillRect((m.x+0.3)*cell,(m.y+m.h*0.4)*cell,(m.w-0.6)*cell,Math.max(2,cell*0.14)); });
+  // lazer
+  bolts.forEach(b=>{ ctx.shadowColor='#FF5252'; ctx.shadowBlur=cell*0.8; ctx.fillStyle='#FFD0D0'; ctx.fillRect(b.x*cell-cell*0.09,b.y*cell-cell*0.5,cell*0.18,cell); ctx.shadowBlur=0; });
+  // tehlike çizgisi
+  { let low=0; for(let y=PIPE.top-10;y<PIPE.top-2;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2) low=Math.max(low,y);
+    if(low){ ctx.strokeStyle='rgba(255,70,70,'+(0.3+0.3*Math.sin(now/150))+')'; ctx.setLineDash([cell*0.6,cell*0.4]); ctx.lineWidth=Math.max(1.5,cell*0.12); ctx.beginPath(); ctx.moveTo(cell,(PIPE.top-2)*cell); ctx.lineTo(W-cell,(PIPE.top-2)*cell); ctx.stroke(); ctx.setLineDash([]); } }
+  // kapsüller
+  caps.forEach(c=>{ const P=POW[c.k]; ctx.shadowColor=P.c; ctx.shadowBlur=cell*1.1; ctx.fillStyle=P.c; const w=cell*1.7,h=cell*0.95,x=c.x*cell-w/2,y=c.y*cell-h/2; rr(ctx,x,y,w,h,h/2); ctx.fill(); ctx.shadowBlur=0; ctx.fillStyle='#000'; ctx.font='bold '+Math.round(cell*0.8)+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(P.l,c.x*cell,c.y*cell+1); });
+  // parçacıklar
+  parts.forEach(q=>{ ctx.fillStyle=q.c; ctx.globalAlpha=Math.min(1,q.life*3); const s=Math.max(2,cell*0.22); ctx.fillRect(q.x*cell-s/2,q.y*cell-s/2,s,s); ctx.globalAlpha=1; });
+  // toplar
+  orbs.forEach(ball=>{
+    ball.trail.forEach((q,i)=>{ ctx.fillStyle=fireT>0?'#ff6d00':TH.acc2; ctx.globalAlpha=0.05+0.05*i; ctx.beginPath(); ctx.arc(q.x*cell,q.y*cell,BALL.r*cell*(0.4+0.07*i),0,6.283); ctx.fill(); ctx.globalAlpha=1; });
+    const bx=ball.x*cell, by=ball.y*cell, br=BALL.r*cell;
+    ctx.shadowColor=fireT>0?'#ff6d00':'#ffd27a'; ctx.shadowBlur=cell*(fireT>0?2.6:1.6);
+    const hot=Math.min(1,(ball.m-1)/1.2); const bg=ctx.createRadialGradient(bx-br*0.3,by-br*0.3,br*0.1,bx,by,br*1.1); bg.addColorStop(0,'#fff'); bg.addColorStop(0.55,fireT>0?'#ffb74d':slowT>0?'#b8f0c0':'#ffe6a0'); bg.addColorStop(1,fireT>0?'#ff3d00':slowT>0?'#4caf50':'hsl('+(30-hot*28)+',100%,58%)');
+    ctx.fillStyle=bg; ctx.beginPath(); ctx.arc(bx,by,br,0,6.283); ctx.fill(); ctx.shadowBlur=0;
+    ctx.fillStyle='rgba(255,255,255,0.85)'; for(let k=0;k<3;k++){ const a=now/300+k*2.1, d=br*(1.9+0.4*Math.sin(now/200+k)); ctx.fillRect(bx+Math.cos(a)*d-1,by+Math.sin(a)*d-1,Math.max(2,cell*0.12),Math.max(2,cell*0.12)); }
+  });
+  const ball=orbs[0];
+  texts.forEach(q=>{ ctx.globalAlpha=Math.min(1,q.t*2); ctx.fillStyle='#fff'; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*(q.big?1.4:0.6); ctx.font='bold '+Math.round(cell*(q.big?2.3:1.1))+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(q.s,q.x*cell,q.y*cell); ctx.shadowBlur=0; ctx.globalAlpha=1; });
+  { comboShow+=(combo-comboShow)*0.25; comboPop=Math.max(0,comboPop-0.05);
+    if(combo>=2){ const k=Math.min(1,combo/30), pw=cell*(3.8+k*1.2), ph=cell*(1.5+k*0.4), cx0=W/2, cy0=cell*3.2, sc=1+comboPop*0.25;
+      ctx.save(); ctx.translate(cx0,cy0); ctx.scale(sc,sc); ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*(0.5+k*2);
+      rr(ctx,-pw/2,-ph/2,pw,ph,ph/2); ctx.fillStyle='hsla('+((TH.hf+k*80)%360)+',90%,'+(30+k*20)+'%,0.85)'; ctx.fill(); ctx.lineWidth=cell*0.12; ctx.strokeStyle='#fff'; ctx.stroke();
+      ctx.shadowBlur=0; ctx.fillStyle='#fff'; ctx.font='bold '+Math.round(cell*(1.2+k*0.3))+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('x'+combo,0,cell*0.05); ctx.restore(); } }
+  ctx.fillStyle='hsl('+TH.hf+',90%,72%)'; ctx.font='bold '+Math.round(cell*1.3)+'px system-ui'; ctx.textBaseline='middle'; ctx.textAlign='left'; ctx.fillText('SCORE '+score,cell*2.4,cell*2.2);
+  ctx.textAlign='right'; ctx.fillText('BEST '+Math.max(best,score),W-cell*2.4,cell*2.2);
+  if(!hintDone&&state==='play'&&!paused&&levelIdx===0){ ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='rgba(255,255,255,'+(0.75+0.25*Math.sin(performance.now()/260))+')'; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*0.8; ctx.font='bold '+Math.round(cell*1.35)+'px system-ui'; ctx.fillText('Swipe to move the pipe',W/2,H*0.66); ctx.fillText('Drag above the ball to aim',W/2,H*0.66+cell*2); ctx.fillText('Release to launch',W/2,H*0.66+cell*4); ctx.restore(); }
+  if(idleT>2){ ctx.textAlign='center'; ctx.fillStyle='rgba(255,255,255,0.92)'; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell; ctx.font='bold '+Math.round(cell*2)+'px system-ui'; ctx.fillText('LAST BALL · '+Math.ceil(7-idleT),W/2,H*0.62); ctx.shadowBlur=0; }
+  { const act=[['WIDE','#4FC3F7',wideT,6],['SLOW','#A5D6A7',slowT,4],['LASER','#FF5252',laserT,3],['FIRE','#FF9100',fireT,2.5]].filter(a=>a[2]>0);
+    if(act.length){ const pw=cell*5.4, ph=cell*1.5, gp=cell*0.3, tot=act.length*pw+(act.length-1)*gp, y0=cell*(NY-2.1);
+      act.forEach((a,k)=>{ const x0=(W-tot)/2+k*(pw+gp); ctx.save(); ctx.shadowColor=a[1]; ctx.shadowBlur=cell*0.5; rr(ctx,x0,y0,pw,ph,ph/2); ctx.fillStyle='rgba(10,18,36,0.82)'; ctx.fill(); ctx.shadowBlur=0; ctx.lineWidth=cell*0.1; ctx.strokeStyle=a[1]; ctx.stroke();
+        ctx.save(); rr(ctx,x0,y0,pw,ph,ph/2); ctx.clip(); ctx.globalAlpha=0.35; ctx.fillStyle=a[1]; ctx.fillRect(x0,y0,pw*Math.max(0,Math.min(1,a[2]/a[3])),ph); ctx.restore();
+        ctx.fillStyle='#fff'; ctx.font='bold '+Math.round(cell*0.66)+'px system-ui'; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(a[0],x0+ph*0.5,y0+ph/2+cell*0.04); ctx.textAlign='right'; ctx.fillText(Math.ceil(a[2])+'s',x0+pw-ph*0.35,y0+ph/2+cell*0.04); ctx.restore(); }); } }
+  if(ball&&ball.on&&state==='play'){
+      { const sa=Math.sin(aimA), ca=Math.cos(aimA), bx0=ball.x*cell, by0=ball.y*cell, ex=bx0+sa*cell*11, ey=by0-ca*cell*11; const ag2=ctx.createLinearGradient(bx0,by0,ex,ey); ag2.addColorStop(0,'rgba(255,255,255,0.8)'); ag2.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.strokeStyle=ag2; ctx.setLineDash([cell*0.45,cell*0.55]); ctx.lineWidth=Math.max(1.5,cell/5); ctx.beginPath(); ctx.moveTo(bx0+sa*cell,by0-ca*cell); ctx.lineTo(ex,ey); ctx.stroke(); ctx.setLineDash([]); }
+  }
+  ctx.setTransform(1,0,0,1,0,0);
+  if(false){ ctx.fillStyle='rgba(255,255,255,'+flashA+')'; ctx.fillRect(0,0,W,H); }
+  const vg=ctx.createRadialGradient(W/2,H/2,W*0.45,W/2,H/2,H*0.7); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.4)'); ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
+}
+
+/* ---------------- Döngü ---------------- */
+let last=performance.now(),acc=0; const DT=1/120;
+function frame(now){
+  acc+=Math.min(0.05,(now-last)/1000); last=now;
+  while(acc>=DT){
+    acc-=DT;
+    if(state==='play'){ if(!paused&&performance.now()>=freezeUntil) step(DT); }
+    else if(state==='win'){
+      stateT+=DT;
+      if(stateT>0.8){ state='done';
+        if(levelIdx<TOTAL-1){ if((levelIdx+1)%5===0&&levelIdx>pkOffered&&perks.length+PERKS.length>0){ pkOffered=levelIdx; savePerks(); showPerks(levelIdx+1); } else showMsg('Level complete!','Next level','next'); }
+        else if(levelIdx>=TOTAL){ showMsg('Secret level complete!','Play again','retry'); }
+        else{ showMsg('Congratulations!<br>You finished every level','Play again','restart'); store('set',0); }
+      }
+    }
+  }
+  draw(now); requestAnimationFrame(frame);
+}
+loadLevel(levelIdx); requestAnimationFrame(frame);
+</script>
+</body>
+</html>
