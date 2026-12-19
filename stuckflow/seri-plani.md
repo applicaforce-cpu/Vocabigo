@@ -28,6 +28,35 @@ Kaynak: yüklenen `index.html` ve güncel `live.html` (uygulama adı **StuckFlow
 7. **Sabah kaosu:** risk "Keys, phone, mood: all missing." → ters köşe: karar sayısını azalt → sabah rutini + 5-min rutinler → kanca: suçluluk.
 8. **Suçluluk döngüsü:** risk "Missed one day, quit the whole thing." → ters köşe: Wins yalnızca kazanımı gösterir → seri sonu, yorum çağrısı.
 
+## Birbirine benzememe kuralları (her bölümde en az 4 şey değişir)
+Aynı şablonun tekrarı platformlarda "tekrarlayan/özgün olmayan içerik" sayılabilir. Her video şunlardan en az dördünde farklı olur: ana metafor, renk vurgusu, ekran düzeni, uygulama özelliği, kanca biçimi, altyazı stili, süre, kapanış cümlesi.
+- Aynı kanca kalıbı (örn. "You've stared at…") art arda kullanılmaz; kanca biçimleri dönüşür: soru, itiraf, rakamsız şaşırtıcı iddia, kısa sahne, "hiç oldu mu".
+- Aynı sahne akışı (bekle → duvar → ekran → merak) tekrarlanmaz; bölümün ters köşesi uygulama özelliğine göre değişir.
+- Kapanış her seferinde aynı olmaz: "Follow for part 2" yalnızca v01; diğerlerinde soru, yorum çağrısı veya sessiz kapanış.
+- Süre 24–38 sn arasında değişir; kapanış kartı her bölümde farklı düzen ve renkte.
+| Bölüm | Metafor / görsel dünya | Vurgu rengi | Ekran düzeni | Özellik |
+|---|---|---|---|---|
+| 1 (hazır) | tuğla duvar, saat | turkuaz | tam ekran tipografi → telefon | Magic Split, Start now |
+| 2 | gece/ay, kararan oda, geri sayım | turuncu | yatay kayan zaman çizelgesi, telefon yok önce | My day fell apart |
+| 3 | açık sekmeler yığını → tek kart | mor | bölünmüş ekran (karmaşa / tek kart) | Focus, Flow |
+| 4 | sürekli düşen not kâğıtları | sarı | defter/yapışkan not sayfası | Impulse note |
+| 5 | trafik ışığı (yeşil/turuncu) | yeşil-turuncu | oyunun gerçek ekranı büyük, yakın çekim | Impulse Brake |
+| 6 | ses dalgaları, sessizliğe iniş | mavi | dalga görselleştirmesi + küçük telefon | Brown noise, Pomodoro |
+| 7 | sabah çantası, eşya kartları | koral | liste/kontrol kutuları akışı | Routines, 5-min |
+| 8 | boş takvim kutuları dolan seri | altın | takvim ızgarası | Wins |
+
+## Platform uyum listesi (YouTube, TikTok, Instagram, Facebook)
+Kuralların ayrıntıları değişir; yüklemeden önce her platformun güncel sayfasını kontrol et. Genel ilkeler:
+1. **Yapay ses etiketi:** Seslendirme Google TTS (yapay). YouTube'da "altered or synthetic content", TikTok'ta "AI-generated content", Instagram/Facebook'ta "AI info" etiketini aç.
+2. **Özgünlük:** Şablon üretim gibi görünmemek için yukarıdaki çeşitlilik tablosu; her videoda gerçek uygulama ekranı ve farklı anlatı.
+3. **Sağlık:** Tanı, tedavi, iyileşme, "ADHD'ni yener" yok; sayı ve "araştırma gösterdi" yok; kapanış kartında "tıbbi tavsiye değildir". Yorumlarda kişisel tıbbi tavsiye verilmez.
+4. **Kişisel nitelik:** Reklam olarak yayınlanırsa (özellikle Meta/TikTok) "Sende ADHD mi var?" gibi kişinin sağlık durumunu varsayan ifadeler kullanılmaz; "sana tanıdık geliyorsa" dili bile reklamda dikkatle kullanılır.
+5. **Kriz içeriği:** Kendine zarar, kriz ekranı (Quick Reset) videolarda gösterilmez.
+6. **Telif:** Müzik kendi ürettiğimiz pad; yazı tipleri açık lisanslı; üçüncü taraf logo ve müzik yok.
+7. **Güvenli alan:** Altyazı ve ana metinler platform arayüzünün üstüne/altına binmesin (kontrol HyperFrames check ile).
+8. **Başlık/açıklama:** Tıklama tuzağı yok; videoda söylenmeyen vaat yok; hashtag sayısı makul.
+9. **Mağaza bağlantısı yok:** Link hazır olunca açıklamaya eklenir.
+
 ## Ek bölüm fikirleri (yeni oyunlar)
 9. **Zaman körlüğü:** risk "Five minutes felt like one hour." → Chronos Calibration → kanca.
 10. **Aklında tutamıyorsun:** risk "You read it twice and still forgot." → Neural Echo → kanca.
