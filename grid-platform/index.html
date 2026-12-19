@@ -126,22 +126,31 @@ const MAZE_AT=[100]; // gizli 101. bölüm
 function mazeLevel(i){
   const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.5; D.wind=0;
   const rng=mulberry(i*7919+77), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
-  const p2=0.14+0.25*t, p3=0.02+0.03*t, pB=0.012;
-  let n3=0;
+  const p2=0.14+0.25*t, p3=0.02+0.03*t, pB=0.012; let n3=0;
   for(let y=3;y<=19;y++) for(let x=1;x<=LNX-2;x++){
     const r=rng(); let c='1';
     if(r<pB) c='B'; else if(r<pB+p3&&n3<3){ c='3'; n3++; } else if(r<pB+p3+p2) c='2';
     g[y][x]=c;
   }
+  // koridor maskesi (2 hücre genişliğinde)
+  const open=[]; for(let y=0;y<LNY;y++) open.push(new Array(LNX).fill(false));
+  const cor=(x0,x1,y0,y1)=>{ for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++){ open[y][x]=true; g[y][x]='.'; } };
+  cor(3,20,5,6);            // üst bar
+  cor(11,12,5,22);          // orta gövde
+  cor(4,5,5,17); cor(18,19,5,17);     // yan dikey kanallar
+  cor(4,10,11,12); cor(13,19,11,12);  // orta yatay kollar
+  cor(4,10,16,17); cor(13,19,16,17);  // alt yatay kollar
+  cor(1,22,20,22);          // alt şerit
+  // koridor duvarları: çok sert metal (hp 6)
+  const wall=[]; for(let y=3;y<=19;y++) for(let x=1;x<=LNX-2;x++) if(!open[y][x]){
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(ny>=1&&ny<LNY&&nx>=1&&nx<LNX-1&&open[ny][nx]){ wall.push([x,y]); break; } }
+  }
+  for(const [x,y] of wall) g[y][x]='N';
+  const put=(x0,x1,y0,y1)=>{ for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) g[y][x]='N'; };
   const clear=(x0,x1,y0,y1)=>{ for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) g[y][x]='.'; };
-  clear(3,20,5,6);            // üst kanal
-  clear(11,12,5,22);          // gövde (orta kanal)
-  clear(1,22,20,22);          // alt şerit
-  const M=i<50?'M':'N';
-  const put=(x0,x1,y0,y1)=>{ for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) g[y][x]=M; };
   put(2,21,23,28); clear(3,20,24,27);       // dış çerçeve
   put(5,18,25,27); clear(6,17,26,26);       // iç çerçeve
-  clear(11,12,23,28);         // ortadaki boşluk: topun girişi/çıkışı
+  clear(11,12,23,28);         // ortadaki giriş/çıkış boşluğu
   return { name:'Channels', world:Math.min(9,Math.floor(i/10)), boss:false, D, balls:D.balls, movers:[], hole:{x:12,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
 }
 function genLevel(i){
