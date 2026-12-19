@@ -36,6 +36,7 @@ Kaynak: yüklenen `index.html` ve güncel `live.html` (uygulama adı **StuckFlow
 - **Empati:** izleyicinin yaşadığını birlikte yaşayan bir dille anlatılır (suçlayıcı değil), tembel olmadığı vurgulanır.
 - **Bitiş:** her video izleyiciye bir soruyla biter ("Sen de … sorunu yaşıyor musun?"), ardından mağaza rozetli kart gelir.
 - **Ses:** kurumsal değil, samimi: Chirp3-HD **Achird** ve **Aoede** (kullanıcı seçti); bölümlerde sırayla kullanılır (v01 Achird, v02 Aoede…), hız ~1.1; kısa cümleler.
+- **Ses efekti az:** damlama/pop/tik sesleri kullanılmaz; yalnızca sahne geçişinde hafif hışırtı ve kilit anlarda (Done, Start now) yumuşak çan.
 - **Kişisel ifade yok:** "Bende DEHB var" gibi anlatıcı adına sağlık beyanı söylenmez.
 - **Kanca:** ilk cümle 12 kelimeyi geçmez, izleyicinin o an içinde olduğu bir durumu söyler ("üç saattir başlamak üzeresin"); ilk 2 sn içinde ekranda da görsel karşılığı vardır.
 

@@ -84,16 +84,11 @@ def thud():
 voice = np.zeros(N)
 for k, at in pl.items(): add(voice, rd(f"vo/{k}.wav"), at)
 sfx = np.zeros(N)
-for at in (C["s02"], C["s03"], C["s04"], C["s05"], C["s06"], C["s07"], C["s08"], END): add(sfx, whoosh(), at - 0.12, 0.7)
-for i in range(int(C["hours"] - 0.5)):  # saat tik takları
-    add(sfx, tick(), 0.4 + i * 0.25, 0.5)
-for at in (C["tabs"], C["snack"], C["still"], C["open"], C["title"]): add(sfx, pop(), at, 0.8)
-add(sfx, thud(), C["lazyq"] + 0.1, 0.7); add(sfx, thud(), C["wall"] - 0.2, 0.9)
-add(sfx, chime(330), C["notl"] + 0.3, 0.8)
-add(sfx, chime(784), C["counts"], 0.9)
-add(sfx, pop(), C["magic"] - 0.1, 0.9); add(sfx, chime(660), C["magic"] + 0.9, 0.7)
-add(sfx, pop(), C["tap"] + 0.35, 0.9); add(sfx, chime(880), C["now"] + 0.1, 0.8)
-add(sfx, pop(), C["q"], 0.7)
+# efektler az ve anlamlı: yalnızca sahne geçişlerinde yumuşak hışırtı, duvarda tok vuruş, kilit anlarda çan
+for at in (C["s05"], C["s07"], C["s08"], END): add(sfx, whoosh(), at - 0.12, 0.45)
+add(sfx, thud(), C["wall"] - 0.2, 0.7)
+add(sfx, chime(784), C["counts"], 0.7)
+add(sfx, chime(880), C["now"] + 0.1, 0.7)
 
 # müzik: sakin pad (Am - F - C - G), konuşmada kısılır
 def pad(ch, d):
