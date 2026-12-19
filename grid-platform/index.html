@@ -117,7 +117,7 @@ function diffOf(i){
     maxHeat: 1.7+0.5*t,                  // ısınma tavanı
     pw: 7-Math.floor(t*1.99),            // boru genişliği 8 → 6
     desc: i<2?0:(24-17*Math.pow(t,0.8))*0.85*(boss?1.3:1)*(reward?1.6:1), // tuğla inme aralığı (sn), 0 = kapalı
-    cap: reward?0.3:0.17-0.07*t,                     // kapsül düşme şansı
+    cap: reward?0.5:0.27-0.12*t,                     // kapsül düşme şansı
     balls: i<15?2:i<40?3:i<70?4:5, // toplam top hakkı (aktif top dahil)
     rules: reward?[]:pickRules(i), wind: 0 };
 }
@@ -393,13 +393,13 @@ function loadLevel(i){ pkEl.style.display='none'; lvEl.style.display='none'; set
   });
   spare=getLevel(i).balls-1+(hasPk('life')?1:0); parts=[]; pkArm=true;
   document.getElementById('lvl').innerHTML=`Level ${i+1}<br><b>${getLevel(i).name} ▾</b>`;
-  best=lb[i]||0; CUR=Object.assign({},getLevel(i).D); { const f=Math.min(fails[i]||0,4); if(f>=2){ CUR.cap=Math.min(0.35,CUR.cap+0.03*f); if(CUR.desc>0) CUR.desc*=1+0.06*f; CUR.speed*=1-0.01*f; } } CUR.pw+=hasPk('wide')?1:0; if(hasPk('cool')) CUR.maxHeat*=0.88; PIPE.base=CUR.pw; lostN=0; PIPE.w=PIPE.base; slowT=0; wideT=0; caps=[]; texts=[]; RULES=new Set(CUR.rules); HOLE=RULES.has('hole')?getLevel(i).hole:null; STRIPS=RULES.has('strip')?getLevel(i).strips:[]; lavas=[]; lavaT=4; regrows=[]; shrinkT=0; iceV=0; { const nm=[...RULES].map(k=>RULE_LABEL[k][0]+' '+RULE_LABEL[k][1]).join(' + '); if(nm) texts.push({x:NX/2,y:NY*0.34,t:2.6,s:nm}); } score=0; combo=0; trauma=0; paused=false;
+  best=lb[i]||0; CUR=Object.assign({},getLevel(i).D); { const f=Math.min(fails[i]||0,4); if(f>=2){ CUR.cap=Math.min(0.6,CUR.cap+0.06*f); if(CUR.desc>0) CUR.desc*=1+0.1*f; CUR.speed*=1-0.02*f; } } CUR.pw+=hasPk('wide')?1:0; if(hasPk('cool')) CUR.maxHeat*=0.88; PIPE.base=CUR.pw; lostN=0; PIPE.w=PIPE.base; slowT=0; wideT=0; caps=[]; texts=[]; RULES=new Set(CUR.rules); HOLE=RULES.has('hole')?getLevel(i).hole:null; STRIPS=RULES.has('strip')?getLevel(i).strips:[]; lavas=[]; lavaT=4; regrows=[]; shrinkT=0; iceV=0; { const nm=[...RULES].map(k=>RULE_LABEL[k][0]+' '+RULE_LABEL[k][1]).join(' + '); if(nm) texts.push({x:NX/2,y:NY*0.34,t:2.6,s:nm}); } score=0; combo=0; trauma=0; paused=false;
   aimA=0; capsMade=0; pipe.x=(NX-PIPE.w)/2; pipe.v=0; pipe.sq=0; resetBall(); setHud(); hideMsg(); state='play';
 }
 function resetBall(){  orbs=[newOrb(true,pipe.x+PIPE.w/2,PIPE.top-BALL.r-0.01)]; combo=0; }
 function launch(){
   if(state!=='play'||paused) return;
-  if(pkArm){ pkArm=false; if(hasPk('laser')) laserT=3; if(hasPk('fire')) fireT=3; }
+  if(pkArm){ pkArm=false; if(hasPk('laser')) laserT=2; if(hasPk('fire')) fireT=2; }
   if(!hintDone){ hintDone=true; try{ localStorage.setItem('bz_hint','1'); }catch(e){} }
   let any=false;
   orbs.forEach(o=>{ if(!o.on) return; const sp=CUR.speed, a=aimA+(Math.random()-0.5)*0.04;
@@ -448,7 +448,7 @@ stage.addEventListener('wheel',e=>{ if(orbs.some(o=>o.on)){ aimA=Math.max(-0.95,
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.getElementById('pauseBtn').addEventListener('click',()=>{ audio(); setPaused(!paused); });
 const lvEl=document.getElementById('levels'), pkEl=document.getElementById('perks');
-const PERKS=[{id:'wide',i:'↔️',n:'Wide pipe',d:'Pipe is 1 cell wider'},{id:'life',i:'❤️',n:'Spare ball',d:'Start every level with +1 ball'},{id:'laser',i:'🔫',n:'Laser start',d:'Every level starts with 3 s of laser'},{id:'boom',i:'💣',n:'Big blast',d:'Bomb bricks explode wider'},{id:'fire',i:'🔥',n:'Fire start',d:'Every level starts with 3 s of fireball'},{id:'cool',i:'🧊',n:'Cool ball',d:'The ball speeds up more slowly'}];
+const PERKS=[{id:'wide',i:'↔️',n:'Wide pipe',d:'Pipe is 1 cell wider'},{id:'life',i:'❤️',n:'Spare ball',d:'Start every level with +1 ball'},{id:'laser',i:'🔫',n:'Laser start',d:'Every level starts with 2 s of laser'},{id:'boom',i:'💣',n:'Big blast',d:'Bomb bricks explode wider'},{id:'fire',i:'🔥',n:'Fire start',d:'Every level starts with 2 s of fireball'},{id:'cool',i:'🧊',n:'Cool ball',d:'The ball speeds up more slowly'}];
 function savePerks(){ try{ localStorage.setItem('bz_pk',JSON.stringify(perks)); localStorage.setItem('bz_pko',String(pkOffered)); }catch(e){} }
 function showPerks(next){
   const pool=PERKS.filter(p=>!perks.includes(p.id)).sort(()=>Math.random()-0.5).slice(0,3); if(!pool.length){ loadLevel(next); return; }
@@ -522,7 +522,7 @@ function damage(cx,cy,force){
     if(combo>=5&&combo%5===0){ comboPop=1; flashA=Math.max(flashA,0.2); addTrauma(0.25); burst(cx+0.5,cy+0.5,26,TH.acc2); sfx.combo(); vibrate(30); }
     if(hard){ if(spare<MAX_SPARE){ spare++; texts.push({x:cx+0.5,y:cy-1,t:1,s:'+1 ●'}); } else { score+=500; texts.push({x:cx+0.5,y:cy-1,t:1,s:'MAX +500'}); } sfx.bonus(); addTrauma(0.35); freezeUntil=performance.now()+55; vibrate(25); }
     else if(!isBomb){ sfx.break(combo); addTrauma(0.1); }
-    if(orig>=2&&capsMade<CAP_MAX&&(orig>=3||Math.random()<CUR.cap)){ const ks=['W','W','S','S','M','M','M','L','F','P','P']; capsMade++; caps.push({x:cx+0.5,y:cy+0.5,k:ks[(Math.random()*ks.length)|0]}); }
+    if(orig>=2&&(orig===3||Math.random()<CUR.cap)){ const ks=['W','S','M','L','F','P']; capsMade++; caps.push({x:cx+0.5,y:cy+0.5,k:ks[(Math.random()*ks.length)|0]}); }
     setHud();
     if(isBomb) explode(cx,cy);
   } else sfx.hit();
@@ -537,7 +537,8 @@ function bump(ball,cx,cy){
 function hitCells(x0,x1,y0,y1,ball){ // çarpışan hücrelere hasar ver, çarpışma var mı döndür
   let hit=false;
   for(let cy=Math.floor(y0);cy<=Math.floor(y1);cy++) for(let cx=Math.floor(x0);cx<=Math.floor(x1);cx++){
-        if(cellSolid(cx,cy)){ if(ball) ball.m=Math.min(CUR.maxHeat,ball.m+(grid[cy]&&grid[cy][cx]===2?BALL.heat:BALL.heatWall)); if(grid[cy]&&grid[cy][cx]===5){ hit=true; bump(ball,cx,cy); continue; } damage(cx,cy); if(fireT>0&&grid[cy]&&grid[cy][cx]===2) damage(cx,cy); if(cellSolid(cx,cy)) hit=true; } // kırılan tuğlada top durmadan devam eder
+    if(fireT>0&&grid[cy]&&grid[cy][cx]===2){ damage(cx,cy,true); continue; }
+        if(cellSolid(cx,cy)){ if(ball) ball.m=Math.min(CUR.maxHeat,ball.m+(grid[cy]&&grid[cy][cx]===2?BALL.heat:BALL.heatWall)); if(grid[cy]&&grid[cy][cx]===5){ hit=true; bump(ball,cx,cy); continue; } damage(cx,cy); if(cellSolid(cx,cy)) hit=true; } // kırılan tuğlada top durmadan devam eder
   }
   return hit;
 }
@@ -622,12 +623,12 @@ function step(dt){
   if(slowT>0) slowT-=dt;
   gameT+=dt;
   ruleStep(dt);
-  if(left>0&&left<=2){ for(const o of orbs){ if(o.on||o.vy>=0) continue; let bd=1e9,bx=0,by=0; for(let y=1;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ const d=(x+0.5-o.x)**2+(y+0.5-o.y)**2; if(d<bd){ bd=d; bx=x+0.5; by=y+0.5; } }
-    if(bd<1e9&&bd>2.5){ const a=Math.atan2(o.vy,o.vx), w=Math.atan2(by-o.y,bx-o.x); let df=w-a; while(df>Math.PI) df-=2*Math.PI; while(df<-Math.PI) df+=2*Math.PI; const da=Math.max(-1,Math.min(1,df))*Math.min(Math.abs(df),(left<=1?0.45:0.25)*dt), sp=Math.hypot(o.vx,o.vy), na=a+da; if(Math.sin(na)<-0.2){ o.vx=Math.cos(na)*sp; o.vy=Math.sin(na)*sp; } } } }
+  if(left>0&&left<=3){ for(const o of orbs){ if(o.on||o.vy>=0) continue; let bd=1e9,bx=0,by=0; for(let y=1;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ const d=(x+0.5-o.x)**2+(y+0.5-o.y)**2; if(d<bd){ bd=d; bx=x+0.5; by=y+0.5; } }
+    if(bd<1e9&&bd>2.5){ const a=Math.atan2(o.vy,o.vx), w=Math.atan2(by-o.y,bx-o.x); let df=w-a; while(df>Math.PI) df-=2*Math.PI; while(df<-Math.PI) df+=2*Math.PI; const da=Math.max(-1,Math.min(1,df))*Math.min(Math.abs(df),(left<=2?0.7:0.38)*dt), sp=Math.hypot(o.vx,o.vy), na=a+da; if(Math.sin(na)<-0.2){ o.vx=Math.cos(na)*sp; o.vy=Math.sin(na)*sp; } } } }
   for(const m of movers){ const nx=m.x0+(0.5+0.5*Math.sin(gameT*m.sp+m.ph))*m.range; m.vx=(nx-m.x)/dt; m.x=nx; }
   if(fireT>0) fireT-=dt;
   if(left>0&&left<=2&&state==='play'&&!orbs.every(o=>o.on)) laserT=Math.max(laserT,0.6);
-  if(laserT>0){ laserT-=dt; laserCd-=dt; if(laserCd<=0){ laserCd=0.55; bolts.push({x:pipe.x+0.9,y:PIPE.top-0.3},{x:pipe.x+PIPE.w-0.9,y:PIPE.top-0.3}); sfx.laser(); } }
+  if(laserT>0){ laserT-=dt; laserCd-=dt; if(laserCd<=0){ laserCd=0.28; bolts.push({x:pipe.x+0.9,y:PIPE.top-0.3},{x:pipe.x+PIPE.w-0.9,y:PIPE.top-0.3}); sfx.laser(); } }
   for(let i=bolts.length-1;i>=0;i--){ const b=bolts[i]; b.y-=34*dt; const cx=Math.floor(b.x), cy=Math.floor(b.y);
     if(b.y<0||cellSolid(cx,cy)){ if(grid[cy]&&grid[cy][cx]===2){ damage(cx,cy); } bolts.splice(i,1); } }
   if(CUR.desc>0&&orbs.some(o=>!o.on)){ descT+=dt; if(descT>=CUR.desc) { descT=0; descend(); } }
@@ -653,10 +654,10 @@ function step(dt){
     if(c.y>NY+1){ caps.splice(i,1); continue; }
     if(c.y+0.5>=PIPE.top&&c.y-0.5<=PIPE.top+2&&c.x>=pipe.x-0.5&&c.x<=pipe.x+PIPE.w+0.5){
       caps.splice(i,1); sfx.power(); score+=50; vibrate(15);
-      if(c.k==='W'){ PIPE.w=PIPE.base+3; wideT=10; pipe.x=Math.min(pipe.x,NX-1-PIPE.w); }
-      else if(c.k==='S') slowT=7;
-      else if(c.k==='L') laserT=5;
-      else if(c.k==='F') fireT=5;
+      if(c.k==='W'){ PIPE.w=PIPE.base+4; wideT=6; pipe.x=Math.min(pipe.x,NX-1-PIPE.w); }
+      else if(c.k==='S') slowT=4;
+      else if(c.k==='L') laserT=3;
+      else if(c.k==='F') fireT=2.5;
       else if(c.k==='P'){ if(spare<MAX_SPARE){ spare++; texts.push({x:c.x,y:PIPE.top-2,t:1,s:'+1 ●'}); setHud(); } else { score+=500; texts.push({x:c.x,y:PIPE.top-2,t:1,s:'MAX +500'}); } sfx.bonus(); }
       else if(c.k==='M'){ const src=orbs.find(o=>!o.on); if(src&&orbs.length<5){ for(let j=-1;j<=1;j+=2){ const sp=Math.hypot(src.vx,src.vy), a=j*0.4; orbs.push(newOrb(false,src.x,src.y,Math.sin(a)*sp+src.vx*0.2,-Math.abs(Math.cos(a)*sp),src.m)); } } }
     }
@@ -768,7 +769,7 @@ function draw(now){
   ctx.fillStyle=sg; ctx.fillRect(px+pw*0.2,py+ph*0.78,pw*0.6,Math.max(2,ph*0.12)); ctx.shadowBlur=0;
   // hareketli engeller
   { const tt=performance.now()/1000;
-    if(left>0&&left<=3){ ctx.save(); ctx.strokeStyle='#fff'; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*0.8; ctx.lineWidth=cell*0.12; ctx.globalAlpha=0.45+0.4*Math.sin(tt*6); for(let y=1;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ ctx.beginPath(); ctx.arc((x+0.5)*cell,(y+0.5)*cell,cell*(0.85+0.15*Math.sin(tt*6)),0,7); ctx.stroke(); } ctx.restore(); }
+    if(left>0&&left<=4){ ctx.save(); ctx.strokeStyle='#fff'; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*0.8; ctx.lineWidth=cell*0.12; ctx.globalAlpha=0.45+0.4*Math.sin(tt*6); for(let y=1;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ ctx.beginPath(); ctx.arc((x+0.5)*cell,(y+0.5)*cell,cell*(0.85+0.15*Math.sin(tt*6)),0,7); ctx.stroke(); } ctx.restore(); }
     STRIPS.forEach(y=>{ ctx.save(); ctx.globalAlpha=0.35; ctx.fillStyle=TH.acc2; ctx.fillRect(cell*1,y*cell,cell*(NX-2),cell); ctx.globalAlpha=0.9; ctx.fillStyle='#fff'; ctx.font='bold '+Math.round(cell*0.9)+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; for(let x=2;x<NX-1;x+=3) ctx.fillText('»',(x+((tt*4)%3))*cell,(y+0.5)*cell); ctx.restore(); });
     if(HOLE){ const hx=(HOLE.x+0.5)*cell, hy=(HOLE.y+0.5)*cell, R=cell*2.6; ctx.save(); const g=ctx.createRadialGradient(hx,hy,0,hx,hy,R); g.addColorStop(0,'rgba(0,0,0,1)'); g.addColorStop(0.45,'rgba(10,0,30,0.9)'); g.addColorStop(1,'rgba(120,60,255,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(hx,hy,R,0,7); ctx.fill(); ctx.strokeStyle='rgba(200,170,255,0.7)'; ctx.lineWidth=cell*0.12; for(let k=0;k<3;k++){ ctx.beginPath(); ctx.arc(hx,hy,R*(0.35+k*0.2),tt*(2-k*0.6)+k*2,tt*(2-k*0.6)+k*2+2.2); ctx.stroke(); } ctx.restore(); }
     lavas.forEach(q=>{ ctx.save(); if(q.w>0){ ctx.globalAlpha=0.25+0.25*Math.sin(tt*20); ctx.fillStyle='#FF3D00'; ctx.fillRect((q.x-0.4)*cell,cell*1,cell*0.8,cell*(NY-6)); } else { ctx.shadowColor='#FF6D00'; ctx.shadowBlur=cell*1.2; ctx.fillStyle='#FFAB00'; ctx.beginPath(); ctx.arc(q.x*cell,q.y*cell,cell*0.7,0,7); ctx.fill(); ctx.fillStyle='#FF3D00'; ctx.beginPath(); ctx.arc(q.x*cell,(q.y-0.6)*cell,cell*0.45,0,7); ctx.fill(); } ctx.restore(); });
@@ -803,7 +804,7 @@ function draw(now){
   ctx.textAlign='right'; ctx.fillText('BEST '+Math.max(best,score),W-cell*2.4,cell*2.2);
   if(!hintDone&&state==='play'&&!paused&&levelIdx===0){ ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='rgba(255,255,255,'+(0.75+0.25*Math.sin(performance.now()/260))+')'; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*0.8; ctx.font='bold '+Math.round(cell*1.35)+'px system-ui'; ctx.fillText('Swipe to move the pipe',W/2,H*0.66); ctx.fillText('Drag above the ball to aim',W/2,H*0.66+cell*2); ctx.fillText('Release to launch',W/2,H*0.66+cell*4); ctx.restore(); }
   if(idleT>2){ ctx.textAlign='center'; ctx.fillStyle='rgba(255,255,255,0.92)'; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell; ctx.font='bold '+Math.round(cell*2)+'px system-ui'; ctx.fillText('LAST BALL · '+Math.ceil(7-idleT),W/2,H*0.62); ctx.shadowBlur=0; }
-  { const act=[['WIDE','#4FC3F7',wideT,10],['SLOW','#A5D6A7',slowT,7],['LASER','#FF5252',laserT,5],['FIRE','#FF9100',fireT,5]].filter(a=>a[2]>0);
+  { const act=[['WIDE','#4FC3F7',wideT,6],['SLOW','#A5D6A7',slowT,4],['LASER','#FF5252',laserT,3],['FIRE','#FF9100',fireT,2.5]].filter(a=>a[2]>0);
     if(act.length){ const pw=cell*5.4, ph=cell*1.5, gp=cell*0.3, tot=act.length*pw+(act.length-1)*gp, y0=cell*(NY-2.1);
       act.forEach((a,k)=>{ const x0=(W-tot)/2+k*(pw+gp); ctx.save(); ctx.shadowColor=a[1]; ctx.shadowBlur=cell*0.5; rr(ctx,x0,y0,pw,ph,ph/2); ctx.fillStyle='rgba(10,18,36,0.82)'; ctx.fill(); ctx.shadowBlur=0; ctx.lineWidth=cell*0.1; ctx.strokeStyle=a[1]; ctx.stroke();
         ctx.save(); rr(ctx,x0,y0,pw,ph,ph/2); ctx.clip(); ctx.globalAlpha=0.35; ctx.fillStyle=a[1]; ctx.fillRect(x0,y0,pw*Math.max(0,Math.min(1,a[2]/a[3])),ph); ctx.restore();
