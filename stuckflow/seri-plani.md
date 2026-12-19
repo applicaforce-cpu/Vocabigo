@@ -82,4 +82,5 @@ Kuralların ayrıntıları değişir; yüklemeden önce her platformun güncel s
 - v02 "Saat gece 11" (Aoede, lacivert/turuncu gece stili): gece verimlilik patlaması, 5 dk beyin boşaltma rutini (Routines).
 - v03 "Sabah söz vermiştin" (Achird, mor/amber yapışkan not stili): söz tutulmamasının 3 nedeni, Today kartı (tek görev, sonraki adım, Start now).
 - "Günüm dağıldı" düğmesi canlı uygulamada erişilebilir değil (yalnızca işleyici kaldı); hiçbir videoda gösterilmeyecek.
+- v04 "Yerinde duramıyorum" (Aoede, krem/mercan/turkuaz stili): ertelenen işe başlarken huzursuzluk, 5 dk hareket molası rutini. Dürtü/ani karar bölümü (Impulse Brake) ayrı bir bölüm olarak bekliyor.
 - Standart: Pro fiyatı yok, kapanışta App Store/Google Play, veda cümlesi yok, soruyla bitiş, Türkçe metin her videoda.
