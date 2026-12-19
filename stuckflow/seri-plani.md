@@ -34,4 +34,4 @@ Kaynak: yüklenen `index.html` ve güncel `live.html` (uygulama adı **StuckFlow
 
 ## Açık sorular
 - Uygulama adı çözüldü: **StuckFlow**; v01 sesi geçerli.
-- Fiyat/Pro videolarda anılsın mı?
+- Karar: Pro fiyatı hiçbir videoda geçmez.
