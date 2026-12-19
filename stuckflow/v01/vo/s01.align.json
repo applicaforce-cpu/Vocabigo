@@ -3,42 +3,42 @@
 {
 "text": "You've",
 "start": 0.0,
-"end": 0.14
+"end": 0.2
 },
 {
-"text": "stared",
-"start": 0.14,
-"end": 0.34
+"text": "been",
+"start": 0.2,
+"end": 0.32
 },
 {
-"text": "at",
-"start": 0.34,
-"end": 0.52
+"text": "about",
+"start": 0.32,
+"end": 0.48
 },
 {
-"text": "one",
-"start": 0.52,
-"end": 0.72
+"text": "to",
+"start": 0.48,
+"end": 0.66
 },
 {
-"text": "task",
-"start": 0.72,
-"end": 1.1
+"text": "start",
+"start": 0.66,
+"end": 0.94
 },
 {
 "text": "for",
-"start": 1.1,
-"end": 1.36
+"start": 0.94,
+"end": 1.16
 },
 {
 "text": "three",
-"start": 1.36,
-"end": 1.58
+"start": 1.16,
+"end": 1.44
 },
 {
 "text": "hours.",
-"start": 1.58,
-"end": 1.82
+"start": 1.44,
+"end": 1.74
 }
 ]
 }

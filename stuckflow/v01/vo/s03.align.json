@@ -1,19 +1,64 @@
 {
 "words": [
 {
-"text": "It's",
+"text": "And",
 "start": 0.0,
-"end": 0.24
+"end": 0.4
 },
 {
-"text": "not",
-"start": 0.24,
-"end": 0.38
+"text": "that",
+"start": 0.4,
+"end": 0.56
 },
 {
-"text": "laziness.",
-"start": 0.38,
+"text": "voice",
+"start": 0.56,
 "end": 0.8
+},
+{
+"text": "in",
+"start": 0.8,
+"end": 0.98
+},
+{
+"text": "your",
+"start": 0.98,
+"end": 1.06
+},
+{
+"text": "head",
+"start": 1.06,
+"end": 1.26
+},
+{
+"text": "says:",
+"start": 1.26,
+"end": 1.62
+},
+{
+"text": "why",
+"start": 1.9,
+"end": 2.32
+},
+{
+"text": "are",
+"start": 2.32,
+"end": 2.66
+},
+{
+"text": "you",
+"start": 2.66,
+"end": 2.84
+},
+{
+"text": "so",
+"start": 2.84,
+"end": 3.06
+},
+{
+"text": "lazy?",
+"start": 3.06,
+"end": 3.32
 }
 ]
 }

@@ -33,6 +33,10 @@ Kaynak: yüklenen `index.html` ve güncel `live.html` (uygulama adı **StuckFlow
 - "Bir dahaki sefere görüşürüz", "sonraki videoda görüşürüz", "Follow for part 2" gibi veda/devam cümleleri kullanılmaz. Videonun içindeki merak bırakan yeniden kanca (story-loop) kalır.
 - Her video için Türkçe karşılığı yazılı olarak verilir (`vN/turkce.md`).
 - Pro fiyatı hiçbir videoda geçmez.
+- **Empati:** izleyicinin yaşadığını birlikte yaşayan bir dille anlatılır (suçlayıcı değil), tembel olmadığı vurgulanır.
+- **Bitiş:** her video izleyiciye bir soruyla biter ("Sen de … sorunu yaşıyor musun?"), ardından mağaza rozetli kart gelir.
+- **Ses:** kurumsal değil, sıcak ve samimi: Chirp3-HD "Sulafat", hız ~1.1–1.2; virgül ve cümle sonu duraklarını azaltmak için kısa cümleler.
+- **Kanca:** ilk cümle 12 kelimeyi geçmez, izleyicinin o an içinde olduğu bir durumu söyler ("üç saattir başlamak üzeresin"); ilk 2 sn içinde ekranda da görsel karşılığı vardır.
 
 ## Birbirine benzememe kuralları (her bölümde en az 4 şey değişir)
 Aynı şablonun tekrarı platformlarda "tekrarlayan/özgün olmayan içerik" sayılabilir. Her video şunlardan en az dördünde farklı olur: ana metafor, renk vurgusu, ekran düzeni, uygulama özelliği, kanca biçimi, altyazı stili, süre, kapanış cümlesi.

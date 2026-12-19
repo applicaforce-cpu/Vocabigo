@@ -6,8 +6,8 @@ import json, os, re, subprocess, wave
 import numpy as np
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); os.chdir(ROOT)
-KEYS = [f"s0{i}" for i in range(1, 8)]
-GAP = {"s02": 0.2, "s03": 0.12, "s04": 0.25, "s05": 0.25, "s06": 0.3, "s07": 0.4}
+KEYS = [f"s0{i}" for i in range(1, 9)]
+GAP = {"s02": 0.2, "s03": 0.2, "s04": 0.12, "s05": 0.2, "s06": 0.2, "s07": 0.25, "s08": 0.3}
 SR = 44100
 rng = np.random.default_rng(11)
 
@@ -20,7 +20,7 @@ for k in KEYS:
     t += GAP.get(k, 0); pl[k] = round(t, 3); t += dur(k)
 vo_end = t
 END = round(vo_end + 0.3, 3)          # kapanış kartı (mağaza rozetleri) son cümleden sonra açılır
-ROOT_DUR = round(END + 2.8, 2)
+ROOT_DUR = round(END + 2.4, 2)
 
 def wt(k, w, n=0, d=0.0):
     xs = [x for x in AL[k] if trl(x["text"]) == trl(w)]
@@ -28,14 +28,14 @@ def wt(k, w, n=0, d=0.0):
 
 C = dict(
     s01=pl["s01"], three=wt("s01", "three"), hours=wt("s01", "hours"),
-    s02=pl["s02"], why=wt("s02", "why"), start=wt("s02", "start"),
-    s03=pl["s03"], lazy=wt("s03", "laziness"),
-    s04=pl["s04"], first=wt("s04", "first"), whole=wt("s04", "whole"), wall=wt("s04", "wall"),
-    s05=pl["s05"], stupidly=wt("s05", "stupidly"), open=wt("s05", "Open"), title=wt("s05", "title"), done=wt("s05", "Done"),
-    s06=pl["s06"], adhd=wt("s06", "ADHD"), built=wt("s06", "built"), magic=wt("s06", "Magic"), tiny=wt("s06", "tiny"),
-    tap=wt("s06", "tap"), startnow=wt("s06", "Start", 0), now=wt("s06", "now"),
-    s07=pl["s07"], pm=wt("s07", "11"), stress=wt("s07", "stress"),
-    end=END,
+    s02=pl["s02"], tabs=wt("s02", "tabs"), snack=wt("s02", "snack"), still=wt("s02", "Still"),
+    s03=pl["s03"], voice=wt("s03", "voice"), lazyq=wt("s03", "lazy"),
+    s04=pl["s04"], notl=wt("s04", "lazy"),
+    s05=pl["s05"], first=wt("s05", "first"), wall=wt("s05", "wall"),
+    s06=pl["s06"], tiny=wt("s06", "tiny"), open=wt("s06", "Open"), title=wt("s06", "title"), counts=wt("s06", "counts"),
+    s07=pl["s07"], adhd=wt("s07", "ADHD"), built=wt("s07", "built"), magic=wt("s07", "Magic"), tiny7=wt("s07", "tiny"),
+    tap=wt("s07", "tap"), startnow=wt("s07", "Start"), now=wt("s07", "now"),
+    s08=pl["s08"], q=wt("s08", "stuck"), end=END,
 )
 json.dump({"pl": pl, "C": C, "root": ROOT_DUR}, open("data/place.json", "w"), indent=1)
 open("data/timing.js", "w").write("window.T = " + json.dumps({"pl": pl, "C": C, "root": ROOT_DUR}) + ";\n")
@@ -84,15 +84,16 @@ def thud():
 voice = np.zeros(N)
 for k, at in pl.items(): add(voice, rd(f"vo/{k}.wav"), at)
 sfx = np.zeros(N)
-for at in (C["s02"], C["s03"], C["s04"], C["s05"], C["s06"], C["s07"], END): add(sfx, whoosh(), at - 0.12, 0.7)
+for at in (C["s02"], C["s03"], C["s04"], C["s05"], C["s06"], C["s07"], C["s08"], END): add(sfx, whoosh(), at - 0.12, 0.7)
 for i in range(int(C["hours"] - 0.5)):  # saat tik takları
     add(sfx, tick(), 0.4 + i * 0.25, 0.5)
-add(sfx, thud(), C["lazy"] + 0.1, 0.8); add(sfx, thud(), C["wall"] - 0.2, 0.9)
-for at in (C["open"], C["title"]): add(sfx, pop(), at, 0.8)
-add(sfx, chime(784), C["done"], 0.9)
+for at in (C["tabs"], C["snack"], C["still"], C["open"], C["title"]): add(sfx, pop(), at, 0.8)
+add(sfx, thud(), C["lazyq"] + 0.1, 0.7); add(sfx, thud(), C["wall"] - 0.2, 0.9)
+add(sfx, chime(330), C["notl"] + 0.3, 0.8)
+add(sfx, chime(784), C["counts"], 0.9)
 add(sfx, pop(), C["magic"] - 0.1, 0.9); add(sfx, chime(660), C["magic"] + 0.9, 0.7)
 add(sfx, pop(), C["tap"] + 0.35, 0.9); add(sfx, chime(880), C["now"] + 0.1, 0.8)
-add(sfx, thud(), C["stress"] + 0.1, 0.6)
+add(sfx, pop(), C["q"], 0.7)
 
 # müzik: sakin pad (Am - F - C - G), konuşmada kısılır
 def pad(ch, d):

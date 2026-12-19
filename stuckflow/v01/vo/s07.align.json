@@ -1,79 +1,109 @@
 {
 "words": [
 {
-"text": "But",
+"text": "I",
 "start": 0.0,
-"end": 0.12
-},
-{
-"text": "there's",
-"start": 0.12,
-"end": 0.32
-},
-{
-"text": "a",
-"start": 0.32,
-"end": 0.36
-},
-{
-"text": "second",
-"start": 0.36,
-"end": 0.56
-},
-{
-"text": "reason",
-"start": 0.56,
 "end": 0.82
 },
 {
-"text": "you",
+"text": "have",
 "start": 0.82,
-"end": 1.02
+"end": 1.14
 },
 {
-"text": "only",
-"start": 1.02,
-"end": 1.16
+"text": "ADHD",
+"start": 1.14,
+"end": 2.12
 },
 {
-"text": "start",
-"start": 1.16,
-"end": 1.44
+"text": "so",
+"start": 2.62,
+"end": 2.68
 },
 {
-"text": "at",
-"start": 1.44,
-"end": 1.68
+"text": "I",
+"start": 2.68,
+"end": 2.84
 },
 {
-"text": "11",
-"start": 1.68,
-"end": 1.92
-},
-{
-"text": "PM.",
-"start": 1.92,
-"end": 2.16
-},
-{
-"text": "And",
+"text": "built",
 "start": 2.84,
-"end": 3.24
+"end": 3.04
 },
 {
-"text": "it's",
-"start": 3.24,
-"end": 3.4
+"text": "StuckFlow.",
+"start": 3.04,
+"end": 3.7
 },
 {
-"text": "not",
-"start": 3.4,
-"end": 3.54
+"text": "Magic",
+"start": 4.48,
+"end": 4.9
 },
 {
-"text": "stress.",
-"start": 3.54,
-"end": 3.8
+"text": "Split",
+"start": 4.9,
+"end": 5.22
+},
+{
+"text": "cuts",
+"start": 5.22,
+"end": 5.48
+},
+{
+"text": "the",
+"start": 5.48,
+"end": 5.7
+},
+{
+"text": "wall",
+"start": 5.7,
+"end": 5.92
+},
+{
+"text": "into",
+"start": 5.92,
+"end": 6.16
+},
+{
+"text": "tiny",
+"start": 6.16,
+"end": 6.5
+},
+{
+"text": "steps",
+"start": 6.5,
+"end": 6.9
+},
+{
+"text": "and",
+"start": 7.36,
+"end": 7.6
+},
+{
+"text": "you",
+"start": 7.6,
+"end": 7.78
+},
+{
+"text": "just",
+"start": 7.78,
+"end": 8.04
+},
+{
+"text": "tap",
+"start": 8.04,
+"end": 8.36
+},
+{
+"text": "Start",
+"start": 8.92,
+"end": 9.24
+},
+{
+"text": "now.",
+"start": 9.24,
+"end": 9.54
 }
 ]
 }
