@@ -78,7 +78,10 @@
       #endcard .w b { color: var(--teal); font-weight: 800; }
       #endcard .f { position: absolute; left: 0; right: 0; top: 860px; text-align: center; }
       #endcard .f span { display: inline-block; padding: 28px 70px; border-radius: 60px; background: var(--orange); color: #2a1400; font-size: 68px; font-weight: 800; }
-      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1090px; text-align: center; font-size: 34px; font-weight: 600; color: var(--mute); }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 1060px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1290px; text-align: center; font-size: 34px; font-weight: 600; color: var(--mute); }
 
       /* altyazı */
       #caps { position: absolute; left: 60px; right: 60px; top: 1500px; height: 200px; }
@@ -88,10 +91,10 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="30.09" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.93" data-width="1080" data-height="1920">
       <div id="bg"></div>
 
-      <div id="scene" class="clip" data-start="0" data-duration="30.09" data-track-index="0">
+      <div id="scene" class="clip" data-start="0" data-duration="30.93" data-track-index="0">
         <!-- A -->
         <div id="clock"><div class="v">0:00:00</div><div class="l">on one task</div></div>
         <div id="taskcard"><div class="n">1</div><h2>Write the history paper</h2><div class="prog"></div><div class="btn">▶ Start now</div></div>
@@ -123,15 +126,16 @@
         <div id="q7">?</div>
       </div>
 
-      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="30.09" data-track-index="1" data-volume="1"></audio>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="30.93" data-track-index="1" data-volume="1"></audio>
 
-      <div id="endcard" class="clip" data-start="28.08" data-duration="2.01" data-track-index="2">
+      <div id="endcard" class="clip" data-start="28.13" data-duration="2.8" data-track-index="2">
         <div class="w">Stuck<b>Flow</b></div>
-        <div class="f"><span>Follow for part 2</span></div>
+        <div class="f"><span>Get StuckFlow</span></div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
         <div class="d">A productivity tool. Not medical advice.</div>
       </div>
 
-      <div id="capsw" class="clip" data-start="0" data-duration="28.08" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+      <div id="capsw" class="clip" data-start="0" data-duration="28.13" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -222,7 +226,8 @@
       tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.3 }, C.end);
       tl.from("#endcard .w", { y: 60, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, C.end + 0.1);
       tl.from("#endcard .f span", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, C.end + 0.35);
-      tl.from("#endcard .d", { opacity: 0, duration: 0.3 }, C.end + 0.6);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, C.end + 0.55);
+      tl.from("#endcard .d", { opacity: 0, duration: 0.3 }, C.end + 0.9);
 
       // ---------- altyazı ----------
       const caps = $("#caps");

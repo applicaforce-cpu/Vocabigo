@@ -6,8 +6,8 @@ import json, os, re, subprocess, wave
 import numpy as np
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); os.chdir(ROOT)
-KEYS = [f"s0{i}" for i in range(1, 9)]
-GAP = {"s02": 0.2, "s03": 0.12, "s04": 0.25, "s05": 0.25, "s06": 0.3, "s07": 0.4, "s08": 0.3}
+KEYS = [f"s0{i}" for i in range(1, 8)]
+GAP = {"s02": 0.2, "s03": 0.12, "s04": 0.25, "s05": 0.25, "s06": 0.3, "s07": 0.4}
 SR = 44100
 rng = np.random.default_rng(11)
 
@@ -19,8 +19,8 @@ pl, t = {}, 0.3
 for k in KEYS:
     t += GAP.get(k, 0); pl[k] = round(t, 3); t += dur(k)
 vo_end = t
-END = round(pl["s08"] - 0.05, 3)          # kapanış kartı "See you in the next one" ile açılır
-ROOT_DUR = round(vo_end + 0.9, 2)
+END = round(vo_end + 0.3, 3)          # kapanış kartı (mağaza rozetleri) son cümleden sonra açılır
+ROOT_DUR = round(END + 2.8, 2)
 
 def wt(k, w, n=0, d=0.0):
     xs = [x for x in AL[k] if trl(x["text"]) == trl(w)]
@@ -35,7 +35,7 @@ C = dict(
     s06=pl["s06"], adhd=wt("s06", "ADHD"), built=wt("s06", "built"), magic=wt("s06", "Magic"), tiny=wt("s06", "tiny"),
     tap=wt("s06", "tap"), startnow=wt("s06", "Start", 0), now=wt("s06", "now"),
     s07=pl["s07"], pm=wt("s07", "11"), stress=wt("s07", "stress"),
-    s08=pl["s08"], end=END,
+    end=END,
 )
 json.dump({"pl": pl, "C": C, "root": ROOT_DUR}, open("data/place.json", "w"), indent=1)
 open("data/timing.js", "w").write("window.T = " + json.dumps({"pl": pl, "C": C, "root": ROOT_DUR}) + ";\n")

@@ -28,11 +28,17 @@ Kaynak: yüklenen `index.html` ve güncel `live.html` (uygulama adı **StuckFlow
 7. **Sabah kaosu:** risk "Keys, phone, mood: all missing." → ters köşe: karar sayısını azalt → sabah rutini + 5-min rutinler → kanca: suçluluk.
 8. **Suçluluk döngüsü:** risk "Missed one day, quit the whole thing." → ters köşe: Wins yalnızca kazanımı gösterir → seri sonu, yorum çağrısı.
 
+## Kullanıcı kararları (v01 ve sonrası)
+- Her videonun sonunda App Store ve Google Play rozetleri olur.
+- "Bir dahaki sefere görüşürüz", "sonraki videoda görüşürüz", "Follow for part 2" gibi veda/devam cümleleri kullanılmaz. Videonun içindeki merak bırakan yeniden kanca (story-loop) kalır.
+- Her video için Türkçe karşılığı yazılı olarak verilir (`vN/turkce.md`).
+- Pro fiyatı hiçbir videoda geçmez.
+
 ## Birbirine benzememe kuralları (her bölümde en az 4 şey değişir)
 Aynı şablonun tekrarı platformlarda "tekrarlayan/özgün olmayan içerik" sayılabilir. Her video şunlardan en az dördünde farklı olur: ana metafor, renk vurgusu, ekran düzeni, uygulama özelliği, kanca biçimi, altyazı stili, süre, kapanış cümlesi.
 - Aynı kanca kalıbı (örn. "You've stared at…") art arda kullanılmaz; kanca biçimleri dönüşür: soru, itiraf, rakamsız şaşırtıcı iddia, kısa sahne, "hiç oldu mu".
 - Aynı sahne akışı (bekle → duvar → ekran → merak) tekrarlanmaz; bölümün ters köşesi uygulama özelliğine göre değişir.
-- Kapanış her seferinde aynı olmaz: "Follow for part 2" yalnızca v01; diğerlerinde soru, yorum çağrısı veya sessiz kapanış.
+- Kapanış her seferinde aynı olmaz: kapanış cümlesi yok; kapanış kartı mağaza rozetleriyle biter.
 - Süre 24–38 sn arasında değişir; kapanış kartı her bölümde farklı düzen ve renkte.
 | Bölüm | Metafor / görsel dünya | Vurgu rengi | Ekran düzeni | Özellik |
 |---|---|---|---|---|
