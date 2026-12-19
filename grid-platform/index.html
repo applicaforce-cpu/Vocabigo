@@ -122,7 +122,37 @@ function diffOf(i){
     rules: reward?[]:pickRules(i), wind: 0 };
 }
 /* Kanal bölümü: yoğun tuğla kütlesi içinde oyulmuş T biçimli koridorlar + iç içe metal çerçeve */
-const MAZE_AT=[100,101]; // gizli 101. bölüm
+const MAZE_AT=[100,101,102]; // gizli 101. bölüm
+function sprinkleX(g,n,seed){
+  const rng=mulberry(seed), cells=[]; for(let y=1;y<LNY;y++) for(let x=1;x<LNX-1;x++) if(g[y][x]==='2'||g[y][x]==='1') cells.push([x,y]);
+  for(let k=0;k<n&&cells.length;k++){ const j=Math.floor(rng()*cells.length), [x,y]=cells.splice(j,1)[0]; g[y][x]='X'; }
+}
+/* 103. bölüm: ince (1 hücrelik) koridorlar, tarak/merdiven düzeni */
+function thinLevel(i){
+  const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
+  const rng=mulberry(i*7919+53), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
+  const p2=0.16+0.25*t, p3=0.02+0.03*t, pB=0.015; let n3=0;
+  for(let y=3;y<=21;y++) for(let x=1;x<=LNX-2;x++){
+    const r=rng(); let c='1';
+    if(r<pB) c='B'; else if(r<pB+p3&&n3<3){ c='3'; n3++; } else if(r<pB+p3+p2) c='2';
+    g[y][x]=c;
+  }
+  const open=[]; for(let y=0;y<LNY;y++) open.push(new Array(LNX).fill(false));
+  const cor=(x0,x1,y0,y1)=>{ for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++){ open[y][x]=true; g[y][x]='.'; } };
+  const XS=[3,7,11,15,19];
+  for(const x of XS) cor(x,x,5,21);          // dikey ince koridorlar (altta açık)
+  cor(3,19,5,5);                              // üst bağlantı
+  cor(3,19,11,11);                            // orta bağlantı
+  cor(7,15,16,16);                            // alt-orta bağlantı
+  cor(3,7,8,8); cor(15,19,8,8);               // yan köprüler
+  cor(11,19,14,14); cor(3,11,18,18);          // zikzak köprüler
+  const wall=[]; for(let y=3;y<=21;y++) for(let x=1;x<=LNX-2;x++) if(!open[y][x]){
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(ny>=1&&ny<LNY&&nx>=1&&nx<LNX-1&&open[ny][nx]){ wall.push([x,y]); break; } }
+  }
+  for(const [x,y] of wall) g[y][x]='N';
+  sprinkleX(g,10,i*31+7);
+  return { name:'Thin Lanes', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
+}
 /* 102. bölüm: iç içe halka koridorlar + orta artı */
 function ringsLevel(i){
   const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
@@ -151,10 +181,12 @@ function ringsLevel(i){
     for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(ny>=1&&ny<LNY&&nx>=1&&nx<LNX-1&&open[ny][nx]){ wall.push([x,y]); break; } }
   }
   for(const [x,y] of wall) g[y][x]='N';
+  sprinkleX(g,6,i*31+7);
   return { name:'Rings', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:12,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
 }
 function mazeLevel(i){
   if(i===101) return ringsLevel(i);
+  if(i===102) return thinLevel(i);
   const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
   const rng=mulberry(i*7919+77), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
   const p2=0.14+0.25*t, p3=0.02+0.03*t, pB=0.012; let n3=0;
@@ -182,6 +214,7 @@ function mazeLevel(i){
   put(2,21,23,28); clear(3,20,24,27);       // dış çerçeve
   put(5,18,25,27); clear(6,17,26,26);       // iç çerçeve
   clear(11,12,23,28);         // ortadaki giriş/çıkış boşluğu
+  sprinkleX(g,6,i*31+7);
   return { name:'Channels', world:Math.min(9,Math.floor(i/10)), boss:false, D, balls:D.balls, movers:[], hole:{x:12,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
 }
 function genLevel(i){
@@ -251,6 +284,7 @@ function genLevel(i){
     while(q.length){ const [x,y]=q.pop(); for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(nx<1||ny<1||nx>=LNX-1||ny>=LNY||seen[ny][nx]||g[ny][nx]==='#') continue; seen[ny][nx]=true; q.push([nx,ny]); } }
     let ok=true; for(const [x,y] of bricks) if(g[y][x]!=='.'&&!seen[y][x]){ ok=false; break; }
     if(!ok) continue;
+    if(i>=4&&!D.reward) sprinkleX(g,1+Math.floor(2*t),i*17+5);
     const wi=Math.floor(i/10);
     return { name: boss?'Boss: '+(art?art[0]:BOSS_NAMES[wi]):D.reward?'Bonus: '+(art?art[0]:WORLD_NAMES[wi]):(art?art[0]:WORLD_NAMES[wi]+' '+(i%10+1)), world:wi, boss, D, balls:D.balls, movers, hole:{x:R(8,15),y:R(23,27)}, strips:[R(21,23),R(26,28)], rows:g.map(r=>r.join('')) };
   }
@@ -357,7 +391,7 @@ const canPlay=i=>!lockReason(i);
 let levelIdx=Math.min(TOTAL-1,parseInt(store('get')||'0',10)||0); while(levelIdx>0&&!canPlay(levelIdx)) levelIdx--;
 let hintDone=(function(){ try{ return !!localStorage.getItem('bz_hint'); }catch(e){ return false; } })();
 let grid,hp,og,flash,left,spare,idleT=0,state='play',stateT=0,cell=10,parts=[];
-let pipe={x:20,v:0,sq:0}, orbs=[], caps=[], texts=[], bolts=[], movers=[], bm=[];
+let pipe={x:20,v:0,sq:0}, orbs=[], caps=[], texts=[], bolts=[], movers=[], bm=[], xm=[];
 let aimA=0, aimTouch=false, capsMade=0;
 let laserT=0, laserCd=0, fireT=0, descT=0, gameT=0, flashA=0;
 let comboPop=0, comboShow=0, score=0, combo=0, trauma=0, shakeLast=performance.now(), freezeUntil=0, paused=false, slowT=0, wideT=0;
@@ -373,16 +407,17 @@ function setHud(){
 }
 function loadLevel(i){ pkEl.style.display='none'; lvEl.style.display='none'; setEl.style.display='none';
   levelIdx=i; CUR=getLevel(i).D; RULES=new Set(CUR.rules); store('set',i);
-  grid=[]; hp=[]; og=[]; bm=[]; flash=[]; left=0; idleT=0; bolts=[]; laserT=0; laserCd=0; fireT=0; descT=0; gameT=0; flashA=0;
+  grid=[]; hp=[]; og=[]; bm=[]; xm=[]; flash=[]; left=0; idleT=0; bolts=[]; laserT=0; laserCd=0; fireT=0; descT=0; gameT=0; flashA=0;
   movers=(getLevel(i).movers||[]).map(m=>Object.assign({x:m.x0,vx:0},m)); if(firstRun){ firstRun=false; lastHue=345; TH=makeTheme(345); brickStyle=0; } else { TH=randomTheme(); do{ brickStyle=(Math.random()*4)|0; }while(brickStyle===lastStyle); }
   lastStyle=brickStyle; SPR={};
   const rs=document.documentElement.style; rs.setProperty('--acc',TH.acc); rs.setProperty('--acc2',TH.acc2); rs.setProperty('--bgc',TH.bg2);
   getLevel(i).rows.forEach((row,y)=>{
-    grid[y]=[]; hp[y]=[]; og[y]=[]; bm[y]=[]; flash[y]=[];
+    grid[y]=[]; hp[y]=[]; og[y]=[]; bm[y]=[]; xm[y]=[]; flash[y]=[];
     for(let x=0;x<NX;x++){
-      const c=row[x]||'.'; flash[y][x]=0; hp[y][x]=0; og[y][x]=0; bm[y][x]=false;
+      const c=row[x]||'.'; flash[y][x]=0; hp[y][x]=0; og[y][x]=0; bm[y][x]=false; xm[y][x]=false;
       if(c==='#') grid[y][x]=1;
       else if(c==='M'||c==='N'){ const h=c==='M'?4:6; grid[y][x]=2; hp[y][x]=h; og[y][x]=h; left++; }
+      else if(c==='X'){ grid[y][x]=2; hp[y][x]=2; og[y][x]=2; xm[y][x]=true; left++; }
       else if(c==='B'){ grid[y][x]=2; hp[y][x]=1; og[y][x]=1; bm[y][x]=true; left++; }
       else if(c==='o') grid[y][x]=5;
       else if(c==='/') grid[y][x]=3;
@@ -509,6 +544,12 @@ function explode(cx,cy){
   texts.push({x:cx+0.5,y:cy-1,t:0.9,s:'BOOM!'});
   for(let dy=-3;dy<=3;dy++) for(let dx=-3;dx<=3;dx++){ if((dx||dy)&&dx*dx+dy*dy<=(hasPk('boom')?8:5)) damage(cx+dx,cy+dy,true); }
 }
+function tripleBalls(x,y){
+  const src=orbs.filter(o=>!o.on); if(!src.length) return; let made=0;
+  for(const o of src){ const sp=Math.hypot(o.vx,o.vy)||CUR.speed;
+    for(const a of [-0.45,0.45]){ if(orbs.length>=12) break; const c=Math.cos(a), sn=Math.sin(a); orbs.push(newOrb(false,o.x,o.y,o.vx*c-o.vy*sn,o.vx*sn+o.vy*c,o.m)); made++; } }
+  if(made){ texts.push({x:x,y:y-1,t:1,s:'x3 ●'}); burst(x,y,22,'#FFD54F'); sfx.bonus(); vibrate(25); }
+}
 function damage(cx,cy,force){
   if(cx<0||cx>=NX||cy<0||cy>=NY||grid[cy][cx]!==2) return false;
   hp[cy][cx]=force?0:hp[cy][cx]-1; flash[cy][cx]=0.12; idleT=0;
@@ -516,7 +557,8 @@ function damage(cx,cy,force){
     const orig=og[cy][cx], hard=orig===3, isBomb=bm[cy][cx];
     if(RULES.has('crack')){ for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=cx+dx, ny=cy+dy; if(grid[ny]&&grid[ny][nx]===2&&hp[ny][nx]>=2&&Math.random()<0.4){ hp[ny][nx]--; flash[ny][nx]=0.2; } } }
     if(RULES.has('regrow')&&!hard&&!isBomb&&state==='play'&&Math.random()<0.3) regrows.push({x:cx,y:cy,t:8+Math.random()*4});
-    grid[cy][cx]=0; bm[cy][cx]=false; left--; combo++;
+    const isX=xm[cy][cx]; grid[cy][cx]=0; bm[cy][cx]=false; xm[cy][cx]=false; left--; combo++;
+    if(isX) tripleBalls(cx+0.5,cy+0.5);
     const gain=orig*10*Math.max(1,Math.floor(combo/3)+1); score+=gain;
     burst(cx+0.5,cy+0.5,hard?18:8,isBomb?'#FFB300':brickColor(cy,orig));
     if(combo>=5&&combo%5===0){ comboPop=1; flashA=Math.max(flashA,0.2); addTrauma(0.25); burst(cx+0.5,cy+0.5,26,TH.acc2); sfx.combo(); vibrate(30); }
@@ -594,8 +636,8 @@ function descend(){
   for(let y=NY-3;y>=1;y--) for(let x=1;x<NX-1;x++){
     if(grid[y][x]!==2) continue;
     const tg=grid[y+1][x]; if(tg!==0&&tg!==3&&tg!==4) continue;
-    grid[y+1][x]=2; hp[y+1][x]=hp[y][x]; og[y+1][x]=og[y][x]; bm[y+1][x]=bm[y][x]; flash[y+1][x]=flash[y][x];
-    grid[y][x]=0; hp[y][x]=0; og[y][x]=0; bm[y][x]=false;
+    grid[y+1][x]=2; hp[y+1][x]=hp[y][x]; og[y+1][x]=og[y][x]; bm[y+1][x]=bm[y][x]; xm[y+1][x]=xm[y][x]; flash[y+1][x]=flash[y][x];
+    grid[y][x]=0; hp[y][x]=0; og[y][x]=0; bm[y][x]=false; xm[y][x]=false;
   }
   sfx.tick(); addTrauma(0.14);
   for(let y=PIPE.top-2;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ state='over'; fails[levelIdx]=(fails[levelIdx]||0)+1; showMsg('The bricks reached the pipe!<br><small>Score: '+score+'</small>','Try again','retry'); sfx.lose(); return; }
@@ -744,8 +786,9 @@ function draw(now){
     else{
       const f=flash[y][x]>0, o=og[y][x], neon=o>=2, col=f?'#FFFFFF':brickColor(y,o);
       if(neon) ctx.globalAlpha=0.78+0.22*Math.sin(now/230+x*0.7+y*0.45);
-      const isB=bm[y][x]; const spr=isB?sprite('#2b2b33',true):sprite(col,neon), off=(neon||isB)?pad:0;
+      const isX=xm[y][x]; const isB=bm[y][x]; const spr=isX?sprite('#C2185B',true):isB?sprite('#2b2b33',true):sprite(col,neon), off=(neon||isB||isX)?pad:0;
       ctx.drawImage(spr,x*cell-off,y*cell-off); ctx.globalAlpha=1;
+      if(isX){ ctx.fillStyle='#FFE082'; ctx.font='900 '+Math.round(cell*0.78)+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('×3',x*cell+cell/2,y*cell+cell*0.55); }
       if(isB){ ctx.fillStyle=(Math.sin(now/120+x)>0)?'#FFB300':'#FF5722'; ctx.beginPath(); ctx.arc(x*cell+cell/2,y*cell+cell*0.55,cell*0.26,0,6.283); ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=Math.max(1,cell*0.07); ctx.beginPath(); ctx.moveTo(x*cell+cell*0.6,y*cell+cell*0.32); ctx.lineTo(x*cell+cell*0.75,y*cell+cell*0.18); ctx.stroke(); }
       if(o>hp[y][x]&&!f){ ctx.fillStyle='rgba(0,0,0,'+(0.2*(o-hp[y][x]))+')'; const g=Math.max(1,cell*0.08); shapePath(ctx,x*cell+g,y*cell+g,cell-2*g,cell-2*g); ctx.fill(); }
       if(neon&&!f&&Math.sin(now/90+x*13.7+y*7.1)>0.96){ ctx.strokeStyle='rgba(255,255,255,0.9)'; ctx.lineWidth=Math.max(1,cell*0.07); ctx.beginPath(); const bx=x*cell,by=y*cell; ctx.moveTo(bx+cell*0.2,by+cell*0.3); ctx.lineTo(bx+cell*0.45,by+cell*0.55); ctx.lineTo(bx+cell*0.35,by+cell*0.6); ctx.lineTo(bx+cell*0.8,by+cell*0.8); ctx.stroke(); }
