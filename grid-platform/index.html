@@ -261,7 +261,7 @@ const CARD_HUES=[0,200,120,320,260];
 let TH=makeTheme(0);
 function brickColor(y,og){ return og>=4?'#9FB0C8': og===3?TH.n3: og===2?TH.n2 : 'hsl('+(((TH.h+y*TH.hs)%360+360)%360)+','+TH.s+'%,'+TH.l+'%)'; }
 const PIPE = { w:7, base:7, top:NY-4, speed:27 };
-const BALL = { r:0.48, speed:22, speedPerLevel:1, sub:1/240, heat:0.006, heatWall:0.003, heatPipe:0.008, maxHeat:2.4 };
+const BALL = { r:0.38, speed:22, speedPerLevel:1, sub:1/240, heat:0.006, heatWall:0.003, heatPipe:0.008, maxHeat:2.4 };
 
 /* ---------------- Ses (Web Audio) ---------------- */
 let actx=null;
@@ -332,7 +332,7 @@ let laserT=0, laserCd=0, fireT=0, descT=0, gameT=0, flashA=0;
 let comboPop=0, comboShow=0, score=0, combo=0, trauma=0, shakeLast=performance.now(), freezeUntil=0, paused=false, slowT=0, wideT=0;
 const MAX_SPARE=5; // yedek üst sınırı → ekranda en fazla 6 top hakkı
 const CAP_MAX=6;
-const POW={ W:{c:'#4FC3F7',l:'W'}, S:{c:'#A5D6A7',l:'S'}, M:{c:'#FFD54F',l:'M'}, L:{c:'#FF5252',l:'L'}, F:{c:'#FF9100',l:'F'} };
+const POW={ P:{c:'#69F0AE',l:'+1'}, W:{c:'#4FC3F7',l:'W'}, S:{c:'#A5D6A7',l:'S'}, M:{c:'#FFD54F',l:'M'}, L:{c:'#FF5252',l:'L'}, F:{c:'#FF9100',l:'F'} };
 function addTrauma(a){}
 function newOrb(on,x,y,vx,vy,m){ return {x:x,y:y,vx:vx||0,vy:vy||0,on:!!on,trail:[],m:m||1}; }
 
@@ -491,7 +491,7 @@ function damage(cx,cy,force){
     if(combo>=5&&combo%5===0){ comboPop=1; flashA=Math.max(flashA,0.2); addTrauma(0.25); burst(cx+0.5,cy+0.5,26,TH.acc2); sfx.combo(); vibrate(30); }
     if(hard){ if(spare<MAX_SPARE){ spare++; texts.push({x:cx+0.5,y:cy-1,t:1,s:'+1 ●'}); } else { score+=500; texts.push({x:cx+0.5,y:cy-1,t:1,s:'MAX +500'}); } sfx.bonus(); addTrauma(0.35); freezeUntil=performance.now()+55; vibrate(25); }
     else if(!isBomb){ sfx.break(combo); addTrauma(0.1); }
-    if(orig>=2&&capsMade<CAP_MAX&&(orig>=3||Math.random()<CUR.cap)){ const ks=['W','W','S','S','M','M','M','L','F']; capsMade++; caps.push({x:cx+0.5,y:cy+0.5,k:ks[(Math.random()*ks.length)|0]}); }
+    if(orig>=2&&capsMade<CAP_MAX&&(orig>=3||Math.random()<CUR.cap)){ const ks=['W','W','S','S','M','M','M','L','F','P']; capsMade++; caps.push({x:cx+0.5,y:cy+0.5,k:ks[(Math.random()*ks.length)|0]}); }
     setHud();
     if(isBomb) explode(cx,cy);
   } else sfx.hit();
@@ -595,6 +595,7 @@ function step(dt){
     if(bd<1e9&&bd>2.5){ const a=Math.atan2(o.vy,o.vx), w=Math.atan2(by-o.y,bx-o.x); let df=w-a; while(df>Math.PI) df-=2*Math.PI; while(df<-Math.PI) df+=2*Math.PI; const da=Math.max(-1,Math.min(1,df))*Math.min(Math.abs(df),(left<=1?0.45:0.25)*dt), sp=Math.hypot(o.vx,o.vy), na=a+da; if(Math.sin(na)<-0.2){ o.vx=Math.cos(na)*sp; o.vy=Math.sin(na)*sp; } } } }
   for(const m of movers){ const nx=m.x0+(0.5+0.5*Math.sin(gameT*m.sp+m.ph))*m.range; m.vx=(nx-m.x)/dt; m.x=nx; }
   if(fireT>0) fireT-=dt;
+  if(left>0&&left<=2&&state==='play'&&!orbs.every(o=>o.on)) laserT=Math.max(laserT,0.6);
   if(laserT>0){ laserT-=dt; laserCd-=dt; if(laserCd<=0){ laserCd=0.55; bolts.push({x:pipe.x+0.9,y:PIPE.top-0.3},{x:pipe.x+PIPE.w-0.9,y:PIPE.top-0.3}); sfx.laser(); } }
   for(let i=bolts.length-1;i>=0;i--){ const b=bolts[i]; b.y-=34*dt; const cx=Math.floor(b.x), cy=Math.floor(b.y);
     if(b.y<0||cellSolid(cx,cy)){ if(grid[cy]&&grid[cy][cx]===2){ damage(cx,cy); } bolts.splice(i,1); } }
@@ -625,6 +626,7 @@ function step(dt){
       else if(c.k==='S') slowT=7;
       else if(c.k==='L') laserT=5;
       else if(c.k==='F') fireT=5;
+      else if(c.k==='P'){ if(spare<MAX_SPARE){ spare++; texts.push({x:c.x,y:PIPE.top-2,t:1,s:'+1 ●'}); setHud(); } else { score+=500; texts.push({x:c.x,y:PIPE.top-2,t:1,s:'MAX +500'}); } sfx.bonus(); }
       else if(c.k==='M'){ const src=orbs.find(o=>!o.on); if(src&&orbs.length<5){ for(let j=-1;j<=1;j+=2){ const sp=Math.hypot(src.vx,src.vy), a=j*0.4; orbs.push(newOrb(false,src.x,src.y,Math.sin(a)*sp+src.vx*0.2,-Math.abs(Math.cos(a)*sp),src.m)); } } }
     }
   }
