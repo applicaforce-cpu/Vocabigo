@@ -122,8 +122,39 @@ function diffOf(i){
     rules: reward?[]:pickRules(i), wind: 0 };
 }
 /* Kanal bölümü: yoğun tuğla kütlesi içinde oyulmuş T biçimli koridorlar + iç içe metal çerçeve */
-const MAZE_AT=[100]; // gizli 101. bölüm
+const MAZE_AT=[100,101]; // gizli 101. bölüm
+/* 102. bölüm: iç içe halka koridorlar + orta artı */
+function ringsLevel(i){
+  const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
+  const rng=mulberry(i*7919+31), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
+  const p2=0.16+0.25*t, p3=0.02+0.03*t, pB=0.015; let n3=0;
+  for(let y=3;y<=21;y++) for(let x=1;x<=LNX-2;x++){
+    const r=rng(); let c='1';
+    if(r<pB) c='B'; else if(r<pB+p3&&n3<3){ c='3'; n3++; } else if(r<pB+p3+p2) c='2';
+    g[y][x]=c;
+  }
+  const open=[]; for(let y=0;y<LNY;y++) open.push(new Array(LNX).fill(false));
+  const cor=(x0,x1,y0,y1)=>{ for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++){ open[y][x]=true; g[y][x]='.'; } };
+  // dış halka A
+  cor(1,2,3,21); cor(21,22,3,21); cor(1,22,3,4); cor(1,22,20,21);
+  // iç halka B
+  cor(6,7,8,16); cor(16,17,8,16); cor(6,17,8,9); cor(6,17,15,16);
+  // orta artı
+  cor(8,15,12,13); cor(11,12,10,14);
+  // halkalar arası geçitler (dönüşümlü)
+  cor(3,5,11,12);   // A sol → B sol
+  cor(18,20,9,10);  // A sağ → B sağ
+  cor(11,12,17,19); // A alt → B alt
+  cor(5,6,5,7);     // A üst → B üst (sol)
+  cor(17,18,5,7);   // A üst → B üst (sağ)
+  const wall=[]; for(let y=3;y<=21;y++) for(let x=1;x<=LNX-2;x++) if(!open[y][x]){
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(ny>=1&&ny<LNY&&nx>=1&&nx<LNX-1&&open[ny][nx]){ wall.push([x,y]); break; } }
+  }
+  for(const [x,y] of wall) g[y][x]='N';
+  return { name:'Rings', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:12,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
+}
 function mazeLevel(i){
+  if(i===101) return ringsLevel(i);
   const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
   const rng=mulberry(i*7919+77), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
   const p2=0.14+0.25*t, p3=0.02+0.03*t, pB=0.012; let n3=0;
@@ -330,7 +361,7 @@ let pipe={x:20,v:0,sq:0}, orbs=[], caps=[], texts=[], bolts=[], movers=[], bm=[]
 let aimA=0, aimTouch=false, capsMade=0;
 let laserT=0, laserCd=0, fireT=0, descT=0, gameT=0, flashA=0;
 let comboPop=0, comboShow=0, score=0, combo=0, trauma=0, shakeLast=performance.now(), freezeUntil=0, paused=false, slowT=0, wideT=0;
-const MAX_SPARE=5; // yedek üst sınırı → ekranda en fazla 6 top hakkı
+const MAX_SPARE=Infinity; // üst sınır yok
 const CAP_MAX=6;
 const POW={ P:{c:'#69F0AE',l:'+1'}, W:{c:'#4FC3F7',l:'W'}, S:{c:'#A5D6A7',l:'S'}, M:{c:'#FFD54F',l:'M'}, L:{c:'#FF5252',l:'L'}, F:{c:'#FF9100',l:'F'} };
 function addTrauma(a){}
@@ -439,10 +470,10 @@ function buildLevels(){
       b.innerHTML='<b>'+(boss?'👑':i+1)+'</b><small>'+(lr?'🔒':stars[i]?'★'.repeat(stars[i])+'☆'.repeat(3-stars[i]):'—')+'</small>';
       b.addEventListener('click',()=>{ audio(); const r=lockReason(i); if(r){ document.getElementById('lvMsg').textContent='🔒 '+r; return; } lvEl.style.display='none'; loadLevel(i); });
       gr.appendChild(b); if(i===levelIdx) curBtn=b; } }
-  if(dev){ const h=document.createElement('div'); h.className='wh'; h.textContent='Secret · Channels'; gr.appendChild(h);
-    const b=document.createElement('button'); b.style.setProperty('--c','#ffd54f'); b.className=(levelIdx===TOTAL?'cur ':'')+'boss'+(stars[TOTAL]?' done':'');
-    b.innerHTML='<b>101</b><small>'+(stars[TOTAL]?'★'.repeat(stars[TOTAL])+'☆'.repeat(3-stars[TOTAL]):'—')+'</small>';
-    b.addEventListener('click',()=>{ audio(); lvEl.style.display='none'; loadLevel(TOTAL); }); gr.appendChild(b); }
+  if(dev){ const h=document.createElement('div'); h.className='wh'; h.textContent='Secret levels'; gr.appendChild(h);
+    for(const si of MAZE_AT){ const b=document.createElement('button'); b.style.setProperty('--c','#ffd54f'); b.className=(levelIdx===si?'cur ':'')+'boss'+(stars[si]?' done':'');
+      b.innerHTML='<b>'+(si+1)+'</b><small>'+(stars[si]?'★'.repeat(stars[si])+'☆'.repeat(3-stars[si]):'—')+'</small>';
+      b.addEventListener('click',()=>{ audio(); lvEl.style.display='none'; loadLevel(si); }); gr.appendChild(b); } }
   if(curBtn) setTimeout(()=>curBtn.scrollIntoView({block:'center'}),0);
 }
 document.getElementById('lvl').addEventListener('click',()=>{ audio(); buildLevels(); lvEl.style.display='flex'; if(state==='play'&&!paused) setPaused(true); });
@@ -491,7 +522,7 @@ function damage(cx,cy,force){
     if(combo>=5&&combo%5===0){ comboPop=1; flashA=Math.max(flashA,0.2); addTrauma(0.25); burst(cx+0.5,cy+0.5,26,TH.acc2); sfx.combo(); vibrate(30); }
     if(hard){ if(spare<MAX_SPARE){ spare++; texts.push({x:cx+0.5,y:cy-1,t:1,s:'+1 ●'}); } else { score+=500; texts.push({x:cx+0.5,y:cy-1,t:1,s:'MAX +500'}); } sfx.bonus(); addTrauma(0.35); freezeUntil=performance.now()+55; vibrate(25); }
     else if(!isBomb){ sfx.break(combo); addTrauma(0.1); }
-    if(orig>=2&&capsMade<CAP_MAX&&(orig>=3||Math.random()<CUR.cap)){ const ks=['W','W','S','S','M','M','M','L','F','P']; capsMade++; caps.push({x:cx+0.5,y:cy+0.5,k:ks[(Math.random()*ks.length)|0]}); }
+    if(orig>=2&&capsMade<CAP_MAX&&(orig>=3||Math.random()<CUR.cap)){ const ks=['W','W','S','S','M','M','M','L','F','P','P']; capsMade++; caps.push({x:cx+0.5,y:cy+0.5,k:ks[(Math.random()*ks.length)|0]}); }
     setHud();
     if(isBomb) explode(cx,cy);
   } else sfx.hit();
