@@ -84,3 +84,6 @@ Kuralların ayrıntıları değişir; yüklemeden önce her platformun güncel s
 - "Günüm dağıldı" düğmesi canlı uygulamada erişilebilir değil (yalnızca işleyici kaldı); hiçbir videoda gösterilmeyecek.
 - v04 "Yerinde duramıyorum" (Aoede, krem/mercan/turkuaz stili): ertelenen işe başlarken huzursuzluk, 5 dk hareket molası rutini. Dürtü/ani karar bölümü (Impulse Brake) ayrı bir bölüm olarak bekliyor.
 - Standart: Pro fiyatı yok, kapanışta App Store/Google Play, veda cümlesi yok, soruyla bitiş, Türkçe metin her videoda.
+
+- v05 "Beş radyo" (Kore, sert kadın sesi; siyah/magenta/limon stili): gürültüyü azalt, Neuro-Resonance (basılı tut, 4-2-6 nefes, 5 döngü). Uygulama metnindeki "vagus/amigdala" gibi bilimsel iddialar ekranda gösterilmedi.
+- Yeni marka kuralı (v01'den itibaren uygulandı): kapanış kartında uygulama simgesi (assets/endcard/logo.png) ve slogan "Get Unstuck. Find Your Flow." bulunur; ekran görüntüleri yeni sürümden (header'da simge) alınır. Yeni videolar aynı kapanış kartını kullanır.

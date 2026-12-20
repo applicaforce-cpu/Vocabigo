@@ -55,14 +55,16 @@
       #cbox i { width: 22px; height: 22px; border-radius: 50%; background: var(--coral); display: inline-block; flex: none; }
       /* kapanış */
       #endcard { background: var(--ink); opacity: 0; }
-      #endcard .w { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-size: 150px; font-weight: 800; letter-spacing: -0.05em; color: #fff; }
+      #endcard .lg { position: absolute; left: 410px; top: 290px; width: 260px; height: 260px; border-radius: 58px; background: url(assets/endcard/logo.png) center/cover; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+      #endcard .tg { position: absolute; left: 0; right: 0; top: 770px; text-align: center; font-size: 54px; font-weight: 700; letter-spacing: -0.01em; color: #fff; opacity: .92; }
+      #endcard .w { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font-size: 140px; font-weight: 800; letter-spacing: -0.05em; color: #fff; }
       #endcard .w b { color: var(--sun); font-weight: 800; }
-      #endcard .f { position: absolute; left: 0; right: 0; top: 860px; text-align: center; }
+      #endcard .f { position: absolute; left: 0; right: 0; top: 930px; text-align: center; }
       #endcard .f span { display: inline-block; padding: 28px 70px; border-radius: 60px; background: var(--coral); color: #fff; font-size: 68px; font-weight: 800; }
-      #endcard .badges { position: absolute; left: 0; right: 0; top: 1060px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 1120px; display: flex; gap: 22px; justify-content: center; }
       #endcard .as { width: 440px; height: 146px; display: block; }
       #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
-      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1290px; text-align: center; font-size: 34px; font-weight: 600; color: #cdb9a3; }
+      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1330px; text-align: center; font-size: 34px; font-weight: 600; color: #cdb9a3; }
       /* altyazı */
       #caps { position: absolute; left: 60px; right: 60px; top: 1500px; height: 220px; }
       .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; font-size: 92px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
@@ -94,7 +96,9 @@
       </div>
       <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="36.24" data-track-index="1" data-volume="1"></audio>
       <div id="endcard" class="clip" data-start="33.84" data-duration="2.4" data-track-index="2">
+        <div class="lg"></div>
         <div class="w">Stuck<b>Flow</b></div>
+        <div class="tg">Get Unstuck. Find Your Flow.</div>
         <div class="f"><span>Get StuckFlow</span></div>
         <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
         <div class="d">A productivity tool. Not medical advice.</div>
@@ -156,6 +160,8 @@
       // kapanış
       tl.to("#scene", { opacity: 0, duration: 0.3 }, C.end);
       tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.3 }, C.end);
+      tl.from("#endcard .lg", { scale: 0.5, rotation: -8, opacity: 0, duration: 0.5, ease: "back.out(1.7)" }, C.end + 0.05);
+      tl.from("#endcard .tg", { opacity: 0, y: 20, duration: 0.35 }, C.end + 0.3);
       tl.from("#endcard .w", { y: 60, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, C.end + 0.1);
       tl.from("#endcard .f span", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, C.end + 0.35);
       tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, C.end + 0.55);

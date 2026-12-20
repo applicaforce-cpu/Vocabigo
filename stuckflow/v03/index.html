@@ -53,14 +53,16 @@
       #cbox i { width: 22px; height: 22px; border-radius: 50%; background: var(--amber); display: inline-block; flex: none; }
       /* kapanış */
       #endcard { background: radial-gradient(ellipse at 50% 35%, #4a2560 0, #1a1024 70%); opacity: 0; }
-      #endcard .w { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-size: 150px; font-weight: 800; letter-spacing: -0.05em; }
+      #endcard .lg { position: absolute; left: 410px; top: 290px; width: 260px; height: 260px; border-radius: 58px; background: url(assets/endcard/logo.png) center/cover; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+      #endcard .tg { position: absolute; left: 0; right: 0; top: 770px; text-align: center; font-size: 54px; font-weight: 700; letter-spacing: -0.01em; color: #fff; opacity: .92; }
+      #endcard .w { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font-size: 140px; font-weight: 800; letter-spacing: -0.05em; }
       #endcard .w b { color: var(--teal); font-weight: 800; }
-      #endcard .f { position: absolute; left: 0; right: 0; top: 860px; text-align: center; }
+      #endcard .f { position: absolute; left: 0; right: 0; top: 930px; text-align: center; }
       #endcard .f span { display: inline-block; padding: 28px 70px; border-radius: 60px; background: var(--amber); color: #2a1a00; font-size: 68px; font-weight: 800; }
-      #endcard .badges { position: absolute; left: 0; right: 0; top: 1060px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 1120px; display: flex; gap: 22px; justify-content: center; }
       #endcard .as { width: 440px; height: 146px; display: block; }
       #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
-      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1290px; text-align: center; font-size: 34px; font-weight: 600; color: var(--mute); }
+      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1330px; text-align: center; font-size: 34px; font-weight: 600; color: var(--mute); }
       /* altyazı: kutulu */
       #caps { position: absolute; left: 60px; right: 60px; top: 1500px; height: 220px; }
       .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; font-size: 92px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
@@ -86,14 +88,16 @@
         <div id="ping">New message from someone</div>
         <div class="rc" id="rc3"><h3>Something <em>louder</em> showed up</h3><p>And your brain followed it.</p></div>
         <div id="zoomtitle">Make it <em>tiny</em>.<br>Keep it <em>visible</em>.</div>
-        <div id="zoom"><img src="assets/app/a2.png" alt="" /><div class="hl" id="hl1" style="left:30px;top:150px;width:900px;height:110px"></div><div class="hl" id="hl2" style="left:30px;top:330px;width:380px;height:130px"></div><div class="tap" id="tapz"></div></div>
+        <div id="zoom"><img src="assets/app/a2.png" alt="" /><div class="hl" id="hl1" style="left:30px;top:172px;width:900px;height:112px"></div><div class="hl" id="hl2" style="left:112px;top:392px;width:320px;height:100px"></div><div class="tap" id="tapz"></div></div>
         <div id="tags"><span>one task</span><span>one next step</span><span>Start now</span></div>
         <div id="ask">Do you <em>decide</em> to start, and then never quite do?</div>
         <div id="cbox"><i></i><span>Tell me below</span></div>
       </div>
       <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="35.79" data-track-index="1" data-volume="1"></audio>
       <div id="endcard" class="clip" data-start="33.39" data-duration="2.4" data-track-index="2">
+        <div class="lg"></div>
         <div class="w">Stuck<b>Flow</b></div>
+        <div class="tg">Get Unstuck. Find Your Flow.</div>
         <div class="f"><span>Get StuckFlow</span></div>
         <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
         <div class="d">A productivity tool. Not medical advice.</div>
@@ -137,7 +141,7 @@
       tl.fromTo("#zoom", { opacity: 0, y: 100, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.3)", immediateRender: false }, C.tiny);
       tl.fromTo("#hl1", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.3, immediateRender: false }, C.nextstep - 0.1);
       tl.fromTo("#hl2", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.3, immediateRender: false }, C.start - 0.3);
-      tl.set("#tapz", { left: 200, top: 400 }, 0);
+      tl.set("#tapz", { left: 270, top: 455 }, 0);
       tl.fromTo("#tapz", { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.5, duration: 0.5, ease: "power2.out", immediateRender: false }, C.start + 0.2);
       [...document.querySelectorAll("#tags span")].forEach((el, i) => tl.fromTo(el, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }, C.nextstep - 0.9 + i * 0.5));
       hide(["#zoomtitle", "#zoom", "#tags span"], C.s08 - 0.05);
@@ -148,6 +152,8 @@
       // kapanış
       tl.to("#scene", { opacity: 0, duration: 0.3 }, C.end);
       tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.3 }, C.end);
+      tl.from("#endcard .lg", { scale: 0.5, rotation: -8, opacity: 0, duration: 0.5, ease: "back.out(1.7)" }, C.end + 0.05);
+      tl.from("#endcard .tg", { opacity: 0, y: 20, duration: 0.35 }, C.end + 0.3);
       tl.from("#endcard .w", { y: 60, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, C.end + 0.1);
       tl.from("#endcard .f span", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, C.end + 0.35);
       tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, C.end + 0.55);

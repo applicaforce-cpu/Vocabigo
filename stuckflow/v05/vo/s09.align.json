@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "Is",
+"start": 0.0,
+"end": 0.12
+},
+{
+"text": "your",
+"start": 0.12,
+"end": 0.3
+},
+{
+"text": "head",
+"start": 0.3,
+"end": 0.54
+},
+{
+"text": "a",
+"start": 0.54,
+"end": 0.66
+},
+{
+"text": "room",
+"start": 0.66,
+"end": 0.88
+},
+{
+"text": "with",
+"start": 0.88,
+"end": 1.04
+},
+{
+"text": "five",
+"start": 1.04,
+"end": 1.24
+},
+{
+"text": "radios,",
+"start": 1.24,
+"end": 1.74
+},
+{
+"text": "too?",
+"start": 1.74,
+"end": 1.92
+}
+]
+}

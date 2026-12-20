@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; src: url(assets/fonts/pjs-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+      :root { --font: "Plus Jakarta Sans", sans-serif; --bg: #0c0c10; --mag: #ff2e7e; --lime: #c8ff3a; --card: #17171f; --line: #34343f; --mute: #a9a9b8; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: var(--bg); color: #fff; }
+      .clip { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      #stripes { position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 3px, transparent 3px 46px); }
+      #bar { position: absolute; left: 0; top: 0; width: 1080px; height: 18px; background: linear-gradient(90deg, var(--mag), var(--lime)); }
+      .big { left: 60px; right: 60px; font-weight: 800; line-height: .98; letter-spacing: -0.05em; opacity: 0; text-transform: uppercase; }
+      .big em { font-style: normal; color: var(--lime); }
+      .big u { text-decoration: none; color: var(--mag); }
+      #b1 { top: 520px; font-size: 180px; }
+      #b2 { top: 780px; font-size: 118px; }
+      #b2b { top: 790px; font-size: 110px; }
+      /* radyolar */
+      #radios { left: 0; top: 300px; width: 1080px; height: 340px; }
+      .radio { position: absolute; top: 90px; width: 170px; height: 140px; border-radius: 22px; border: 6px solid #fff; opacity: 0; }
+      .radio::before { content: ""; position: absolute; left: 14px; top: 20px; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle, #0c0c10 0 28%, transparent 30%), radial-gradient(circle, rgba(0,0,0,.55) 0 70%, transparent 72%); }
+      .radio::after { content: ""; position: absolute; right: 16px; top: 28px; width: 40px; height: 40px; border-radius: 50%; background: #0c0c10; box-shadow: 0 54px 0 -12px #0c0c10; }
+      .ant { position: absolute; width: 5px; height: 90px; background: #fff; border-radius: 3px; transform-origin: 50% 100%; }
+      .wv { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 5px solid var(--mag); opacity: 0; }
+      .chip { position: absolute; top: 250px; width: 190px; text-align: center; font-size: 34px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; opacity: 0; color: #fff; }
+      .chip b { display: block; margin: 0 auto 8px; width: 40px; height: 6px; border-radius: 3px; background: var(--lime); }
+      #page { left: 150px; right: 150px; top: 830px; height: 330px; border-radius: 16px; background: #f4f4f4; opacity: 0; box-shadow: 14px 14px 0 var(--mag); }
+      #page span { position: absolute; left: 44px; top: 50px; width: 6px; height: 64px; background: #111; }
+      #page small { position: absolute; left: 44px; bottom: 36px; font-size: 40px; font-weight: 700; color: #888; letter-spacing: 0; }
+      .card { left: 110px; right: 110px; padding: 54px 60px; border-radius: 20px; font-size: 100px; font-weight: 800; letter-spacing: -0.045em; text-transform: uppercase; opacity: 0; line-height: 1; }
+      #c1 { top: 800px; background: var(--card); border: 5px solid var(--line); }
+      #c2 { top: 1130px; background: var(--card); border: 5px solid var(--line); }
+      #c2 s { position: relative; text-decoration: none; }
+      #c2 i { position: absolute; left: 0; top: 50%; height: 12px; width: 0; background: var(--mag); border-radius: 6px; }
+      #x { position: absolute; right: 50px; top: 30px; font-size: 140px; color: var(--mag); font-style: normal; opacity: 0; }
+      #bk { top: 1030px; left: 110px; font-size: 60px; font-weight: 800; color: var(--mag); letter-spacing: -0.02em; text-transform: uppercase; opacity: 0; }
+      #vol { left: 110px; right: 110px; top: 840px; height: 260px; opacity: 0; }
+      #vol b { display: block; font-size: 70px; font-weight: 800; letter-spacing: -0.03em; text-transform: uppercase; }
+      #vol .tr { position: absolute; left: 0; right: 0; top: 130px; height: 36px; border-radius: 18px; background: var(--line); }
+      #vol .fl { position: absolute; left: 0; top: 130px; height: 36px; width: 100%; transform-origin: 0 50%; border-radius: 18px; background: var(--lime); }
+      #vol .kn { position: absolute; top: 106px; left: 0; width: 84px; height: 84px; margin-left: -42px; transform: translateX(860px); border-radius: 50%; background: #fff; border: 8px solid var(--bg); box-shadow: 0 0 0 6px var(--lime); }
+      /* nefes */
+      #qr { top: 330px; font-size: 130px; }
+      #ring { left: 340px; top: 780px; width: 400px; height: 400px; border-radius: 50%; border: 14px solid var(--lime); box-shadow: 0 0 80px rgba(200,255,58,.35), inset 0 0 60px rgba(200,255,58,.18); opacity: 0; }
+      #rl { left: 0; right: 0; top: 920px; text-align: center; font-size: 110px; font-weight: 800; letter-spacing: -0.04em; opacity: 0; }
+      #rl small { display: block; font-size: 52px; color: var(--lime); letter-spacing: 0; }
+      /* uygulama */
+      #appt { left: 60px; right: 60px; top: 236px; font-size: 84px; font-weight: 800; letter-spacing: -0.04em; text-transform: uppercase; opacity: 0; }
+      #appt em { font-style: normal; color: var(--lime); }
+      #app { left: 90px; width: 900px; top: 350px; height: 860px; border-radius: 28px; overflow: hidden; border: 6px solid #fff; box-shadow: 16px 16px 0 var(--mag); background: #071113; opacity: 0; }
+      #app img { position: absolute; left: 0; top: -115px; width: 900px; max-width: none; }
+      #m4, #m5 { opacity: 0; }
+      #finger { position: absolute; left: 450px; top: 490px; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; background: rgba(255,46,126,.4); border: 5px solid #fff; opacity: 0; }
+      #pz { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); padding: 20px 44px; border-radius: 50px; background: var(--lime); color: #111; font-size: 52px; font-weight: 800; white-space: nowrap; opacity: 0; }
+      .tag { position: absolute; padding: 16px 34px; border-radius: 40px; font-size: 52px; font-weight: 800; letter-spacing: -0.02em; border: 5px solid #fff; background: var(--bg); opacity: 0; white-space: nowrap; }
+      #t1 { left: 90px; top: 1262px; } #t2 { left: 400px; top: 1262px; }
+      #t3 { left: 90px; top: 1360px; border-color: var(--mag); } #t4 { left: 380px; top: 1360px; border-color: var(--mag); } #t5 { left: 665px; top: 1360px; border-color: var(--mag); }
+      #ask { top: 360px; font-size: 128px; }
+      #cbox { left: 70px; right: 70px; top: 1230px; height: 160px; border-radius: 20px; background: var(--card); border: 5px solid var(--lime); opacity: 0; padding: 0 50px; display: flex; align-items: center; gap: 22px; font-size: 52px; font-weight: 700; color: var(--mute); }
+      #cbox i { width: 22px; height: 22px; border-radius: 50%; background: var(--lime); display: inline-block; flex: none; }
+      /* kapanış */
+      #endcard { background: var(--bg); opacity: 0; }
+      #endcard .lg { position: absolute; left: 410px; top: 290px; width: 260px; height: 260px; border-radius: 58px; background: url(assets/endcard/logo.png) center/cover; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+      #endcard .tg { position: absolute; left: 0; right: 0; top: 770px; text-align: center; font-size: 54px; font-weight: 700; color: #fff; opacity: .92; }
+      #endcard .w { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font-size: 140px; font-weight: 800; letter-spacing: -0.05em; color: #fff; }
+      #endcard .w b { color: var(--lime); font-weight: 800; }
+      #endcard .f { position: absolute; left: 0; right: 0; top: 930px; text-align: center; }
+      #endcard .f span { display: inline-block; padding: 28px 70px; border-radius: 60px; background: var(--mag); color: #fff; font-size: 68px; font-weight: 800; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 1120px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1330px; text-align: center; font-size: 34px; font-weight: 600; color: var(--mute); }
+      #caps { position: absolute; left: 60px; right: 60px; top: 1530px; height: 220px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; font-size: 90px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
+      .cap b { display: inline-block; padding: 8px 30px 14px; border-radius: 16px; background: rgba(0,0,0,.9); border: 3px solid #2a2a35; font-weight: 800; }
+      .cap span { display: inline-block; margin: 0 .1em; }
+      .cap span.on { color: var(--lime); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="58.6" data-width="1080" data-height="1920">
+      <div id="stripes"></div><div id="bar"></div>
+      <div id="scene" class="clip" data-start="0" data-duration="58.6" data-track-index="0">
+        <div class="big abs" id="b1">Focus<br><em>problem</em><u>?</u></div>
+        <div class="big abs" id="b2">The truth:<br>it's <u>noise</u>.</div>
+        <div id="radios" class="abs"></div>
+        <div id="page" class="abs"><span id="cur"></span><small>blank page</small></div>
+        <div class="card abs" id="c1">Push harder</div>
+        <div id="bk" class="abs">↩ backfires</div>
+        <div class="card abs" id="c2"><s>More willpower<i id="strike"></i></s><em id="x">✕</em></div>
+        <div id="vol" class="abs"><b>Volume</b><div class="tr"></div><div class="fl" id="fl"></div><div class="kn" id="kn"></div></div>
+        <div class="big abs" id="qr">One quiet <em>reset</em></div>
+        <div id="ring" class="abs"></div>
+        <div id="rl" class="abs"><span id="rw">IN</span><small id="rs">4 seconds</small></div>
+        <div id="appt" class="abs">Neuro-<em>Resonance</em></div>
+        <div id="app" class="abs"><img id="m3" src="assets/app/m3.png" alt="" /><img id="m4" src="assets/app/m4.png" alt="" /><img id="m5" src="assets/app/m5.png" alt="" /><div id="finger"></div><div id="pz">⏸ waits for you</div></div>
+        <div class="tag" id="t1">5 cycles</div><div class="tag" id="t2">≈ 60 seconds</div>
+        <div class="tag" id="t3">No score</div><div class="tag" id="t4">No rush</div><div class="tag" id="t5">No guilt</div>
+        <div class="big abs" id="n1" style="top:520px;font-size:150px">Lower the <em>noise</em>.</div>
+        <div class="big abs" id="n2" style="top:1000px;font-size:150px">Focus <u>follows</u>.</div>
+        <div class="big abs" id="ask">Is your head a room with <em>five radios</em>, too?</div>
+        <div id="cbox" class="abs"><i></i><span>Tell me below</span></div>
+      </div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="58.6" data-track-index="1" data-volume="1"></audio>
+      <div id="endcard" class="clip" data-start="56.2" data-duration="2.4" data-track-index="2">
+        <div class="lg"></div>
+        <div class="w">Stuck<b>Flow</b></div>
+        <div class="tg">Get Unstuck. Find Your Flow.</div>
+        <div class="f"><span>Get StuckFlow</span></div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="d">A relaxation exercise. Not medical advice.</div>
+      </div>
+      <div id="capsw" class="clip" data-start="0" data-duration="56.2" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const C = window.T.C, $ = (s) => document.querySelector(s);
+      const hide = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.25 }, t);
+      const pop = (sel, t, from = {}) => tl.fromTo(sel, { opacity: 0, y: 60, ...from }, { opacity: 1, y: 0, x: 0, rotation: 0, duration: 0.4, ease: "back.out(1.5)", immediateRender: false }, t);
+      // radyoları kur
+      const cols = ["#ff2e7e", "#c8ff3a", "#ff9a3c", "#4fd1ff", "#b57bff"];
+      const labels = ["unfinished thoughts", "old conversations", "tomorrow's list", "what if…?", "ping! ping!"];
+      const R = $("#radios");
+      cols.forEach((c, i) => {
+        const x = 70 + i * 190;
+        R.insertAdjacentHTML("beforeend",
+          `<div class="ant" id="an${i}" style="left:${x + 120}px;top:0px;transform:rotate(${18 + i * 4}deg);opacity:0"></div>` +
+          `<div class="radio" id="rd${i}" style="left:${x}px;background:${c}"></div>` +
+          `<div class="wv" id="wa${i}" style="left:${x + 50}px;top:160px;border-color:${c}"></div><div class="wv" id="wb${i}" style="left:${x + 50}px;top:160px;border-color:${c}"></div>` +
+          `<div class="chip" id="ch${i}" style="left:${x - 10}px"><b></b>${labels[i]}</div>`);
+      });
+      tl.set(["#b1", "#b2", "#page", ".card", "#bk", "#vol", "#qr", "#ring", "#rl", "#appt", "#app", ".tag", "#n1", "#n2", "#ask", "#cbox"], { opacity: 0 }, 0);
+      // s01
+      tl.fromTo("#b1", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.out", immediateRender: false }, 0.1);
+      tl.to("#b1", { x: 8, duration: 0.05, yoyo: true, repeat: 5 }, C.problem);
+      // s02
+      hide("#b1", C.s02 - 0.05);
+      tl.fromTo("#b2", { opacity: 0, x: -140 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, C.truth - 0.1);
+      cols.forEach((c, i) => {
+        const t0 = C.radios - 0.5 + i * 0.14;
+        tl.fromTo("#rd" + i, { opacity: 0, y: -120 }, { opacity: 1, y: 0, duration: 0.35, ease: "bounce.out", immediateRender: false }, t0);
+        tl.fromTo("#an" + i, { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, t0 + 0.15);
+        const end = C.down + 0.5, period = 1.1, n = Math.floor((end - t0) / period);
+        ["wa", "wb"].forEach((p, k) => tl.fromTo("#" + p + i, { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 3.4, duration: period, ease: "power1.out", repeat: n, immediateRender: false }, t0 + 0.2 + k * period / 2));
+        tl.to("#rd" + i, { rotation: i % 2 ? 2 : -2, duration: 0.09, yoyo: true, repeat: Math.floor((C.vol - t0) / 0.09), transformOrigin: "50% 100%" }, t0 + 0.4);
+      });
+      hide("#b2", C.s03 - 0.05);
+      // s03 etiketler
+      [["unf", 0], ["old", 1], ["tom", 2], ["back", 3], ["blank", 4]].forEach(([k, i]) => tl.fromTo("#ch" + i, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C[k] - 0.1));
+      tl.fromTo("#page", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, C.blank - 0.2);
+      tl.to("#cur", { opacity: 0, duration: 0.4, yoyo: true, repeat: 5 }, C.blank);
+      hide("#page", C.s04 - 0.05);
+      // s04
+      pop("#c1", C.push - 0.1);
+      tl.fromTo("#bk", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, immediateRender: false }, C.push + 1.0);
+      pop("#c2", C.will - 0.3);
+      tl.to("#strike", { width: "100%", duration: 0.4, ease: "power2.out" }, C.will + 0.5);
+      tl.fromTo("#x", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, C.will + 0.7);
+      hide(["#c1", "#c2", "#bk"], C.vol - 0.15);
+      tl.fromTo("#vol", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.vol - 0.1);
+      tl.to("#fl", { scaleX: 0.08, duration: 1.2, ease: "power2.inOut" }, C.vol + 0.1);
+      tl.to("#kn", { x: 69, duration: 1.2, ease: "power2.inOut" }, C.vol + 0.1);
+      tl.to([".wv"], { opacity: 0, duration: 0.2 }, C.down + 0.55);
+      hide(["#vol"], C.s05 - 0.05);
+      // s05
+      tl.to([".radio", ".ant", ".chip"], { opacity: 0, duration: 0.3 }, C.s05 - 0.1);
+      pop("#qr", C.quiet - 0.2);
+      tl.fromTo("#ring", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 0.6, duration: 0.3, immediateRender: false }, C.br_in - 0.3);
+      tl.to("#ring", { scale: 1.5, duration: C.hold - C.br_in + 0.2, ease: "sine.inOut" }, C.br_in);
+      tl.fromTo("#rl", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, C.br_in);
+      tl.call(() => { $("#rw").textContent = "IN"; $("#rs").textContent = "4 seconds"; }, null, C.br_in);
+      tl.call(() => { $("#rw").textContent = "HOLD"; $("#rs").textContent = "2 seconds"; }, null, C.hold);
+      tl.to("#ring", { boxShadow: "0 0 140px rgba(255,46,126,.6), inset 0 0 80px rgba(255,46,126,.3)", borderColor: "#ff2e7e", duration: 0.3 }, C.hold);
+      tl.call(() => { $("#rw").textContent = "OUT"; $("#rs").textContent = "6 seconds"; }, null, C.let);
+      tl.to("#ring", { scale: 0.6, borderColor: "#c8ff3a", duration: C.s06 - C.let, ease: "sine.inOut" }, C.let);
+      hide(["#qr", "#ring", "#rl", ".radio", ".ant", ".chip"], C.s06 - 0.05);
+      // s06
+      tl.fromTo("#appt", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, C.built - 0.1);
+      pop("#app", C.built + 0.5);
+      tl.fromTo("#finger", { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.25, immediateRender: false }, C.press + 0.3);
+      tl.to("#m4", { opacity: 1, duration: 0.4 }, C.press + 0.9);
+      tl.to("#m5", { opacity: 1, duration: 0.5 }, C.glow - 0.7);
+      tl.to("#finger", { scale: 1.2, duration: 0.5, yoyo: true, repeat: 5, ease: "sine.inOut" }, C.press + 0.8);
+      // s07
+      pop("#t1", C.cyc - 0.1); pop("#t2", C.sixty - 0.2);
+      tl.to("#finger", { x: 260, y: 300, opacity: 0, duration: 0.4, ease: "power2.in" }, C.lift);
+      tl.fromTo("#pz", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.pauses - 0.1);
+      pop("#t3", C.no1 - 0.1); pop("#t4", C.no2 - 0.1); pop("#t5", C.no3 - 0.1);
+      hide(["#app", "#appt", ".tag"], C.s08 - 0.05);
+      // s08
+      tl.fromTo("#n1", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, C.s08);
+      tl.fromTo("#n2", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, C.easily - 1.1);
+      hide(["#n1", "#n2"], C.s09 - 0.05);
+      // s09
+      tl.to("#radios", { y: 700, duration: 0.01 }, C.s09 - 0.02);
+      tl.set([".radio", ".ant"], { opacity: 1 }, C.s09);
+      tl.fromTo("#ask", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.5)", immediateRender: false }, C.s09);
+      cols.forEach((c, i) => ["wa", "wb"].forEach((p, k) => tl.fromTo("#" + p + i, { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 3.0, duration: 1.1, ease: "power1.out", repeat: 1, immediateRender: false }, C.five9 + 0.1 + k * 0.55)));
+      pop("#cbox", C.too - 0.3);
+      tl.fromTo("#cbox i", { scale: 0.6 }, { scale: 1.3, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, C.too);
+      // kapanış
+      tl.to("#scene", { opacity: 0, duration: 0.3 }, C.end);
+      tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.3 }, C.end);
+      tl.from("#endcard .lg", { scale: 0.5, rotation: -8, opacity: 0, duration: 0.5, ease: "back.out(1.7)" }, C.end + 0.05);
+      tl.from("#endcard .tg", { opacity: 0, y: 20, duration: 0.35 }, C.end + 0.3);
+      tl.from("#endcard .w", { y: 60, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, C.end + 0.1);
+      tl.from("#endcard .f span", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, C.end + 0.35);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, C.end + 0.55);
+      tl.from("#endcard .d", { opacity: 0, duration: 0.3 }, C.end + 0.9);
+      // altyazı
+      const caps = $("#caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div"); el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = "<b>" + c.words.map((w, k) => `<span id="cw${i}_${k}">${w.t}</span>`).join(" ") + "</b>";
+        caps.appendChild(el);
+        tl.set(el, { opacity: 1 }, c.start); tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, k) => { const s = `#cw${i}_${k}`; tl.call(() => $(s).classList.add("on"), null, w.s); tl.call(() => $(s).classList.remove("on"), null, w.e); });
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
