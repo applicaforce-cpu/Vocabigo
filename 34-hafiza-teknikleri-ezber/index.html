@@ -79,9 +79,9 @@
 
       .tch { position: absolute; left: 28px; top: 200px; padding: 10px 22px; border-radius: 26px; background: rgba(255,122,26,.16); border: 3px solid var(--orange); color: #ffb27a; font-size: 26px; font-weight: 800; letter-spacing: .06em; opacity: 0; }
       .card2 { position: absolute; left: 28px; top: 270px; width: 544px; min-height: 230px; border-radius: 28px; border: 2px solid #2c3d63; background: linear-gradient(180deg, #16254a, #0f1a38); padding: 26px 28px; }
-      .wr { font-size: 56px; font-weight: 800; line-height: 1.2; margin: 8px 0; opacity: 0; color: #fff; letter-spacing: -0.02em; }
-      .wr .wt { font-size: 38px; color: #3fe08f; font-weight: 700; opacity: 0; letter-spacing: 0; }
-      .mn { position: absolute; left: 28px; top: 530px; width: 544px; min-height: 330px; padding: 22px 26px 26px; border-radius: 26px; border: 3px solid #ffd34a; background: rgba(255,211,74,.12); }
+      .wr { white-space: nowrap; font-size: 46px; font-weight: 800; line-height: 1.2; margin: 8px 0; opacity: 0; color: #fff; letter-spacing: -0.02em; }
+      .wr .wt { font-size: 30px; color: #3fe08f; font-weight: 700; opacity: 0; letter-spacing: 0; }
+      .mn { position: absolute; left: 28px; top: 560px; width: 544px; min-height: 330px; padding: 22px 26px 26px; border-radius: 26px; border: 3px solid #ffd34a; background: rgba(255,211,74,.12); }
       .mn h4 { font-size: 20px; font-weight: 800; letter-spacing: .14em; color: #ffd34a; }
       .mn .st { font-size: 36px; font-weight: 700; line-height: 1.25; color: #f4f7ff; margin-top: 18px; opacity: 0; }
       #intro .row { height: 150px; }
@@ -131,10 +131,10 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="36.39" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="36.98" data-width="1080" data-height="1920">
       <div id="bg"><div class="rings"></div><div class="rings r2"></div></div>
 
-      <div id="main-scene" class="clip" data-start="0" data-duration="32.89" data-track-index="0">
+      <div id="main-scene" class="clip" data-start="0" data-duration="33.48" data-track-index="0">
         <div id="intro"><div class="head">Ezberledin, ama <em>silindi</em></div><div class="ask">Peki bunu <em>nasıl durduracaksın</em>?</div></div>
         <div id="banner" data-layout-allow-safe-zone><div class="t">Hafızayla kelime ezberi</div></div>
         <div id="pw"><div id="phone">
@@ -148,9 +148,9 @@
         <div id="result"><div class="q" style="margin-top:0">Hangi kelimeyi <em>unutuyorsun</em>?</div><div class="s2">Yoruma yaz, birlikte ipucu bulalım</div></div>
       </div>
 
-      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="36.39" data-track-index="1" data-volume="1"></audio>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="36.98" data-track-index="1" data-volume="1"></audio>
 
-      <div id="endcard" class="clip" data-start="32.89" data-duration="3.5" data-track-index="2">
+      <div id="endcard" class="clip" data-start="33.48" data-duration="3.5" data-track-index="2">
         <div class="sheet">
           <div class="rw">
             <div class="icon"></div>
@@ -160,9 +160,9 @@
         <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
         <div class="next"><span>İndir ve sen de oyna</span></div>
       </div>
-      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="33.09" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="33.68" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
 
-      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="36.39" data-track-index="4" data-layout-allow-safe-zone>
+      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="36.98" data-track-index="4" data-layout-allow-safe-zone>
         <div id="avs"><div id="av">
           <div class="face" id="face">
             <img class="m0" src="assets/avatar/m0.png" alt="" /><img class="m1" src="assets/avatar/m1.png" alt="" /><img class="m2" src="assets/avatar/m2.png" alt="" /><img class="m3" src="assets/avatar/m3.png" alt="" />
@@ -172,16 +172,16 @@
         </div></div>
       </div>
 
-      <div id="capsw" class="clip" data-start="0" data-duration="36.39" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+      <div id="capsw" class="clip" data-start="0" data-duration="36.98" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
       const S = window.T.S, D = S.Q;
       const $ = (s) => document.querySelector(s);
       const Q = [
-        { tag: "1 · SES BENZERLİĞİ", words: [["mandatory", "zorunlu"]], steps: ["man·da·tory", "→ 🍊 mandalina", "Her gün mandalina zorunlu"] },
-        { tag: "2 · KÖK", words: [["enormous", "devasa"]], steps: ["e- = dışarı", "norm = normal, kural", "normun dışında = devasa"] },
-        { tag: "3 · HİKÂYE", words: [["vivid", "canlı"], ["fragile", "kırılgan"]], steps: ["🏺 canlı renkli bir cam vazo", "ama kırılgan"] },
+        { tag: "1 · BİLDİĞİN KELİMEYE BAĞLA", words: [["mandatory", "zorunlu"]], steps: ["mandate = emir", "Emirle gelen → zorunlu"] },
+        { tag: "2 · KÖKÜ BUL", words: [["fragile", "kırılgan"]], steps: ["fragment = parça", "Kırılınca parça parça olur"] },
+        { tag: "3 · ÖN EKİ ÖĞREN", words: [["benevolent", "iyiliksever"], ["malevolent", "kötü niyetli"]], steps: ["bene = iyi", "mal = kötü"] },
       ];
       Q.forEach((q, i) => {
         const rows = q.words.map((w, j) => `<div class="wr" id="wr${i}${j}">${w[0]} <span class="wt" id="wt${i}${j}">= ${w[1]}</span></div>`).join("");
@@ -198,8 +198,8 @@
 
       // === Açılış: unutulan kelimeler → çıpa ===
       const intro = $("#intro");
-      const IW = ["mandatory", "enormous", "fragile"];
-      intro.insertAdjacentHTML("beforeend", IW.map((w, i) => `<div class="row" id="rw${i}" style="top:${330 + i * 190}px"><div class="w one">${w}</div><div class="qm" id="qm${i}">?</div></div>`).join("") + `<div class="anch" id="anch">Kelime + <em>çıpa</em></div><div class="pills" id="pills"><span>1 · SES</span><span>2 · KÖK</span><span>3 · HİKÂYE</span></div>`);
+      const IW = ["mandatory", "fragile", "malevolent"];
+      intro.insertAdjacentHTML("beforeend", IW.map((w, i) => `<div class="row" id="rw${i}" style="top:${330 + i * 190}px"><div class="w one">${w}</div><div class="qm" id="qm${i}">?</div></div>`).join("") + `<div class="anch" id="anch">Kelime + <em>çıpa</em></div><div class="pills" id="pills"><span>1 · BAĞLA</span><span>2 · KÖK</span><span>3 · ÖN EK</span></div>`);
       tl.fromTo("#intro", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 0.05);
       tl.fromTo("#intro .head", { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(2)", immediateRender: false }, 0.15);
       IW.forEach((w, i) => tl.fromTo("#rw" + i, { opacity: 0, x: i % 2 ? 200 : -200 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, 0.6 + i * 0.4));

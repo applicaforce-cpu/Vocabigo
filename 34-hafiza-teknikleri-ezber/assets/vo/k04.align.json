@@ -3,67 +3,67 @@
 {
 "text": "İki,",
 "start": 0.0,
-"end": 0.28
+"end": 0.26
 },
 {
-"text": "kök.",
-"start": 0.46,
-"end": 0.9
+"text": "kökü",
+"start": 0.54,
+"end": 0.8
 },
 {
-"text": "enormous,",
-"start": 1.184,
-"end": 2.155
+"text": "bul.",
+"start": 0.8,
+"end": 0.94
 },
 {
-"text": "devasa",
-"start": 2.255,
-"end": 2.675
+"text": "fragile,",
+"start": 1.191,
+"end": 1.893
+},
+{
+"text": "kırılgan",
+"start": 1.993,
+"end": 2.173
 },
 {
 "text": "demek.",
-"start": 2.675,
-"end": 2.935
+"start": 2.173,
+"end": 2.773
 },
 {
-"text": "Başındaki",
-"start": 3.295,
-"end": 3.815
+"text": "fragment,",
+"start": 2.997,
+"end": 3.616
 },
 {
-"text": "e",
-"start": 3.815,
-"end": 4.135
+"text": "parça",
+"start": 3.716,
+"end": 3.996
 },
 {
-"text": "dışarı",
-"start": 4.135,
-"end": 4.495
+"text": "demek.",
+"start": 3.996,
+"end": 4.176
 },
 {
-"text": "demek,",
-"start": 4.495,
-"end": 4.715
+"text": "Kırılınca",
+"start": 4.576,
+"end": 5.056
 },
 {
-"text": "normun",
-"start": 4.715,
-"end": 5.255
+"text": "parça",
+"start": 5.056,
+"end": 5.416
 },
 {
-"text": "dışında,",
-"start": 5.255,
-"end": 5.675
+"text": "parça",
+"start": 5.416,
+"end": 5.736
 },
 {
-"text": "yani",
-"start": 5.895,
-"end": 6.035
-},
-{
-"text": "devasa.",
-"start": 6.035,
-"end": 6.515
+"text": "olur.",
+"start": 5.736,
+"end": 5.836
 }
 ]
 }

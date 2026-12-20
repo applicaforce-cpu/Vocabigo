@@ -3,67 +3,72 @@
 {
 "text": "Bir,",
 "start": 0.0,
-"end": 0.18
+"end": 0.14
 },
 {
-"text": "ses",
-"start": 0.18,
-"end": 0.54
+"text": "bildiğin",
+"start": 0.4,
+"end": 0.76
 },
 {
-"text": "benzerliği.",
-"start": 0.54,
-"end": 1.1
+"text": "kelimeye",
+"start": 0.76,
+"end": 1.12
+},
+{
+"text": "bağla.",
+"start": 1.12,
+"end": 1.4
 },
 {
 "text": "mandatory,",
-"start": 1.325,
-"end": 2.087
+"start": 1.621,
+"end": 2.349
 },
 {
 "text": "zorunlu",
-"start": 2.187,
-"end": 2.607
+"start": 2.449,
+"end": 2.849
 },
 {
 "text": "demek.",
-"start": 2.607,
-"end": 2.827
+"start": 2.849,
+"end": 3.009
 },
 {
-"text": "Mandalina",
-"start": 3.227,
-"end": 3.727
+"text": "mandate,",
+"start": 3.278,
+"end": 3.916
 },
 {
-"text": "gibi",
-"start": 3.727,
-"end": 3.867
+"text": "emir",
+"start": 4.016,
+"end": 4.196
 },
 {
-"text": "oku,",
-"start": 3.867,
-"end": 4.267
+"text": "demek.",
+"start": 4.196,
+"end": 4.476
 },
 {
-"text": "her",
-"start": 4.267,
-"end": 4.427
+"text": "Emirle",
+"start": 4.856,
+"end": 5.276
 },
 {
-"text": "gün",
-"start": 4.427,
-"end": 4.587
+"text": "gelen",
+"start": 5.276,
+"end": 5.516
 },
 {
-"text": "mandalina",
-"start": 4.587,
-"end": 5.087
+"text": "şey",
+"start": 5.516,
+"end": 5.736
 },
 {
-"text": "zorunlu.",
-"start": 5.087,
-"end": 5.507
+"text": "zorunludur.",
+"start": 5.736,
+"end": 6.316
 }
 ]
 }

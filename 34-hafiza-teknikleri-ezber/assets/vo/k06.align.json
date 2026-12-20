@@ -8,47 +8,47 @@
 {
 "text": "hangi",
 "start": 0.16,
-"end": 0.54
+"end": 0.52
 },
 {
 "text": "kelimeyi",
-"start": 0.54,
-"end": 0.9
+"start": 0.52,
+"end": 0.84
 },
 {
 "text": "unutup",
-"start": 0.9,
+"start": 0.84,
 "end": 1.16
 },
 {
 "text": "duruyorsun,",
 "start": 1.16,
-"end": 1.64
+"end": 1.6
 },
 {
 "text": "yoruma",
-"start": 1.88,
-"end": 2.08
+"start": 1.94,
+"end": 2.24
 },
 {
 "text": "yaz,",
-"start": 2.08,
-"end": 2.44
+"start": 2.24,
+"end": 2.48
 },
 {
 "text": "birlikte",
-"start": 2.6,
+"start": 2.66,
 "end": 2.88
 },
 {
 "text": "ipucu",
 "start": 2.88,
-"end": 3.36
+"end": 3.34
 },
 {
 "text": "bulalım.",
-"start": 3.36,
-"end": 3.64
+"start": 3.34,
+"end": 3.58
 }
 ]
 }
