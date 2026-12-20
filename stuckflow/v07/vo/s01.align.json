@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "You",
+"start": 0.0,
+"end": 0.08
+},
+{
+"text": "said",
+"start": 0.08,
+"end": 0.24
+},
+{
+"text": "five",
+"start": 0.24,
+"end": 0.48
+},
+{
+"text": "minutes.",
+"start": 0.48,
+"end": 0.78
+},
+{
+"text": "That",
+"start": 1.04,
+"end": 1.12
+},
+{
+"text": "was",
+"start": 1.12,
+"end": 1.22
+},
+{
+"text": "an",
+"start": 1.22,
+"end": 1.32
+},
+{
+"text": "hour",
+"start": 1.32,
+"end": 1.56
+},
+{
+"text": "ago.",
+"start": 1.56,
+"end": 1.82
+}
+]
+}

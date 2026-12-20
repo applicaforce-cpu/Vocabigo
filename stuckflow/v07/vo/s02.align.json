@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "You",
+"start": 0.0,
+"end": 0.12
+},
+{
+"text": "are",
+"start": 0.12,
+"end": 0.22
+},
+{
+"text": "late",
+"start": 0.22,
+"end": 0.42
+},
+{
+"text": "again.",
+"start": 0.42,
+"end": 0.74
+},
+{
+"text": "Not",
+"start": 1.08,
+"end": 1.32
+},
+{
+"text": "because",
+"start": 1.32,
+"end": 1.58
+},
+{
+"text": "you",
+"start": 1.58,
+"end": 1.74
+},
+{
+"text": "do",
+"start": 1.74,
+"end": 1.82
+},
+{
+"text": "not",
+"start": 1.82,
+"end": 1.96
+},
+{
+"text": "care.",
+"start": 1.96,
+"end": 2.2
+}
+]
+}

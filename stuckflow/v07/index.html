@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; src: url(assets/fonts/pjs-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+      :root { --font: "Plus Jakarta Sans", sans-serif; --bg: #1a1411; --sand: #eadfca; --olive: #a9b86a; --terra: #d0704a; --card: #2a211c; --line: #4a3d34; --mute: #b3a48c; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: var(--bg); color: var(--sand); }
+      .clip { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      #glow { position: absolute; left: 140px; top: 360px; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(169,184,106,.16), transparent 66%); }
+      #ticks { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(234,223,202,.06) 0 2px, transparent 2px 36px); mask-image: linear-gradient(transparent 0, #000 30%, #000 70%, transparent); }
+      .big { left: 70px; right: 70px; font-weight: 800; line-height: 1; letter-spacing: -0.045em; opacity: 0; }
+      .big em { font-style: normal; color: var(--olive); }
+      .big u { text-decoration: none; color: var(--terra); }
+      /* saat */
+      #clock { left: 240px; top: 420px; width: 600px; height: 600px; border-radius: 50%; border: 10px solid var(--sand); background: var(--card); opacity: 0; }
+      #clock i { position: absolute; left: 50%; top: 50%; width: 6px; height: 24px; margin-left: -3px; background: var(--mute); transform-origin: 50% 0; }
+      .hand { position: absolute; left: 50%; bottom: 50%; border-radius: 6px; transform-origin: 50% 100%; }
+      #hm { width: 10px; height: 230px; margin-left: -5px; background: var(--sand); }
+      #hh { width: 14px; height: 150px; margin-left: -7px; background: var(--olive); }
+      #pin { position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: var(--terra); }
+      #chip { left: 0; right: 0; top: 1100px; text-align: center; font-size: 150px; font-weight: 800; letter-spacing: -0.05em; opacity: 0; }
+      #chip small { font-size: 56px; color: var(--mute); letter-spacing: 0; display: block; margin-top: 4px; }
+      /* toplantı */
+      #mt { left: 70px; right: 70px; top: 460px; padding: 56px; border-radius: 30px; background: var(--card); border: 2px solid var(--line); opacity: 0; box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+      #mt small, #ar small { display: block; font-size: 40px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+      #mt p { margin-top: 12px; font-size: 130px; font-weight: 800; letter-spacing: -0.05em; }
+      #ar { left: 70px; right: 70px; top: 880px; padding: 56px; border-radius: 30px; background: var(--card); border: 2px solid var(--terra); opacity: 0; }
+      #ar small { color: var(--terra); }
+      #ar p { margin-top: 12px; font-size: 130px; font-weight: 800; letter-spacing: -0.05em; color: var(--terra); }
+      #lt { right: 110px; top: 1210px; font-size: 76px; font-weight: 800; letter-spacing: -0.03em; color: var(--terra); opacity: 0; }
+      /* şimdi / şimdi değil */
+      .pl { position: absolute; left: 110px; right: 110px; height: 230px; border-radius: 40px; display: flex; align-items: center; justify-content: center; font-size: 120px; font-weight: 800; letter-spacing: -0.04em; text-transform: uppercase; opacity: 0; }
+      #pn { top: 560px; background: var(--olive); color: #1a1411; }
+      #pnn { top: 840px; background: var(--card); color: var(--mute); border: 2px solid var(--line); }
+      #nc { left: 440px; top: 1130px; width: 200px; height: 200px; opacity: 0; }
+      #ncc { position: absolute; inset: 0; border-radius: 50%; border: 10px solid var(--sand); }
+      #ncc b { position: absolute; left: 50%; bottom: 50%; width: 8px; border-radius: 4px; background: var(--sand); transform-origin: 50% 100%; margin-left: -4px; }
+      #ncc b:first-child { height: 70px; } #ncc b:last-child { height: 48px; transform: rotate(110deg); background: var(--olive); }
+      #nc s { position: absolute; left: 50%; top: 50%; width: 260px; height: 14px; margin: -7px 0 0 -130px; transform-origin: 50% 50%; background: var(--terra); border-radius: 7px; transform: rotate(-35deg); }
+      /* his çubukları */
+      .row { position: absolute; left: 90px; right: 90px; opacity: 0; }
+      .row b { display: block; font-size: 62px; font-weight: 800; letter-spacing: -0.03em; }
+      .row .tr { margin-top: 20px; height: 70px; border-radius: 35px; background: var(--card); border: 2px solid var(--line); position: relative; overflow: hidden; }
+      .row .fl { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 35px; }
+      .row .fl span { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-size: 40px; font-weight: 800; color: #1a1411; white-space: nowrap; }
+      #r1 { top: 420px; } #r2 { top: 860px; }
+      #r1 .fl.real, #r2 .fl.real { width: 100%; background: var(--sand); }
+      #r1 .fl.felt { width: 0; background: var(--olive); } #r2 .fl.felt { width: 0; background: var(--olive); }
+      .cap2 { position: absolute; left: 90px; top: 520px; font-size: 44px; font-weight: 700; color: var(--mute); }
+      /* uygulama */
+      #appt { left: 70px; right: 70px; top: 200px; font-size: 76px; font-weight: 800; letter-spacing: -0.04em; opacity: 0; }
+      #appt em { font-style: normal; color: var(--olive); }
+      #app { left: 150px; width: 780px; top: 320px; height: 1000px; border-radius: 36px; overflow: hidden; border: 2px solid rgba(234,223,202,.4); box-shadow: 0 40px 90px rgba(0,0,0,.6); background: #071113; opacity: 0; }
+      #app img { position: absolute; left: 0; top: 0; width: 780px; max-width: none; }
+      #c2k, #c3k { opacity: 0; }
+      #tp { position: absolute; left: 390px; top: 495px; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.5); opacity: 0; }
+      .tag { position: absolute; padding: 18px 40px; border-radius: 40px; font-size: 50px; font-weight: 800; letter-spacing: -0.02em; background: var(--card); color: var(--sand); border: 2px solid var(--olive); opacity: 0; white-space: nowrap; }
+      #t1 { left: 80px; top: 1370px; } #t2 { left: 520px; top: 1370px; } #t3 { left: 80px; top: 1460px; border-color: var(--terra); }
+      #ask { top: 380px; font-size: 150px; }
+      #cbox { left: 70px; right: 70px; top: 1000px; height: 160px; border-radius: 26px; background: var(--card); border: 2px solid var(--olive); opacity: 0; padding: 0 50px; display: flex; align-items: center; gap: 22px; font-size: 52px; font-weight: 700; color: var(--mute); }
+      #cbox i { width: 22px; height: 22px; border-radius: 50%; background: var(--olive); display: inline-block; flex: none; }
+      #endcard { background: radial-gradient(ellipse at 50% 30%, #3a2d24 0, #14100d 72%); opacity: 0; color: #fff; }
+      #endcard .lg { position: absolute; left: 410px; top: 290px; width: 260px; height: 260px; border-radius: 58px; background: url(assets/endcard/logo.png) center/cover; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+      #endcard .tg { position: absolute; left: 0; right: 0; top: 770px; text-align: center; font-size: 54px; font-weight: 700; opacity: .92; }
+      #endcard .w { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font-size: 140px; font-weight: 800; letter-spacing: -0.05em; }
+      #endcard .w b { color: var(--olive); font-weight: 800; }
+      #endcard .f { position: absolute; left: 0; right: 0; top: 930px; text-align: center; }
+      #endcard .f span { display: inline-block; padding: 28px 70px; border-radius: 22px; background: var(--sand); color: #1a1411; font-size: 68px; font-weight: 800; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 1120px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1330px; text-align: center; font-size: 34px; font-weight: 600; color: #a89a85; }
+      #caps { position: absolute; left: 60px; right: 60px; top: 1580px; height: 220px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; font-size: 90px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
+      .cap b { display: inline-block; padding: 8px 30px 14px; border-radius: 18px; background: rgba(10,7,5,.9); border: 2px solid #3a2f27; font-weight: 800; }
+      .cap span { display: inline-block; margin: 0 .1em; }
+      .cap span.on { color: var(--olive); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="36.86" data-width="1080" data-height="1920">
+      <div id="glow"></div><div id="ticks"></div>
+      <div id="scene" class="clip" data-start="0" data-duration="36.86" data-track-index="0">
+        <div id="clock" class="abs"><div class="hand" id="hh"></div><div class="hand" id="hm"></div><div id="pin"></div></div>
+        <div id="chip" class="abs"><span id="cv">5 min</span><small id="cs">you said</small></div>
+        <div id="mt" class="abs"><small>Meeting</small><p>3:00 PM</p></div>
+        <div id="ar" class="abs"><small>You arrived</small><p>3:20 PM</p></div>
+        <div id="lt" class="abs">+20 min late</div>
+        <div class="big abs" id="b3" style="top:280px;font-size:112px">Time doesn't feel like a <u>clock</u>.</div>
+        <div class="pl" id="pn">Now</div><div class="pl" id="pnn">Not now</div>
+        <div id="nc" class="abs"><div id="ncc"><b></b><b></b></div><s></s></div>
+        <div class="row" id="r1"><b>5 minutes <span style="color:var(--mute)">feels like</span></b><div class="tr"><div class="fl real"></div><div class="fl felt" id="f1"><span>2 min</span></div></div></div>
+        <div class="row" id="r2"><b>1 hour <span style="color:var(--mute)">feels like</span></b><div class="tr"><div class="fl real"></div><div class="fl felt" id="f2"><span>10 min</span></div></div></div>
+        <div class="big abs" id="b5" style="top:420px;font-size:150px">Don't fight the <u>clock</u>.</div>
+        <div class="big abs" id="b5b" style="top:1000px;font-size:150px">Practice <em>feeling</em> it.</div>
+        <div id="appt" class="abs">Chronos <em>Calibration</em></div>
+        <div id="app" class="abs"><img id="c1k" src="assets/app/c1k.png" alt="" /><img id="c2k" src="assets/app/c2k.png" alt="" /><img id="c3k" src="assets/app/c3k.png" alt="" /><div id="tp"></div></div>
+        <div class="tag" id="t1">No countdown</div><div class="tag" id="t2">No progress bar</div><div class="tag" id="t3">No right or wrong</div>
+        <div class="big abs" id="ask">Do you also lose <em>track of time</em>?</div>
+        <div id="cbox" class="abs"><i></i><span>Tell me below</span></div>
+      </div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="36.86" data-track-index="1" data-volume="1"></audio>
+      <div id="endcard" class="clip" data-start="33.15" data-duration="3.71" data-track-index="2">
+        <div class="lg"></div>
+        <div class="w">Stuck<b>Flow</b></div>
+        <div class="tg">Get Unstuck. Find Your Flow.</div>
+        <div class="f"><span>Get StuckFlow</span></div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="d">A time-sense exercise. Not medical advice.</div>
+      </div>
+      <div id="capsw" class="clip" data-start="0" data-duration="33.15" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const C = window.T.C, $ = (s) => document.querySelector(s);
+      const hide = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.25 }, t);
+      const pop = (sel, t, from = {}) => tl.fromTo(sel, { opacity: 0, y: 60, ...from }, { opacity: 1, y: 0, x: 0, rotation: 0, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, t);
+      for (let i = 0; i < 12; i++) $("#clock").insertAdjacentHTML("afterbegin", `<i style="transform: rotate(${i * 30}deg) translateY(-290px)"></i>`);
+      tl.set(["#clock", "#chip", "#mt", "#ar", "#lt", ".pl", "#nc", ".row", ".big", "#appt", "#app", ".tag", "#cbox"], { opacity: 0 }, 0);
+      // s01
+      tl.fromTo("#clock", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)", immediateRender: false }, 0.1);
+      tl.set("#hm", { rotation: 0 }, 0); tl.set("#hh", { rotation: 0 }, 0);
+      pop("#chip", C.five - 0.1);
+      tl.to("#hm", { rotation: 30, duration: 0.5, ease: "power1.inOut" }, C.five);
+      tl.to("#hm", { rotation: 360 * 8, duration: C.ago - C.hour + 0.6, ease: "power2.in" }, C.hour - 0.3);
+      tl.to("#hh", { rotation: 30, duration: C.ago - C.hour + 0.6, ease: "power2.in" }, C.hour - 0.3);
+      tl.call(() => { $("#cv").textContent = "1 hr"; $("#cs").textContent = "later"; }, null, C.hour);
+      hide(["#clock", "#chip"], C.s02 - 0.05);
+      // s02
+      pop("#mt", C.s02 + 0.05);
+      pop("#ar", C.late - 0.2);
+      pop("#lt", C.care - 0.3);
+      hide(["#mt", "#ar", "#lt"], C.s03 - 0.05);
+      // s03
+      pop("#b3", C.s03 + 0.05);
+      pop("#nc", C.time - 0.1);
+      tl.to("#nc s", { scaleX: 1, duration: 0.01 }, C.clock);
+      tl.fromTo("#nc s", { scaleX: 0 }, { scaleX: 1, duration: 0.3, immediateRender: false }, C.clock);
+      pop("#pn", C.now1 - 0.1, { x: -140 });
+      pop("#pnn", C.now2 - 0.5, { x: 140 });
+      tl.to("#pn", { scale: 1.04, duration: 0.2, yoyo: true, repeat: 3 }, C.now1 + 0.2);
+      hide(["#b3", "#nc", "#pn", "#pnn"], C.s04 - 0.05);
+      // s04
+      pop("#r1", C.five4 - 0.2);
+      tl.to("#f1", { width: "30%", duration: 0.6, ease: "power2.out" }, C.two - 0.2);
+      pop("#r2", C.hour4 - 0.3);
+      tl.to("#f2", { width: "14%", duration: 0.6, ease: "power2.out" }, C.ten - 0.2);
+      hide([".row"], C.s05 - 0.05);
+      // s05
+      pop("#b5", C.s05 + 0.05);
+      pop("#b5b", C.practice - 0.2);
+      hide(["#b5", "#b5b"], C.s06 - 0.05);
+      // s06
+      tl.fromTo("#appt", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, C.chronos - 0.1);
+      pop("#app", C.chronos + 0.4);
+      tl.fromTo("#tp", { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.6, duration: 0.5, ease: "power2.out", immediateRender: false }, C.tap + 0.9);
+      tl.to("#c2k", { opacity: 1, duration: 0.2 }, C.tap + 1.0);
+      tl.fromTo("#tp", { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.6, duration: 0.5, ease: "power2.out", immediateRender: false }, C.up + 0.1);
+      tl.to("#c3k", { opacity: 1, duration: 0.25 }, C.up + 0.2);
+      // s07
+      pop("#t1", C.cd - 0.1); pop("#t2", C.bar - 0.4); pop("#t3", C.right - 0.2);
+      hide(["#app", "#appt", ".tag"], C.s08 - 0.05);
+      // s08
+      pop("#ask", C.s08 + 0.05);
+      pop("#cbox", C.lose + 0.2);
+      tl.fromTo("#cbox i", { scale: 0.6 }, { scale: 1.3, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, C.lose + 0.6);
+      // kapanış
+      tl.to("#scene", { opacity: 0, duration: 0.3 }, C.end);
+      tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.3 }, C.end);
+      tl.from("#endcard .lg", { scale: 0.5, rotation: -8, opacity: 0, duration: 0.5, ease: "back.out(1.7)" }, C.end + 0.05);
+      tl.from("#endcard .tg", { opacity: 0, y: 20, duration: 0.35 }, C.end + 0.3);
+      tl.from("#endcard .w", { y: 60, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, C.end + 0.1);
+      tl.from("#endcard .f span", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, C.end + 0.35);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, C.end + 0.55);
+      tl.from("#endcard .d", { opacity: 0, duration: 0.3 }, C.end + 0.9);
+      // altyazı
+      const caps = $("#caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div"); el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = "<b>" + c.words.map((w, k) => `<span id="cw${i}_${k}">${w.t}</span>`).join(" ") + "</b>";
+        caps.appendChild(el);
+        tl.set(el, { opacity: 1 }, c.start); tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, k) => { const s = `#cw${i}_${k}`; tl.call(() => $(s).classList.add("on"), null, w.s); tl.call(() => $(s).classList.remove("on"), null, w.e); });
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

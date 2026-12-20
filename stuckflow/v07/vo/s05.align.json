@@ -1,0 +1,69 @@
+{
+"words": [
+{
+"text": "You",
+"start": 0.0,
+"end": 0.14
+},
+{
+"text": "do",
+"start": 0.14,
+"end": 0.2
+},
+{
+"text": "not",
+"start": 0.2,
+"end": 0.36
+},
+{
+"text": "have",
+"start": 0.36,
+"end": 0.6
+},
+{
+"text": "to",
+"start": 0.6,
+"end": 0.74
+},
+{
+"text": "fight",
+"start": 0.74,
+"end": 0.88
+},
+{
+"text": "the",
+"start": 0.88,
+"end": 0.98
+},
+{
+"text": "clock.",
+"start": 0.98,
+"end": 1.22
+},
+{
+"text": "You",
+"start": 1.76,
+"end": 1.84
+},
+{
+"text": "can",
+"start": 1.84,
+"end": 1.96
+},
+{
+"text": "practice",
+"start": 1.96,
+"end": 2.22
+},
+{
+"text": "feeling",
+"start": 2.22,
+"end": 2.5
+},
+{
+"text": "it.",
+"start": 2.5,
+"end": 2.74
+}
+]
+}

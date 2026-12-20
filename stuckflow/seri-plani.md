@@ -104,7 +104,7 @@ Amaç: farkındalık yarat, çözümü uygulamada göster. Her bölüm tek bir s
 | v05 | Zihin gürültüsü, bastırmak ters teper | Neuro-Resonance (4-2-6 nefes) |
 | v06 | Ani karar, düşünmeden "evet" | Impulse Brake (dürtü freni): yeşil daire dokun, turuncu kare bekle |
 | aday | Aklıma bir şey geldi, işten koptum | Focus'ta "Park it" düğmesi |
-| aday | Zamanı kaçırma, "5 dk sandım 1 saat" | Chronos Calibration (zaman duyusu) |
+| v07 | Zamanı kaçırma, "5 dk sandım 1 saat" | Chronos Calibration: sadece hedef süre, halkaya dokun, süre doldu hissedince tekrar dokun |
 | aday | Ne yapacağımı bilemiyorum, öncelik karmaşası | Executive Sequencing (sıralama) |
 | aday | Zihnimdeki her şey aynı anda yarışıyor | Cognitive Filter (şimdi yap / bırak) |
 | aday | Dağınık dikkat, çevresel dikkat | Peripheral Focus |
@@ -118,3 +118,4 @@ Kural: Videoda gösterilen her özellik canlı uygulamada gerçekten erişilebil
 - v06 ve sonrası: konuşma hızı bir tık yüksek (Chirp3 rate 1.18; önceki bölümler 1.1 / v05 1.05).
 - Kapanış: marka adı normal hızda, slogan +0.15 hızlı (ayrı kayıtlar birleştirilir: `vo/s99.wav`; `data/brand_a.tsv` = ad, `data/brand_b.tsv` = slogan).
 - v06 stili: açık gri beton + siyah + koyu kırmızı (editoryal). Önceki paletlerden farklı.
+- v07 stili: espresso kahve + kum + zeytin yeşili (sıcak, mat). Ses: Aoede 1.18.
