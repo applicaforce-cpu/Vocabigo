@@ -72,3 +72,4 @@ withdraw, withstand, withhold, wither, xylophone, xenon, xerox, xenophobia, year
 elicit, illicit, stationary, stationery, personnel, personal (32 - Karışan kelimeler testi, bonus)
 avoid, answer, answering, decide, finish, finishing, suggest, leave, leaving, postpone, deny, plan, hope, consider, admit (33 - Gerund infinitive testi, bonus)
 mandatory, mandate, benevolent, malevolent, bene, mal, spect, inspect, prospect (34 - Hafıza teknikleri ile kelime ezberleme, bonus)
+predict, contradict, dictate, verdict, edict, dict (35 - Aynı kökten kelimeler, bonus)

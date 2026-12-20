@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "Beş",
+"start": 0.0,
+"end": 0.16
+},
+{
+"text": "kelimeyi",
+"start": 0.16,
+"end": 0.6
+},
+{
+"text": "tek",
+"start": 0.6,
+"end": 0.72
+},
+{
+"text": "tek",
+"start": 0.72,
+"end": 0.92
+},
+{
+"text": "ezberleme.",
+"start": 0.92,
+"end": 1.46
+},
+{
+"text": "Hepsi",
+"start": 1.76,
+"end": 2.1
+},
+{
+"text": "aynı",
+"start": 2.1,
+"end": 2.32
+},
+{
+"text": "kökten",
+"start": 2.32,
+"end": 2.7
+},
+{
+"text": "çıkıyor.",
+"start": 2.7,
+"end": 3.06
+}
+]
+}
