@@ -1,0 +1,69 @@
+{
+"words": [
+{
+"text": "You",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "do",
+"start": 0.1,
+"end": 0.2
+},
+{
+"text": "not",
+"start": 0.2,
+"end": 0.34
+},
+{
+"text": "have",
+"start": 0.34,
+"end": 0.52
+},
+{
+"text": "to",
+"start": 0.52,
+"end": 0.6
+},
+{
+"text": "ignore",
+"start": 0.6,
+"end": 0.82
+},
+{
+"text": "it.",
+"start": 0.82,
+"end": 0.96
+},
+{
+"text": "You",
+"start": 1.06,
+"end": 1.1
+},
+{
+"text": "just",
+"start": 1.1,
+"end": 1.24
+},
+{
+"text": "have",
+"start": 1.24,
+"end": 1.36
+},
+{
+"text": "to",
+"start": 1.36,
+"end": 1.44
+},
+{
+"text": "park",
+"start": 1.44,
+"end": 1.66
+},
+{
+"text": "it.",
+"start": 1.66,
+"end": 1.78
+}
+]
+}

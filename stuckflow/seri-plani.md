@@ -119,3 +119,5 @@ Kural: Videoda gösterilen her özellik canlı uygulamada gerçekten erişilebil
 - Kapanış: marka adı normal hızda, slogan +0.15 hızlı (ayrı kayıtlar birleştirilir: `vo/s99.wav`; `data/brand_a.tsv` = ad, `data/brand_b.tsv` = slogan).
 - v06 stili: açık gri beton + siyah + koyu kırmızı (editoryal). Önceki paletlerden farklı.
 - v07 stili: espresso kahve + kum + zeytin yeşili (sıcak, mat). Ses: Aoede 1.18.
+- v08: Park it (odakta aklına gelen düşünceyi park et, Notlar, işe çevir). Palet: grafit + çelik mavi + buz + mercan. Ses: Achird 1.18. Gerçek akış gösterildi: düğmeye bas, yaz, park et, Notlar, "Make it a task", Today listesinde yeni iş.
+- Kural: özellik ekranda oynanınca iyi duruyorsa gerçek akış gösterilir (düğmeye basılır, sonuç görünür); durmuyorsa oynatılmaz.
