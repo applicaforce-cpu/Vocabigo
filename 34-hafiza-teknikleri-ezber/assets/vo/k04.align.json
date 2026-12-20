@@ -3,67 +3,82 @@
 {
 "text": "İki,",
 "start": 0.0,
-"end": 0.26
+"end": 0.24
 },
 {
-"text": "kökü",
-"start": 0.54,
-"end": 0.8
+"text": "başa",
+"start": 0.44,
+"end": 0.68
 },
 {
-"text": "bul.",
-"start": 0.8,
-"end": 0.94
+"text": "bak.",
+"start": 0.68,
+"end": 0.78
 },
 {
-"text": "fragile,",
-"start": 1.191,
-"end": 1.893
+"text": "benevolent,",
+"start": 1.035,
+"end": 1.613
 },
 {
-"text": "kırılgan",
-"start": 1.993,
-"end": 2.173
-},
-{
-"text": "demek.",
-"start": 2.173,
-"end": 2.773
-},
-{
-"text": "fragment,",
-"start": 2.997,
-"end": 3.616
-},
-{
-"text": "parça",
-"start": 3.716,
-"end": 3.996
+"text": "iyiliksever",
+"start": 1.713,
+"end": 2.193
 },
 {
 "text": "demek.",
-"start": 3.996,
-"end": 4.176
+"start": 2.193,
+"end": 2.473
 },
 {
-"text": "Kırılınca",
-"start": 4.576,
-"end": 5.056
+"text": "bene",
+"start": 2.756,
+"end": 3.166
 },
 {
-"text": "parça",
-"start": 5.056,
-"end": 5.416
+"text": "iyi",
+"start": 3.266,
+"end": 3.506
 },
 {
-"text": "parça",
-"start": 5.416,
-"end": 5.736
+"text": "demek.",
+"start": 3.506,
+"end": 3.746
 },
 {
-"text": "olur.",
-"start": 5.736,
-"end": 5.836
+"text": "malevolent,",
+"start": 3.977,
+"end": 4.829
+},
+{
+"text": "kötü",
+"start": 4.929,
+"end": 5.189
+},
+{
+"text": "niyetli",
+"start": 5.189,
+"end": 5.509
+},
+{
+"text": "demek.",
+"start": 5.509,
+"end": 5.669
+},
+{
+"text": "mal",
+"start": 5.997,
+"end": 6.464
+},
+{
+"text": "kötü",
+"start": 6.564,
+"end": 6.804
+},
+{
+"text": "demek.",
+"start": 6.804,
+"end": 6.984
 }
 ]
 }

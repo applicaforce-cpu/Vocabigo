@@ -71,4 +71,4 @@ resentful, residual, resilient, resolute, subsequent, substantial, subsidiary, s
 withdraw, withstand, withhold, wither, xylophone, xenon, xerox, xenophobia, yearn, yawn, yield, yell, zenith, zealot, zealous, zeal (31 - Kelime çarkı W-Z, bonus)
 elicit, illicit, stationary, stationery, personnel, personal (32 - Karışan kelimeler testi, bonus)
 avoid, answer, answering, decide, finish, finishing, suggest, leave, leaving, postpone, deny, plan, hope, consider, admit (33 - Gerund infinitive testi, bonus)
-mandatory, mandate, fragile, fragment, benevolent, malevolent, bene, mal (34 - Hafıza teknikleri ile kelime ezberleme, bonus)
+mandatory, mandate, benevolent, malevolent, bene, mal, spect, inspect, prospect (34 - Hafıza teknikleri ile kelime ezberleme, bonus)

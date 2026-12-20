@@ -3,87 +3,72 @@
 {
 "text": "Üç,",
 "start": 0.0,
-"end": 0.16
+"end": 0.2
 },
 {
-"text": "başındaki",
+"text": "kök",
 "start": 0.4,
-"end": 0.72
+"end": 0.9
 },
 {
-"text": "parçaya",
-"start": 0.72,
-"end": 1.22
+"text": "ailesi.",
+"start": 0.9,
+"end": 1.4
 },
 {
-"text": "bak.",
-"start": 1.22,
-"end": 1.36
+"text": "spect,",
+"start": 1.596,
+"end": 2.155
 },
 {
-"text": "benevolent,",
-"start": 1.579,
-"end": 2.262
-},
-{
-"text": "iyiliksever",
-"start": 2.362,
-"end": 2.842
-},
-{
-"text": "demek,",
-"start": 2.842,
-"end": 3.162
-},
-{
-"text": "bene",
-"start": 3.499,
-"end": 3.903
-},
-{
-"text": "iyi",
-"start": 4.003,
-"end": 4.143
+"text": "bakmak",
+"start": 2.255,
+"end": 2.555
 },
 {
 "text": "demek.",
-"start": 4.143,
-"end": 4.443
+"start": 2.555,
+"end": 2.735
 },
 {
-"text": "malevolent,",
-"start": 4.68,
-"end": 5.297
+"text": "inspect,",
+"start": 3.081,
+"end": 3.481
 },
 {
-"text": "kötü",
-"start": 5.397,
-"end": 5.677
+"text": "içine",
+"start": 3.581,
+"end": 3.821
 },
 {
-"text": "niyetli",
-"start": 5.677,
-"end": 6.017
+"text": "bak,",
+"start": 3.821,
+"end": 4.021
 },
 {
-"text": "demek,",
-"start": 6.017,
-"end": 6.177
+"text": "denetlemek.",
+"start": 4.021,
+"end": 4.961
 },
 {
-"text": "mal",
-"start": 6.423,
-"end": 6.839
+"text": "prospect,",
+"start": 5.16,
+"end": 5.745
 },
 {
-"text": "kötü",
-"start": 6.939,
-"end": 7.179
+"text": "ileri",
+"start": 5.845,
+"end": 6.085
 },
 {
-"text": "demek.",
-"start": 7.179,
-"end": 7.359
+"text": "bak,",
+"start": 6.085,
+"end": 6.325
+},
+{
+"text": "beklenti.",
+"start": 6.605,
+"end": 7.085
 }
 ]
 }

@@ -8,32 +8,32 @@
 {
 "text": "indir,",
 "start": 0.6,
-"end": 1.0
+"end": 1.04
 },
 {
 "text": "kelimeleri",
-"start": 1.24,
-"end": 1.72
+"start": 1.3,
+"end": 1.74
 },
 {
 "text": "en",
-"start": 1.72,
-"end": 2.0
+"start": 1.74,
+"end": 1.94
 },
 {
 "text": "kolay",
-"start": 2.0,
-"end": 2.22
+"start": 1.94,
+"end": 2.12
 },
 {
 "text": "yoldan",
-"start": 2.22,
-"end": 2.74
+"start": 2.12,
+"end": 2.6
 },
 {
 "text": "öğren.",
-"start": 2.74,
-"end": 2.9
+"start": 2.6,
+"end": 2.78
 }
 ]
 }

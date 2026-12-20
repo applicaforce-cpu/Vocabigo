@@ -32,8 +32,8 @@ S = {"hook": pl["k01"], "end": round(pl["k07"] - 0.1, 3)}
 end = S["end"]; root = round(vo_end + 0.3, 2)
 QS = [
     {"act": A("k03", "Bir", 0, 0.0), "w": [A("k03", "mandatory", 0, 0.0)], "m": [A("k03", "zorunlu", 0, 0.0)], "s": [A("k03", "mandate", 0, 0.0), A("k03", "Emirle", 0, 0.0)]},
-    {"act": A("k04", "İki", 0, 0.0), "w": [A("k04", "fragile", 0, 0.0)], "m": [A("k04", "kırılgan", 0, 0.0)], "s": [A("k04", "fragment", 0, 0.0), A("k04", "Kırılınca", 0, 0.0)]},
-    {"act": A("k05", "Üç", 0, 0.0), "w": [A("k05", "benevolent", 0, 0.0), A("k05", "malevolent", 0, 0.0)], "m": [A("k05", "iyiliksever", 0, 0.0), A("k05", "kötü", 0, 0.0)], "s": [A("k05", "bene", 0, 0.0), A("k05", "mal", 0, 0.0)]},
+    {"act": A("k04", "İki", 0, 0.0), "w": [A("k04", "benevolent", 0, 0.0), A("k04", "malevolent", 0, 0.0)], "m": [A("k04", "iyiliksever", 0, 0.0), A("k04", "kötü", 0, 0.0)], "s": [A("k04", "bene", 0, 0.0), A("k04", "mal", 0, 0.0)]},
+    {"act": A("k05", "Üç", 0, 0.0), "w": [A("k05", "inspect", 0, 0.0), A("k05", "prospect", 0, 0.0)], "m": [A("k05", "denetlemek", 0, 0.0), A("k05", "beklenti", 0, 0.0)], "s": [A("k05", "spect", 0, 0.0), A("k05", "içine", 0, 0.0), A("k05", "ileri", 0, 0.0)]},
 ]
 S.update(introEnd=round(pl["k03"] - 0.1, 3), Q=QS, forget=A("k01", "silindi", 0, 0.0), peki=A("k01", "Peki", 0, 0.0), anchor=A("k02", "çıpa", 0, 0.0), three=A("k02", "üç", 0, 0.0), result=round(pl["k06"] - 0.1, 3), recap=round(pl["k06"] - 0.1, 3), comment=A("k06", "Sen", 0, 0.0), yorum=A("k06", "yoruma", 0, 0.0), brand=A("k07", "Vokabigo'yu", 0, -0.1))
 

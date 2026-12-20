@@ -3,52 +3,52 @@
 {
 "text": "Sen",
 "start": 0.0,
-"end": 0.16
+"end": 0.26
 },
 {
 "text": "hangi",
-"start": 0.16,
-"end": 0.52
+"start": 0.26,
+"end": 0.86
 },
 {
 "text": "kelimeyi",
-"start": 0.52,
-"end": 0.84
+"start": 0.86,
+"end": 1.24
 },
 {
 "text": "unutup",
-"start": 0.84,
-"end": 1.16
+"start": 1.24,
+"end": 1.58
 },
 {
 "text": "duruyorsun,",
-"start": 1.16,
-"end": 1.6
+"start": 1.58,
+"end": 2.04
 },
 {
 "text": "yoruma",
-"start": 1.94,
-"end": 2.24
+"start": 2.42,
+"end": 2.8
 },
 {
 "text": "yaz,",
-"start": 2.24,
-"end": 2.48
+"start": 2.8,
+"end": 3.02
 },
 {
 "text": "birlikte",
-"start": 2.66,
-"end": 2.88
+"start": 3.32,
+"end": 3.6
 },
 {
 "text": "ipucu",
-"start": 2.88,
-"end": 3.34
+"start": 3.6,
+"end": 4.08
 },
 {
 "text": "bulalım.",
-"start": 3.34,
-"end": 3.58
+"start": 4.08,
+"end": 4.34
 }
 ]
 }

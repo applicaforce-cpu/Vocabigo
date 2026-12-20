@@ -3,72 +3,72 @@
 {
 "text": "Bir,",
 "start": 0.0,
-"end": 0.14
+"end": 0.2
 },
 {
 "text": "bildiğin",
-"start": 0.4,
-"end": 0.76
+"start": 0.52,
+"end": 0.96
 },
 {
 "text": "kelimeye",
-"start": 0.76,
-"end": 1.12
+"start": 0.96,
+"end": 1.38
 },
 {
 "text": "bağla.",
-"start": 1.12,
-"end": 1.4
+"start": 1.38,
+"end": 1.68
 },
 {
 "text": "mandatory,",
-"start": 1.621,
-"end": 2.349
+"start": 1.912,
+"end": 2.765
 },
 {
 "text": "zorunlu",
-"start": 2.449,
-"end": 2.849
+"start": 2.865,
+"end": 3.285
 },
 {
 "text": "demek.",
-"start": 2.849,
-"end": 3.009
+"start": 3.285,
+"end": 3.725
 },
 {
 "text": "mandate,",
-"start": 3.278,
-"end": 3.916
+"start": 4.054,
+"end": 4.726
 },
 {
 "text": "emir",
-"start": 4.016,
-"end": 4.196
+"start": 4.826,
+"end": 5.006
 },
 {
 "text": "demek.",
-"start": 4.196,
-"end": 4.476
+"start": 5.006,
+"end": 5.286
 },
 {
 "text": "Emirle",
-"start": 4.856,
-"end": 5.276
+"start": 5.606,
+"end": 6.086
 },
 {
 "text": "gelen",
-"start": 5.276,
-"end": 5.516
+"start": 6.086,
+"end": 6.306
 },
 {
 "text": "şey",
-"start": 5.516,
-"end": 5.736
+"start": 6.306,
+"end": 6.526
 },
 {
 "text": "zorunludur.",
-"start": 5.736,
-"end": 6.316
+"start": 6.526,
+"end": 7.086
 }
 ]
 }
