@@ -1,69 +1,69 @@
 {
 "words": [
 {
-"text": "put",
+"text": "Put",
 "start": 0.0,
-"end": 0.236
+"end": 0.12
 },
 {
 "text": "forward,",
-"start": 0.236,
-"end": 0.786
+"start": 0.12,
+"end": 0.5
 },
 {
 "text": "öne",
-"start": 0.886,
-"end": 1.066
+"start": 0.86,
+"end": 1.12
 },
 {
 "text": "koymak,",
-"start": 1.066,
-"end": 1.506
+"start": 1.12,
+"end": 1.54
 },
 {
 "text": "yani",
-"start": 1.886,
-"end": 2.006
+"start": 1.74,
+"end": 1.88
 },
 {
 "text": "öne",
-"start": 2.006,
-"end": 2.346
+"start": 1.88,
+"end": 2.14
 },
 {
 "text": "sürmek.",
-"start": 2.346,
-"end": 2.666
+"start": 2.14,
+"end": 2.48
 },
 {
-"text": "put",
-"start": 2.879,
-"end": 3.135
+"text": "Put",
+"start": 2.84,
+"end": 3.08
 },
 {
 "text": "out,",
-"start": 3.135,
-"end": 3.391
+"start": 3.08,
+"end": 3.34
 },
 {
 "text": "dışarı",
-"start": 3.491,
-"end": 3.811
+"start": 3.7,
+"end": 4.0
 },
 {
 "text": "koymak,",
-"start": 3.811,
-"end": 4.271
+"start": 4.0,
+"end": 4.38
 },
 {
 "text": "yani",
-"start": 4.511,
-"end": 4.751
+"start": 4.72,
+"end": 4.84
 },
 {
 "text": "söndürmek.",
-"start": 4.751,
-"end": 5.371
+"start": 4.84,
+"end": 5.4
 }
 ]
 }

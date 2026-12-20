@@ -1,54 +1,49 @@
 {
 "words": [
 {
-"text": "Şak",
+"text": "Şu",
 "start": 0.0,
-"end": 0.34
-},
-{
-"text": "diye",
-"start": 0.34,
-"end": 0.55
-},
-{
-"text": "beş",
-"start": 0.55,
-"end": 0.76
+"end": 0.16
 },
 {
 "text": "phrasal",
-"start": 1.01,
-"end": 1.364
+"start": 0.16,
+"end": 0.56
 },
 {
-"text": "verb",
-"start": 1.364,
-"end": 1.567
+"text": "verb'lerden",
+"start": 0.56,
+"end": 1.14
 },
 {
-"text": "ezberliyoruz.",
-"start": 1.667,
-"end": 2.387
+"text": "artık",
+"start": 1.14,
+"end": 1.4
+},
+{
+"text": "kurtuluyoruz.",
+"start": 1.4,
+"end": 2.16
 },
 {
 "text": "Hepsi",
-"start": 2.707,
-"end": 3.367
+"start": 2.38,
+"end": 2.66
 },
 {
 "text": "put",
-"start": 3.607,
-"end": 4.474
+"start": 2.66,
+"end": 2.8
 },
 {
 "text": "fiilinden",
-"start": 4.574,
-"end": 5.034
+"start": 2.8,
+"end": 3.26
 },
 {
 "text": "çıkıyor.",
-"start": 5.034,
-"end": 5.454
+"start": 3.26,
+"end": 3.62
 }
 ]
 }

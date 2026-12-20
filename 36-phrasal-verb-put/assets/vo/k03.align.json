@@ -1,74 +1,74 @@
 {
 "words": [
 {
-"text": "put",
+"text": "Put",
 "start": 0.0,
-"end": 0.183
+"end": 0.1
 },
 {
 "text": "off,",
-"start": 0.183,
-"end": 0.365
+"start": 0.1,
+"end": 0.38
 },
 {
 "text": "uzağa",
-"start": 0.465,
-"end": 0.725
+"start": 0.56,
+"end": 0.92
 },
 {
 "text": "koymak,",
-"start": 0.725,
-"end": 1.125
+"start": 0.92,
+"end": 1.28
 },
 {
 "text": "yani",
-"start": 1.465,
-"end": 1.605
+"start": 1.48,
+"end": 1.58
 },
 {
 "text": "ertelemek.",
-"start": 1.605,
-"end": 2.305
+"start": 1.58,
+"end": 2.2
 },
 {
-"text": "put",
-"start": 2.495,
-"end": 2.689
+"text": "Put",
+"start": 2.42,
+"end": 2.7
 },
 {
 "text": "up",
-"start": 2.689,
-"end": 2.818
+"start": 2.7,
+"end": 2.88
 },
 {
 "text": "with,",
-"start": 2.818,
-"end": 3.077
+"start": 2.88,
+"end": 3.04
 },
 {
 "text": "üstüne",
-"start": 3.177,
-"end": 3.557
+"start": 3.3,
+"end": 3.66
 },
 {
 "text": "konanı",
-"start": 3.557,
-"end": 4.137
+"start": 3.66,
+"end": 3.96
 },
 {
 "text": "taşımak,",
-"start": 4.137,
-"end": 4.657
+"start": 3.96,
+"end": 4.42
 },
 {
 "text": "yani",
-"start": 4.657,
-"end": 4.977
+"start": 4.68,
+"end": 4.8
 },
 {
 "text": "katlanmak.",
-"start": 4.977,
-"end": 5.597
+"start": 4.8,
+"end": 5.38
 }
 ]
 }

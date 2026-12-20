@@ -6,7 +6,7 @@ import json, os, re, subprocess, sys, wave
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); os.chdir(ROOT)
 KEYS = ["k01", "k02", "k03", "k04", "k05", "k06", "k07"]
-GAP = {"k02": 0.35, "k03": 0.4, "k04": 0.4, "k05": 0.4, "k06": 0.4, "k07": 0.35}
+GAP = {"k02": 0.4, "k03": 0.45, "k04": 0.45, "k05": 0.45, "k06": 0.4, "k07": 0.35}
 FPS = 30
 
 def trl(s): return re.sub(r"[^\wçğıöşü]", "", s.replace("İ", "i").replace("I", "ı").lower())
@@ -37,7 +37,7 @@ QS = [
     {"act": A("k04", "put", 1, 0.0), "w": [A("k04", "put", 1, 0.0)], "m": [A("k04", "söndürmek", 0, 0.0)], "s": [A("k04", "dışarı", 0, 0.0)]},
     {"act": A("k05", "put", 0, 0.0), "w": [A("k05", "put", 0, 0.0)], "m": [A("k05", "anlatmak", 0, 0.0)], "s": [A("k05", "karşıya", 0, 0.0)]},
 ]
-S.update(introEnd=round(pl["k03"] - 0.1, 3), Q=QS, five=A("k01", "beş", 0, 0.0), kok=A("k01", "put", 0, 0.0), dict=A("k02", "put", 0, 0.0), result=round(pl["k06"] - 0.1, 3), comment=A("k06", "Sen", 0, 0.0), yorum=A("k06", "yoruma", 0, 0.0), brand=A("k07", "Vokabigo'yu", 0, -0.1))
+S.update(introEnd=round(pl["k03"] - 0.1, 3), Q=QS, five=A("k01", "phrasal", 0, 0.0), kok=A("k01", "put", 0, 0.0), dict=A("k02", "put", 0, 0.0), result=round(pl["k06"] - 0.1, 3), comment=A("k06", "Sen", 0, 0.0), yorum=A("k06", "yoruma", 0, 0.0), brand=A("k07", "Vokabigo'yu", 0, -0.1))
 
 # dudak senkronu
 nf = int(root * FPS) + 2; lv = np.zeros(nf, dtype=int)

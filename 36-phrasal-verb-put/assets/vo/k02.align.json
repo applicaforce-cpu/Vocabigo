@@ -1,44 +1,44 @@
 {
 "words": [
 {
-"text": "put,",
+"text": "Put,",
 "start": 0.0,
-"end": 0.867
+"end": 0.14
 },
 {
 "text": "koymak",
-"start": 0.967,
-"end": 1.307
+"start": 0.14,
+"end": 0.56
 },
 {
 "text": "demek.",
-"start": 1.307,
-"end": 1.527
+"start": 0.56,
+"end": 0.78
 },
 {
 "text": "Yanına",
-"start": 1.827,
-"end": 2.207
+"start": 1.04,
+"end": 1.46
 },
 {
 "text": "edat",
-"start": 2.207,
-"end": 2.567
+"start": 1.46,
+"end": 1.72
 },
 {
 "text": "gelince",
-"start": 2.567,
-"end": 2.987
+"start": 1.72,
+"end": 2.04
 },
 {
 "text": "anlam",
-"start": 2.987,
-"end": 3.407
+"start": 2.04,
+"end": 2.28
 },
 {
 "text": "değişiyor.",
-"start": 3.407,
-"end": 3.987
+"start": 2.28,
+"end": 2.78
 }
 ]
 }
