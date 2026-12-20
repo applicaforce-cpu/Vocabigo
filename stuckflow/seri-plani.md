@@ -87,3 +87,7 @@ Kuralların ayrıntıları değişir; yüklemeden önce her platformun güncel s
 
 - v05 "Beş radyo" (Kore, sert kadın sesi; siyah/magenta/limon stili): gürültüyü azalt, Neuro-Resonance (basılı tut, 4-2-6 nefes, 5 döngü). Uygulama metnindeki "vagus/amigdala" gibi bilimsel iddialar ekranda gösterilmedi.
 - Yeni marka kuralı (v01'den itibaren uygulandı): kapanış kartında uygulama simgesi (assets/endcard/logo.png) ve slogan "Get Unstuck. Find Your Flow." bulunur; ekran görüntüleri yeni sürümden (header'da simge) alınır. Yeni videolar aynı kapanış kartını kullanır.
+
+## Kapanış ve renk kuralları (güncel)
+- Her videonun kapanış kartında ses: "StuckFlow. Get Unstuck. Find Your Flow." (aynı ses; `vo/s99.wav`, `data/brand.tsv`). Slogan varsayılan olarak sabit; konuya özel slogan istenirse `brand.tsv` ve kapanış kartı yazısı değiştirilir.
+- Renkler premium: koyu/mat tonlar, metalik vurgu. Çocuksu (neon, şeker) renkler yok. Her bölümün paleti farklı: v01 koyu turkuaz+turuncu, v02 gece mavisi+turuncu, v03 patlıcan moru+altın, v04 fildişi+orman yeşili+pirinç, v05 siyah+şampanya+bakır.

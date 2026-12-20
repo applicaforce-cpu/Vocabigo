@@ -8,3 +8,5 @@
 6. Üç. Daha gürültülü bir şey çıktı ve kazandı.
 7. O yüzden sözü küçült ve göreceğin yere koy. StuckFlow tek görev, tek sonraki adım ve "Şimdi başla" gösterir.
 8. Sen de başlamaya karar verip sonra bir türlü başlayamayanlardan mısın?
+
+Kapanış kartında (seslendirme): "StuckFlow. Get Unstuck. Find Your Flow." = "StuckFlow. Takıldığın yerden çık, akışını bul."

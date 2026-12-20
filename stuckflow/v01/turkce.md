@@ -13,3 +13,5 @@ Videoda İngilizce konuşulur ve yazılır. Aşağıdaki, söylenenlerin Türkç
 
 Ekran yazıları: "about to start" (başlamak üzere), "12 tabs open / snack #3 / 0 words written" (12 sekme açık / 3. atıştırmalık / 0 kelime yazıldı), "Why are you so lazy?" (Neden bu kadar tembelsin?), "LAZY" üstü çizili + "You're not lazy" (Tembel değilsin), "The wall" (Duvar), "first step = ?" (ilk adım = ?), "Make it tiny" (Küçült), "Open the doc / Write the title / That counts" (Belgeyi aç / Başlığı yaz / Bu da sayılır), "Do you get stuck before you even start?" (Başlamadan önce takılıp kalıyor musun?), "Tell me in the comments" (Yorumlarda anlat).
 Kapanış kartı: "Get StuckFlow" (StuckFlow'u edin), App Store ve Google Play rozetleri, "A productivity tool. Not medical advice." (Bir üretkenlik aracı. Tıbbi tavsiye değildir.)
+
+Kapanış kartında (seslendirme): "StuckFlow. Get Unstuck. Find Your Flow." = "StuckFlow. Takıldığın yerden çık, akışını bul."

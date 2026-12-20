@@ -8,3 +8,5 @@
 6. O yüzden daha erken yakala. Beş dakika. Aklındaki her şeyi yaz. Yarın için tek bir şey seç.
 7. StuckFlow'da tam bunun için beş dakikalık bir "beyin boşaltma" rutini var. Yaz, tek görevi seç, telefonu bırak.
 8. Senin de tek verimli saatin gece 11 mi?
+
+Kapanış kartında (seslendirme): "StuckFlow. Get Unstuck. Find Your Flow." = "StuckFlow. Takıldığın yerden çık, akışını bul."

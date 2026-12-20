@@ -8,39 +8,39 @@
     <script src="data/timing.js"></script>
     <style>
       @font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; src: url(assets/fonts/pjs-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
-      :root { --font: "Plus Jakarta Sans", sans-serif; --bg: #fff1dc; --ink: #2a1c10; --coral: #ff5c42; --teal: #0ea896; --sun: #ffc83d; --card: #ffffff; }
+      :root { --font: "Plus Jakarta Sans", sans-serif; --bg: #eee7da; --ink: #16211d; --coral: #a8742f; --teal: #1d5a49; --sun: #c9a35a; --card: #fbf8f1; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: var(--bg); color: var(--ink); }
       .clip { position: absolute; inset: 0; }
-      #blob1 { position: absolute; right: -240px; top: -200px; width: 700px; height: 700px; border-radius: 50%; background: var(--sun); opacity: .55; }
-      #blob2 { position: absolute; left: -260px; bottom: -120px; width: 640px; height: 640px; border-radius: 50%; background: #9de6d9; opacity: .6; }
+      #blob1 { position: absolute; right: -240px; top: -200px; width: 700px; height: 700px; border-radius: 50%; background: #d9c49a; opacity: .5; }
+      #blob2 { position: absolute; left: -260px; bottom: -120px; width: 640px; height: 640px; border-radius: 50%; background: #b7cbbd; opacity: .6; }
       .abs { position: absolute; }
-      #todo { left: 90px; right: 90px; top: 430px; padding: 60px; border-radius: 56px; background: var(--card); border: 6px solid var(--ink); box-shadow: 14px 14px 0 var(--ink); display: flex; align-items: center; gap: 44px; opacity: 0; }
-      #todo b { flex: none; width: 110px; height: 110px; border-radius: 30px; border: 8px solid var(--ink); }
+      #todo { left: 90px; right: 90px; top: 430px; padding: 60px; border-radius: 28px; background: var(--card); border: 1.5px solid rgba(22,33,29,.22); box-shadow: 0 28px 70px rgba(22,33,29,.16); display: flex; align-items: center; gap: 44px; opacity: 0; }
+      #todo b { flex: none; width: 110px; height: 110px; border-radius: 30px; border: 3px solid var(--ink); }
       #todo span { font-size: 78px; font-weight: 800; line-height: 1.04; letter-spacing: -0.04em; }
       #todo small { display: block; margin-top: 12px; font-size: 44px; font-weight: 700; color: #7a6552; letter-spacing: 0; }
       #pills { left: 90px; right: 90px; top: 1000px; height: 330px; }
-      .pill { position: absolute; padding: 28px 54px; border-radius: 70px; font-size: 72px; font-weight: 800; letter-spacing: -0.03em; border: 6px solid var(--ink); opacity: 0; }
-      #p1 { left: 0; top: 150px; background: var(--coral); color: #fff; }
-      #p2 { left: 340px; top: 150px; background: var(--sun); }
-      #p3 { left: 620px; top: 150px; background: var(--coral); color: #fff; }
+      .pill { position: absolute; padding: 28px 54px; border-radius: 18px; font-size: 72px; font-weight: 800; letter-spacing: -0.03em; border: 1.5px solid rgba(22,33,29,.25); opacity: 0; }
+      #p1 { left: 0; top: 150px; background: var(--ink); color: #f3ecdc; }
+      #p2 { left: 340px; top: 150px; background: var(--sun); color: var(--ink); }
+      #p3 { left: 620px; top: 150px; background: var(--ink); color: #f3ecdc; }
       /* s03 iki daire */
       #big3 { left: 100px; right: 70px; top: 330px; font-size: 124px; font-weight: 800; line-height: 1.02; letter-spacing: -0.05em; opacity: 0; }
       #big3 em { font-style: normal; color: var(--coral); }
-      #orb { left: 340px; top: 1000px; width: 400px; height: 400px; border-radius: 50%; background: var(--coral); opacity: 0; display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 800; color: #fff; box-shadow: 14px 14px 0 var(--ink); border: 6px solid var(--ink); }
+      #orb { left: 340px; top: 1000px; width: 400px; height: 400px; border-radius: 50%; background: var(--coral); opacity: 0; display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 800; color: #fff; box-shadow: 0 20px 50px rgba(22,33,29,.16); border: 1.5px solid rgba(22,33,29,.25); }
       /* s04 */
       #h4 { left: 70px; right: 70px; top: 300px; font-size: 120px; font-weight: 800; line-height: 1.02; letter-spacing: -0.05em; opacity: 0; }
       #h4 em { font-style: normal; color: var(--teal); }
-      .act { position: absolute; left: 90px; right: 90px; padding: 44px 60px; border-radius: 54px; border: 6px solid var(--ink); background: #fff; box-shadow: 12px 12px 0 var(--ink); font-size: 92px; font-weight: 800; letter-spacing: -0.04em; display: flex; align-items: center; gap: 40px; opacity: 0; }
-      .act i { font-style: normal; font-size: 100px; }
+      .act { position: absolute; left: 90px; right: 90px; padding: 44px 60px; border-radius: 28px; border: 1.5px solid rgba(22,33,29,.2); background: #fbf8f1; box-shadow: 0 20px 50px rgba(22,33,29,.16); font-size: 92px; font-weight: 800; letter-spacing: -0.04em; display: flex; align-items: center; gap: 40px; opacity: 0; }
+      .act i { font-style: normal; font-size: 54px; font-weight: 700; color: var(--coral); letter-spacing: 0; }
       #a1 { top: 640px; } #a2 { top: 880px; } #a3 { top: 1120px; }
       /* s05 */
       #h5 { left: 70px; right: 70px; top: 360px; font-size: 118px; font-weight: 800; line-height: 1.03; letter-spacing: -0.05em; opacity: 0; }
       #h5 em { font-style: normal; color: var(--coral); }
-      #tiny { left: 150px; right: 150px; top: 880px; padding: 54px 56px; border-radius: 50px; background: var(--teal); color: #fff; font-size: 72px; font-weight: 800; letter-spacing: -0.03em; border: 6px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); opacity: 0; }
+      #tiny { left: 150px; right: 150px; top: 880px; padding: 54px 56px; border-radius: 50px; background: var(--teal); color: #f3ecdc; font-size: 72px; font-weight: 800; letter-spacing: -0.03em; border: 1.5px solid rgba(22,33,29,.22); box-shadow: 0 28px 70px rgba(22,33,29,.16); opacity: 0; }
       /* s06 uygulama */
-      #app { left: 90px; width: 900px; top: 300px; height: 940px; border-radius: 56px; overflow: hidden; border: 6px solid var(--ink); box-shadow: 14px 14px 0 var(--ink); background: #071113; opacity: 0; }
+      #app { left: 90px; width: 900px; top: 300px; height: 940px; border-radius: 56px; overflow: hidden; border: 1.5px solid rgba(22,33,29,.22); box-shadow: 0 28px 70px rgba(22,33,29,.16); background: #071113; opacity: 0; }
       #app img { position: absolute; left: 0; top: 0; width: 900px; }
       #app .tap { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); opacity: 0; }
       #appcap { left: 70px; right: 70px; top: 1290px; font-size: 64px; font-weight: 800; letter-spacing: -0.03em; text-align: center; opacity: 0; }
@@ -51,16 +51,16 @@
       /* s08 */
       #ask { left: 70px; right: 70px; top: 330px; font-size: 118px; font-weight: 800; line-height: 1.05; letter-spacing: -0.05em; opacity: 0; }
       #ask em { font-style: normal; color: var(--coral); }
-      #cbox { left: 70px; right: 70px; top: 1080px; height: 170px; border-radius: 44px; background: #fff; border: 6px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); opacity: 0; padding: 0 50px; display: flex; align-items: center; gap: 22px; font-size: 52px; font-weight: 700; color: #7a6552; }
+      #cbox { left: 70px; right: 70px; top: 1080px; height: 170px; border-radius: 24px; background: #fbf8f1; border: 1.5px solid rgba(22,33,29,.22); box-shadow: 0 28px 70px rgba(22,33,29,.16); opacity: 0; padding: 0 50px; display: flex; align-items: center; gap: 22px; font-size: 52px; font-weight: 700; color: #7a6552; }
       #cbox i { width: 22px; height: 22px; border-radius: 50%; background: var(--coral); display: inline-block; flex: none; }
       /* kapanış */
-      #endcard { background: var(--ink); opacity: 0; }
+      #endcard { background: radial-gradient(ellipse at 50% 30%, #25392f 0, #101914 72%); opacity: 0; }
       #endcard .lg { position: absolute; left: 410px; top: 290px; width: 260px; height: 260px; border-radius: 58px; background: url(assets/endcard/logo.png) center/cover; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
       #endcard .tg { position: absolute; left: 0; right: 0; top: 770px; text-align: center; font-size: 54px; font-weight: 700; letter-spacing: -0.01em; color: #fff; opacity: .92; }
       #endcard .w { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font-size: 140px; font-weight: 800; letter-spacing: -0.05em; color: #fff; }
-      #endcard .w b { color: var(--sun); font-weight: 800; }
+      #endcard .w b { color: #d9bd83; font-weight: 800; }
       #endcard .f { position: absolute; left: 0; right: 0; top: 930px; text-align: center; }
-      #endcard .f span { display: inline-block; padding: 28px 70px; border-radius: 60px; background: var(--coral); color: #fff; font-size: 68px; font-weight: 800; }
+      #endcard .f span { display: inline-block; padding: 28px 70px; border-radius: 22px; background: var(--sun); color: #16211d; font-size: 68px; font-weight: 800; }
       #endcard .badges { position: absolute; left: 0; right: 0; top: 1120px; display: flex; gap: 22px; justify-content: center; }
       #endcard .as { width: 440px; height: 146px; display: block; }
       #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
@@ -74,17 +74,17 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="36.24" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="38.54" data-width="1080" data-height="1920">
       <div id="bgl" class="clip"><div id="blob1"></div><div id="blob2"></div></div>
-      <div id="scene" class="clip" data-start="0" data-duration="36.24" data-track-index="0">
+      <div id="scene" class="clip" data-start="0" data-duration="38.54" data-track-index="0">
         <div id="todo" class="abs"><b></b><span>Finish the report<small>postponed since Monday</small></span></div>
                 <div id="pills" class="abs"><div class="pill" id="p1">stand up</div><div class="pill" id="p2">sit down</div><div class="pill" id="p3">stand up</div></div>
         <div id="big3" class="abs">Not <em>difficult</em>.<br>Just needs to <em>move</em>.</div>
         <div id="orb" class="abs">body</div>
         <div id="h4" class="abs">Don't fight it.<br><em>Move first.</em></div>
-        <div class="act" id="a1"><i>🙆</i>Stretch</div>
-        <div class="act" id="a2"><i>🚶</i>Walk</div>
-        <div class="act" id="a3"><i>🙌</i>Shake it out</div>
+        <div class="act" id="a1"><i>01</i>Stretch</div>
+        <div class="act" id="a2"><i>02</i>Walk</div>
+        <div class="act" id="a3"><i>03</i>Shake it out</div>
         <div id="h5" class="abs">Then sit.<br>One <em>tiny</em> step.</div>
         <div id="tiny" class="abs">Open the file. Write the title.</div>
         <div id="app" class="abs"><img src="assets/app/d.png" alt="" /><div class="tap" id="tapa"></div></div>
@@ -94,8 +94,8 @@
         <div id="ask" class="abs">Does your body <em>refuse to sit still</em> when you finally want to work?</div>
         <div id="cbox" class="abs"><i></i><span>Tell me below</span></div>
       </div>
-      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="36.24" data-track-index="1" data-volume="1"></audio>
-      <div id="endcard" class="clip" data-start="33.84" data-duration="2.4" data-track-index="2">
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="38.54" data-track-index="1" data-volume="1"></audio>
+      <div id="endcard" class="clip" data-start="33.84" data-duration="4.7" data-track-index="2">
         <div class="lg"></div>
         <div class="w">Stuck<b>Flow</b></div>
         <div class="tg">Get Unstuck. Find Your Flow.</div>

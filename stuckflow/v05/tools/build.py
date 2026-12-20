@@ -20,7 +20,8 @@ for k in KEYS:
     t += GAP.get(k, 0); pl[k] = round(t, 3); t += dur(k)
 vo_end = t
 END = round(vo_end + 0.3, 3)          # kapanış kartı (mağaza rozetleri) son cümleden sonra açılır
-ROOT_DUR = round(END + 2.4, 2)
+BR_AT = round(END + 0.9, 3)          # marka cümlesi kapanış kartında okunur
+ROOT_DUR = round(BR_AT + dur("s99") + 1.1, 2)
 
 def wt(k, w, n=0, d=0.0):
     xs = [x for x in AL[k] if trl(x["text"]) == trl(w)]
@@ -83,6 +84,7 @@ def thud():
 
 voice = np.zeros(N)
 for k, at in pl.items(): add(voice, rd(f"vo/{k}.wav"), at)
+add(voice, rd("vo/s99.wav"), BR_AT)
 sfx = np.zeros(N)
 # efektler az
 for at in (C["s03"], C["s04"], C["s05"], C["s06"], C["s08"], C["s09"], END): add(sfx, whoosh(), at - 0.12, 0.45)

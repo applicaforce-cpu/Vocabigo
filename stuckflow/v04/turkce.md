@@ -8,3 +8,5 @@
 6. StuckFlow'da beş dakikalık bir hareket molası var. Başlat'a dokun, zamanlayıcı süreyi kısa tutsun.
 7. Beş dakika bitince başlamaya hazırsın.
 8. Sen de tam çalışmak istediğinde bedeninin yerinde durmayı reddettiği oluyor mu?
+
+Kapanış kartında (seslendirme): "StuckFlow. Get Unstuck. Find Your Flow." = "StuckFlow. Takıldığın yerden çık, akışını bul."

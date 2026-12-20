@@ -11,3 +11,5 @@
 9. Senin kafan da beş radyolu bir oda mı?
 
 Not: Orijinal metindeki "StuckFlow linki sabit yorumda" cümlesi, "veda/yönlendirme cümlesi olmasın" ve "soruyla bitir" kuralların gereği çıkarıldı; yerine kapanış sorusu ve mağaza rozetleri kondu.
+
+Kapanış kartında (seslendirme): "StuckFlow. Get Unstuck. Find Your Flow." = "StuckFlow. Takıldığın yerden çık, akışını bul."
