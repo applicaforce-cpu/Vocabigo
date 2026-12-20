@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "7c48c792-8829-4bdd-9ddc-137f90f3cba4",
-  "currentRevision": "e2811da8-71b4-43b8-a246-30ca17ab4fc0",
+  "currentRevision": "4b5f915a-c665-43d9-90f0-d3ff5c0b16f6",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -137,8 +137,8 @@
       "content": "/root/.cache/hyperframes/history/7c48c792-8829-4bdd-9ddc-137f90f3cba4/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
     },
     "index.html": {
-      "hash": "12bbed12e134f0b122d91e28cc223529402eed643e19ff184e95aed402bd6d5e",
-      "content": "/root/.cache/hyperframes/history/7c48c792-8829-4bdd-9ddc-137f90f3cba4/blobs/12/12bbed12e134f0b122d91e28cc223529402eed643e19ff184e95aed402bd6d5e"
+      "hash": "903e621accda11066922984575126ee2107805fac244397b713d8dbbf1c32c1a",
+      "content": "/root/.cache/hyperframes/history/7c48c792-8829-4bdd-9ddc-137f90f3cba4/blobs/90/903e621accda11066922984575126ee2107805fac244397b713d8dbbf1c32c1a"
     },
     "meta.json": {
       "hash": "83c7de0212d88667373a1ac0a042de9af1168d9f38ae2fd2865c161a922004ba",
@@ -381,6 +381,21 @@
           "after": "/root/.cache/hyperframes/history/7c48c792-8829-4bdd-9ddc-137f90f3cba4/blobs/12/12bbed12e134f0b122d91e28cc223529402eed643e19ff184e95aed402bd6d5e"
         }
       }
+    },
+    "4b5f915a-c665-43d9-90f0-d3ff5c0b16f6": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797790314052,
+      "endedAt": 1797790314061,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/7c48c792-8829-4bdd-9ddc-137f90f3cba4/blobs/12/12bbed12e134f0b122d91e28cc223529402eed643e19ff184e95aed402bd6d5e",
+          "after": "/root/.cache/hyperframes/history/7c48c792-8829-4bdd-9ddc-137f90f3cba4/blobs/90/903e621accda11066922984575126ee2107805fac244397b713d8dbbf1c32c1a"
+        }
+      }
     }
   },
   "checks": {
@@ -390,19 +405,20 @@
   },
   "snapshots": {
     "latest": {
-      "revision": "e2811da8-71b4-43b8-a246-30ca17ab4fc0",
-      "id": "da81bc82-1c8e-491f-b9ed-7c9cf0d06b1d-2"
+      "revision": "4b5f915a-c665-43d9-90f0-d3ff5c0b16f6",
+      "id": "97b6b606-0be1-4067-9ef7-fb80a0200787-2"
     },
     "revisions": {
       "4d532235-ac45-438f-b950-895924058a41": [],
       "af4e84da-a7eb-4c2d-9c51-8c106fd99841": [],
       "8b3fc6a1-53cf-44e8-9057-689d68e1ddc0": [],
-      "e2811da8-71b4-43b8-a246-30ca17ab4fc0": [
+      "e2811da8-71b4-43b8-a246-30ca17ab4fc0": [],
+      "4b5f915a-c665-43d9-90f0-d3ff5c0b16f6": [
         {
           "scope": "full",
-          "id": "da81bc82-1c8e-491f-b9ed-7c9cf0d06b1d-0",
-          "image": "/home/user/Vocabigo/34-hafiza-teknikleri-ezber/.hyperframes/artifacts/snapshots/49b8537f-c791-48ce-97ae-7a9e10d27f09/frame-00-at-15.9s.png",
-          "time": 15.9,
+          "id": "97b6b606-0be1-4067-9ef7-fb80a0200787-0",
+          "image": "/home/user/Vocabigo/34-hafiza-teknikleri-ezber/.hyperframes/artifacts/snapshots/24520db6-7289-466b-a26a-90bc48a33793/frame-00-at-1.8s.png",
+          "time": 1.8,
           "metadata": {
             "width": 1080,
             "height": 1920,
@@ -411,18 +427,18 @@
             "warnings": [],
             "partial": false
           },
-          "createdAt": 1797789640777,
-          "contentHash": "9d9cd6a35dd2ea5f2e60568b85232f91994b6b60fd88e1498606316a4a26932a",
-          "revision": "e2811da8-71b4-43b8-a246-30ca17ab4fc0",
-          "inputFingerprint": "ed484769852342f99579f3fa5b82f0fbeb3c6a3127cfeee27882bcec98d88cdd",
+          "createdAt": 1797790317909,
+          "contentHash": "cfd580953d9e2bac964e1ee7956b946b1ddbc2f0b1cbdbcda3fe65497c637f25",
+          "revision": "4b5f915a-c665-43d9-90f0-d3ff5c0b16f6",
+          "inputFingerprint": "11968f380554b3bd4bded8818a694fc1a8b4d10ccc1da1f6c98816d0630d1b83",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         },
         {
           "scope": "full",
-          "id": "da81bc82-1c8e-491f-b9ed-7c9cf0d06b1d-1",
-          "image": "/home/user/Vocabigo/34-hafiza-teknikleri-ezber/.hyperframes/artifacts/snapshots/49b8537f-c791-48ce-97ae-7a9e10d27f09/frame-01-at-16.3s.png",
-          "time": 16.3,
+          "id": "97b6b606-0be1-4067-9ef7-fb80a0200787-1",
+          "image": "/home/user/Vocabigo/34-hafiza-teknikleri-ezber/.hyperframes/artifacts/snapshots/24520db6-7289-466b-a26a-90bc48a33793/frame-01-at-3.5s.png",
+          "time": 3.5,
           "metadata": {
             "width": 1080,
             "height": 1920,
@@ -431,17 +447,17 @@
             "warnings": [],
             "partial": false
           },
-          "createdAt": 1797789640777,
-          "contentHash": "ca851d9db841e2b1491982ada8f413679a39572c9f41edab06996e6167a31de2",
-          "revision": "e2811da8-71b4-43b8-a246-30ca17ab4fc0",
-          "inputFingerprint": "ed484769852342f99579f3fa5b82f0fbeb3c6a3127cfeee27882bcec98d88cdd",
+          "createdAt": 1797790317909,
+          "contentHash": "99ab5d02acd129014da4873719e32db5c63438afc93f4b60de4a947ec34b2fdd",
+          "revision": "4b5f915a-c665-43d9-90f0-d3ff5c0b16f6",
+          "inputFingerprint": "11968f380554b3bd4bded8818a694fc1a8b4d10ccc1da1f6c98816d0630d1b83",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         },
         {
           "scope": "full",
-          "id": "da81bc82-1c8e-491f-b9ed-7c9cf0d06b1d-2",
-          "image": "/home/user/Vocabigo/34-hafiza-teknikleri-ezber/.hyperframes/artifacts/snapshots/49b8537f-c791-48ce-97ae-7a9e10d27f09/frame-02-at-39.08s.png",
+          "id": "97b6b606-0be1-4067-9ef7-fb80a0200787-2",
+          "image": "/home/user/Vocabigo/34-hafiza-teknikleri-ezber/.hyperframes/artifacts/snapshots/24520db6-7289-466b-a26a-90bc48a33793/frame-02-at-39.08s.png",
           "time": 39.08,
           "metadata": {
             "width": 1080,
@@ -451,10 +467,10 @@
             "warnings": [],
             "partial": false
           },
-          "createdAt": 1797789640777,
+          "createdAt": 1797790317909,
           "contentHash": "18fec13b9127a21306df721b55b735cd411bee8f4aa838cc4dc78e6554e4700a",
-          "revision": "e2811da8-71b4-43b8-a246-30ca17ab4fc0",
-          "inputFingerprint": "ed484769852342f99579f3fa5b82f0fbeb3c6a3127cfeee27882bcec98d88cdd",
+          "revision": "4b5f915a-c665-43d9-90f0-d3ff5c0b16f6",
+          "inputFingerprint": "11968f380554b3bd4bded8818a694fc1a8b4d10ccc1da1f6c98816d0630d1b83",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
@@ -464,15 +480,15 @@
   },
   "renders": {
     "latest": {
-      "id": "6dbcb0b6-ecf0-4419-aef5-81ea2a8bfe19",
-      "completedAt": 1797789785447,
+      "id": "3f4dc7b0-a5aa-4abe-83db-0facdd017cd0",
+      "completedAt": 1797790475333,
       "output": "/home/user/Vocabigo/34-hafiza-teknikleri-ezber/34 - Hafıza teknikleri ile kelime ezberleme.mp4",
       "status": "completed",
-      "revision": "e2811da8-71b4-43b8-a246-30ca17ab4fc0"
+      "revision": "4b5f915a-c665-43d9-90f0-d3ff5c0b16f6"
     },
     "retainedRevisions": [
-      "e2811da8-71b4-43b8-a246-30ca17ab4fc0",
-      "af4e84da-a7eb-4c2d-9c51-8c106fd99841"
+      "4b5f915a-c665-43d9-90f0-d3ff5c0b16f6",
+      "e2811da8-71b4-43b8-a246-30ca17ab4fc0"
     ]
   },
   "pendingArtifactCleanup": []

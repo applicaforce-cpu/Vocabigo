@@ -198,11 +198,11 @@
 
       // === Açılış: unutulan kelimeler → çıpa ===
       const intro = $("#intro");
-      const IW = ["mandatory", "malevolent", "inspect"];
-      intro.insertAdjacentHTML("beforeend", IW.map((w, i) => `<div class="row" id="rw${i}" style="top:${330 + i * 190}px"><div class="w one">${w}</div><div class="qm" id="qm${i}">?</div></div>`).join("") + `<div class="anch" id="anch">Kelime + <em>çıpa</em></div><div class="pills" id="pills"><span>1 · BAĞLA</span><span>2 · ÖN EK</span><span>3 · KÖK</span></div>`);
+      const IW = ["mandatory", "benevolent", "malevolent", "inspect", "prospect"];
+      intro.insertAdjacentHTML("beforeend", IW.map((w, i) => `<div class="row" id="rw${i}" style="top:${250 + i * 160}px"><div class="w one">${w}</div><div class="qm" id="qm${i}">?</div></div>`).join("") + `<div class="anch" id="anch">Kelime + <em>çıpa</em></div><div class="pills" id="pills"><span>1 · BAĞLA</span><span>2 · ÖN EK</span><span>3 · KÖK</span></div>`);
       tl.fromTo("#intro", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 0.05);
       tl.fromTo("#intro .head", { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(2)", immediateRender: false }, 0.15);
-      IW.forEach((w, i) => tl.fromTo("#rw" + i, { opacity: 0, x: i % 2 ? 200 : -200 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, 0.6 + i * 0.4));
+      IW.forEach((w, i) => tl.fromTo("#rw" + i, { opacity: 0, x: i % 2 ? 200 : -200 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, 0.6 + i * 0.25));
       tl.to("#intro .w", { opacity: 0.18, duration: 0.5 }, S.forget);
       tl.fromTo("#intro .qm", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.1, ease: "back.out(2.4)", immediateRender: false }, S.forget + 0.1);
       tl.fromTo("#intro .ask", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)", immediateRender: false }, S.peki);
