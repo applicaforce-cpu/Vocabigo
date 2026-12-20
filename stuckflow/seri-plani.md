@@ -91,3 +91,25 @@ Kuralların ayrıntıları değişir; yüklemeden önce her platformun güncel s
 ## Kapanış ve renk kuralları (güncel)
 - Her videonun kapanış kartında ses: "StuckFlow. Get Unstuck. Find Your Flow." (aynı ses; `vo/s99.wav`, `data/brand.tsv`). Slogan varsayılan olarak sabit; konuya özel slogan istenirse `brand.tsv` ve kapanış kartı yazısı değiştirilir.
 - Renkler premium: koyu/mat tonlar, metalik vurgu. Çocuksu (neon, şeker) renkler yok. Her bölümün paleti farklı: v01 koyu turkuaz+turuncu, v02 gece mavisi+turuncu, v03 patlıcan moru+altın, v04 fildişi+orman yeşili+pirinç, v05 siyah+şampanya+bakır.
+
+## Problem → uygulama özelliği haritası (her video bir özelliği gösterir)
+Amaç: farkındalık yarat, çözümü uygulamada göster. Her bölüm tek bir sorun + tek bir doğrulanmış özellik.
+
+| Bölüm | Sorun | Özellik (uygulamada) |
+|---|---|---|
+| v01 | Başlamadan takılma, görev duvar gibi | Magic Split (küçük adımlara böl) + Start now |
+| v02 | Gece 11 patlaması, yarın yorgun | 5 dk beyin boşaltma rutini (Routines) |
+| v03 | Söz verip başlayamama | Today kartı: tek görev, sonraki adım, Start now |
+| v04 | Yerinde duramama, kalkıp oturma | 5 dk hareket molası (Routines) |
+| v05 | Zihin gürültüsü, bastırmak ters teper | Neuro-Resonance (4-2-6 nefes) |
+| sıradaki | Ani karar, düşünmeden "evet" | Impulse Brake (dürtü freni) + Notes'ta impulse note |
+| aday | Aklıma bir şey geldi, işten koptum | Focus'ta "Park it" düğmesi |
+| aday | Zamanı kaçırma, "5 dk sandım 1 saat" | Chronos Calibration (zaman duyusu) |
+| aday | Ne yapacağımı bilemiyorum, öncelik karmaşası | Executive Sequencing (sıralama) |
+| aday | Zihnimdeki her şey aynı anda yarışıyor | Cognitive Filter (şimdi yap / bırak) |
+| aday | Dağınık dikkat, çevresel dikkat | Peripheral Focus |
+| aday | Kısa süreli bellek, unutma | Neural Echo |
+| aday | Arka plan sesi dikkat dağıtıyor | Brown noise |
+| aday | Gece uyku öncesi telefon / ekran | Warm light + Evening routine |
+| aday | Hiçbir şey yapmadım hissi | Wins (kazanımlar) |
+Kural: Videoda gösterilen her özellik canlı uygulamada gerçekten erişilebilir olmalı ("Günüm dağıldı" düğmesi gibi erişilemeyenler gösterilmez).
