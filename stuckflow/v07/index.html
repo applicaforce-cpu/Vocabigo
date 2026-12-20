@@ -50,7 +50,8 @@
       .row b { display: block; font-size: 62px; font-weight: 800; letter-spacing: -0.03em; }
       .row .tr { margin-top: 20px; height: 70px; border-radius: 35px; background: var(--card); border: 2px solid var(--line); position: relative; overflow: hidden; }
       .row .fl { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 35px; }
-      .row .fl span { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-size: 40px; font-weight: 800; color: #1a1411; white-space: nowrap; }
+      .row .lb { opacity: 0; z-index: 2; }
+      .row .tr span { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-size: 40px; font-weight: 800; color: #1a1411; white-space: nowrap; }
       #r1 { top: 420px; } #r2 { top: 860px; }
       #r1 .fl.real, #r2 .fl.real { width: 100%; background: var(--sand); }
       #r1 .fl.felt { width: 0; background: var(--olive); } #r2 .fl.felt { width: 0; background: var(--olive); }
@@ -97,8 +98,8 @@
         <div class="big abs" id="b3" style="top:280px;font-size:112px">Time doesn't feel like a <u>clock</u>.</div>
         <div class="pl" id="pn">Now</div><div class="pl" id="pnn">Not now</div>
         <div id="nc" class="abs"><div id="ncc"><b></b><b></b></div><s></s></div>
-        <div class="row" id="r1"><b>5 minutes <span style="color:var(--mute)">feels like</span></b><div class="tr"><div class="fl real"></div><div class="fl felt" id="f1"><span>2 min</span></div></div></div>
-        <div class="row" id="r2"><b>1 hour <span style="color:var(--mute)">feels like</span></b><div class="tr"><div class="fl real"></div><div class="fl felt" id="f2"><span>10 min</span></div></div></div>
+        <div class="row" id="r1"><b>5 minutes <span style="color:var(--mute)">feels like</span></b><div class="tr"><div class="fl real"></div><div class="fl felt" id="f1"></div><span class="lb" id="l1">2 min</span></div></div>
+        <div class="row" id="r2"><b>1 hour <span style="color:var(--mute)">feels like</span></b><div class="tr"><div class="fl real"></div><div class="fl felt" id="f2"></div><span class="lb" id="l2">10 min</span></div></div>
         <div class="big abs" id="b5" style="top:420px;font-size:150px">Don't fight the <u>clock</u>.</div>
         <div class="big abs" id="b5b" style="top:1000px;font-size:150px">Practice <em>feeling</em> it.</div>
         <div id="appt" class="abs">Chronos <em>Calibration</em></div>
@@ -150,9 +151,11 @@
       hide(["#b3", "#nc", "#pn", "#pnn"], C.s04 - 0.05);
       // s04
       pop("#r1", C.five4 - 0.2);
-      tl.to("#f1", { width: "30%", duration: 0.6, ease: "power2.out" }, C.two - 0.2);
+      tl.to("#f1", { width: "40%", duration: 0.6, ease: "power2.out" }, C.two - 0.2);
+      tl.to("#l1", { opacity: 1, duration: 0.3 }, C.two + 0.2);
       pop("#r2", C.hour4 - 0.3);
-      tl.to("#f2", { width: "14%", duration: 0.6, ease: "power2.out" }, C.ten - 0.2);
+      tl.to("#f2", { width: "17%", duration: 0.6, ease: "power2.out" }, C.ten - 0.2);
+      tl.to("#l2", { opacity: 1, duration: 0.3 }, C.ten + 0.2);
       hide([".row"], C.s05 - 0.05);
       // s05
       pop("#b5", C.s05 + 0.05);
