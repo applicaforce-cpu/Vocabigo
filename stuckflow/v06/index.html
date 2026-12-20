@@ -21,7 +21,7 @@
       .tt { left: 60px; right: 60px; top: 210px; font-size: 40px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); opacity: 0; }
       /* sohbet */
       .bub { position: absolute; padding: 44px 54px; border-radius: 52px; font-size: 68px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; opacity: 0; }
-      #q1 { left: 70px; top: 520px; max-width: 760px; background: #fff; border: 2px solid var(--line); border-bottom-left-radius: 12px; }
+      #q1 { left: 70px; top: 520px; font-size: 56px; padding: 40px 50px; background: #fff; border: 2px solid var(--line); border-bottom-left-radius: 12px; }
       #q1 span { display: inline-block; white-space: nowrap; clip-path: inset(0 100% 0 0); }
       #a1 { right: 70px; top: 880px; background: var(--ink); color: #fff; border-bottom-right-radius: 12px; font-size: 100px; font-weight: 800; padding: 36px 70px; }
       #tm { right: 80px; top: 1100px; font-size: 44px; font-weight: 800; color: var(--red); opacity: 0; letter-spacing: .02em; }
@@ -90,7 +90,7 @@
       <div id="grid"></div><div id="top"></div>
       <div id="scene" class="clip" data-start="0" data-duration="32.55" data-track-index="0">
         <div class="tt abs" id="tt1">Yesterday, 4:12 PM</div>
-        <div class="bub" id="q1"><span id="q1s">Can you also take over the new project?</span></div>
+        <div class="bub" id="q1"><span id="q1s">Can you also take over the—</span></div>
         <div class="bub" id="a1">Yes.</div>
         <div id="tm" class="abs">sent in 0.3 s</div>
         <div class="act" id="ac1"><b>Buy now</b><i>pressed 0.2 s</i></div>
@@ -128,7 +128,7 @@
       // s01: sohbet
       tl.fromTo("#tt1", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 0.1);
       pop("#q1", 0.15);
-      tl.fromTo("#q1s", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 38% 0 0)", duration: C.yes - 0.3, ease: "none", immediateRender: false }, 0.35);
+      tl.fromTo("#q1s", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: C.yes - 0.3, ease: "none", immediateRender: false }, 0.35);
       pop("#a1", C.yes - 0.1, { x: 120 });
       pop("#tm", C.yes + 0.3);
       hide(["#q1", "#a1", "#tm", "#tt1"], C.s02 - 0.05);
