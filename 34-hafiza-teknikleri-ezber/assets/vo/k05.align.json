@@ -1,0 +1,79 @@
+{
+"words": [
+{
+"text": "Üç,",
+"start": 0.0,
+"end": 0.28
+},
+{
+"text": "hikâye.",
+"start": 0.28,
+"end": 0.88
+},
+{
+"text": "vivid",
+"start": 1.066,
+"end": 1.561
+},
+{
+"text": "canlı",
+"start": 1.661,
+"end": 2.041
+},
+{
+"text": "demek,",
+"start": 2.041,
+"end": 2.201
+},
+{
+"text": "fragile",
+"start": 2.541,
+"end": 3.3
+},
+{
+"text": "kırılgan",
+"start": 3.4,
+"end": 3.8
+},
+{
+"text": "demek.",
+"start": 3.8,
+"end": 4.04
+},
+{
+"text": "Canlı",
+"start": 4.4,
+"end": 4.8
+},
+{
+"text": "renkli",
+"start": 4.8,
+"end": 5.04
+},
+{
+"text": "bir",
+"start": 5.04,
+"end": 5.12
+},
+{
+"text": "cam",
+"start": 5.12,
+"end": 5.32
+},
+{
+"text": "vazo,",
+"start": 5.32,
+"end": 5.64
+},
+{
+"text": "ama",
+"start": 5.64,
+"end": 6.04
+},
+{
+"text": "kırılgan.",
+"start": 6.04,
+"end": 6.54
+}
+]
+}
