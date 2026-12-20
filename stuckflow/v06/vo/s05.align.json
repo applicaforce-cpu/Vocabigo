@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "So",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "do",
+"start": 0.1,
+"end": 0.24
+},
+{
+"text": "not",
+"start": 0.24,
+"end": 0.4
+},
+{
+"text": "try",
+"start": 0.4,
+"end": 0.64
+},
+{
+"text": "to",
+"start": 0.64,
+"end": 0.76
+},
+{
+"text": "think",
+"start": 0.76,
+"end": 0.9
+},
+{
+"text": "harder.",
+"start": 0.9,
+"end": 1.22
+},
+{
+"text": "Practice",
+"start": 1.9,
+"end": 2.24
+},
+{
+"text": "the",
+"start": 2.24,
+"end": 2.52
+},
+{
+"text": "pause.",
+"start": 2.52,
+"end": 2.74
+}
+]
+}

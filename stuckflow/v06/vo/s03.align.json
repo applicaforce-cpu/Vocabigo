@@ -1,0 +1,34 @@
+{
+"words": [
+{
+"text": "Three",
+"start": 0.0,
+"end": 0.14
+},
+{
+"text": "seconds",
+"start": 0.14,
+"end": 0.36
+},
+{
+"text": "later,",
+"start": 0.36,
+"end": 0.68
+},
+{
+"text": "the",
+"start": 0.68,
+"end": 0.82
+},
+{
+"text": "regret",
+"start": 0.82,
+"end": 1.06
+},
+{
+"text": "arrives.",
+"start": 1.06,
+"end": 1.44
+}
+]
+}

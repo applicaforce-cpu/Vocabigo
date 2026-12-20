@@ -1,0 +1,59 @@
+{
+"words": [
+{
+"text": "That",
+"start": 0.06,
+"end": 0.14
+},
+{
+"text": "is",
+"start": 0.14,
+"end": 0.28
+},
+{
+"text": "not",
+"start": 0.28,
+"end": 0.48
+},
+{
+"text": "carelessness.",
+"start": 0.48,
+"end": 0.98
+},
+{
+"text": "Your",
+"start": 1.46,
+"end": 1.6
+},
+{
+"text": "brake",
+"start": 1.6,
+"end": 1.78
+},
+{
+"text": "just",
+"start": 1.78,
+"end": 1.96
+},
+{
+"text": "fires",
+"start": 1.96,
+"end": 2.3
+},
+{
+"text": "a",
+"start": 2.3,
+"end": 2.52
+},
+{
+"text": "little",
+"start": 2.52,
+"end": 2.62
+},
+{
+"text": "late.",
+"start": 2.62,
+"end": 2.84
+}
+]
+}

@@ -21,7 +21,7 @@ for k in KEYS:
 vo_end = t
 END = round(vo_end + 0.3, 3)          # kapanış kartı (mağaza rozetleri) son cümleden sonra açılır
 BR_AT = round(END + 0.9, 3)          # marka cümlesi kapanış kartında okunur
-ROOT_DUR = round(BR_AT + dur("s99") + 1.1, 2)
+ROOT_DUR = round(BR_AT + dur("s99") + 0.55, 2)
 
 def wt(k, w, n=0, d=0.0):
     xs = [x for x in AL[k] if trl(x["text"]) == trl(w)]

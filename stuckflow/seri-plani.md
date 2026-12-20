@@ -102,7 +102,7 @@ Amaç: farkındalık yarat, çözümü uygulamada göster. Her bölüm tek bir s
 | v03 | Söz verip başlayamama | Today kartı: tek görev, sonraki adım, Start now |
 | v04 | Yerinde duramama, kalkıp oturma | 5 dk hareket molası (Routines) |
 | v05 | Zihin gürültüsü, bastırmak ters teper | Neuro-Resonance (4-2-6 nefes) |
-| sıradaki | Ani karar, düşünmeden "evet" | Impulse Brake (dürtü freni) + Notes'ta impulse note |
+| v06 | Ani karar, düşünmeden "evet" | Impulse Brake (dürtü freni): yeşil daire dokun, turuncu kare bekle |
 | aday | Aklıma bir şey geldi, işten koptum | Focus'ta "Park it" düğmesi |
 | aday | Zamanı kaçırma, "5 dk sandım 1 saat" | Chronos Calibration (zaman duyusu) |
 | aday | Ne yapacağımı bilemiyorum, öncelik karmaşası | Executive Sequencing (sıralama) |
@@ -113,3 +113,8 @@ Amaç: farkındalık yarat, çözümü uygulamada göster. Her bölüm tek bir s
 | aday | Gece uyku öncesi telefon / ekran | Warm light + Evening routine |
 | aday | Hiçbir şey yapmadım hissi | Wins (kazanımlar) |
 Kural: Videoda gösterilen her özellik canlı uygulamada gerçekten erişilebilir olmalı ("Günüm dağıldı" düğmesi gibi erişilemeyenler gösterilmez).
+
+## Ses hızı ve kapanış (güncel)
+- v06 ve sonrası: konuşma hızı bir tık yüksek (Chirp3 rate 1.18; önceki bölümler 1.1 / v05 1.05).
+- Kapanış: marka adı normal hızda, slogan +0.15 hızlı (ayrı kayıtlar birleştirilir: `vo/s99.wav`; `data/brand_a.tsv` = ad, `data/brand_b.tsv` = slogan).
+- v06 stili: açık gri beton + siyah + koyu kırmızı (editoryal). Önceki paletlerden farklı.
