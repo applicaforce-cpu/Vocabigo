@@ -1,34 +1,34 @@
 {
 "words": [
 {
-"text": "StuckFlow.",
+"text": "StuckFlow!",
 "start": 0.0,
-"end": 0.58
+"end": 0.4
 },
 {
 "text": "Get",
-"start": 1.06,
-"end": 1.3
+"start": 0.72,
+"end": 0.88
 },
 {
-"text": "Unstuck.",
-"start": 1.3,
+"text": "Unstuck,",
+"start": 0.88,
+"end": 1.32
+},
+{
+"text": "find",
+"start": 1.5,
+"end": 1.62
+},
+{
+"text": "your",
+"start": 1.62,
+"end": 1.72
+},
+{
+"text": "flow!",
+"start": 1.72,
 "end": 1.92
-},
-{
-"text": "Find",
-"start": 2.3,
-"end": 2.72
-},
-{
-"text": "Your",
-"start": 2.72,
-"end": 2.92
-},
-{
-"text": "Flow.",
-"start": 2.92,
-"end": 3.2
 }
 ]
 }
