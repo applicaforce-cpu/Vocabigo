@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF;
+      }
+      
+      :root { --font: "Plus Jakarta Sans", sans-serif; --ink: #1f3300; --orange: #ff7a1a; --orange2: #3f7d00; --green: #17b26a; --red: #e5383b; --yellow: #f5a30a; --teal: #3f7d00; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #e3f59a; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: #e3f59a; color: var(--ink); }
+      .clip { position: absolute; inset: 0; }
+      #bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #ffffff 0, #e3f59a 50%, #a6d63a 100%); overflow: hidden; }
+      #bg .rings { position: absolute; left: -300px; top: 300px; width: 1680px; height: 1680px; border-radius: 50%; border: 3px dashed rgba(255,255,255,.5); }
+      #bg .rings.r2 { left: -60px; top: 540px; width: 1200px; height: 1200px; border-color: rgba(63,125,0,.18); }
+      #banner { position: absolute; left: 40px; right: 40px; top: 56px; height: 96px; }
+      #banner .t { opacity: 0; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 62px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+
+      #pw { opacity: 0; color: #fff; position: absolute; left: 134px; top: 170px; width: 624px; height: 1091px; transform: scale(1.3); transform-origin: 0 0; }
+      #phone { position: absolute; left: 0; top: 0; width: 624px; height: 1091px; padding: 12px; border-radius: 62px; background: #2a3550; box-shadow: 0 24px 60px rgba(60,30,20,.35), 0 0 0 3px #3b4a70 inset; }
+      #screen { position: relative; width: 600px; height: 1067px; border-radius: 50px; overflow: hidden; background: linear-gradient(180deg, #0f1a36 0, #0a1226 55%, #080d1c 100%); }
+      #appbar { position: absolute; left: 0; right: 0; top: 0; height: 74px; background: #0c1428; border-bottom: 2px solid #1d2c4d; }
+      #appbar .x { position: absolute; left: 22px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: #2a3550; text-align: center; line-height: 42px; font-size: 24px; color: #e9eefc; }
+      #appbar .nm { position: absolute; left: 82px; top: 15px; font-size: 32px; font-weight: 800; letter-spacing: -0.02em; line-height: 46px; }
+      #appbar .nm b { color: var(--orange); font-weight: 800; }
+      #hdr { position: absolute; left: 0; right: 0; top: 82px; height: 84px; }
+      #hdr .back { position: absolute; left: 24px; top: 20px; font-size: 30px; color: #9fb2da; }
+      #hdr .tt { position: absolute; left: 70px; top: 8px; font-size: 34px; font-weight: 800; line-height: 1.1; }
+      #hdr .ss { position: absolute; left: 70px; top: 48px; font-size: 18px; color: #aab8d8; }
+      #qn { position: absolute; right: 22px; top: 12px; width: 130px; height: 50px; border: 3px solid var(--orange); border-radius: 14px; background: rgba(255,122,26,.12); font-size: 26px; font-weight: 800; text-align: center; line-height: 44px; color: #ff9a3d; }
+      #qn .v { position: absolute; left: 0; right: 0; top: 0; opacity: 0; } #qn .v.on { opacity: 1; }
+      #segs { position: absolute; left: 28px; right: 28px; top: 176px; display: flex; gap: 10px; }
+      #segs i { flex: 1; height: 12px; border-radius: 6px; background: #1d2c4d; }
+      .qs { position: absolute; left: 0; top: 0; width: 600px; height: 1067px; opacity: 0; }
+      .card { position: absolute; left: 28px; top: 206px; width: 544px; height: 300px; border-radius: 28px; border: 2px solid #2c3d63; background: linear-gradient(180deg, #16254a, #0f1a38); padding: 30px 28px; font-size: 35px; font-weight: 700; line-height: 1.5; color: #f1f5ff; }
+      .en { margin-top: 26px; font-size: 32px; font-weight: 700; line-height: 1.7; color: #c9d6f2; }
+      .cp { font-size: 20px; font-weight: 800; letter-spacing: .16em; color: #8fa6d6; }
+      .trw { margin-top: 14px; font-size: 38px; font-weight: 800; line-height: 1.12; color: #fff; letter-spacing: -0.02em; }
+      .ty { margin-top: 10px; font-size: 26px; font-style: italic; color: #aab8d8; }
+      .rv { position: absolute; left: 0; right: 0; bottom: 24px; text-align: center; font-size: 40px; font-weight: 800; color: #3fe08f; opacity: 0; }
+      .bl { display: inline-block; position: relative; min-width: 190px; height: 1.3em; vertical-align: bottom; border-bottom: 5px solid var(--orange); margin: 0 4px; }
+      .bl em { position: absolute; left: 0; right: 0; top: -2px; text-align: center; font-style: normal; font-weight: 800; opacity: 0; }
+      .bl em.good { color: #3fe08f; } .bl em.bad { color: #ff6b6e; }
+      .hint { position: absolute; left: 28px; top: 524px; padding: 0 24px; height: 52px; border-radius: 26px; background: rgba(245,163,10,.16); border: 3px solid var(--yellow); color: #ffc23d; font-size: 26px; font-weight: 800; line-height: 46px; opacity: 0; }
+      .opt { position: absolute; left: 28px; width: 544px; height: 88px; border-radius: 22px; border: 3px solid #3a4f7c; background: linear-gradient(180deg, #25365c, #1a2848); font-size: 42px; font-weight: 800; line-height: 82px; padding-left: 90px; box-shadow: 0 5px 0 #0d1630; opacity: 0; }
+      .opt b { position: absolute; left: 22px; top: 18px; width: 48px; height: 48px; border-radius: 50%; background: #2c3d63; text-align: center; line-height: 48px; font-size: 26px; }
+      .opt.o0 { top: 600px; } .opt.o1 { top: 706px; }
+      .mem { position: absolute; left: 28px; top: 818px; width: 544px; padding: 18px 24px 20px; border-radius: 26px; border: 3px solid #ffd34a; background: rgba(255,211,74,.12); opacity: 0; }
+      .mem h4 { font-size: 20px; font-weight: 800; letter-spacing: .14em; color: #ffd34a; margin-bottom: 8px; }
+      .mem p { font-size: 26px; font-weight: 700; line-height: 1.3; color: #f4f7ff; margin-top: 6px; }
+      .mem p b { color: #3fe08f; font-weight: 800; }
+      .mem p i { display: block; font-style: normal; font-size: 24px; font-weight: 700; color: #ffd34a; }
+      #home { position: absolute; left: 190px; right: 190px; bottom: 22px; height: 6px; border-radius: 3px; background: #4a5a82; }
+
+      #intro { position: absolute; inset: 0; opacity: 0; z-index: 3; }
+      #intro .head { position: absolute; left: 60px; right: 60px; top: 100px; text-align: center; font-size: 78px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; color: var(--ink); }
+      #intro .head em { font-style: normal; color: var(--orange2); }
+      #intro .row { position: absolute; left: 50px; right: 50px; height: 170px; display: flex; align-items: center; justify-content: center; gap: 22px; opacity: 0; }
+      #intro .w { flex: 1; height: 150px; border-radius: 34px; background: #fff; border: 5px solid var(--teal); box-shadow: 0 8px 0 rgba(63,125,0,.3); text-align: center; line-height: 140px; font-size: 62px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+      #intro .ne { font-size: 54px; font-weight: 800; color: var(--orange2); }
+      #intro .ask { position: absolute; left: 60px; right: 60px; top: 1130px; text-align: center; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); opacity: 0; }
+      #intro .ask em { font-style: normal; color: var(--orange2); }
+
+
+      .tch { position: absolute; left: 28px; top: 200px; padding: 10px 22px; border-radius: 26px; background: rgba(255,122,26,.16); border: 3px solid var(--orange); color: #ffb27a; font-size: 26px; font-weight: 800; letter-spacing: .06em; opacity: 0; }
+      .card2 { position: absolute; left: 28px; top: 270px; width: 544px; min-height: 230px; border-radius: 28px; border: 2px solid #2c3d63; background: linear-gradient(180deg, #16254a, #0f1a38); padding: 26px 28px; }
+      .wr { white-space: nowrap; font-size: 46px; font-weight: 800; line-height: 1.2; margin: 8px 0; opacity: 0; color: #fff; letter-spacing: -0.02em; }
+      .wr .wt { font-size: 30px; color: #3fe08f; font-weight: 700; opacity: 0; letter-spacing: 0; }
+      .mn { position: absolute; left: 28px; top: 560px; width: 544px; min-height: 330px; padding: 22px 26px 26px; border-radius: 26px; border: 3px solid #ffd34a; background: rgba(255,211,74,.12); }
+      .mn h4 { font-size: 20px; font-weight: 800; letter-spacing: .14em; color: #ffd34a; }
+      .mn .st { font-size: 36px; font-weight: 700; line-height: 1.25; color: #f4f7ff; margin-top: 18px; opacity: 0; }
+      #intro .row { height: 150px; }
+      #intro .one { flex: none; width: 640px; }
+      #intro .qm { width: 110px; font-size: 100px; font-weight: 800; color: var(--orange2); text-align: center; opacity: 0; }
+      #intro .anch { position: absolute; left: 60px; right: 60px; top: 1090px; text-align: center; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; opacity: 0; }
+      #intro .anch em { font-style: normal; color: var(--orange2); }
+      #intro .pills { position: absolute; left: 20px; right: 20px; top: 1240px; display: flex; justify-content: center; gap: 12px; }
+      #intro .pills span { opacity: 0; padding: 14px 24px; border-radius: 40px; background: #fff; border: 4px solid var(--teal); font-size: 36px; font-weight: 800; color: var(--ink); }
+
+      .tch { position: absolute; left: 28px; top: 210px; padding: 10px 22px; border-radius: 26px; background: rgba(255,122,26,.16); border: 3px solid var(--orange); color: #ffb27a; font-size: 28px; font-weight: 800; letter-spacing: .04em; opacity: 0; }
+      .tch b { color: #fff; }
+      .wc { position: absolute; left: 28px; width: 544px; height: 136px; border-radius: 24px; border: 2px solid #2c3d63; background: linear-gradient(180deg, #16254a, #0f1a38); padding: 14px 24px; opacity: 0; }
+      .wc .l1 { font-size: 44px; font-weight: 800; color: #fff; white-space: nowrap; letter-spacing: -0.02em; }
+      .wc .l1 .wt { font-size: 28px; color: #3fe08f; font-weight: 700; opacity: 0; letter-spacing: 0; }
+      .wc .l2 { margin-top: 8px; font-size: 24px; font-weight: 700; color: #ffd34a; white-space: nowrap; opacity: 0; }
+      #intro .d { color: #3f7d00; }
+      .wc .d { color: #a6d63a; }
+      #intro .one { flex: none; width: 640px; }
+      #result { position: absolute; left: 60px; width: 960px; top: 420px; padding: 54px 36px; text-align: center; border-radius: 56px; background: linear-gradient(180deg, #ffffff, #e3f59a); border: 6px solid var(--teal); box-shadow: 0 0 60px rgba(63,125,0,.3), 0 30px 80px rgba(60,30,20,.25); opacity: 0; z-index: 4; }
+      #result .big { font-size: 190px; font-weight: 800; line-height: 1; color: var(--orange2); letter-spacing: -0.04em; }
+      #result .big small { font-size: 90px; color: var(--ink); }
+      #result .s1 { margin-top: 6px; font-size: 44px; font-weight: 800; color: var(--teal); }
+      #result .q { margin-top: 30px; font-size: 70px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink); opacity: 0; }
+      #result .q em { font-style: normal; color: var(--orange2); }
+      #result .s2 { margin-top: 18px; font-size: 48px; font-weight: 700; color: #4d6620; opacity: 0; }
+
+      #caps { position: absolute; left: 40px; width: 780px; top: 1630px; height: 170px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; }
+      .cap .w { display: inline-block; margin: 0 6px; font-size: 62px; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em; color: #1f3300; -webkit-text-stroke: 14px #ffffff; paint-order: stroke fill; }
+
+      #avs { position: absolute; left: 848px; top: 1500px; width: 400px; height: 500px; transform: scale(0.52); transform-origin: 0 0; }
+      #av { position: absolute; left: 0; top: 0; width: 400px; height: 500px; border-radius: 60px; overflow: hidden; border: 8px solid var(--teal); background: linear-gradient(180deg, #ffffff, #f3f5fa); box-shadow: 0 0 30px rgba(63,125,0,.3); }
+      #av .face { position: absolute; left: -80px; top: 0; width: 560px; height: 560px; transform-origin: 50% 90%; }
+      #av img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+      #av img.m0 { opacity: 1; }
+      .hand { position: absolute; width: 142px; height: 234px; transform: translateY(300px); transform-origin: 50% 85%; }
+      .hand svg { display: block; width: 100%; height: 100%; }
+      #hR { left: 232px; top: 276px; }
+      #hL { left: 20px; top: 288px; }
+      #hL svg { transform: scaleX(-1); }
+
+      /* Kapanış kartı */
+      #endcard { background: radial-gradient(ellipse at 50% 30%, #ffffff 0, #e3f59a 55%, #a6d63a 100%); }
+      #endcard .sheet { position: absolute; left: 80px; right: 120px; top: 440px; background: #fff; border-radius: 48px; padding: 56px 52px; box-shadow: 0 14px 0 var(--orange), 0 30px 80px rgba(0,0,0,.45); }
+      #endcard .rw { display: flex; align-items: center; gap: 32px; }
+      #endcard .icon { width: 160px; height: 160px; border-radius: 46px; background: #202327 url(assets/endcard/icon.png) center/cover no-repeat; flex: none; }
+      #endcard h1 { font-size: 100px; font-weight: 800; letter-spacing: -0.045em; color: #2a1708; line-height: 1; }
+      #endcard h1 b { color: var(--orange); font-weight: 800; }
+      #endcard p { margin-top: 12px; white-space: nowrap; font-size: 28px; font-weight: 600; color: #6b625b; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 880px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .next { position: absolute; top: 1090px; left: 60px; right: 140px; text-align: center; }
+      #endcard .next span { display: inline-block; background: var(--orange2); color: #fff; font-size: 40px; font-weight: 800; padding: 14px 36px; border-radius: 26px; }
+    
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="33" data-width="1080" data-height="1920">
+      <div id="bg"><div class="rings"></div><div class="rings r2"></div></div>
+
+      <div id="main-scene" class="clip" data-start="0" data-duration="29.7" data-track-index="0">
+        <div id="intro"><div class="head">5 phrasal verb, <em>tek fiil</em></div><div class="ask"><em>put</em> = koymak</div></div>
+        <div id="banner" data-layout-allow-safe-zone><div class="t">Aynı fiilden phrasal verb</div></div>
+        <div id="pw"><div id="phone">
+          <div id="screen">
+            <div id="appbar"><div class="x">✕</div><div class="nm">Voca<b>Bigo</b></div></div>
+            <div id="hdr"><span class="back">←</span><div class="tt">Fiil</div><div class="ss">put ailesi</div><div id="qn"></div></div>
+            <div id="segs"></div>
+            <div id="home"></div>
+          </div>
+        </div></div>
+        <div id="result"><div class="q" style="margin-top:0">Hangisinde <em>takılıyorsun</em>?</div><div class="s2">Yoruma yaz, birlikte bakalım</div></div>
+      </div>
+
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="33" data-track-index="1" data-volume="1"></audio>
+
+      <div id="endcard" class="clip" data-start="29.7" data-duration="3.3" data-track-index="2">
+        <div class="sheet">
+          <div class="rw">
+            <div class="icon"></div>
+            <div><h1>Voca<b>bigo</b></h1><p>Easy to Learn. Fast to Grow. Fun to Play.</p></div>
+          </div>
+        </div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="next"><span>İndir ve sen de oyna</span></div>
+      </div>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="29.9" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
+
+      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="33" data-track-index="4" data-layout-allow-safe-zone>
+        <div id="avs"><div id="av">
+          <div class="face" id="face">
+            <img class="m0" src="assets/avatar/m0.png" alt="" /><img class="m1" src="assets/avatar/m1.png" alt="" /><img class="m2" src="assets/avatar/m2.png" alt="" /><img class="m3" src="assets/avatar/m3.png" alt="" />
+          </div>
+          <div class="hand" id="hL"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+          <div class="hand" id="hR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+        </div></div>
+      </div>
+
+      <div id="capsw" class="clip" data-start="0" data-duration="33" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const S = window.T.S, D = S.Q;
+      const $ = (s) => document.querySelector(s);
+      const W = [
+        ["put off", "ertelemek", "off = uzağa → uzağa koymak"],
+        ["put up with", "katlanmak", "üstüne konanı taşımak"],
+        ["put forward", "öne sürmek", "forward = öne → öne koymak"],
+        ["put out", "söndürmek", "out = dışarı → dışarı koymak"],
+        ["put across", "anlatmak", "across = karşıya → karşıya koymak"],
+      ];
+      const hl = (w) => w.replace(/^put/, '<span class="d">put</span>');
+      $("#qn").innerHTML = '<span class="v on">5 fiil</span>';
+      $("#segs").innerHTML = W.map((q, i) => `<i id="sg${i}"></i>`).join("");
+      $("#screen").insertAdjacentHTML("beforeend", `<div class="tch" id="rootchip">FİİL · <b>put</b> = koymak</div>` + W.map((w, i) => `<div class="wc" id="wc${i}" style="top:${290 + i * 150}px"><div class="l1">${hl(w[0])} <span class="wt" id="wt${i}">= ${w[1]}</span></div><div class="l2" id="l2${i}">${w[2]}</div></div>`).join(""));
+      const show = (sel, t) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, t);
+      const pop = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, t);
+
+      // === Açılış: beş kelime, tek kök ===
+      const intro = $("#intro");
+      intro.insertAdjacentHTML("beforeend", W.map((w, i) => `<div class="row" id="rw${i}" style="top:${250 + i * 160}px"><div class="w one">${hl(w[0])}</div></div>`).join(""));
+      tl.fromTo("#intro", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 0.05);
+      tl.fromTo("#intro .head", { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(2)", immediateRender: false }, 0.15);
+      W.forEach((w, i) => tl.fromTo("#rw" + i, { opacity: 0, x: i % 2 ? 200 : -200 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, S.five + 0.1 + i * 0.22));
+      tl.fromTo("#intro .d", { scale: 1 }, { scale: 1.25, duration: 0.3, stagger: 0.08, yoyo: true, repeat: 1, transformOrigin: "50% 60%", immediateRender: false }, S.kok);
+      tl.fromTo("#intro .ask", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)", immediateRender: false }, S.dict);
+      tl.to("#intro", { opacity: 0, duration: 0.3 }, S.introEnd - 0.1);
+      tl.set("#avs", { transformOrigin: "0 0", scale: 0.8, x: -88, y: 12 }, 0);
+      tl.to("#avs", { scale: 0.52, x: 0, y: 0, duration: 0.6, ease: "power2.inOut" }, S.introEnd - 0.1);
+      tl.fromTo("#pw", { y: 160, opacity: 0, scale: 1.2 }, { y: 0, opacity: 1, scale: 1.3, duration: 0.5, ease: "back.out(1.4)", immediateRender: false }, S.introEnd);
+      tl.fromTo("#banner .t", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)", immediateRender: false }, S.introEnd);
+      pop("#rootchip", S.introEnd + 0.2);
+
+      // === Kelimeler ===
+      W.forEach((w, n) => {
+        const d = D[n];
+        pop("#wc" + n, d.w[0]); show("#l2" + n, d.s[0]); show("#wt" + n, d.m[0]);
+        tl.set("#sg" + n, { backgroundColor: "#17b26a" }, d.m[0]);
+      });
+
+      // === Sonuç + yorum çağrısı ===
+      tl.to("#pw", { opacity: 0.1, duration: 0.3 }, S.result);
+      tl.fromTo("#result", { opacity: 0, y: 120, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, S.result + 0.1);
+      tl.fromTo("#result .q", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, S.comment);
+      tl.fromTo("#result .s2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, S.yorum);
+      tl.fromTo("#result .q", { y: 0 }, { y: -10, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, S.comment + 1.0);
+
+      const capsEl = document.getElementById("caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        c.words.forEach((w, j) => { const s = document.createElement("span"); s.className = "w"; s.id = `cap${i}w${j}`; s.textContent = w.t; el.appendChild(s); });
+        capsEl.appendChild(el);
+        tl.fromTo(el, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, c.start);
+        tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, j) => {
+          tl.set(`#cap${i}w${j}`, { color: "#6a1b9a" }, w.s);
+          if (j < c.words.length - 1) tl.set(`#cap${i}w${j}`, { color: "#1f3300" }, c.words[j + 1].s);
+        });
+      });
+
+      // Avatar: ağız (T.mouth), baş sallanması, eller (T.gest)
+      const imgs = [0, 1, 2, 3].map((k) => "#av .m" + k);
+      window.T.mouth.forEach(([t, v]) => { if (t === 0) return; imgs.forEach((sel, k) => tl.set(sel, { opacity: k === v ? 1 : 0 }, t)); });
+      tl.fromTo("#av", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 0.05);
+      const bobs = Math.floor(S.end / 1.4);
+      for (let k = 0; k < bobs; k++) tl.to("#face", { rotation: k % 2 ? -1.5 : 1.5, y: k % 2 ? 2 : -4, duration: 1.4, ease: "sine.inOut" }, k * 1.4);
+      const DOWN = 300;
+      const up = (h, t, o = {}) => tl.fromTo(h, { y: DOWN, x: 0, rotation: 0 }, { y: 40, x: 0, rotation: 0, duration: 0.2, ease: "power2.out", immediateRender: false, ...o }, t);
+      const down = (h, t) => tl.to(h, { y: DOWN, x: 0, rotation: 0, duration: 0.25, ease: "power2.in" }, t);
+      window.T.gest.forEach(([t, g]) => {
+        if (g === "beatL" || g === "beatR") {
+          const h = g === "beatL" ? "#hL" : "#hR", r = g === "beatL" ? -1 : 1;
+          up(h, t, { y: 70, rotation: 6 * r });
+          tl.to(h, { y: 95, rotation: -2 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.22);
+          tl.to(h, { y: 65, rotation: 5 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.4);
+          down(h, t + 0.6);
+        } else if (g === "both") {
+          ["#hL", "#hR"].forEach((h, i) => {
+            const r = i ? 1 : -1;
+            up(h, t, { y: 25, rotation: 10 * r });
+            tl.to(h, { rotation: -6 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.2);
+            tl.to(h, { rotation: 8 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.32);
+            down(h, t + 0.62);
+          });
+        } else if (g === "wave") {
+          up("#hR", t, { y: 10, rotation: -12 });
+          for (let k = 0; k < 5; k++) tl.to("#hR", { rotation: k % 2 ? -14 : 16, duration: 0.16, ease: "sine.inOut" }, t + 0.2 + k * 0.16);
+          down("#hR", t + 1.05);
+        }
+      });
+
+      
+      tl.from("#endcard .sheet", { y: -400, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, S.end + 0.05);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, S.end + 0.2);
+      tl.from("#endcard .next", { scale: 0.6, opacity: 0, duration: 0.3, ease: "back.out(2)" }, S.end + 0.1);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+
+    </script>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+{
+"words": [
+{
+"text": "put",
+"start": 0.0,
+"end": 0.236
+},
+{
+"text": "forward,",
+"start": 0.236,
+"end": 0.786
+},
+{
+"text": "öne",
+"start": 0.886,
+"end": 1.066
+},
+{
+"text": "koymak,",
+"start": 1.066,
+"end": 1.506
+},
+{
+"text": "yani",
+"start": 1.886,
+"end": 2.006
+},
+{
+"text": "öne",
+"start": 2.006,
+"end": 2.346
+},
+{
+"text": "sürmek.",
+"start": 2.346,
+"end": 2.666
+},
+{
+"text": "put",
+"start": 2.879,
+"end": 3.135
+},
+{
+"text": "out,",
+"start": 3.135,
+"end": 3.391
+},
+{
+"text": "dışarı",
+"start": 3.491,
+"end": 3.811
+},
+{
+"text": "koymak,",
+"start": 3.811,
+"end": 4.271
+},
+{
+"text": "yani",
+"start": 4.511,
+"end": 4.751
+},
+{
+"text": "söndürmek.",
+"start": 4.751,
+"end": 5.371
+}
+]
+}

@@ -3,32 +3,32 @@
 {
 "text": "edict,",
 "start": 0.0,
-"end": 0.489
+"end": 0.973
 },
 {
 "text": "dışarıya",
-"start": 0.589,
-"end": 0.969
+"start": 1.073,
+"end": 1.493
 },
 {
 "text": "söylenen",
-"start": 0.969,
-"end": 1.329
+"start": 1.493,
+"end": 1.913
 },
 {
 "text": "emir,",
-"start": 1.329,
-"end": 1.769
+"start": 1.913,
+"end": 2.253
 },
 {
 "text": "yani",
-"start": 2.049,
-"end": 2.209
+"start": 2.713,
+"end": 2.893
 },
 {
 "text": "ferman.",
-"start": 2.209,
-"end": 2.649
+"start": 2.893,
+"end": 3.413
 }
 ]
 }

@@ -37,7 +37,7 @@ QS = [
     {"act": A("k04", "verdict", 0, 0.0), "w": [A("k04", "verdict", 0, 0.0)], "m": [A("k04", "hüküm", 0, 0.0)], "s": [A("k04", "doğru", 0, 0.0)]},
     {"act": A("k05", "edict", 0, 0.0), "w": [A("k05", "edict", 0, 0.0)], "m": [A("k05", "ferman", 0, 0.0)], "s": [A("k05", "dışarıya", 0, 0.0)]},
 ]
-S.update(introEnd=round(pl["k03"] - 0.1, 3), Q=QS, five=A("k01", "Beş", 0, 0.0), kok=A("k01", "kökten", 0, 0.0), dict=A("k02", "dict", 0, 0.0), result=round(pl["k06"] - 0.1, 3), comment=A("k06", "Sen", 0, 0.0), yorum=A("k06", "yoruma", 0, 0.0), brand=A("k07", "Vokabigo'yu", 0, -0.1))
+S.update(introEnd=round(pl["k03"] - 0.1, 3), Q=QS, five=A("k01", "beş", 0, 0.0), kok=A("k01", "kökten", 0, 0.0), dict=A("k02", "dict", 0, 0.0), result=round(pl["k06"] - 0.1, 3), comment=A("k06", "Sen", 0, 0.0), yorum=A("k06", "yoruma", 0, 0.0), brand=A("k07", "Vokabigo'yu", 0, -0.1))
 
 # dudak senkronu
 nf = int(root * FPS) + 2; lv = np.zeros(nf, dtype=int)

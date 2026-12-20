@@ -73,3 +73,4 @@ elicit, illicit, stationary, stationery, personnel, personal (32 - Karışan kel
 avoid, answer, answering, decide, finish, finishing, suggest, leave, leaving, postpone, deny, plan, hope, consider, admit (33 - Gerund infinitive testi, bonus)
 mandatory, mandate, benevolent, malevolent, bene, mal, spect, inspect, prospect (34 - Hafıza teknikleri ile kelime ezberleme, bonus)
 predict, contradict, dictate, verdict, edict, dict (35 - Aynı kökten kelimeler, bonus)
+phrasal verb, put, put off, put up with, put forward, put out, put across (36 - Phrasal verb put, bonus)
