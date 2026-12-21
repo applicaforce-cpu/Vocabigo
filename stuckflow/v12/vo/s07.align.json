@@ -1,0 +1,59 @@
+{
+"words": [
+{
+"text": "Don't",
+"start": 0.0,
+"end": 0.28
+},
+{
+"text": "silence",
+"start": 0.28,
+"end": 0.56
+},
+{
+"text": "your",
+"start": 0.56,
+"end": 0.78
+},
+{
+"text": "mind.",
+"start": 0.78,
+"end": 1.04
+},
+{
+"text": "Give",
+"start": 1.28,
+"end": 1.56
+},
+{
+"text": "it",
+"start": 1.56,
+"end": 1.66
+},
+{
+"text": "a",
+"start": 1.66,
+"end": 1.74
+},
+{
+"text": "little",
+"start": 1.74,
+"end": 1.88
+},
+{
+"text": "order.",
+"start": 1.88,
+"end": 2.18
+},
+{
+"text": "Explore",
+"start": 2.62,
+"end": 3.16
+},
+{
+"text": "StuckFlow.",
+"start": 3.16,
+"end": 3.76
+}
+]
+}

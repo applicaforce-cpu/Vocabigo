@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; src: url(assets/fonts/pjs-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+      :root { --font: "Plus Jakarta Sans", sans-serif; --bg: #16171a; --fg: #ece6da; --a1: #d4a73a; --a2: #8fa58c; --a3: #8a97a8; --card: #212226; --line: #34363c; --mute: #9b968c; --frame: rgba(236,230,218,.3); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: var(--bg); color: var(--fg); }
+      .clip { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .big { left: 70px; right: 70px; font-weight: 800; line-height: 1; letter-spacing: -0.045em; opacity: 0; }
+      .big em { font-style: normal; color: var(--a1); }
+      .big u { text-decoration: none; color: var(--a2); }
+      #appt { left: 70px; right: 70px; top: 160px; font-size: 76px; font-weight: 800; letter-spacing: -0.04em; opacity: 0; }
+      #appt em { font-style: normal; color: var(--a1); }
+      #app { left: 150px; width: 780px; top: 270px; height: 1190px; border-radius: 36px; overflow: hidden; border: 2px solid var(--frame); box-shadow: 0 40px 90px rgba(0,0,0,.5); background: #071113; opacity: 0; }
+      #app img { position: absolute; left: 0; top: 0; width: 780px; max-width: none; opacity: 0; }
+      #app img.f { opacity: 1; }
+      .tp { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.5); opacity: 0; }
+      .hl { position: absolute; border-radius: 22px; border: 6px solid var(--a2); opacity: 0; }
+      #ask { top: 380px; font-size: 150px; }
+      #cbox { left: 70px; right: 70px; top: 1060px; height: 160px; border-radius: 26px; background: var(--card); border: 2px solid var(--a1); opacity: 0; padding: 0 50px; display: flex; align-items: center; gap: 22px; font-size: 52px; font-weight: 700; color: var(--mute); }
+      #cbox i { width: 22px; height: 22px; border-radius: 50%; background: var(--a1); display: inline-block; flex: none; }
+      #glow { position: absolute; left: 140px; top: 360px; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(212,167,58,.10), transparent 66%); }
+      #app { left: 90px; width: 900px; top: 290px; height: 1016px; }
+      #app img { width: 900px; }
+      .cd { position: absolute; left: 210px; top: 159px; width: 478px; opacity: 0; }
+      #app img.cd { width: 478px; }
+      .tab { position: absolute; width: 170px; height: 66px; border-radius: 16px 16px 6px 6px; background: var(--card); border: 2px solid var(--line); opacity: 0; }
+      .tab i { position: absolute; left: 16px; top: 21px; width: 22px; height: 22px; border-radius: 50%; background: var(--mute); }
+      .tab s { position: absolute; left: 50px; right: 46px; top: 29px; height: 8px; border-radius: 4px; background: var(--line); }
+      .tab b { position: absolute; right: 14px; top: 18px; width: 22px; height: 28px; border-radius: 4px; border-right: 5px solid var(--a1); opacity: .9; }
+      #tabn { left: 0; right: 0; top: 1200px; text-align: center; font-size: 110px; font-weight: 800; letter-spacing: -0.04em; color: var(--a1); opacity: 0; }
+      #pad { left: 110px; right: 110px; top: 300px; height: 1020px; border-radius: 28px; background: #efe9dd; color: #1d1e22; padding: 56px 60px; opacity: 0; box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+      #pad h4 { font-size: 44px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8a8478; }
+      #pad p { font-size: 56px; font-weight: 700; letter-spacing: -0.02em; margin-top: 34px; opacity: 0; }
+      #pad p::before { content: "— "; color: #b5ad9e; }
+      .ch { position: absolute; top: 290px; width: 300px; font-size: 48px; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; opacity: 0; }
+      .cp { position: absolute; width: 300px; padding: 22px 24px; border-radius: 20px; background: var(--card); border: 3px solid var(--line); font-size: 38px; font-weight: 700; line-height: 1.15; opacity: 0; }
+      #shape { top: 1180px; font-size: 110px; }
+      #b5 { top: 640px; font-size: 130px; }
+      .lab { position: absolute; top: 1350px; padding: 18px 40px; border-radius: 40px; font-size: 52px; font-weight: 800; background: var(--card); border: 3px solid var(--line); opacity: 0; white-space: nowrap; }
+      #la { left: 90px; } #lb { right: 90px; }
+      #c1 { top: 360px; font-size: 128px; }
+      #c2 { top: 760px; font-size: 128px; }
+      #c3 { left: 0; right: 0; top: 1180px; text-align: center; opacity: 0; }
+      #c3 span { display: inline-block; padding: 30px 70px; border-radius: 26px; background: var(--a1); color: #16171a; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; }
+      #endcard { background: radial-gradient(ellipse at 50% 30%, #2c2a22 0, #0f1012 72%); opacity: 0; color: #fff; }
+      #endcard .lg { position: absolute; left: 410px; top: 290px; width: 260px; height: 260px; border-radius: 58px; background: url(assets/endcard/logo.png) center/cover; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+      #endcard .tg { position: absolute; left: 0; right: 0; top: 770px; text-align: center; font-size: 54px; font-weight: 700; opacity: .92; }
+      #endcard .w { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font-size: 140px; font-weight: 800; letter-spacing: -0.05em; }
+      #endcard .w b { color: var(--a1); font-weight: 800; }
+      #endcard .f { position: absolute; left: 0; right: 0; top: 930px; text-align: center; }
+      #endcard .f span { display: inline-block; padding: 28px 70px; border-radius: 22px; background: var(--fg); color: #16171a; font-size: 68px; font-weight: 800; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 1120px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1330px; text-align: center; font-size: 34px; font-weight: 600; color: #9b968c; }
+      #caps { position: absolute; left: 60px; right: 60px; top: 1580px; height: 220px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; font-size: 90px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
+      .cap b { display: inline-block; padding: 8px 30px 14px; border-radius: 18px; background: rgba(15,16,18,.92); border: 2px solid #34363c; font-weight: 800; }
+      .cap span { display: inline-block; margin: 0 .1em; }
+      .cap span.on { color: var(--a1); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="36.69" data-width="1080" data-height="1920">
+      <div id="scene" class="clip" data-start="0" data-duration="36.69" data-track-index="0">
+        <div id="glow"></div>
+        <div class="tab" id="tb0" style="left:75px;top:300px"><i></i><s></s><b></b></div><div class="tab" id="tb1" style="left:265px;top:300px"><i></i><s></s></div><div class="tab" id="tb2" style="left:455px;top:300px"><i></i><s></s></div><div class="tab" id="tb3" style="left:645px;top:300px"><i></i><s></s><b></b></div><div class="tab" id="tb4" style="left:835px;top:300px"><i></i><s></s></div><div class="tab" id="tb5" style="left:75px;top:384px"><i></i><s></s></div><div class="tab" id="tb6" style="left:265px;top:384px"><i></i><s></s><b></b></div><div class="tab" id="tb7" style="left:455px;top:384px"><i></i><s></s></div><div class="tab" id="tb8" style="left:645px;top:384px"><i></i><s></s></div><div class="tab" id="tb9" style="left:835px;top:384px"><i></i><s></s><b></b></div><div class="tab" id="tb10" style="left:75px;top:468px"><i></i><s></s></div><div class="tab" id="tb11" style="left:265px;top:468px"><i></i><s></s></div><div class="tab" id="tb12" style="left:455px;top:468px"><i></i><s></s><b></b></div><div class="tab" id="tb13" style="left:645px;top:468px"><i></i><s></s></div><div class="tab" id="tb14" style="left:835px;top:468px"><i></i><s></s></div><div class="tab" id="tb15" style="left:75px;top:552px"><i></i><s></s><b></b></div><div class="tab" id="tb16" style="left:265px;top:552px"><i></i><s></s></div><div class="tab" id="tb17" style="left:455px;top:552px"><i></i><s></s></div><div class="tab" id="tb18" style="left:645px;top:552px"><i></i><s></s><b></b></div><div class="tab" id="tb19" style="left:835px;top:552px"><i></i><s></s></div><div class="tab" id="tb20" style="left:75px;top:636px"><i></i><s></s></div><div class="tab" id="tb21" style="left:265px;top:636px"><i></i><s></s><b></b></div><div class="tab" id="tb22" style="left:455px;top:636px"><i></i><s></s></div><div class="tab" id="tb23" style="left:645px;top:636px"><i></i><s></s></div><div class="tab" id="tb24" style="left:835px;top:636px"><i></i><s></s><b></b></div><div class="tab" id="tb25" style="left:75px;top:720px"><i></i><s></s></div><div class="tab" id="tb26" style="left:265px;top:720px"><i></i><s></s></div><div class="tab" id="tb27" style="left:455px;top:720px"><i></i><s></s><b></b></div><div class="tab" id="tb28" style="left:645px;top:720px"><i></i><s></s></div><div class="tab" id="tb29" style="left:835px;top:720px"><i></i><s></s></div><div class="tab" id="tb30" style="left:75px;top:804px"><i></i><s></s><b></b></div><div class="tab" id="tb31" style="left:265px;top:804px"><i></i><s></s></div><div class="tab" id="tb32" style="left:455px;top:804px"><i></i><s></s></div><div class="tab" id="tb33" style="left:645px;top:804px"><i></i><s></s><b></b></div><div class="tab" id="tb34" style="left:835px;top:804px"><i></i><s></s></div><div class="tab" id="tb35" style="left:75px;top:888px"><i></i><s></s></div><div class="tab" id="tb36" style="left:265px;top:888px"><i></i><s></s><b></b></div><div class="tab" id="tb37" style="left:455px;top:888px"><i></i><s></s></div><div class="tab" id="tb38" style="left:645px;top:888px"><i></i><s></s></div><div class="tab" id="tb39" style="left:835px;top:888px"><i></i><s></s><b></b></div><div class="tab" id="tb40" style="left:75px;top:972px"><i></i><s></s></div><div class="tab" id="tb41" style="left:265px;top:972px"><i></i><s></s></div><div class="tab" id="tb42" style="left:455px;top:972px"><i></i><s></s><b></b></div><div class="tab" id="tb43" style="left:645px;top:972px"><i></i><s></s></div><div class="tab" id="tb44" style="left:835px;top:972px"><i></i><s></s></div><div class="tab" id="tb45" style="left:75px;top:1056px"><i></i><s></s><b></b></div><div class="tab" id="tb46" style="left:265px;top:1056px"><i></i><s></s></div><div class="tab" id="tb47" style="left:455px;top:1056px"><i></i><s></s></div><div class="tab" id="tb48" style="left:645px;top:1056px"><i></i><s></s><b></b></div><div class="tab" id="tb49" style="left:835px;top:1056px"><i></i><s></s></div>
+        <div id="tabn" class="abs">50 tabs open</div>
+        <div id="pad" class="abs"><h4>Everything in my head</h4><p>Pay the rent</p><p>Email the teacher</p><p>What if I fail?</p><p>Fix the bike</p><p>Book the dentist</p><p>The news</p><p>Plan the trip</p><p>What they think of me</p></div>
+        <div class="ch" id="h0" style="left:75px;color:var(--a1)">Now</div><div class="cp g0" style="left:75px;top:460px;border-color:var(--a1)">Pay the rent</div><div class="cp g0" style="left:75px;top:630px;border-color:var(--a1)">Book the dentist</div><div class="cp g0" style="left:75px;top:800px;border-color:var(--a1)">Email the teacher</div><div class="ch" id="h1" style="left:405px;color:var(--a2)">Later</div><div class="cp g1" style="left:405px;top:460px;border-color:var(--a2)">Fix the bike</div><div class="cp g1" style="left:405px;top:630px;border-color:var(--a2)">Plan the trip</div><div class="ch" id="h2" style="left:735px;color:var(--a3)">Out of my control</div><div class="cp g2" style="left:735px;top:460px;border-color:var(--a3)">What if I fail?</div><div class="cp g2" style="left:735px;top:630px;border-color:var(--a3)">The news</div><div class="cp g2" style="left:735px;top:800px;border-color:var(--a3)">What they think of me</div>
+        <div class="big abs" id="shape">The noise has a <em>shape</em>.</div>
+        <div class="big abs" id="b5">You don't have to do this <em>alone</em>.</div>
+        <div id="appt" class="abs">Cognitive <em>Filter</em></div>
+        <div id="app" class="abs"><img class="f" id="w_s1" src="assets/app/w_s1.png" alt="" /><img id="w_s2a" src="assets/app/w_s2a.png" alt="" /><img id="w_s2" src="assets/app/w_s2.png" alt="" /><img id="w_s3a" src="assets/app/w_s3a.png" alt="" /><img id="w_s3" src="assets/app/w_s3.png" alt="" /><img id="w_s4a" src="assets/app/w_s4a.png" alt="" /><img id="w_s4" src="assets/app/w_s4.png" alt="" /><img class="cd" id="cd1" src="assets/app/card1.png" alt="" /><img class="cd" id="cd2" src="assets/app/card2.png" alt="" /><img class="cd" id="cd3" src="assets/app/card3.png" alt="" /></div>
+        <div class="lab" id="la">← Do now</div><div class="lab" id="lb">Let it go →</div>
+        <div class="big abs" id="c1">Don't silence your mind.</div>
+        <div class="big abs" id="c2">Give it a little <em>order</em>.</div>
+        <div id="c3" class="abs"><span>Explore StuckFlow</span></div>
+      </div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="36.69" data-track-index="1" data-volume="1"></audio>
+      <div id="endcard" class="clip" data-start="32.92" data-duration="3.77" data-track-index="2">
+        <div class="lg"></div>
+        <div class="w">Stuck<b>Flow</b></div>
+        <div class="tg">Get Unstuck. Find Your Flow.</div>
+        <div class="f"><span>Explore StuckFlow</span></div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="d">A thought-sorting exercise. Not medical advice.</div>
+      </div>
+      <div id="capsw" class="clip" data-start="0" data-duration="32.92" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const C = window.T.C, $ = (s) => document.querySelector(s);
+      const hide = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.25 }, t);
+      const pop = (sel, t, from = {}) => tl.fromTo(sel, { opacity: 0, y: 60, ...from }, { opacity: 1, y: 0, x: 0, rotation: 0, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, t);
+      const dot = (sel, t) => tl.fromTo(sel, { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.6, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
+      const show = (id, t) => tl.to(id, { opacity: 1, duration: 0.06 }, t);
+      tl.set([".tab", "#tabn", "#pad", "#pad p", ".ch", ".cp", ".big", "#appt", "#app", ".lab", "#c3"], { opacity: 0 }, 0);
+      // s01
+      tl.fromTo(".tab", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.18, stagger: 0.025, ease: "back.out(2)", immediateRender: false }, C.fifty - 0.3);
+      pop("#tabn", C.fifty + 0.3);
+      tl.to(".tab", { x: 6, duration: 0.05, yoyo: true, repeat: 9, stagger: { each: 0.01, from: "center" } }, C.noise1 - 0.4);
+      tl.to(".tab b", { scaleY: 1.5, duration: 0.12, yoyo: true, repeat: 7 }, C.noise1 - 0.4);
+      hide([".tab", "#tabn"], C.s02 - 0.05);
+      // s02
+      pop("#pad", C.write - 0.3);
+      tl.fromTo("#pad p", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, stagger: (C.s03 - C.write - 0.6) / 8, immediateRender: false }, C.write);
+      hide(["#pad"], C.three - 0.05);
+      // s03
+      tl.fromTo(".ch", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.12, immediateRender: false }, C.three);
+      tl.fromTo(".g0", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.12, immediateRender: false }, C.now3 - 0.2);
+      tl.fromTo(".g1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.12, immediateRender: false }, C.later - 0.2);
+      tl.fromTo(".g2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.12, immediateRender: false }, C.control - 0.4);
+      // s04
+      pop("#shape", C.shape - 0.5);
+      hide([".ch", ".cp", "#shape"], C.s05 - 0.3);
+      // s05
+      pop("#b5", C.s05 + 0.05);
+      hide(["#b5"], C.cog - 0.5);
+      tl.fromTo("#appt", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, C.cog - 0.3);
+      pop("#app", C.cog - 0.2);
+      const fly = (n, base, next, t, dir) => {
+        tl.set("#cd" + n, { opacity: 1, x: 0, scale: 1, rotation: 0 }, t);
+        show(base, t);
+        tl.to("#cd" + n, { x: dir * 330, scale: 0.35, rotation: dir * 18, opacity: 0, duration: 0.45, ease: "power2.in" }, t + 0.02);
+        show(next, t + 0.6);
+      };
+      fly(1, "#w_s2a", "#w_s2", C.clutter - 0.1, -1);
+      // s06
+      pop("#la", C.swipe - 0.1); pop("#lb", C.swipe + 0.05);
+      fly(2, "#w_s3a", "#w_s3", C.thought, 1);
+      tl.to("#la", { borderColor: "#d4a73a", scale: 1.08, duration: 0.2 }, C.now6 - 0.2); tl.to("#la", { borderColor: "#34363c", scale: 1, duration: 0.2 }, C.now6 + 0.4);
+      tl.to("#lb", { borderColor: "#d4a73a", scale: 1.08, duration: 0.2 }, C.go - 0.6);
+      fly(3, "#w_s4a", "#w_s4", C.go - 0.3, 1);
+      hide(["#app", "#appt", ".lab"], C.s07 - 0.3);
+      // s07
+      pop("#c1", C.s07 + 0.05);
+      pop("#c2", C.order - 0.5);
+      tl.fromTo("#c3", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, C.explore - 0.1);
+      // kapanış
+      tl.to("#scene", { opacity: 0, duration: 0.3 }, C.end);
+      tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.3 }, C.end);
+      tl.from("#endcard .lg", { scale: 0.5, rotation: -8, opacity: 0, duration: 0.5, ease: "back.out(1.7)" }, C.end + 0.05);
+      tl.from("#endcard .tg", { opacity: 0, y: 20, duration: 0.35 }, C.end + 0.3);
+      tl.from("#endcard .w", { y: 60, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, C.end + 0.1);
+      tl.from("#endcard .f span", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, C.end + 0.35);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, C.end + 0.55);
+      tl.from("#endcard .d", { opacity: 0, duration: 0.3 }, C.end + 0.9);
+      // altyazı
+      const caps = $("#caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div"); el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = "<b>" + c.words.map((w, k) => `<span id="cw${i}_${k}">${w.t}</span>`).join(" ") + "</b>";
+        caps.appendChild(el);
+        tl.set(el, { opacity: 1 }, c.start); tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, k) => { const s = `#cw${i}_${k}`; tl.call(() => $(s).classList.add("on"), null, w.s); tl.call(() => $(s).classList.remove("on"), null, w.e); });
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

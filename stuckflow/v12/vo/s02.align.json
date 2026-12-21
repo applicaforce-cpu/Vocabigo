@@ -1,0 +1,79 @@
+{
+"words": [
+{
+"text": "Try",
+"start": 0.0,
+"end": 0.2
+},
+{
+"text": "something",
+"start": 0.2,
+"end": 0.48
+},
+{
+"text": "right",
+"start": 0.48,
+"end": 0.74
+},
+{
+"text": "now.",
+"start": 0.74,
+"end": 0.98
+},
+{
+"text": "Write",
+"start": 1.18,
+"end": 1.34
+},
+{
+"text": "down",
+"start": 1.34,
+"end": 1.56
+},
+{
+"text": "everything",
+"start": 1.56,
+"end": 1.86
+},
+{
+"text": "in",
+"start": 1.86,
+"end": 2.04
+},
+{
+"text": "your",
+"start": 2.04,
+"end": 2.12
+},
+{
+"text": "head,",
+"start": 2.12,
+"end": 2.34
+},
+{
+"text": "one",
+"start": 2.66,
+"end": 3.0
+},
+{
+"text": "thing",
+"start": 3.0,
+"end": 3.14
+},
+{
+"text": "at",
+"start": 3.14,
+"end": 3.26
+},
+{
+"text": "a",
+"start": 3.26,
+"end": 3.3
+},
+{
+"text": "time.",
+"start": 3.3,
+"end": 3.52
+}
+]
+}

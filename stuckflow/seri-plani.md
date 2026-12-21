@@ -125,3 +125,4 @@ Kural: Videoda gösterilen her özellik canlı uygulamada gerçekten erişilebil
 - v10: 5 dakikanın gücü (odak süresini 5 dk yap, Başla; süre dolunca mola ya da bir tur daha). Palet: açık taş + mürekkep + kobalt mavi. Ses: Achird 1.18.
 - Kontrol kuralı: uygulama penceresinin altında yarım kalan kart ya da kırpılmış yazı bırakılmaz; kırpma yarım kartın üstünden yapılır.
 - v11: Hızlı Toparlanma (Quick Reset): "Çok bunaldım" > "Çok fazla işim var" > "Küçük bir işe başlamak" > öneri: Sihirli Böl > Şimdi Başla > iş otomatik küçük adımlara bölünür. Palet: kömür + gül kurusu + kalay grisi. Ses: Aoede 1.18.
+- v12: Zihindeki karmaşa / Cognitive Filter (Seri 2, #1). Palet: kömür + parşömen + hardal. Ses: Achird 1.18. CTA ile bitiyor (kullanıcı metni).

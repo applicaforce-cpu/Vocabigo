@@ -1,0 +1,31 @@
+# StuckFlow — Seri 2 (kullanıcının verdiği brif, ChatGPT kaynaklı)
+
+Her video tek problem + tek StuckFlow özelliği. Kullanıcıya sorarak, birer birer ilerlenecek.
+
+| # | Video konusu | Uygulamadaki karşılığı | Uygulamadaki gerçek adı | Durum |
+|---|---|---|---|---|
+| 1 | Zihnindeki karmaşa ("Zihnini susturmaya çalışma, düşüncelerini düzenle") | Düşünce Ayıklama | Cognitive Filter / Bilişsel Filtre (Do now / Let it go) | v12 bitti (paket.md) |
+| 2 | Bir işe başlayamamak | Sihirli Böl | Magic Split | sırada (v01 da Sihirli Böl'dü, yeni açı gerekir) |
+| 3 | Beş dakika bile odaklanamamak | 5 Dakika Rutini | 5-minute routines (Routines sekmesi, Start 5 min) | sırada (v10 5 dk odak süresiydi) |
+| 4 | Sürekli dikkatin dağılması | Odak Ekranı / Kronometre | Focus: Flow (stopwatch) | sırada |
+| 5 | Bunaldığında ne yapacağını bilememek | Kriz Anı | Quick Reset / Hızlı Toparlanma | sırada (v11 aynı özellik, yeni açı gerekir) |
+| 6 | Zihinsel yorgunluk | Nefes Egzersizi | Calm my mind (60 s) / Neuro-Resonance | sırada (v05 Neuro-Resonance'tı) |
+
+## Her video için kurallar (brif)
+1. İlk 2 saniye güçlü kanca, reklamla başlamaz.
+2. Problemi gerçekçi günlük örnekle göster.
+3. Uygulamasız da işe yarayan mini çözüm ver.
+4. StuckFlow özelliğini doğal ve somut göster.
+5. Sonda CTA: StuckFlow'u keşfet / indir.
+
+Format: 25–40 sn, 9:16, sinematik-premium-gerçekçi, samimi sakin enerjik ses, büyük altyazı,
+girişte hızlı geçiş, çözümde sakin kurgu, uygulama ekranı sadece özellik anlatılırken, çocuksu animasyon ve klişe motivasyon yok.
+
+## Her video için çıktılar
+1 başlık, 2 üç kanca alternatifi, 3 saniye saniye senaryo, 4 seslendirme metni, 5 sahne başına görsel/video promptu,
+6 ekran metinleri, 7 özellik bağlantısı, 8 kapanış/CTA, 9 TikTok/Reels/Shorts açıklaması, 10 hashtag.
+
+## Seri 1'den devam eden kurallar
+Pro fiyatı yok; sonda App Store + Google Play rozetleri; vedalaşma yok; Türkçe metin her videoda;
+uygulamanın bilimsel ifadeleri gösterilmez; isim + slogan sesli; premium ve her videoda farklı palet;
+kırpılmış ya da yarım yazı bırakılmaz.
