@@ -1,0 +1,69 @@
+{
+"words": [
+{
+"text": "You",
+"start": 0.0,
+"end": 0.08
+},
+{
+"text": "have",
+"start": 0.08,
+"end": 0.24
+},
+{
+"text": "ten",
+"start": 0.24,
+"end": 0.5
+},
+{
+"text": "things",
+"start": 0.5,
+"end": 0.78
+},
+{
+"text": "to",
+"start": 0.78,
+"end": 0.96
+},
+{
+"text": "do.",
+"start": 0.96,
+"end": 1.16
+},
+{
+"text": "And",
+"start": 1.6,
+"end": 1.74
+},
+{
+"text": "you",
+"start": 1.74,
+"end": 1.86
+},
+{
+"text": "are",
+"start": 1.86,
+"end": 1.94
+},
+{
+"text": "doing",
+"start": 1.94,
+"end": 2.1
+},
+{
+"text": "none",
+"start": 2.1,
+"end": 2.36
+},
+{
+"text": "of",
+"start": 2.36,
+"end": 2.48
+},
+{
+"text": "them.",
+"start": 2.48,
+"end": 2.64
+}
+]
+}

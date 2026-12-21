@@ -1,0 +1,74 @@
+{
+"words": [
+{
+"text": "When",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "everything",
+"start": 0.1,
+"end": 0.4
+},
+{
+"text": "is",
+"start": 0.4,
+"end": 0.66
+},
+{
+"text": "urgent,",
+"start": 0.66,
+"end": 0.98
+},
+{
+"text": "your",
+"start": 1.26,
+"end": 1.38
+},
+{
+"text": "mind",
+"start": 1.38,
+"end": 1.62
+},
+{
+"text": "freezes.",
+"start": 1.62,
+"end": 2.12
+},
+{
+"text": "That",
+"start": 2.56,
+"end": 2.84
+},
+{
+"text": "is",
+"start": 2.84,
+"end": 2.94
+},
+{
+"text": "not",
+"start": 2.94,
+"end": 3.08
+},
+{
+"text": "weakness.",
+"start": 3.08,
+"end": 3.36
+},
+{
+"text": "That",
+"start": 3.92,
+"end": 4.06
+},
+{
+"text": "is",
+"start": 4.06,
+"end": 4.16
+},
+{
+"text": "overload.",
+"start": 4.16,
+"end": 4.48
+}
+]
+}

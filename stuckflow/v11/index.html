@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; src: url(assets/fonts/pjs-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+      :root { --font: "Plus Jakarta Sans", sans-serif; --bg: #141215; --fg: #efe7e4; --a1: #cf9a92; --a2: #a9adb5; --card: #221d21; --line: #3a3238; --mute: #9d9298; --frame: rgba(239,231,228,.3); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: var(--bg); color: var(--fg); }
+      .clip { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .big { left: 70px; right: 70px; font-weight: 800; line-height: 1; letter-spacing: -0.045em; opacity: 0; }
+      .big em { font-style: normal; color: var(--a1); }
+      .big u { text-decoration: none; color: var(--a2); }
+      #appt { left: 70px; right: 70px; top: 160px; font-size: 76px; font-weight: 800; letter-spacing: -0.04em; opacity: 0; }
+      #appt em { font-style: normal; color: var(--a1); }
+      #app { left: 150px; width: 780px; top: 270px; height: 1190px; border-radius: 36px; overflow: hidden; border: 2px solid var(--frame); box-shadow: 0 40px 90px rgba(0,0,0,.5); background: #071113; opacity: 0; }
+      #app img { position: absolute; left: 0; top: 0; width: 780px; max-width: none; opacity: 0; }
+      #app img.f { opacity: 1; }
+      .tp { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.5); opacity: 0; }
+      .hl { position: absolute; border-radius: 22px; border: 6px solid var(--a2); opacity: 0; }
+      #ask { top: 380px; font-size: 150px; }
+      #cbox { left: 70px; right: 70px; top: 1060px; height: 160px; border-radius: 26px; background: var(--card); border: 2px solid var(--a1); opacity: 0; padding: 0 50px; display: flex; align-items: center; gap: 22px; font-size: 52px; font-weight: 700; color: var(--mute); }
+      #cbox i { width: 22px; height: 22px; border-radius: 50%; background: var(--a1); display: inline-block; flex: none; }
+      #glow { position: absolute; left: 140px; top: 360px; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(207,154,146,.12), transparent 66%); }
+      .hl { border-color: var(--a1); }
+      .tc { position: absolute; width: 440px; height: 120px; border-radius: 22px; background: var(--card); border: 3px solid var(--line); display: flex; align-items: center; padding: 0 26px; gap: 18px; font-size: 37px; font-weight: 700; white-space: nowrap; opacity: 0; }
+      .tc b { flex: none; width: 34px; height: 34px; border-radius: 10px; border: 4px solid var(--mute); }
+      #h3 { left: 70px; right: 70px; top: 180px; font-size: 88px; font-weight: 800; letter-spacing: -0.04em; opacity: 0; }
+      #h3 em { font-style: normal; color: var(--a1); }
+      #cnt { left: 0; right: 0; top: 1150px; text-align: center; font-size: 110px; font-weight: 800; letter-spacing: -0.04em; color: var(--a1); opacity: 0; }
+      #nw { top: 520px; font-size: 130px; color: var(--mute); }
+      #ov { top: 800px; font-size: 210px; color: var(--a1); }
+      #b4a { top: 400px; font-size: 110px; color: var(--mute); }
+      #sk { left: 60px; width: 960px; top: 560px; height: 14px; border-radius: 7px; background: var(--a1); transform-origin: 0 50%; opacity: 0; }
+      #b4b { top: 880px; font-size: 160px; }
+      #stairs { left: 300px; top: 1260px; width: 480px; height: 180px; opacity: 0; }
+      #stairs i { position: absolute; bottom: 0; width: 160px; border-radius: 10px; background: var(--line); }
+      #stairs i:first-child { background: var(--a1); }
+      #b8 { top: 420px; font-size: 140px; color: var(--mute); }
+      #b8b { top: 820px; font-size: 160px; }
+      #endcard { background: radial-gradient(ellipse at 50% 30%, #33262c 0, #0e0c0f 72%); opacity: 0; color: #fff; }
+      #endcard .lg { position: absolute; left: 410px; top: 290px; width: 260px; height: 260px; border-radius: 58px; background: url(assets/endcard/logo.png) center/cover; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+      #endcard .tg { position: absolute; left: 0; right: 0; top: 770px; text-align: center; font-size: 54px; font-weight: 700; opacity: .92; }
+      #endcard .w { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font-size: 140px; font-weight: 800; letter-spacing: -0.05em; }
+      #endcard .w b { color: var(--a1); font-weight: 800; }
+      #endcard .f { position: absolute; left: 0; right: 0; top: 930px; text-align: center; }
+      #endcard .f span { display: inline-block; padding: 28px 70px; border-radius: 22px; background: var(--fg); color: #141215; font-size: 68px; font-weight: 800; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 1120px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1330px; text-align: center; font-size: 34px; font-weight: 600; color: #9d9298; }
+      #caps { position: absolute; left: 60px; right: 60px; top: 1580px; height: 220px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; font-size: 90px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
+      .cap b { display: inline-block; padding: 8px 30px 14px; border-radius: 18px; background: rgba(14,12,15,.92); border: 2px solid #3a3238; font-weight: 800; }
+      .cap span { display: inline-block; margin: 0 .1em; }
+      .cap span.on { color: var(--a1); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="38.95" data-width="1080" data-height="1920">
+      <div id="scene" class="clip" data-start="0" data-duration="38.95" data-track-index="0">
+        <div id="glow"></div>
+        <div id="h3" class="abs">Everything is <em>urgent</em>.</div>
+        <div class="tc" id="c0" style="left:80px;top:330px"><b></b>Pay the bill</div><div class="tc" id="c1" style="left:560px;top:330px"><b></b>Reply to emails</div><div class="tc" id="c2" style="left:80px;top:480px"><b></b>Do the laundry</div><div class="tc" id="c3" style="left:560px;top:480px"><b></b>Call the dentist</div><div class="tc" id="c4" style="left:80px;top:630px"><b></b>Finish the report</div><div class="tc" id="c5" style="left:560px;top:630px"><b></b>Buy groceries</div><div class="tc" id="c6" style="left:80px;top:780px"><b></b>Clean the kitchen</div><div class="tc" id="c7" style="left:560px;top:780px"><b></b>Book the flight</div><div class="tc" id="c8" style="left:80px;top:930px"><b></b>Return a parcel</div><div class="tc" id="c9" style="left:560px;top:930px"><b></b>Study for the test</div>
+        <div id="cnt" class="abs">Done: 0 / 10</div>
+        <div class="big abs" id="nw">Not weakness.</div>
+        <div class="big abs" id="ov">Overload.</div>
+        <div class="big abs" id="b4a">A plan for the whole day?</div>
+        <div id="sk" class="abs"></div>
+        <div class="big abs" id="b4b">One small <em>step</em>.</div>
+        <div id="stairs" class="abs"><i style="left:0;height:60px"></i><i style="left:160px;height:120px"></i><i style="left:320px;height:180px"></i></div>
+        <div id="appt" class="abs">Quick <em>Reset</em></div>
+        <div id="app" class="abs"><img class="f" id="k_q_today" src="assets/app/k_q_today.png" alt="" /><img id="k_q0" src="assets/app/k_q0.png" alt="" /><img id="k_q1" src="assets/app/k_q1.png" alt="" /><img id="k_q2" src="assets/app/k_q2.png" alt="" /><img id="k_q3" src="assets/app/k_q3.png" alt="" /><img id="k_q4" src="assets/app/k_q4.png" alt="" /><img id="k_q6" src="assets/app/k_q6.png" alt="" /><div class="tp" id="tp0" style="left:568px;top:217px"></div><div class="tp" id="tp1" style="left:390px;top:600px"></div><div class="tp" id="tp2" style="left:390px;top:285px"></div><div class="tp" id="tp3" style="left:390px;top:621px"></div><div class="tp" id="tp4" style="left:390px;top:639px"></div><div class="hl" id="hl1" style="left:18px;top:208px;width:744px;height:344px"></div><div class="hl" id="hl2" style="left:14px;top:826px;width:752px;height:305px"></div></div>
+        <div class="big abs" id="b8">Not 10 things.</div>
+        <div class="big abs" id="b8b">Just the <em>first step</em>.</div>
+        <div class="big abs" id="ask">Do you also <em>freeze</em> when everything piles up?</div>
+        <div id="cbox" class="abs"><i></i><span>Tell me below</span></div>
+      </div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="38.95" data-track-index="1" data-volume="1"></audio>
+      <div id="endcard" class="clip" data-start="35.44" data-duration="3.51" data-track-index="2">
+        <div class="lg"></div>
+        <div class="w">Stuck<b>Flow</b></div>
+        <div class="tg">Get Unstuck. Find Your Flow.</div>
+        <div class="f"><span>Get StuckFlow</span></div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="d">A small-step helper. Not medical advice.</div>
+      </div>
+      <div id="capsw" class="clip" data-start="0" data-duration="35.44" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const C = window.T.C, $ = (s) => document.querySelector(s);
+      const hide = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.25 }, t);
+      const pop = (sel, t, from = {}) => tl.fromTo(sel, { opacity: 0, y: 60, ...from }, { opacity: 1, y: 0, x: 0, rotation: 0, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, t);
+      const dot = (sel, t) => tl.fromTo(sel, { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.6, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
+      const show = (id, t) => tl.to(id, { opacity: 1, duration: 0.06 }, t);
+      tl.set([".tc", "#h3", "#cnt", ".big", "#sk", "#stairs", "#appt", "#app", "#cbox"], { opacity: 0 }, 0);
+      // s01
+      tl.fromTo(".tc", { opacity: 0, y: -50, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, stagger: 0.07, ease: "back.out(1.6)", immediateRender: false }, C.ten - 0.15);
+      pop("#cnt", C.none - 0.1);
+      hide(["#cnt"], C.s02 - 0.05);
+      // s02
+      tl.to("#c0", { borderColor: "#cf9a92", scale: 1.06, duration: 0.2 }, C.one2 - 0.1);
+      tl.to("#c0", { borderColor: "#3a3238", scale: 1, duration: 0.2 }, C.another - 0.15);
+      tl.to("#c5", { borderColor: "#cf9a92", scale: 1.06, duration: 0.2 }, C.another - 0.1);
+      tl.to("#c5", { borderColor: "#3a3238", scale: 1, duration: 0.2 }, C.stare - 0.2);
+      tl.to(".tc", { opacity: 0.35, duration: 0.4 }, C.stare);
+      // s03
+      tl.fromTo("#h3", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.urgent - 0.3);
+      tl.to(".tc", { opacity: 1, borderColor: "#cf9a92", duration: 0.2, stagger: 0.03 }, C.urgent - 0.1);
+      tl.to(".tc", { x: 8, duration: 0.05, yoyo: true, repeat: 7 }, C.freezes - 0.1);
+      tl.to(".tc", { backgroundColor: "#262a30", borderColor: "#a9adb5", color: "#7d828b", duration: 0.35 }, C.freezes + 0.3);
+      hide([".tc", "#h3"], C.weakness - 0.35);
+      pop("#nw", C.weakness - 0.25);
+      tl.fromTo("#ov", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.in", immediateRender: false }, C.overload - 0.1);
+      hide(["#nw", "#ov"], C.s04 - 0.05);
+      // s04
+      pop("#b4a", C.s04 + 0.05);
+      tl.fromTo("#sk", { opacity: 1, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, C.plan + 0.4);
+      tl.to(["#b4a", "#sk"], { opacity: 0.35, duration: 0.3 }, C.one4 - 0.3);
+      pop("#b4b", C.one4 - 0.15);
+      pop("#stairs", C.step4 - 0.1);
+      hide(["#b4a", "#sk", "#b4b", "#stairs"], C.s05 - 0.05);
+      // s05
+      tl.fromTo("#appt", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, C.quick - 0.15);
+      pop("#app", C.s05 + 0.15);
+      dot("#tp0", C.tap5); show("#k_q0", C.tap5 + 0.3);
+      // s06
+      dot("#tp1", C.hard - 0.2); show("#k_q1", C.hard + 0.1);
+      dot("#tp2", C.too); show("#k_q2", C.too + 0.3);
+      dot("#tp3", C.small6); show("#k_q3", C.small6 + 0.3);
+      // s07
+      tl.to("#hl1", { opacity: 1, duration: 0.25 }, C.suggests); tl.to("#hl1", { opacity: 0, duration: 0.2 }, C.tap7 - 0.1);
+      dot("#tp4", C.tap7 + 0.1); show("#k_q4", C.tap7 + 0.4);
+      show("#k_q6", C.breaks);
+      tl.to("#hl2", { opacity: 1, duration: 0.25 }, C.steps7 - 0.2);
+      hide(["#app", "#appt", "#hl2"], C.s08 - 0.05);
+      // s08
+      pop("#b8", C.s08 + 0.05);
+      pop("#b8b", C.first8 - 0.4);
+      hide(["#b8", "#b8b"], C.s09 - 0.3);
+      // s09
+      pop("#ask", C.s09 + 0.05);
+      pop("#cbox", C.freeze9 + 0.6);
+      tl.fromTo("#cbox i", { scale: 0.6 }, { scale: 1.3, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, C.freeze9 + 1.0);
+      // kapanış
+      tl.to("#scene", { opacity: 0, duration: 0.3 }, C.end);
+      tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.3 }, C.end);
+      tl.from("#endcard .lg", { scale: 0.5, rotation: -8, opacity: 0, duration: 0.5, ease: "back.out(1.7)" }, C.end + 0.05);
+      tl.from("#endcard .tg", { opacity: 0, y: 20, duration: 0.35 }, C.end + 0.3);
+      tl.from("#endcard .w", { y: 60, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, C.end + 0.1);
+      tl.from("#endcard .f span", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, C.end + 0.35);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, C.end + 0.55);
+      tl.from("#endcard .d", { opacity: 0, duration: 0.3 }, C.end + 0.9);
+      // altyazı
+      const caps = $("#caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div"); el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = "<b>" + c.words.map((w, k) => `<span id="cw${i}_${k}">${w.t}</span>`).join(" ") + "</b>";
+        caps.appendChild(el);
+        tl.set(el, { opacity: 1 }, c.start); tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, k) => { const s = `#cw${i}_${k}`; tl.call(() => $(s).classList.add("on"), null, w.s); tl.call(() => $(s).classList.remove("on"), null, w.e); });
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
