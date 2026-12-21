@@ -7,7 +7,7 @@ Her video tek problem + tek StuckFlow özelliği. Kullanıcıya sorarak, birer b
 | 1 | Zihnindeki karmaşa ("Zihnini susturmaya çalışma, düşüncelerini düzenle") | Düşünce Ayıklama | Cognitive Filter / Bilişsel Filtre (Do now / Let it go) | v12 bitti (paket.md) |
 | 2 | Bir işe başlayamamak | Sihirli Böl | Magic Split | sırada (v01 da Sihirli Böl'dü, yeni açı gerekir) |
 | 3 | Beş dakika bile odaklanamamak | 5 Dakika Rutini | 5-minute routines (Routines sekmesi, Start 5 min) | sırada (v10 5 dk odak süresiydi) |
-| 4 | Sürekli dikkatin dağılması | Odak Ekranı / Kronometre | Focus: Flow (stopwatch) | sırada |
+| 4 | Sürekli dikkatin dağılması | Odak Ekranı / Kronometre | Focus: Flow (stopwatch) | v13 (kaydet çağrısıyla bitiyor) |
 | 5 | Bunaldığında ne yapacağını bilememek | Kriz Anı | Quick Reset / Hızlı Toparlanma | sırada (v11 aynı özellik, yeni açı gerekir) |
 | 6 | Zihinsel yorgunluk | Nefes Egzersizi | Calm my mind (60 s) / Neuro-Resonance | sırada (v05 Neuro-Resonance'tı) |
 
@@ -29,3 +29,8 @@ girişte hızlı geçiş, çözümde sakin kurgu, uygulama ekranı sadece özell
 Pro fiyatı yok; sonda App Store + Google Play rozetleri; vedalaşma yok; Türkçe metin her videoda;
 uygulamanın bilimsel ifadeleri gösterilmez; isim + slogan sesli; premium ve her videoda farklı palet;
 kırpılmış ya da yarım yazı bırakılmaz.
+
+## Kapanış çeşitliliği (tekrar yok)
+- v12: CTA "Explore StuckFlow"
+- v13: kaydet ("Save this for the next time you open your phone, just for a second.")
+- Sıradakiler: soru / yorum çağrısı / "bu uygulama tam bu sorunu çözüyor" türü, zorlamadan videoya uygun olanı.

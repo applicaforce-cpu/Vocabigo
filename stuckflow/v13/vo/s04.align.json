@@ -1,0 +1,89 @@
+{
+"words": [
+{
+"text": "Try",
+"start": 0.0,
+"end": 0.34
+},
+{
+"text": "this",
+"start": 0.34,
+"end": 0.56
+},
+{
+"text": "instead.",
+"start": 0.56,
+"end": 0.9
+},
+{
+"text": "Start",
+"start": 1.52,
+"end": 1.76
+},
+{
+"text": "a",
+"start": 1.76,
+"end": 1.88
+},
+{
+"text": "stopwatch.",
+"start": 1.88,
+"end": 2.34
+},
+{
+"text": "When",
+"start": 2.7,
+"end": 2.86
+},
+{
+"text": "your",
+"start": 2.86,
+"end": 2.96
+},
+{
+"text": "mind",
+"start": 2.96,
+"end": 3.16
+},
+{
+"text": "drifts,",
+"start": 3.16,
+"end": 3.62
+},
+{
+"text": "stop",
+"start": 3.94,
+"end": 4.24
+},
+{
+"text": "it,",
+"start": 4.24,
+"end": 4.46
+},
+{
+"text": "and",
+"start": 4.78,
+"end": 4.94
+},
+{
+"text": "write",
+"start": 4.94,
+"end": 5.08
+},
+{
+"text": "the",
+"start": 5.08,
+"end": 5.24
+},
+{
+"text": "number",
+"start": 5.24,
+"end": 5.44
+},
+{
+"text": "down.",
+"start": 5.44,
+"end": 5.7
+}
+]
+}
