@@ -1,0 +1,94 @@
+{
+"words": [
+{
+"text": "You",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "have",
+"start": 0.1,
+"end": 0.18
+},
+{
+"text": "been",
+"start": 0.18,
+"end": 0.26
+},
+{
+"text": "staring",
+"start": 0.26,
+"end": 0.46
+},
+{
+"text": "at",
+"start": 0.46,
+"end": 0.62
+},
+{
+"text": "your",
+"start": 0.62,
+"end": 0.7
+},
+{
+"text": "notes",
+"start": 0.7,
+"end": 0.9
+},
+{
+"text": "for",
+"start": 0.9,
+"end": 1.08
+},
+{
+"text": "an",
+"start": 1.08,
+"end": 1.2
+},
+{
+"text": "hour.",
+"start": 1.2,
+"end": 1.44
+},
+{
+"text": "And",
+"start": 2.0,
+"end": 2.42
+},
+{
+"text": "you",
+"start": 2.42,
+"end": 2.54
+},
+{
+"text": "have",
+"start": 2.54,
+"end": 2.64
+},
+{
+"text": "not",
+"start": 2.64,
+"end": 2.86
+},
+{
+"text": "read",
+"start": 2.86,
+"end": 3.12
+},
+{
+"text": "a",
+"start": 3.12,
+"end": 3.32
+},
+{
+"text": "single",
+"start": 3.32,
+"end": 3.6
+},
+{
+"text": "line.",
+"start": 3.6,
+"end": 4.02
+}
+]
+}

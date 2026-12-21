@@ -1,0 +1,64 @@
+{
+"words": [
+{
+"text": "You",
+"start": 0.0,
+"end": 0.12
+},
+{
+"text": "did",
+"start": 0.12,
+"end": 0.24
+},
+{
+"text": "not",
+"start": 0.24,
+"end": 0.42
+},
+{
+"text": "need",
+"start": 0.42,
+"end": 0.68
+},
+{
+"text": "to",
+"start": 0.68,
+"end": 0.84
+},
+{
+"text": "feel",
+"start": 0.84,
+"end": 1.04
+},
+{
+"text": "ready.",
+"start": 1.04,
+"end": 1.38
+},
+{
+"text": "You",
+"start": 1.72,
+"end": 1.86
+},
+{
+"text": "just",
+"start": 1.86,
+"end": 2.04
+},
+{
+"text": "needed",
+"start": 2.04,
+"end": 2.24
+},
+{
+"text": "to",
+"start": 2.24,
+"end": 2.4
+},
+{
+"text": "start.",
+"start": 2.4,
+"end": 2.6
+}
+]
+}

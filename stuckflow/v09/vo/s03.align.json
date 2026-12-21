@@ -1,0 +1,69 @@
+{
+"words": [
+{
+"text": "Three",
+"start": 0.0,
+"end": 0.16
+},
+{
+"text": "hours",
+"start": 0.16,
+"end": 0.48
+},
+{
+"text": "is",
+"start": 0.48,
+"end": 0.76
+},
+{
+"text": "a",
+"start": 0.76,
+"end": 0.84
+},
+{
+"text": "wall.",
+"start": 0.84,
+"end": 1.06
+},
+{
+"text": "Your",
+"start": 1.62,
+"end": 1.74
+},
+{
+"text": "brain",
+"start": 1.74,
+"end": 1.94
+},
+{
+"text": "looks",
+"start": 1.94,
+"end": 2.14
+},
+{
+"text": "at",
+"start": 2.14,
+"end": 2.34
+},
+{
+"text": "it",
+"start": 2.34,
+"end": 2.4
+},
+{
+"text": "and",
+"start": 2.4,
+"end": 2.5
+},
+{
+"text": "says",
+"start": 2.5,
+"end": 2.62
+},
+{
+"text": "no.",
+"start": 2.62,
+"end": 2.84
+}
+]
+}

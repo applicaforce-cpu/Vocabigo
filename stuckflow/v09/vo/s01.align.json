@@ -1,0 +1,59 @@
+{
+"words": [
+{
+"text": "You",
+"start": 0.0,
+"end": 0.08
+},
+{
+"text": "planned",
+"start": 0.08,
+"end": 0.28
+},
+{
+"text": "to",
+"start": 0.28,
+"end": 0.46
+},
+{
+"text": "work",
+"start": 0.46,
+"end": 0.62
+},
+{
+"text": "for",
+"start": 0.62,
+"end": 0.78
+},
+{
+"text": "three",
+"start": 0.78,
+"end": 0.98
+},
+{
+"text": "hours.",
+"start": 0.98,
+"end": 1.26
+},
+{
+"text": "You",
+"start": 1.74,
+"end": 1.84
+},
+{
+"text": "lasted",
+"start": 1.84,
+"end": 2.12
+},
+{
+"text": "twenty",
+"start": 2.12,
+"end": 2.42
+},
+{
+"text": "minutes.",
+"start": 2.42,
+"end": 2.64
+}
+]
+}

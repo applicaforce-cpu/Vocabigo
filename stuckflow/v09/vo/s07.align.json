@@ -1,0 +1,74 @@
+{
+"words": [
+{
+"text": "When",
+"start": 0.0,
+"end": 0.08
+},
+{
+"text": "time",
+"start": 0.08,
+"end": 0.3
+},
+{
+"text": "is",
+"start": 0.3,
+"end": 0.46
+},
+{
+"text": "up,",
+"start": 0.46,
+"end": 0.66
+},
+{
+"text": "it",
+"start": 0.76,
+"end": 0.82
+},
+{
+"text": "asks",
+"start": 0.82,
+"end": 1.1
+},
+{
+"text": "if",
+"start": 1.1,
+"end": 1.28
+},
+{
+"text": "you",
+"start": 1.28,
+"end": 1.36
+},
+{
+"text": "finished.",
+"start": 1.36,
+"end": 1.7
+},
+{
+"text": "Either",
+"start": 2.12,
+"end": 2.32
+},
+{
+"text": "way,",
+"start": 2.32,
+"end": 2.58
+},
+{
+"text": "your",
+"start": 2.76,
+"end": 2.84
+},
+{
+"text": "break",
+"start": 2.84,
+"end": 3.06
+},
+{
+"text": "begins.",
+"start": 3.06,
+"end": 3.42
+}
+]
+}

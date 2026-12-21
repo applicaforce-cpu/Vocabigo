@@ -121,3 +121,6 @@ Kural: Videoda gösterilen her özellik canlı uygulamada gerçekten erişilebil
 - v07 stili: espresso kahve + kum + zeytin yeşili (sıcak, mat). Ses: Aoede 1.18.
 - v08: Park it (odakta aklına gelen düşünceyi park et, Notlar, işe çevir). Palet: grafit + çelik mavi + buz + mercan. Ses: Achird 1.18. Gerçek akış gösterildi: düğmeye bas, yaz, park et, Notlar, "Make it a task", Today listesinde yeni iş.
 - Kural: özellik ekranda oynanınca iyi duruyorsa gerçek akış gösterilir (düğmeye basılır, sonuç görünür); durmuyorsa oynatılmaz.
+- v09: Pomodoro (25 dk odak + 5 dk mola, 4 tur, uzun mola, dakikalar ayarlanabilir). Palet: şarap/bordo + krem + domates kırmızısı + altın. Ses: Aoede 1.18.
+- v10: 5 dakikanın gücü (odak süresini 5 dk yap, Başla; süre dolunca mola ya da bir tur daha). Palet: açık taş + mürekkep + kobalt mavi. Ses: Achird 1.18.
+- Kontrol kuralı: uygulama penceresinin altında yarım kalan kart ya da kırpılmış yazı bırakılmaz; kırpma yarım kartın üstünden yapılır.

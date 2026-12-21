@@ -1,0 +1,69 @@
+{
+"words": [
+{
+"text": "When",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "time",
+"start": 0.1,
+"end": 0.32
+},
+{
+"text": "is",
+"start": 0.32,
+"end": 0.48
+},
+{
+"text": "up,",
+"start": 0.48,
+"end": 0.64
+},
+{
+"text": "you",
+"start": 0.78,
+"end": 0.9
+},
+{
+"text": "choose.",
+"start": 0.9,
+"end": 1.14
+},
+{
+"text": "Take",
+"start": 1.64,
+"end": 1.82
+},
+{
+"text": "a",
+"start": 1.82,
+"end": 1.94
+},
+{
+"text": "break,",
+"start": 1.94,
+"end": 2.1
+},
+{
+"text": "or",
+"start": 2.1,
+"end": 2.46
+},
+{
+"text": "go",
+"start": 2.46,
+"end": 2.62
+},
+{
+"text": "another",
+"start": 2.62,
+"end": 2.78
+},
+{
+"text": "round.",
+"start": 2.78,
+"end": 3.04
+}
+]
+}
