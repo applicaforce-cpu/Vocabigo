@@ -1,0 +1,69 @@
+{
+"words": [
+{
+"text": "It's",
+"start": 0.0,
+"end": 0.12
+},
+{
+"text": "2",
+"start": 0.12,
+"end": 0.26
+},
+{
+"text": "AM.",
+"start": 0.26,
+"end": 0.52
+},
+{
+"text": "Your",
+"start": 0.98,
+"end": 1.04
+},
+{
+"text": "body",
+"start": 1.04,
+"end": 1.26
+},
+{
+"text": "is",
+"start": 1.26,
+"end": 1.38
+},
+{
+"text": "exhausted.",
+"start": 1.38,
+"end": 1.8
+},
+{
+"text": "Your",
+"start": 2.12,
+"end": 2.18
+},
+{
+"text": "brain",
+"start": 2.18,
+"end": 2.38
+},
+{
+"text": "just",
+"start": 2.38,
+"end": 2.54
+},
+{
+"text": "called",
+"start": 2.54,
+"end": 2.72
+},
+{
+"text": "a",
+"start": 2.72,
+"end": 2.82
+},
+{
+"text": "meeting.",
+"start": 2.82,
+"end": 3.0
+}
+]
+}

@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "Send",
+"start": 0.0,
+"end": 0.14
+},
+{
+"text": "this",
+"start": 0.14,
+"end": 0.4
+},
+{
+"text": "to",
+"start": 0.4,
+"end": 0.56
+},
+{
+"text": "someone",
+"start": 0.56,
+"end": 0.84
+},
+{
+"text": "who",
+"start": 0.84,
+"end": 1.1
+},
+{
+"text": "is",
+"start": 1.1,
+"end": 1.24
+},
+{
+"text": "still",
+"start": 1.24,
+"end": 1.42
+},
+{
+"text": "awake",
+"start": 1.42,
+"end": 1.72
+},
+{
+"text": "right",
+"start": 1.72,
+"end": 2.38
+},
+{
+"text": "now.",
+"start": 2.38,
+"end": 2.68
+}
+]
+}

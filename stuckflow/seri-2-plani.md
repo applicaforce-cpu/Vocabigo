@@ -35,6 +35,7 @@ kırpılmış ya da yarım yazı bırakılmaz.
 - v13: kaydet ("Save this for the next time you open your phone, just for a second.")
 - v14: "bu uygulama tam bu an için yapıldı" türü ("That's the exact moment StuckFlow was made for.")
 - v15: kişisel soru ("So tell me. What do you put off the most?") + konuya özel slogan ve kapanış ekranı
+- v16: paylaşım çağrısı ("Send this to someone who is still awake right now.") + slogan "Let your mind land."
 - Sıradakiler: yorum çağrısı ya da yeni bir tür; zorlamadan videoya uygun olanı.
 
 ## Yeni üretim kuralları (v14 ile)
@@ -46,3 +47,19 @@ kırpılmış ya da yarım yazı bırakılmaz.
 - Seslendirmede "StuckFlow. Get unstuck, find your flow!" her videoda tekrar edilmez. İsimden sonra gelen slogan videonun konusuna göre değişir (ör. üşengeçlik: "StuckFlow. Five minutes is enough to start.").
 - Kapanış ekranı her videoda aynı olmaz: düzen, renk, logo yerleşimi ve ekrandaki slogan videoya göre değişir. App Store ve Google Play rozetleri her zaman kalır.
 - Soru kapanışı doğrudan ve kişisel olsun: ör. "What do you put off the most?" (En çok neye üşeniyorsun / neyi erteliyorsun?)
+
+## Seri 3 listesi (kullanıcıdan, v16 sırasında)
+Sıra: v16 gece (Slow Anchor + Warm light, YAPILDI), v17 sabah (hatırlatmalı sabah rutini), sonra aşağıdaki liste sırayla. Her biri story-loop yapısıyla, aceleye getirilmeden.
+
+| # | Konu | Bağlanacak özellik | Durum |
+|---|---|---|---|
+| 1 | Bir mesajı cevaplamak neden bu kadar zor? | Quick Reset | |
+| 2 | Küçük bir karar vermek neden yoruyor? | Cognitive Filter | |
+| 3 | Bir işe başladın ama sürekli başka şeylere geçiyorsun | Focus Timer | |
+| 4 | Mükemmel yapamayacaksan hiç başlamamak | Magic Split | |
+| 5 | Dinlenirken bile suçlu hissetmek | Calm My Mind | |
+| 6 | Yapılacaklar listeni hazırlamakla günü bitirmek | Today ekranı ("Your one task now", diğer işler gizli) | |
+| 7 | Bir işi bitirince neden diğerine geçemiyorsun? | Routines > + New routine (sabah, akşam, yatmadan önce gibi kendi rutinlerini kurup takip etmek) | |
+| 8 | ~~Çalışırken müzik mi sessizlik mi?~~ (konu değişti) → "Bir gün kaçırdın, her şey bitti mi?" (hep ya da hiç düşüncesi) | Wins: "Missed days don't count against you" | |
+
+Not: Uygulamada "Daily Flow", "Routine Builder" ve "Focus Sound Studio" adlı ekran yok. En yakın karşılıklar: Today ekranı ("Your one task now"), Routines > "+ New routine", Brown noise (Pro). Kullanıcı kararı: 6 → Today ekranı, 7 → + New routine, 8 → konu değişti (seçim bende; Wins konusu).
