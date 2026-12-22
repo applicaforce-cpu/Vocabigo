@@ -1,40 +1,10 @@
 v01/StuckFlow v01.mp4
-v01/arsiv/StuckFlow v01 (surum 1, 2026-12-19).mp4
-v01/arsiv/StuckFlow v01 (surum 2, 2026-12-19).mp4
-v01/arsiv/StuckFlow v01 (surum 3, 2026-12-19).mp4
-v01/arsiv/StuckFlow v01 (surum 4, 2026-12-19).mp4
-v01/arsiv/StuckFlow v01 (surum 5, 2026-12-19).mp4
-v01/arsiv/StuckFlow v01 (surum 6, 2026-12-20).mp4
-v01/arsiv/StuckFlow v01 (surum 7, 2026-12-20).mp4
-v01/arsiv/StuckFlow v01 (surum 8, 2026-12-20).mp4
-v01/arsiv/StuckFlow v01 (surum 9, 2026-12-20).mp4
 v02/StuckFlow v02.mp4
-v02/arsiv/StuckFlow v02 (surum 1, 2026-12-19).mp4
-v02/arsiv/StuckFlow v02 (surum 2, 2026-12-20).mp4
-v02/arsiv/StuckFlow v02 (surum 3, 2026-12-20).mp4
-v02/arsiv/StuckFlow v02 (surum 4, 2026-12-20).mp4
-v02/arsiv/StuckFlow v02 (surum 5, 2026-12-20).mp4
 v03/StuckFlow v03.mp4
-v03/arsiv/StuckFlow v03 (surum 1, 2026-12-19).mp4
-v03/arsiv/StuckFlow v03 (surum 2, 2026-12-20).mp4
-v03/arsiv/StuckFlow v03 (surum 3, 2026-12-20).mp4
-v03/arsiv/StuckFlow v03 (surum 4, 2026-12-20).mp4
-v03/arsiv/StuckFlow v03 (surum 5, 2026-12-20).mp4
 v04/StuckFlow v04.mp4
-v04/arsiv/StuckFlow v04 (surum 1, 2026-12-19).mp4
-v04/arsiv/StuckFlow v04 (surum 2, 2026-12-20).mp4
-v04/arsiv/StuckFlow v04 (surum 3, 2026-12-20).mp4
-v04/arsiv/StuckFlow v04 (surum 4, 2026-12-20).mp4
-v04/arsiv/StuckFlow v04 (surum 5, 2026-12-20).mp4
 v05/StuckFlow v05.mp4
-v05/arsiv/StuckFlow v05 (surum 1, 2026-12-20).mp4
-v05/arsiv/StuckFlow v05 (surum 2, 2026-12-20).mp4
-v05/arsiv/StuckFlow v05 (surum 3, 2026-12-20).mp4
-v05/arsiv/StuckFlow v05 (surum 4, 2026-12-20).mp4
 v06/StuckFlow v06.mp4
-v06/arsiv/StuckFlow v06 (surum 1, 2026-12-20).mp4
 v07/StuckFlow v07.mp4
-v07/arsiv/StuckFlow v07 (surum 1, 2026-12-20).mp4
 v08/StuckFlow v08.mp4
 v09/StuckFlow v09.mp4
 v10/StuckFlow v10.mp4
@@ -43,16 +13,9 @@ v12/StuckFlow v12.mp4
 v13/StuckFlow v13.mp4
 v14/StuckFlow v14.mp4
 v15/StuckFlow v15.mp4
-v15/arsiv/StuckFlow v15 (surum 1, 2026-12-22).mp4
 v16/StuckFlow v16.mp4
 v17/StuckFlow v17.mp4
 v18/StuckFlow v18.mp4
-v18/arsiv/StuckFlow v18 (surum 1, 2026-12-22).mp4
 v19/StuckFlow v19.mp4
-v19/arsiv/StuckFlow v19 (kapaksiz render, 2026-12-22).mp4
 v20/StuckFlow v20.mp4
-v20/arsiv/StuckFlow v20 (kapaksiz render, 2026-12-22).mp4
-v20/arsiv/StuckFlow v20 (surum 1, 2026-12-22).mp4
-v20/arsiv/StuckFlow v20 (surum 2 kapaksiz render, 2026-12-22).mp4
 v21/StuckFlow v21.mp4
-v21/arsiv/StuckFlow v21 (kapaksiz render, 2026-12-22).mp4
