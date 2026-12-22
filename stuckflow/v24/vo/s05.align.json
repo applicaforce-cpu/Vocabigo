@@ -1,0 +1,129 @@
+{
+"words": [
+{
+"text": "The",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "fix",
+"start": 0.1,
+"end": 0.3
+},
+{
+"text": "is",
+"start": 0.3,
+"end": 0.5
+},
+{
+"text": "to",
+"start": 0.5,
+"end": 0.62
+},
+{
+"text": "build",
+"start": 0.62,
+"end": 0.8
+},
+{
+"text": "the",
+"start": 0.8,
+"end": 0.94
+},
+{
+"text": "bridge",
+"start": 0.94,
+"end": 1.16
+},
+{
+"text": "before",
+"start": 1.16,
+"end": 1.38
+},
+{
+"text": "you",
+"start": 1.38,
+"end": 1.56
+},
+{
+"text": "need",
+"start": 1.56,
+"end": 1.74
+},
+{
+"text": "it.",
+"start": 1.74,
+"end": 1.86
+},
+{
+"text": "A",
+"start": 2.26,
+"end": 2.4
+},
+{
+"text": "tiny",
+"start": 2.4,
+"end": 2.66
+},
+{
+"text": "chain",
+"start": 2.66,
+"end": 2.96
+},
+{
+"text": "you",
+"start": 2.96,
+"end": 3.14
+},
+{
+"text": "don't",
+"start": 3.14,
+"end": 3.36
+},
+{
+"text": "have",
+"start": 3.36,
+"end": 3.44
+},
+{
+"text": "to",
+"start": 3.44,
+"end": 3.56
+},
+{
+"text": "think",
+"start": 3.56,
+"end": 3.72
+},
+{
+"text": "about.",
+"start": 3.72,
+"end": 3.96
+},
+{
+"text": "After",
+"start": 4.4,
+"end": 4.76
+},
+{
+"text": "this,",
+"start": 4.76,
+"end": 5.0
+},
+{
+"text": "I",
+"start": 5.24,
+"end": 5.36
+},
+{
+"text": "do",
+"start": 5.36,
+"end": 5.5
+},
+{
+"text": "that.",
+"start": 5.5,
+"end": 5.68
+}
+]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<style>
+@font-face { font-family: "PJS"; font-weight: 200 800; src: url(../assets/fonts/pjs-latin.woff2) format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "PJS", sans-serif; color: #e9efe6; background: radial-gradient(ellipse at 50% 25%, #16271e 0%, #0b1410 65%); overflow: hidden; position: relative; }
+.lg { position: absolute; display: flex; align-items: center; gap: 18px; font-weight: 800; letter-spacing: -0.04em; }
+.lg i { display: block; border-radius: 22%; background: url(../assets/endcard/logo.png) center/cover; box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+.lg b { color: #d4ae62; font-weight: 800; }
+.tag { position: absolute; padding: 10px 26px; border-radius: 16px; background: rgba(212,174,98,.16); color: #d4ae62; font-weight: 800; }
+h1 { position: absolute; font-weight: 800; line-height: .98; letter-spacing: -0.05em; }
+h1 em { font-style: normal; color: #d4ae62; }
+.sub { position: absolute; font-weight: 700; color: #93a598; letter-spacing: -0.02em; }
+.sub b { color: #e9efe6; font-weight: 800; }
+.pl { position: absolute; border-radius: 28px; background: #13201a; border: 2px solid #24362c; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.rw { position: absolute; border-radius: 14px; background: rgba(239,232,214,.05); display: flex; align-items: center; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.rw i { border-radius: 8px; border: 3px solid #93a598; flex: none; }
+.rw.on { background: rgba(212,174,98,.14); box-shadow: 0 0 0 3px #d4ae62; }
+.rw.dim { opacity: .35; }
+.rw u { text-decoration: none; margin-left: auto; padding: 2px 12px; border-radius: 8px; color: #0b1410; font-weight: 800; letter-spacing: .06em; }
+</style></head>
+<body>
+<div class="lg"><i></i><span>Stuck<b>Flow</b></span></div>
+<div class="tag">Task done. Now what?</div>
+<h1></h1>
+<div class="sub">Build the bridge <b>once.</b></div>
+<div class="pl"></div>
+<script>
+const M = location.hash.slice(1), $ = s => document.querySelector(s);
+const HL = "Stuck<br/>between<br/><em>two tasks</em>?";
+const L = {
+  v:  { W:1080,H:1920, lg:[90,290,70,52], tag:[90,410,38], h1:[90,500,140,HL], sub:[90,930,60], pl:[90,1050,900,500], f:36 },
+  ig: { W:1080,H:1440, lg:[90,70,66,48], tag:[90,180,36], h1:[90,265,124,HL], sub:[90,640,54], pl:[90,750,900,560], f:36 },
+  yt: { W:1280,H:720,  lg:[60,46,56,40], tag:[60,140,28], h1:[60,200,104,HL], sub:[60,545,44], pl:[680,150,570,420], f:22 },
+}[M];
+document.body.style.width = L.W + "px"; document.body.style.height = L.H + "px";
+const pos = (el, x, y) => { el.style.left = x + "px"; el.style.top = y + "px"; };
+let e = $(".lg"); pos(e, L.lg[0], L.lg[1]); e.style.fontSize = L.lg[3] + "px"; e.querySelector("i").style.width = e.querySelector("i").style.height = L.lg[2] + "px";
+e = $(".tag"); pos(e, L.tag[0], L.tag[1]); e.style.fontSize = L.tag[2] + "px";
+e = $("h1"); pos(e, L.h1[0], L.h1[1]); e.style.fontSize = L.h1[2] + "px"; e.innerHTML = L.h1[3];
+e = $(".sub"); pos(e, L.sub[0], L.sub[1]); e.style.fontSize = L.sub[2] + "px";
+const [px, py, pw, ph] = L.pl, pl = $(".pl"); pos(pl, px, py); pl.style.width = pw + "px"; pl.style.height = ph + "px";
+const f = L.f, u = f * 1.6;
+const box = (x, y, w, h, k, t, on) => { const d = document.createElement("div"); d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${f*0.8}px;background:#13201a;border:3px solid ${on?"#d4ae62":"#b9d3b4"};padding:${f*0.8}px`; d.innerHTML = `<div style="font-size:${f*0.7}px;font-weight:800;letter-spacing:.12em;color:#93a598;margin-bottom:${f*0.4}px">${k}</div><div style="font-size:${f*1.25}px;font-weight:800;color:${on?"#d4ae62":"#b9d3b4"}">${t}</div>`; pl.appendChild(d); };
+pl.style.background = "transparent"; pl.style.border = "none"; pl.style.boxShadow = "none";
+const bw = pw * 0.36, bh = ph * 0.5, by = ph * 0.25;
+box(0, by, bw, bh, "TASK 1", "✓ Done", 0);
+box(pw - bw, by, bw, bh, "NEXT TASK", "▶ Started", 1);
+const gx = bw + 6, gw = pw - 2 * bw - 12, pw3 = (gw - 12) / 3;
+for (let i = 0; i < 3; i++) { const k = document.createElement("div"); k.style.cssText = `position:absolute;left:${gx + i * (pw3 + 6)}px;top:${by + bh/2 - u/2}px;width:${pw3}px;height:${u}px;border-radius:10px;background:#d4ae62;color:#0b1410;font-weight:800;font-size:${f}px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(212,174,98,.5)`; k.textContent = i + 1; pl.appendChild(k); }
+const me = document.createElement("div"); me.style.cssText = `position:absolute;left:${pw - bw/2 - u*0.45}px;top:${by - u*0.45}px;width:${u*0.9}px;height:${u*0.9}px;border-radius:50%;background:#d4ae62;box-shadow:0 0 40px rgba(212,174,98,.7)`; pl.appendChild(me);
+</script></body></html>

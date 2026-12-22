@@ -1,4 +1,4 @@
-# StuckFlow: tüm videolar (v01–v23), prompt formatında
+# StuckFlow: tüm videolar (v01–v24), prompt formatında
 
 Her blok tek başına bir prompt olarak kopyalanabilir (ör. ChatGPT'ye vererek benzer ama tekrarsız yeni bir video yazdırmak ya da başka dilde yeniden üretmek için).
 
@@ -755,4 +755,37 @@ Türkçe karşılığı:
 - StuckFlow'da tutamağı basılı tut ve o işi en üste sürükle. En üstteki iş senin önceliğin.
 - Sonra Start now'a dokun. Listenin geri kalanı bekleyebilir. Bu bekleyemez.
 - Yarını düşün, saat dört. Aynı liste. Bir satırın üstü çizili. Bütün fark bu.
+```
+
+## v24: Bir işi bitirdin, sonra öylece oturuyorsun
+
+```
+StuckFlow için 9:16 dikey kısa video (v24).
+Başlık: Bir işi bitirdin. Sonra öylece oturuyorsun.
+Problem: Bir işi bitirince diğerine geçememek
+Uygulama özelliği: Routines > + New routine > Quick add > Create > adımı işaretle
+Ses: Google Chirp3-HD Achird, sıcak ve hafif hızlı
+Kapanış türü: Yumuşak köprü + "Free to start" + şerit kapanış
+Kapanış sloganı: StuckFlow. Build the bridge once.
+Kapak: son karede (v24/kapak/)
+
+İngilizce seslendirme:
+- You finish one task. Then you just... sit there.
+- Twenty minutes later, you're still in between. Phone in hand. The next thing hasn't started.
+- So why is the gap between two tasks so hard to cross?
+- Because every ending asks for a new start. What's next? Where do I begin? Each answer is a decision, and your brain is already tired. So the gap fills with scrolling.
+- The fix is to build the bridge before you need it. A tiny chain you don't have to think about. After this, I do that.
+- In StuckFlow, tap New routine. Give it a name, then add three small steps, like set up your desk, or silence your phone. Tap Create.
+- Now when a task ends, you don't decide anything. You just tick the next box.
+- Next time you're stuck between two things, the bridge is already there. Free to start.
+
+Türkçe karşılığı:
+- Bir işi bitiriyorsun. Sonra öylece oturuyorsun.
+- Yirmi dakika sonra hâlâ arada kalmışsın. Telefon elinde. Sıradaki iş başlamamış.
+- Peki iki iş arasındaki boşluğu geçmek neden bu kadar zor?
+- Çünkü her son yeni bir başlangıç istiyor. Sırada ne var? Nereden başlayayım? Her cevap bir karar ve beynin zaten yorgun. O yüzden boşluk ekranı kaydırmakla doluyor.
+- Çözüm, köprüyü ihtiyacın olmadan önce kurmak. Düşünmek zorunda olmadığın küçük bir zincir. Bundan sonra şunu yaparım.
+- StuckFlow'da New routine'e dokun. Ona bir ad ver, sonra üç küçük adım ekle: masanı hazırla ya da telefonunu sessize al gibi. Create'e dokun.
+- Artık bir iş bittiğinde hiçbir şeye karar vermiyorsun. Sadece sıradaki kutuyu işaretliyorsun.
+- Bir dahaki sefere iki şey arasında takıldığında köprü zaten orada. Başlamak ücretsiz.
 ```

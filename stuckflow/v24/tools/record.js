@@ -1,0 +1,32 @@
+// v24: Routines > + New routine > ad + 3 hızlı adım > Create > yeni rutinde ilk adım işaretlenir
+const REL={"name": 1.56, "q1": 3.8000000000000003, "q2": 4.92, "create": 6.300000000000001, "tick": 9.308186000000001};
+const {chromium}=require('playwright');const fs=require('fs');
+const R=process.argv[2],O='/home/user/Vocabigo/stuckflow/v24/rec/';
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:780,height:1688},deviceScaleFactor:1});const p=await c.newPage();
+p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('file://'+R+'/app/index.html');await p.waitForTimeout(600);
+await p.evaluate(()=>{const st=fresh('en');st.onb=true;st.pal='gece';st.routines=st.routines.filter(r=>!JSON.stringify(r).match(/meds|5-min/i)&&r.kind!=='quick');localStorage.setItem('dehb-asistani-v1',JSON.stringify(st))});
+await p.reload();
+await p.addStyleTag({content:'#splash{display:none!important} html{zoom:2} #view .rv{opacity:1!important;transform:none!important;transition:none!important}'});
+await p.waitForTimeout(900);
+await p.getByText('Routines',{exact:true}).last().click();await p.waitForTimeout(500);
+await p.addStyleTag({content:'#view button.pri ~ *{display:none!important}'});
+await p.evaluate(()=>{const f=()=>{for(const b of document.querySelectorAll('[data-a=rsug]'))if(/meds|vitamin/i.test(b.textContent))b.style.display='none'};f();new MutationObserver(f).observe(document.body,{childList:true,subtree:true})});
+await p.evaluate(()=>window.scrollTo(0,0));await p.waitForTimeout(300);
+await p.screenshot({path:'r36_0.png'});
+const cdp=await c.newCDPSession(p);const fr=[];let t0=null;const W0=Date.now();const mark={};
+cdp.on('Page.screencastFrame',async e=>{const ts=e.metadata.timestamp;if(t0===null)t0=ts;const n=fr.length;fs.writeFileSync(O+'x'+String(n).padStart(4,'0')+'.jpg',Buffer.from(e.data,'base64'));fr.push(ts-t0);cdp.send('Page.screencastFrameAck',{sessionId:e.sessionId}).catch(()=>{})});
+const M=k=>{mark[k]=(Date.now()-W0)/1000};const bb=async l=>{const r=await l.boundingBox();return r&&[Math.round(r.x+r.width/2),Math.round(r.y+r.height/2)]};
+await cdp.send('Page.startScreencast',{format:'jpeg',quality:92,maxWidth:780,maxHeight:1688,everyNthFrame:1});
+await p.waitForTimeout(1200);
+const nw=p.locator('#view [data-a=rnew]').first();await nw.scrollIntoViewIfNeeded();await p.waitForTimeout(300);console.log('rnew',await bb(nw));M('rnew');const T0=Date.now();const at=async k=>{const w=T0+REL[k]*1000-Date.now();if(w>0)await p.waitForTimeout(w)};await nw.click();await p.waitForTimeout(900);
+const nm=p.locator('#rName');console.log('name',await bb(nm));await at('name');M('name');await nm.click();await p.keyboard.type('Between tasks',{delay:70});await p.waitForTimeout(400);
+for(const [k,txt] of [['q1','Set up your desk'],['q2','Silence your phone'],['q3','Pick today']]){const q=p.locator('.sheet [data-a=rsug]',{hasText:txt}).first();console.log(k,await bb(q));if(k!='q3')await at(k);M(k);await q.click();await p.waitForTimeout(450)}
+console.log(await p.evaluate(()=>[...document.querySelectorAll('.sheet .rstepin')].map(i=>i.value).join(' | ')));
+const cr=p.locator('.sheet button.go');console.log('create',await bb(cr));await at('create');M('create');await cr.click();await p.waitForTimeout(1000);
+console.log(await p.evaluate(()=>document.querySelector('#view').innerText.replace(/\n/g,' / ').slice(0,500)));
+const card=p.locator('#view',{hasText:'Between tasks'});
+const st=p.locator('#view [data-a=rstep][aria-label="Set up your desk"]').first();await st.scrollIntoViewIfNeeded();console.log('tick',await bb(st));await at('tick');M('tick');await st.click();await p.waitForTimeout(1600);M('end');
+await cdp.send('Page.stopScreencast');await p.waitForTimeout(300);await p.screenshot({path:'r36_end.png'});
+fs.writeFileSync(O+'frames.json',JSON.stringify({fr,mark}));console.log(fr.length,'frames',JSON.stringify(mark));
+await b.close()})();
