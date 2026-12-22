@@ -1,0 +1,74 @@
+{
+"words": [
+{
+"text": "Bir,",
+"start": 0.0,
+"end": 0.2
+},
+{
+"text": "bildiğin",
+"start": 0.52,
+"end": 0.96
+},
+{
+"text": "kelimeye",
+"start": 0.96,
+"end": 1.38
+},
+{
+"text": "bağla.",
+"start": 1.38,
+"end": 1.68
+},
+{
+"text": "mandatory,",
+"start": 1.912,
+"end": 2.765
+},
+{
+"text": "zorunlu",
+"start": 2.865,
+"end": 3.285
+},
+{
+"text": "demek.",
+"start": 3.285,
+"end": 3.725
+},
+{
+"text": "mandate,",
+"start": 4.054,
+"end": 4.726
+},
+{
+"text": "emir",
+"start": 4.826,
+"end": 5.006
+},
+{
+"text": "demek.",
+"start": 5.006,
+"end": 5.286
+},
+{
+"text": "Emirle",
+"start": 5.606,
+"end": 6.086
+},
+{
+"text": "gelen",
+"start": 6.086,
+"end": 6.306
+},
+{
+"text": "şey",
+"start": 6.306,
+"end": 6.526
+},
+{
+"text": "zorunludur.",
+"start": 6.526,
+"end": 7.086
+}
+]
+}

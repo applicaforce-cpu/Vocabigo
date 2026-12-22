@@ -1,0 +1,59 @@
+{
+"words": [
+{
+"text": "Kelimeyi",
+"start": 0.0,
+"end": 0.34
+},
+{
+"text": "ezberledin",
+"start": 0.34,
+"end": 0.92
+},
+{
+"text": "ama",
+"start": 0.92,
+"end": 1.08
+},
+{
+"text": "iki",
+"start": 1.08,
+"end": 1.26
+},
+{
+"text": "gün",
+"start": 1.26,
+"end": 1.42
+},
+{
+"text": "sonra",
+"start": 1.42,
+"end": 1.64
+},
+{
+"text": "silindi.",
+"start": 1.64,
+"end": 2.1
+},
+{
+"text": "Peki",
+"start": 2.54,
+"end": 2.72
+},
+{
+"text": "bunu",
+"start": 2.72,
+"end": 2.9
+},
+{
+"text": "nasıl",
+"start": 2.9,
+"end": 3.1
+},
+{
+"text": "durduracaksın?",
+"start": 3.1,
+"end": 3.72
+}
+]
+}

@@ -1,0 +1,59 @@
+{
+"words": [
+{
+"text": "predict,",
+"start": 0.0,
+"end": 0.521
+},
+{
+"text": "önceden",
+"start": 0.621,
+"end": 1.041
+},
+{
+"text": "söylemek,",
+"start": 1.041,
+"end": 1.461
+},
+{
+"text": "yani",
+"start": 1.621,
+"end": 1.781
+},
+{
+"text": "tahmin",
+"start": 1.781,
+"end": 2.161
+},
+{
+"text": "etmek.",
+"start": 2.161,
+"end": 2.341
+},
+{
+"text": "contradict,",
+"start": 2.693,
+"end": 3.288
+},
+{
+"text": "karşısında",
+"start": 3.388,
+"end": 3.808
+},
+{
+"text": "söylemek,",
+"start": 3.808,
+"end": 4.268
+},
+{
+"text": "yani",
+"start": 4.408,
+"end": 4.728
+},
+{
+"text": "çelişmek.",
+"start": 4.728,
+"end": 5.248
+}
+]
+}

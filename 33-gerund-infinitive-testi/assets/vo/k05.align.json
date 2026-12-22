@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "Üçte",
+"start": 0.0,
+"end": 0.12
+},
+{
+"text": "üç",
+"start": 0.12,
+"end": 0.34
+},
+{
+"text": "yanlış.",
+"start": 0.34,
+"end": 0.62
+},
+{
+"text": "Takıldığın",
+"start": 1.06,
+"end": 1.56
+},
+{
+"text": "fiili",
+"start": 1.56,
+"end": 1.84
+},
+{
+"text": "yorumlara",
+"start": 1.84,
+"end": 2.26
+},
+{
+"text": "yaz,",
+"start": 2.26,
+"end": 2.48
+},
+{
+"text": "birlikte",
+"start": 2.64,
+"end": 2.82
+},
+{
+"text": "bakalım.",
+"start": 2.82,
+"end": 3.14
+}
+]
+}

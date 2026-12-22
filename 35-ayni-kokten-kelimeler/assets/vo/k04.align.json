@@ -1,0 +1,59 @@
+{
+"words": [
+{
+"text": "dictate,",
+"start": 0.0,
+"end": 0.655
+},
+{
+"text": "söyleyip",
+"start": 0.755,
+"end": 1.195
+},
+{
+"text": "yazdırmak,",
+"start": 1.195,
+"end": 1.695
+},
+{
+"text": "yani",
+"start": 1.935,
+"end": 2.075
+},
+{
+"text": "dikte",
+"start": 2.075,
+"end": 2.495
+},
+{
+"text": "etmek.",
+"start": 2.495,
+"end": 2.695
+},
+{
+"text": "verdict,",
+"start": 2.995,
+"end": 3.594
+},
+{
+"text": "doğru",
+"start": 3.694,
+"end": 4.034
+},
+{
+"text": "söz,",
+"start": 4.034,
+"end": 4.214
+},
+{
+"text": "yani",
+"start": 4.514,
+"end": 4.694
+},
+{
+"text": "hüküm.",
+"start": 4.694,
+"end": 5.114
+}
+]
+}

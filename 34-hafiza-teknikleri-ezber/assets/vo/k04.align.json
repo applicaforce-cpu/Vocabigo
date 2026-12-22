@@ -1,0 +1,84 @@
+{
+"words": [
+{
+"text": "İki,",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "başa",
+"start": 0.44,
+"end": 0.68
+},
+{
+"text": "bak.",
+"start": 0.68,
+"end": 0.78
+},
+{
+"text": "benevolent,",
+"start": 1.035,
+"end": 1.613
+},
+{
+"text": "iyiliksever",
+"start": 1.713,
+"end": 2.193
+},
+{
+"text": "demek.",
+"start": 2.193,
+"end": 2.473
+},
+{
+"text": "bene",
+"start": 2.756,
+"end": 3.166
+},
+{
+"text": "iyi",
+"start": 3.266,
+"end": 3.506
+},
+{
+"text": "demek.",
+"start": 3.506,
+"end": 3.746
+},
+{
+"text": "malevolent,",
+"start": 3.977,
+"end": 4.829
+},
+{
+"text": "kötü",
+"start": 4.929,
+"end": 5.189
+},
+{
+"text": "niyetli",
+"start": 5.189,
+"end": 5.509
+},
+{
+"text": "demek.",
+"start": 5.509,
+"end": 5.669
+},
+{
+"text": "mal",
+"start": 5.997,
+"end": 6.464
+},
+{
+"text": "kötü",
+"start": 6.564,
+"end": 6.804
+},
+{
+"text": "demek.",
+"start": 6.804,
+"end": 6.984
+}
+]
+}
