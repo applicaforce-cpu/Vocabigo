@@ -122,10 +122,34 @@ function diffOf(i){
     rules: reward?[]:pickRules(i), wind: 0 };
 }
 /* Kanal bölümü: yoğun tuğla kütlesi içinde oyulmuş T biçimli koridorlar + iç içe metal çerçeve */
-const MAZE_AT=[100,101,102,103,104,105,106]; // gizli 101. bölüm
+const MAZE_AT=[100,101,102,103,104,105,106,107]; // gizli 101. bölüm
 function sprinkleX(g,n,seed){
   const rng=mulberry(seed), cells=[]; for(let y=1;y<LNY;y++) for(let x=1;x<LNX-1;x++) if(g[y][x]==='2'||g[y][x]==='1') cells.push([x,y]);
   for(let k=0;k<n&&cells.length;k++){ const j=Math.floor(rng()*cells.length), [x,y]=cells.splice(j,1)[0]; g[y][x]='X'; }
+}
+/* 108. bölüm: yıldız patlaması (merkezden 8 kol + sekizgen halka), tek giriş altta */
+function starLevel(i){
+  const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
+  const rng=mulberry(i*7919+257), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
+  const p2=0.16+0.25*t, p3=0.02+0.03*t, pB=0.015; let n3=0;
+  for(let y=3;y<=21;y++) for(let x=1;x<=LNX-2;x++){
+    const r=rng(); let c='1';
+    if(r<pB) c='B'; else if(r<pB+p3&&n3<3){ c='3'; n3++; } else if(r<pB+p3+p2) c='2';
+    g[y][x]=c;
+  }
+  const open=[]; for(let y=0;y<LNY;y++) open.push(new Array(LNX).fill(false));
+  const cor=(x0,x1,y0,y1)=>{ for(let y=Math.min(y0,y1);y<=Math.max(y0,y1);y++) for(let x=Math.min(x0,x1);x<=Math.max(x0,x1);x++){ open[y][x]=true; g[y][x]='.'; } };
+  const diag=(xa,ya,xb,yb)=>{ const n=yb-ya, m=(xb-xa)/n; for(let k=0;k<=n;k++){ const xs=Math.round(xa+k*m), xe=Math.round(xa+Math.min(n,k+1)*m); cor(Math.max(1,Math.min(xs,xe)),Math.min(22,Math.max(xs,xe)+1),ya+k,ya+k); } };
+  cor(11,12,4,21);               // dikey kol + tek giriş (altta)
+  cor(2,21,12,13);               // yatay kol
+  diag(2,4,10,12); diag(21,4,13,12); diag(10,13,2,19); diag(13,13,21,19);   // dört çapraz kol
+  cor(7,16,8,8); cor(7,16,17,17); cor(6,6,9,16); cor(17,17,9,16);           // sekizgen halka
+  const wall=[]; for(let y=3;y<=21;y++) for(let x=1;x<=LNX-2;x++) if(!open[y][x]){
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(ny>=1&&ny<LNY&&nx>=1&&nx<LNX-1&&open[ny][nx]){ wall.push([x,y]); break; } }
+  }
+  for(const [x,y] of wall) g[y][x]='N';
+  sprinkleX(g,10,i*31+23);
+  return { name:'Starburst', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
 }
 /* 107. bölüm: odalar (3x3 hücre), duvarlarda tek hücrelik kapılar, tek giriş altta */
 function roomsLevel(i){
@@ -283,6 +307,7 @@ function mazeLevel(i){
   if(i===104) return diagLevel(i);
   if(i===105) return spiralLevel(i);
   if(i===106) return roomsLevel(i);
+  if(i===107) return starLevel(i);
   const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
   const rng=mulberry(i*7919+77), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
   const p2=0.14+0.25*t, p3=0.02+0.03*t, pB=0.012; let n3=0;
