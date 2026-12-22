@@ -1,0 +1,74 @@
+{
+"words": [
+{
+"text": "Picture",
+"start": 0.0,
+"end": 0.16
+},
+{
+"text": "tomorrow,",
+"start": 0.16,
+"end": 0.46
+},
+{
+"text": "four",
+"start": 0.84,
+"end": 1.08
+},
+{
+"text": "p.m.",
+"start": 1.08,
+"end": 1.32
+},
+{
+"text": "Same",
+"start": 1.78,
+"end": 2.04
+},
+{
+"text": "list.",
+"start": 2.04,
+"end": 2.38
+},
+{
+"text": "One",
+"start": 2.78,
+"end": 3.0
+},
+{
+"text": "line",
+"start": 3.0,
+"end": 3.18
+},
+{
+"text": "crossed",
+"start": 3.18,
+"end": 3.4
+},
+{
+"text": "out.",
+"start": 3.4,
+"end": 3.7
+},
+{
+"text": "That's",
+"start": 4.12,
+"end": 4.34
+},
+{
+"text": "the",
+"start": 4.34,
+"end": 4.38
+},
+{
+"text": "whole",
+"start": 4.38,
+"end": 4.46
+},
+{
+"text": "difference.",
+"start": 4.46,
+"end": 4.68
+}
+]
+}

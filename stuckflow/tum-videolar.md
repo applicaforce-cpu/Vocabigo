@@ -1,4 +1,4 @@
-# StuckFlow: tüm videolar (v01–v22), prompt formatında
+# StuckFlow: tüm videolar (v01–v23), prompt formatında
 
 Her blok tek başına bir prompt olarak kopyalanabilir (ör. ChatGPT'ye vererek benzer ama tekrarsız yeni bir video yazdırmak ya da başka dilde yeniden üretmek için).
 
@@ -721,4 +721,37 @@ Türkçe karşılığı:
 - StuckFlow'da Calm my mind'a dokun. Bir dakikalık yavaş nefes; istersen kahverengi gürültüyle.
 - Bitince "my mind is calmer"a dokun. Sana küçük bir adım önerebilir. Hazır değil misin? "Not now"a dokun. Bu da olur.
 - Kaydırıp geçmeden önce benimle bir kez nefes al. Al. Ve ver. Bu bedavaydı.
+```
+
+## v23: Saat 16:00, listen kusursuz, hiçbir şey bitmedi
+
+```
+StuckFlow için 9:16 dikey kısa video (v23).
+Başlık: Saat 16:00. Listen kusursuz. Üzerindeki hiçbir şey bitmedi.
+Problem: Günü yapılacaklar listesini hazırlamakla bitirmek
+Uygulama özelliği: Today > Today's Priorities (tutamaktan sürükleyip en üste al) > Start now > Focus
+Ses: Google Chirp3-HD Aoede, sıcak ve hafif hızlı
+Kapanış türü: Gelecekten bir kare (yarın 16:00, bir satırın üstü çizili)
+Kapanış sloganı: StuckFlow. Less list. More done.
+Kapak: son karede (v23/kapak/)
+
+İngilizce seslendirme:
+- It's four p.m. Your list looks perfect. Nothing on it is done.
+- Colors. Categories. A neat order for every task. Planning felt like progress. Then the day was gone.
+- So why is making the list so much easier than doing it?
+- Because planning gives you the feeling of finishing, without the risk of starting. Every new line feels like a small win. But the list only grows.
+- So stop at one. Ask yourself, if I only did one thing today, which one? Put it on top. Leave the rest alone.
+- In StuckFlow, hold the handle and drag that task to the top. The top task is your priority.
+- Then tap Start now. The rest of the list can wait. This one can't.
+- Picture tomorrow, four p.m. Same list. One line crossed out. That's the whole difference.
+
+Türkçe karşılığı:
+- Saat dört. Listen kusursuz görünüyor. Üzerindeki hiçbir şey bitmedi.
+- Renkler. Kategoriler. Her iş için düzgün bir sıra. Plan yapmak ilerleme gibi geldi. Sonra gün bitti.
+- Peki liste yapmak neden işi yapmaktan bu kadar kolay?
+- Çünkü plan yapmak sana bitirme hissini veriyor, başlamanın riski olmadan. Her yeni satır küçük bir kazanç gibi geliyor. Ama liste sadece büyüyor.
+- O yüzden birde dur. Kendine sor: bugün tek bir şey yapsaydım, hangisi olurdu? Onu en üste koy. Gerisine dokunma.
+- StuckFlow'da tutamağı basılı tut ve o işi en üste sürükle. En üstteki iş senin önceliğin.
+- Sonra Start now'a dokun. Listenin geri kalanı bekleyebilir. Bu bekleyemez.
+- Yarını düşün, saat dört. Aynı liste. Bir satırın üstü çizili. Bütün fark bu.
 ```

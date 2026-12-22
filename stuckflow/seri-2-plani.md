@@ -64,7 +64,7 @@ Sıra: v16 gece (Slow Anchor + Warm light, YAPILDI), v17 sabah (hatırlatmalı s
 | 3 | Bir işe başladın ama sürekli başka şeylere geçiyorsun (YAPILDI, v20) | Focus Timer | |
 | 4 | Mükemmel yapamayacaksan hiç başlamamak (YAPILDI, v21) | Magic Split | |
 | 5 | Dinlenirken bile suçlu hissetmek (YAPILDI, v22) | Calm My Mind | |
-| 6 | Yapılacaklar listeni hazırlamakla günü bitirmek | Today ekranı ("Your one task now", diğer işler gizli) | |
+| 6 | Yapılacaklar listeni hazırlamakla günü bitirmek (YAPILDI, v23) | Today ekranı ("Your one task now", diğer işler gizli) | |
 | 7 | Bir işi bitirince neden diğerine geçemiyorsun? | Routines > + New routine (sabah, akşam, yatmadan önce gibi kendi rutinlerini kurup takip etmek) | |
 | 8 | ~~Çalışırken müzik mi sessizlik mi?~~ (konu değişti) → "Bir gün kaçırdın, her şey bitti mi?" (hep ya da hiç düşüncesi) | Wins: "Missed days don't count against you" | |
 

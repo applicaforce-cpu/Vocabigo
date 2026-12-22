@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<style>
+@font-face { font-family: "PJS"; font-weight: 200 800; src: url(../assets/fonts/pjs-latin.woff2) format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "PJS", sans-serif; color: #efe8d6; background: radial-gradient(ellipse at 50% 25%, #23251a 0%, #12130c 65%); overflow: hidden; position: relative; }
+.lg { position: absolute; display: flex; align-items: center; gap: 18px; font-weight: 800; letter-spacing: -0.04em; }
+.lg i { display: block; border-radius: 22%; background: url(../assets/endcard/logo.png) center/cover; box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+.lg b { color: #d8d36a; font-weight: 800; }
+.tag { position: absolute; padding: 10px 26px; border-radius: 16px; background: rgba(216,211,106,.16); color: #d8d36a; font-weight: 800; }
+h1 { position: absolute; font-weight: 800; line-height: .98; letter-spacing: -0.05em; }
+h1 em { font-style: normal; color: #d8d36a; }
+.sub { position: absolute; font-weight: 700; color: #a3a08e; letter-spacing: -0.02em; }
+.sub b { color: #efe8d6; font-weight: 800; }
+.pl { position: absolute; border-radius: 28px; background: #1c1d14; border: 2px solid #33342a; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.rw { position: absolute; border-radius: 14px; background: rgba(239,232,214,.05); display: flex; align-items: center; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.rw i { border-radius: 8px; border: 3px solid #a3a08e; flex: none; }
+.rw.on { background: rgba(216,211,106,.14); box-shadow: 0 0 0 3px #d8d36a; }
+.rw.dim { opacity: .35; }
+.rw u { text-decoration: none; margin-left: auto; padding: 2px 12px; border-radius: 8px; color: #12130c; font-weight: 800; letter-spacing: .06em; }
+</style></head>
+<body>
+<div class="lg"><i></i><span>Stuck<b>Flow</b></span></div>
+<div class="tag">4:00 PM · Done: 0</div>
+<h1></h1>
+<div class="sub">Less list. <b>More done.</b></div>
+<div class="pl"></div>
+<script>
+const M = location.hash.slice(1), $ = s => document.querySelector(s);
+const HL = "You planned<br/>all day.<br/>Do <em>one</em>.";
+const L = {
+  v:  { W:1080,H:1920, lg:[90,290,70,52], tag:[90,410,38], h1:[90,500,140,HL], sub:[90,930,60], pl:[90,1050,900,500], f:36 },
+  ig: { W:1080,H:1440, lg:[90,70,66,48], tag:[90,180,36], h1:[90,265,124,HL], sub:[90,640,54], pl:[90,750,900,560], f:36 },
+  yt: { W:1280,H:720,  lg:[60,46,56,40], tag:[60,140,28], h1:[60,200,104,HL], sub:[60,545,44], pl:[720,125,500,470], f:28 },
+}[M];
+document.body.style.width = L.W + "px"; document.body.style.height = L.H + "px";
+const pos = (el, x, y) => { el.style.left = x + "px"; el.style.top = y + "px"; };
+let e = $(".lg"); pos(e, L.lg[0], L.lg[1]); e.style.fontSize = L.lg[3] + "px"; e.querySelector("i").style.width = e.querySelector("i").style.height = L.lg[2] + "px";
+e = $(".tag"); pos(e, L.tag[0], L.tag[1]); e.style.fontSize = L.tag[2] + "px";
+e = $("h1"); pos(e, L.h1[0], L.h1[1]); e.style.fontSize = L.h1[2] + "px"; e.innerHTML = L.h1[3];
+e = $(".sub"); pos(e, L.sub[0], L.sub[1]); e.style.fontSize = L.sub[2] + "px";
+const [px, py, pw, ph] = L.pl, pl = $(".pl"); pos(pl, px, py); pl.style.width = pw + "px"; pl.style.height = ph + "px";
+const R = [["Write the proposal","#d8d36a","WORK","on"],["Plan the week","#c9a3e6","PLAN","dim"],["Sort the inbox","#8fc7e8","ADMIN","dim"],["Color-code calendar","#e8a38f","PLAN","dim"],["Rewrite the to-do list","#a3e0b0","PLAN","dim"],["Tidy the notes app","#e8cf8f","ADMIN","dim"]];
+const f = L.f, rh = f * 2.1, gap = 12, n = Math.min(R.length, Math.floor((ph - 40 + gap) / (rh + gap)));
+R.slice(0, n).forEach(([t, c, k, cl], i) => { const d = document.createElement("div"); d.className = "rw " + cl;
+  d.style.cssText = `left:24px;right:24px;top:${24 + i * (rh + gap)}px;height:${rh}px;font-size:${f}px;padding:0 ${f*0.5}px;gap:${f*0.5}px;border-left:8px solid ${c}`;
+  d.innerHTML = `<i style="width:${f*0.8}px;height:${f*0.8}px"></i>${t}<u style="background:${c};font-size:${f*0.6}px">${k}</u>`; pl.appendChild(d); });
+</script></body></html>
