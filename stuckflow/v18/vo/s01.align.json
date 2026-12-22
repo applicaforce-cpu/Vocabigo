@@ -1,0 +1,59 @@
+{
+"words": [
+{
+"text": "That",
+"start": 0.0,
+"end": 0.14
+},
+{
+"text": "email",
+"start": 0.14,
+"end": 0.38
+},
+{
+"text": "has",
+"start": 0.38,
+"end": 0.62
+},
+{
+"text": "been",
+"start": 0.62,
+"end": 0.74
+},
+{
+"text": "sitting",
+"start": 0.74,
+"end": 0.94
+},
+{
+"text": "in",
+"start": 0.94,
+"end": 1.1
+},
+{
+"text": "your",
+"start": 1.1,
+"end": 1.18
+},
+{
+"text": "drafts",
+"start": 1.18,
+"end": 2.0
+},
+{
+"text": "for",
+"start": 2.0,
+"end": 2.14
+},
+{
+"text": "six",
+"start": 2.14,
+"end": 2.36
+},
+{
+"text": "days.",
+"start": 2.36,
+"end": 2.58
+}
+]
+}

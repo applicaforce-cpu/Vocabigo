@@ -1,0 +1,104 @@
+{
+"words": [
+{
+"text": "Your",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "brain",
+"start": 0.1,
+"end": 0.44
+},
+{
+"text": "sees",
+"start": 0.44,
+"end": 0.8
+},
+{
+"text": "all",
+"start": 0.8,
+"end": 1.04
+},
+{
+"text": "five",
+"start": 1.04,
+"end": 1.32
+},
+{
+"text": "at",
+"start": 1.32,
+"end": 1.5
+},
+{
+"text": "once,",
+"start": 1.5,
+"end": 1.76
+},
+{
+"text": "and",
+"start": 1.76,
+"end": 2.04
+},
+{
+"text": "freezes.",
+"start": 2.04,
+"end": 2.58
+},
+{
+"text": "So",
+"start": 2.92,
+"end": 3.14
+},
+{
+"text": "shrink",
+"start": 3.14,
+"end": 3.42
+},
+{
+"text": "it.",
+"start": 3.42,
+"end": 3.62
+},
+{
+"text": "Write",
+"start": 3.92,
+"end": 4.1
+},
+{
+"text": "just",
+"start": 4.1,
+"end": 4.44
+},
+{
+"text": "the",
+"start": 4.44,
+"end": 4.68
+},
+{
+"text": "first",
+"start": 4.68,
+"end": 4.88
+},
+{
+"text": "line.",
+"start": 4.88,
+"end": 5.2
+},
+{
+"text": "Ugly",
+"start": 5.52,
+"end": 5.8
+},
+{
+"text": "is",
+"start": 5.8,
+"end": 6.04
+},
+{
+"text": "fine.",
+"start": 6.04,
+"end": 6.34
+}
+]
+}

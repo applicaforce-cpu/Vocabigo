@@ -37,6 +37,7 @@ kırpılmış ya da yarım yazı bırakılmaz.
 - v15: kişisel soru ("So tell me. What do you put off the most?") + konuya özel slogan ve kapanış ekranı
 - v16: paylaşım çağrısı ("Send this to someone who is still awake right now.") + slogan "Let your mind land."
 - v17: yorum çağrısı ("What's the first thing you do after your alarm? Tell me in the comments.") + slogan "Start with one tick."
+- v18 (Seri 3 #1, e-posta): yeniden kanca + takip ("It's the next video. Follow so you catch it."), bir sonraki konuya (küçük kararlar) bağlanır; slogan "One line, then send."
 - Sıradakiler: döngü (kaydet, soru, paylaş, uygulama tam bunun için, yorum) tekrar etmeden; zorlamadan videoya uygun olanı.
 
 ## Yeni üretim kuralları (v14 ile)
@@ -54,7 +55,7 @@ Sıra: v16 gece (Slow Anchor + Warm light, YAPILDI), v17 sabah (hatırlatmalı s
 
 | # | Konu | Bağlanacak özellik | Durum |
 |---|---|---|---|
-| 1 | Bir mesajı cevaplamak neden bu kadar zor? | Quick Reset | |
+| 1 | Bir e-postayı göndermek neden bu kadar zor? (kullanıcı: mesaj değil e-posta; YAPILDI, v18) | Quick Reset | |
 | 2 | Küçük bir karar vermek neden yoruyor? | Cognitive Filter | |
 | 3 | Bir işe başladın ama sürekli başka şeylere geçiyorsun | Focus Timer | |
 | 4 | Mükemmel yapamayacaksan hiç başlamamak | Magic Split | |
