@@ -122,10 +122,32 @@ function diffOf(i){
     rules: reward?[]:pickRules(i), wind: 0 };
 }
 /* Kanal bölümü: yoğun tuğla kütlesi içinde oyulmuş T biçimli koridorlar + iç içe metal çerçeve */
-const MAZE_AT=[100,101,102,103,104,105]; // gizli 101. bölüm
+const MAZE_AT=[100,101,102,103,104,105,106]; // gizli 101. bölüm
 function sprinkleX(g,n,seed){
   const rng=mulberry(seed), cells=[]; for(let y=1;y<LNY;y++) for(let x=1;x<LNX-1;x++) if(g[y][x]==='2'||g[y][x]==='1') cells.push([x,y]);
   for(let k=0;k<n&&cells.length;k++){ const j=Math.floor(rng()*cells.length), [x,y]=cells.splice(j,1)[0]; g[y][x]='X'; }
+}
+/* 107. bölüm: odalar (3x3 hücre), duvarlarda tek hücrelik kapılar, tek giriş altta */
+function roomsLevel(i){
+  const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
+  const rng=mulberry(i*7919+211), R=(a,b)=>a+Math.floor(rng()*(b-a+1)), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
+  const WX=[1,8,15,22], WY=[3,9,15,21];
+  for(let y=3;y<=21;y++) for(let x=1;x<=22;x++) g[y][x]=(WX.includes(x)||WY.includes(y))?'N':'.';
+  // oda içi tuğla blokları
+  for(let rw=0;rw<3;rw++) for(let c=0;c<3;c++){ const x0=WX[c]+1, x1=WX[c+1]-1, y0=WY[rw]+1, y1=WY[rw+1]-1;
+    const bw=R(3,4), bh=R(2,3), bx=R(x0+1,x1-bw), by=R(y0+1,y1-bh);
+    for(let y=by;y<by+bh;y++) for(let x=bx;x<bx+bw;x++){ const r=rng(); g[y][x]=r<0.04?'3':r<0.3+0.25*t?'2':'1'; } }
+  // kapılar: DFS ile tüm odalar bağlı, başlangıç alt orta oda
+  const seen={}, key=(c,r)=>c+','+r; const st=[[1,2]]; seen[key(1,2)]=true;
+  while(st.length){ const [c,r]=st[st.length-1]; const nb=[[1,0],[-1,0],[0,1],[0,-1]].map(([dc,dr])=>[c+dc,r+dr,dc,dr]).filter(([a,b])=>a>=0&&a<3&&b>=0&&b<3&&!seen[key(a,b)]);
+    if(!nb.length){ st.pop(); continue; } const [a,b,dc,dr]=nb[R(0,nb.length-1)]; seen[key(a,b)]=true;
+    if(dc!==0){ const wx=dc>0?WX[c+1]:WX[c]; g[R(WY[r]+1,WY[r+1]-1)][wx]='.'; } else { const wy=dr>0?WY[r+1]:WY[r]; g[wy][R(WX[c]+1,WX[c+1]-1)]='.'; }
+    st.push([a,b]); }
+  // 1-2 ekstra kapı (döngü)
+  g[R(4,8)][8]='.'; g[15][R(16,20)]='.';
+  g[21][11]='.';      // tek tuğlalık giriş (alt orta)
+  sprinkleX(g,8,i*31+19);
+  return { name:'Rooms', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
 }
 /* 106. bölüm: spiral (sarmal) koridor, tek tuğlalık giriş */
 function spiralLevel(i){
@@ -260,6 +282,7 @@ function mazeLevel(i){
   if(i===103) return horizLevel(i);
   if(i===104) return diagLevel(i);
   if(i===105) return spiralLevel(i);
+  if(i===106) return roomsLevel(i);
   const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
   const rng=mulberry(i*7919+77), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
   const p2=0.14+0.25*t, p3=0.02+0.03*t, pB=0.012; let n3=0;
