@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "Break",
+"start": 0.0,
+"end": 0.3
+},
+{
+"text": "down,",
+"start": 0.3,
+"end": 0.6
+},
+{
+"text": "bozulmak,",
+"start": 0.6,
+"end": 1.12
+},
+{
+"text": "çökmek.",
+"start": 1.12,
+"end": 1.58
+},
+{
+"text": "Araban",
+"start": 2.58,
+"end": 3.04
+},
+{
+"text": "yolda",
+"start": 3.04,
+"end": 3.34
+},
+{
+"text": "durduysa",
+"start": 3.34,
+"end": 3.8
+},
+{
+"text": "o",
+"start": 3.8,
+"end": 3.88
+},
+{
+"text": "break",
+"start": 3.88,
+"end": 4.0
+},
+{
+"text": "down.",
+"start": 4.0,
+"end": 4.12
+}
+]
+}

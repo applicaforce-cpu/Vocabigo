@@ -76,3 +76,5 @@ predict, contradict, dictate, verdict, edict, dict (35 - Aynı kökten kelimeler
 phrasal verb, put, put off, put up with, put forward, put out, put across (36 - Phrasal verb put, bonus)
 surpass, formidable, relentless, triumph (26 - Ligde yarışıyorum, Gün 10)
 address, president, nation, report, problem (38 - Address üç anlam: adres / hitap etmek / ele almak, bonus)
+affect, effect, lie, lay, principle, principal (37 - Karışan çiftler 2, bonus)
+phrasal verb, break, break out, break down, break up, break through (39 - Phrasal verb break, bonus)
