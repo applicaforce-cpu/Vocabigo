@@ -1,0 +1,59 @@
+{
+"words": [
+{
+"text": "You",
+"start": 0.0,
+"end": 0.08
+},
+{
+"text": "opened",
+"start": 0.08,
+"end": 0.28
+},
+{
+"text": "the",
+"start": 0.28,
+"end": 0.42
+},
+{
+"text": "report.",
+"start": 0.42,
+"end": 0.72
+},
+{
+"text": "Ten",
+"start": 1.02,
+"end": 1.28
+},
+{
+"text": "minutes",
+"start": 1.28,
+"end": 1.42
+},
+{
+"text": "later,",
+"start": 1.42,
+"end": 1.74
+},
+{
+"text": "you're",
+"start": 1.84,
+"end": 1.94
+},
+{
+"text": "cleaning",
+"start": 1.94,
+"end": 2.16
+},
+{
+"text": "your",
+"start": 2.16,
+"end": 2.32
+},
+{
+"text": "desk.",
+"start": 2.32,
+"end": 2.6
+}
+]
+}

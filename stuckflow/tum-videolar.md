@@ -1,4 +1,4 @@
-# StuckFlow: tüm videolar (v01–v19), prompt formatında
+# StuckFlow: tüm videolar (v01–v20), prompt formatında
 
 Her blok tek başına bir prompt olarak kopyalanabilir (ör. ChatGPT'ye vererek benzer ama tekrarsız yeni bir video yazdırmak ya da başka dilde yeniden üretmek için).
 
@@ -622,4 +622,37 @@ Türkçe karşılığı:
 - StuckFlow'da Mind'ı aç ve Cognitive Filter'a dokun. Her düşünce bir karta dönüşür.
 - Faturayı öde? Şimdi yap. Eski bir tartışma? Bırak gitsin. Bir kaydırma, bir sekme kapandı.
 - Bugün dene. Kafandaki üç "belki"yi seç ve öğle yemeğinden önce kapat.
+```
+
+## v20: Raporu açtın, on dakika sonra masanı topluyorsun
+
+```
+StuckFlow için 9:16 dikey kısa video (v20).
+Başlık: Raporu açtın. On dakika sonra masanı topluyorsun.
+Problem: Bir işe başlayıp sürekli başka şeylere geçmek, dikkat kayması
+Uygulama özelliği: Today > Start now > Focus (Focusing on + Current step, adımı işaretleme, dönünce bekleyen sayaç)
+Ses: Google Chirp3-HD Achird, sıcak ve hafif hızlı
+Kapanış türü: Tekrar izleme daveti
+Kapanış sloganı: StuckFlow. Drift. Then land.
+Kapak: son karede (v20/kapak/)
+
+İngilizce seslendirme:
+- You opened the report. Ten minutes later, you're cleaning your desk.
+- Then your inbox. Then a quick search. Then a video about something you've already forgotten.
+- So why does your brain keep jumping ship?
+- Because every switch drops your place. When you come back, you don't know where you were. So restarting feels like starting over, and the next distraction wins.
+- So leave yourself a bookmark. One task. One current step, right in front of you. When you drift, it shows you exactly where to land.
+- In StuckFlow, tap Start now on your task. The focus timer shows the task, and the step you're on.
+- Step done? Tick it, and the next one appears. Wander off, and it's still waiting for you.
+- Watch this again, and count how many times you almost scrolled away.
+
+Türkçe karşılığı:
+- Raporu açtın. On dakika sonra masanı topluyorsun.
+- Sonra gelen kutun. Sonra hızlıca bir arama. Sonra çoktan unuttuğun bir şey hakkında bir video.
+- Peki beynin neden sürekli gemiden atlıyor?
+- Çünkü her geçiş yerini düşürüyor. Geri döndüğünde nerede kaldığını bilmiyorsun. Yeniden başlamak sıfırdan başlamak gibi geliyor ve bir sonraki dikkat dağıtıcı kazanıyor.
+- O yüzden kendine bir yer imi bırak. Tek iş. Tek bir şu anki adım, tam önünde. Dağıldığında sana tam olarak nereye döneceğini gösterir.
+- StuckFlow'da işindeki Start now'a dokun. Odak zamanlayıcısı işi ve üzerinde olduğun adımı gösterir.
+- Adım bitti mi? İşaretle, sıradaki gelsin. Dalıp gitsen bile o hâlâ seni bekliyor.
+- Bunu bir daha izle ve kaç kez neredeyse kaydırıp geçtiğini say.
 ```

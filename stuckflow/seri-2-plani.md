@@ -39,6 +39,7 @@ kırpılmış ya da yarım yazı bırakılmaz.
 - v17: yorum çağrısı ("What's the first thing you do after your alarm? Tell me in the comments.") + slogan "Start with one tick."
 - v18 (Seri 3 #1, e-posta): yeniden kanca + takip ("It's the next video. Follow so you catch it."), bir sonraki konuya (küçük kararlar) bağlanır; slogan "One line, then send."
 - v19 (Seri 3 #2, küçük kararlar): meydan okuma ("Try it today. Pick three maybes in your head, and close them before lunch."); slogan "Fewer maybes. More room."
+- v20 (Seri 3 #3, işten işe geçmek): tekrar izleme daveti ("Watch this again, and count how many times you almost scrolled away."); slogan "Drift. Then land."
 - Sıradakiler: döngü (kaydet, soru, paylaş, uygulama tam bunun için, yorum) tekrar etmeden; zorlamadan videoya uygun olanı.
 
 ## Yeni üretim kuralları (v14 ile)
@@ -58,7 +59,7 @@ Sıra: v16 gece (Slow Anchor + Warm light, YAPILDI), v17 sabah (hatırlatmalı s
 |---|---|---|---|
 | 1 | Bir e-postayı göndermek neden bu kadar zor? (kullanıcı: mesaj değil e-posta; YAPILDI, v18) | Quick Reset | |
 | 2 | Küçük bir karar vermek neden yoruyor? (YAPILDI, v19) | Cognitive Filter | |
-| 3 | Bir işe başladın ama sürekli başka şeylere geçiyorsun | Focus Timer | |
+| 3 | Bir işe başladın ama sürekli başka şeylere geçiyorsun (YAPILDI, v20) | Focus Timer | |
 | 4 | Mükemmel yapamayacaksan hiç başlamamak | Magic Split | |
 | 5 | Dinlenirken bile suçlu hissetmek | Calm My Mind | |
 | 6 | Yapılacaklar listeni hazırlamakla günü bitirmek | Today ekranı ("Your one task now", diğer işler gizli) | |
