@@ -1,0 +1,7 @@
+# StuckFlow: tüm videolar tek zip'te
+
+- Arşiv 90 MB'lık parçalara bölünmüş tek bir zip: `StuckFlow-tum-videolar.z01`, `.z02`, `.z03` … ve `StuckFlow-tum-videolar.zip`.
+- Açmak için **tüm parçaları aynı klasöre indir** ve `.zip` dosyasını aç (Windows: 7-Zip; Mac: The Unarchiver ya da Keka).
+- Komut satırı: `zip -s 0 StuckFlow-tum-videolar.zip --out tek.zip && unzip tek.zip`
+- İçinde her videonun son sürümü (`vNN/StuckFlow vNN.mp4`) ve eski sürümleri (`vNN/arsiv/`) var. `liste.txt` içeriği gösterir.
+- Hiçbir video silinmez. Her yeni videodan sonra `../zip-guncelle.sh` çalıştırılır ve yeni video zip'e eklenir.
