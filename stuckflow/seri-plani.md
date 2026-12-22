@@ -132,3 +132,9 @@ Kural: Videoda gösterilen her özellik canlı uygulamada gerçekten erişilebil
 - v16: Gece kafanın susmaması → Slow Anchor + Warm light. Gerçek ekran kaydı; kodla çizilmiş metaforlar (beynin 2:00 acil toplantı daveti, gündem kartları, sekiz çizen amber ışık, soğuktan sıcağa dönen telefon). Palet: patlıcan-siyahı + mum amberi + fildişi + soğuk mavi. Ses: Achird 1.18. Paylaşım kapanışı, slogan "Let your mind land."
 - v17: Sabah kalkıp güne başlayamamak → hatırlatmalı sabah rutini (kendi "My morning" rutini, Reminder 07:30). Gerçek ekran kaydı; kodla çizilmiş metaforlar (ertelenmiş 7:40 alarmı, "MORNING" uçurumu, karar kartları yağmuru, aynı sırayla dolan üç kutu). Palet: grafit mavi + şafak mercanı + soluk gök mavisi. Ses: Aoede 1.18. Yorum kapanışı, slogan "Start with one tick."
 - v18: Bir e-postayı göndermek neden bu kadar zor? → Quick Reset > Magic Split (gerçek ekran kaydı, "Email the landlord" görevi 5 adıma bölünür). Kodla çizilmiş metaforlar: 6 gündür taslakta bekleyen e-posta, buzdağı (1 e-posta / 5 gizli iş), donma, "Ugly is fine" ilk satır. Palet: yeşil-siyah + pirinç + buz mavisi. Ses: Achird 1.18. Kapanış: seri kancası + takip, slogan "One line, then send."
+
+## Arşiv kuralı (kullanıcı isteği: hiçbir video asla silinmez)
+- Hazırlanan hiçbir video silinmez; güncelleme gelse bile silinmez.
+- Bir video yeniden render edilmeden önce mevcut MP4, `vNN/arsiv/StuckFlow vNN (surum K, tarih).mp4` olarak arşive kopyalanır; sonra yeni sürüm aynı adla yazılır.
+- v01–v07 ve v15'in eski sürümleri git geçmişinden çıkarılıp `arsiv/` klasörlerine kondu (toplam 31 dosya).
+- Kapak görselleri `vNN/kapak/` altında tutulur (TikTok/Reels/Shorts 1080x1920, Instagram ızgarası 1080x1440, YouTube 1280x720).

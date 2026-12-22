@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<style>
+@font-face { font-family: "PJS"; font-weight: 200 800; src: url(../assets/fonts/pjs-latin.woff2) format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "PJS", sans-serif; color: #efeadf; background: #0e1412; overflow: hidden; position: relative; }
+body::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 20%, rgba(217,178,106,.10), rgba(14,20,18,0) 60%); }
+.lg { position: absolute; display: flex; align-items: center; gap: 18px; font-weight: 800; letter-spacing: -0.04em; }
+.lg i { display: block; border-radius: 22%; background: url(../assets/endcard/logo.png) center/cover; box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+.lg b { color: #d9b26a; font-weight: 800; }
+.tag { position: absolute; padding: 10px 26px; border-radius: 16px; background: rgba(217,178,106,.16); color: #d9b26a; font-weight: 800; }
+h1 { position: absolute; font-weight: 800; line-height: .98; letter-spacing: -0.05em; }
+h1 em { font-style: normal; color: #d9b26a; }
+.sub { position: absolute; font-weight: 700; color: #b9c4bf; letter-spacing: -0.02em; }
+.sub b { color: #9fd0e0; font-weight: 800; }
+.ice { position: absolute; }
+.sea { position: absolute; left: 0; right: 0; background: linear-gradient(180deg, rgba(40,74,86,.6), rgba(14,20,18,0)); border-top: 4px solid rgba(159,208,224,.6); }
+.env { position: absolute; }
+.hc { position: absolute; border-radius: 20px; border: 3px solid #d9b26a; background: rgba(23,32,29,.85); display: flex; align-items: center; font-weight: 800; }
+.hc b { border-radius: 50%; background: #d9b26a; color: #0e1412; display: flex; align-items: center; justify-content: center; flex: none; }
+.hc.f { border-color: #4a6168; border-style: dashed; color: #8fa5a0; }
+.hc.f b { background: #24312d; color: #9aa8a2; }
+</style></head>
+<body>
+<div class="lg"><i></i><span>Stuck<b>Flow</b></span></div>
+<div class="tag">✉ Drafts · saved 6 days ago</div>
+<h1>Why one email<br/>feels <em>impossible</em></h1>
+<div class="sub">It's not one task. It's <b>five</b>.</div>
+<div class="sea"></div>
+<svg class="ice" viewBox="0 0 600 560"><path d="M150,0 L450,0 L560,190 L520,420 L420,560 L180,560 L60,420 L40,190 Z" fill="rgba(159,208,224,.08)" stroke="rgba(159,208,224,.35)" stroke-width="3"/></svg>
+<svg class="env" viewBox="0 0 220 160" fill="none" stroke="#d9b26a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="14" width="192" height="132" rx="16" fill="#17201d"/><path d="M18 22 L110 92 L202 22"/></svg>
+<div id="cards"></div>
+<script>
+const M = location.hash.slice(1), $ = s => document.querySelector(s);
+const L = {
+  v:  { W:1080,H:1920, lg:[90,290,70,52], tag:[90,410,40], h1:[90,500,124], sub:[90,790,62], sea:1050, env:[430,895,210], ice:[240,1050,600,560], cards:[150,1080,780,88,104,46] },
+  ig: { W:1080,H:1440, lg:[90,70,66,48], tag:[90,180,38], h1:[90,265,128], sub:[90,550,58], sea:790, env:[440,630,200], ice:[240,790,600,560], cards:[150,815,780,84,100,44] },
+  yt: { W:1280,H:720,  lg:[60,46,56,40], tag:[60,140,30], h1:[60,200,104], sub:[60,540,46], sea:null, env:[880,70,150], ice:[690,220,560,500], cards:[720,250,500,64,82,32] },
+}[M];
+document.body.style.width = L.W + "px"; document.body.style.height = L.H + "px";
+const pos = (el, x, y) => { el.style.left = x + "px"; el.style.top = y + "px"; };
+let e = $(".lg"); pos(e, L.lg[0], L.lg[1]); e.style.fontSize = L.lg[3] + "px"; e.querySelector("i").style.width = e.querySelector("i").style.height = L.lg[2] + "px";
+e = $(".tag"); pos(e, L.tag[0], L.tag[1]); e.style.fontSize = L.tag[2] + "px";
+e = $("h1"); pos(e, L.h1[0], L.h1[1]); e.style.fontSize = L.h1[2] + "px";
+e = $(".sub"); pos(e, L.sub[0], L.sub[1]); e.style.fontSize = L.sub[2] + "px";
+if (L.sea === null) { $(".sea").style.cssText += `left:${L.ice[0]-20}px;right:auto;width:${L.W-L.ice[0]+20}px;top:${L.ice[1]}px;height:${L.H-L.ice[1]}px;border-radius:0`; } else { $(".sea").style.top = L.sea + "px"; $(".sea").style.height = (L.H - L.sea) + "px"; }
+e = $(".env"); pos(e, L.env[0], L.env[1]); e.style.width = L.env[2] + "px"; e.style.height = (L.env[2] * 160 / 220) + "px";
+e = $(".ice"); pos(e, L.ice[0], L.ice[1]); e.style.width = L.ice[2] + "px"; e.style.height = L.ice[3] + "px";
+const [cx, cy, cw, ch, cs, cf] = L.cards;
+["Find the details","Pick the tone","Guess their reaction","Write the words","Press send"].forEach((t, i) => {
+  const d = document.createElement("div"); d.className = "hc" + (i > 2 ? " f" : "");
+  d.style.cssText = `left:${cx}px;top:${cy + i*cs}px;width:${cw}px;height:${ch}px;font-size:${cf}px;padding:0 ${cf*0.7}px;gap:${cf*0.55}px`;
+  d.innerHTML = `<b style="width:${ch*0.58}px;height:${ch*0.58}px;font-size:${cf*0.7}px">${i+1}</b>${t}`;
+  $("#cards").appendChild(d);
+});
+if (M === "yt") { $("h1").innerHTML = "Why one<br/>email feels<br/><em>impossible</em>"; $(".env").style.left = (L.ice[0] + L.ice[2]/2 - 75) + "px"; }
+</script></body></html>
