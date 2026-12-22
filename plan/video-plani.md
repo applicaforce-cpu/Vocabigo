@@ -56,7 +56,7 @@ Zamanlanmış oturumlarda `git push` 403 verebiliyor (depo oturumun yetkili kayn
 | 7 | Aynı kökten kelimeler: compete, competition, competitor, competent | bekliyor |
 | 8 | Yanıltan kelimeler 2: college, magazine, pension (anlamları üretmeden önce doğrula) | bekliyor |
 | 9 | Get ile 4 phrasal verb: get up, get over, get along, get away | bekliyor |
-| 10 | Uygulamada ligde yarışıyorum (animasyon; rakipler "Bot") | bekliyor |
+| 10 | Uygulamada ligde yarışıyorum (animasyon; rakipler "Bot") | yapıldı (26-ligde-yarisiyorum) |
 
 ## Kullanılan kelimeler (tekrar etme)
 adverse, averse, inherent, inherit, eminent, imminent, sensible, sensitive, principal, principle, complement, compliment,
@@ -74,3 +74,4 @@ avoid, answer, answering, decide, finish, finishing, suggest, leave, leaving, po
 mandatory, mandate, benevolent, malevolent, bene, mal, spect, inspect, prospect (34 - Hafıza teknikleri ile kelime ezberleme, bonus)
 predict, contradict, dictate, verdict, edict, dict (35 - Aynı kökten kelimeler, bonus)
 phrasal verb, put, put off, put up with, put forward, put out, put across (36 - Phrasal verb put, bonus)
+surpass, formidable, relentless, triumph (26 - Ligde yarışıyorum, Gün 10)

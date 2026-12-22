@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+@font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF;
+      }
+      
+      
+      
+:root { --font: "Plus Jakarta Sans", sans-serif; --gold: #ffc83d; --navy: #140f2e; --navy2: #0a0719; --orange: #ff6a1a; --orange2: #e8550c; --ink: #1b1340; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d0a26; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: #0d0a26; }
+.clip { position: absolute; inset: 0; }
+#bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 20%, #2a1c6e 0, #150f3d 50%, #070517 100%); overflow: hidden; }
+#bg .beam { position: absolute; top: -200px; width: 380px; height: 1500px; background: linear-gradient(180deg, rgba(255,230,160,.30), rgba(255,230,160,0)); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); transform-origin: 50% 0; }
+#bg .b1 { left: 40px; transform: rotate(14deg); } #bg .b2 { left: 700px; transform: rotate(-14deg); } #bg .b3 { left: 370px; opacity: .6; }
+#bg .floor { position: absolute; left: -100px; right: -100px; top: 900px; height: 1100px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 4px, transparent 4px 90px); }
+#top { position: absolute; left: 70px; right: 70px; top: 150px; display: flex; align-items: center; justify-content: space-between; color: #fff; }
+#top .lab { font-size: 32px; font-weight: 800; background: var(--gold); color: var(--ink); padding: 8px 22px; border-radius: 14px; box-shadow: 0 6px 0 #b8861a; }
+#top .leg { font-size: 30px; font-weight: 800; color: #cfc8ff; }
+#top .leg b { background: #6a5cff; color: #fff; padding: 2px 10px; border-radius: 8px; font-size: 26px; }
+#board { position: absolute; left: 70px; right: 70px; top: 240px; height: 620px; }
+.row { position: absolute; left: 0; right: 0; height: 112px; border-radius: 28px; background: rgba(255,255,255,.09); border: 3px solid rgba(255,255,255,.18); display: flex; align-items: center; padding: 0 26px; gap: 22px; color: #fff; font-size: 44px; font-weight: 800; }
+.row .em { width: 72px; height: 72px; border-radius: 50%; background: #3b2f8f; display: flex; align-items: center; justify-content: center; font-size: 40px; flex: none; }
+.row .nm { flex: none; width: 250px; }
+.row .tag { font-size: 28px; background: #6a5cff; padding: 3px 12px; border-radius: 8px; margin-left: 8px; vertical-align: middle; }
+.row .bar { flex: 1; height: 22px; border-radius: 11px; background: rgba(255,255,255,.12); overflow: hidden; }
+.row .bar i { display: block; height: 100%; border-radius: 11px; background: linear-gradient(90deg, #6a5cff, #b6aaff); }
+.row.me { background: linear-gradient(90deg, #ffd45e, #ffb21f); color: var(--ink); border-color: #fff3c4; box-shadow: 0 0 60px rgba(255,200,61,.55); z-index: 5; }
+.row.me .em { background: #fff; } .row.me .bar { background: rgba(0,0,0,.15); } .row.me .bar i { background: var(--ink); }
+.crown { position: absolute; right: 20px; top: 14px; font-size: 56px; line-height: 1; opacity: 0; }
+#cards { position: absolute; left: 70px; right: 70px; top: 880px; height: 290px; }
+.card { position: absolute; inset: 0; opacity: 0; background: #fff; color: var(--ink); border-radius: 40px; box-shadow: 0 14px 0 var(--orange), 0 30px 70px rgba(0,0,0,.5); padding: 30px 40px; }
+.card .w { font-size: 100px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; color: #4a36d6; }
+.card .m { margin-top: 6px; font-size: 62px; font-weight: 800; color: var(--ink); opacity: 0; }
+.card .x { margin-top: 4px; font-size: 36px; font-weight: 700; opacity: 0; color: #6b5f9a; }
+.card.big { display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.card.big .t { font-size: 64px; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
+.card.big .t em { font-style: normal; color: #e5342b; }
+.card.big .s { margin-top: 12px; font-size: 40px; font-weight: 700; color: #6b5f9a; }
+#caps { position: absolute; left: 30px; width: 580px; top: 1378px; height: 150px; }
+.cap { font-family: var(--font); position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; }
+.cap .w { display: inline-block; margin: 0 6px; font-size: 58px; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em; color: #fff; -webkit-text-stroke: 14px #1b1340; paint-order: stroke fill; }
+/* Avatar: beyaz kart, sağ alt (referanstaki gibi), ağız ve eller seslendirmeyle */
+      #av { position: absolute; left: 626px; top: 1190px; width: 420px; height: 520px; border-radius: 64px; overflow: hidden; border: 6px solid #ffc83d; background: linear-gradient(180deg, #ffffff, #f3f5fa); box-shadow: 0 26px 60px rgba(0,0,0,.5); }
+      #av .face { position: absolute; left: -70px; top: 0; width: 560px; height: 560px; transform-origin: 50% 90%; }
+      #av img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+      #av img.m0 { opacity: 1; }
+      .hand { position: absolute; width: 142px; height: 234px; transform: translateY(300px); transform-origin: 50% 85%; }
+      .hand svg { display: block; width: 100%; height: 100%; }
+      #hR { left: 250px; top: 292px; }
+      #hL { left: 28px; top: 304px; }
+      #hL svg { transform: scaleX(-1); }
+
+      /* Kapanış kartı */
+      #endcard { background: radial-gradient(ellipse at 50% 30%, #16264a 0, var(--navy) 55%, var(--navy2) 100%); }
+      #endcard .sheet { position: absolute; left: 80px; right: 120px; top: 440px; background: #fff; border-radius: 48px; padding: 56px 52px; box-shadow: 0 14px 0 var(--orange), 0 30px 80px rgba(0,0,0,.45); }
+      #endcard .rw { display: flex; align-items: center; gap: 32px; }
+      #endcard .icon { width: 160px; height: 160px; border-radius: 46px; background: #202327 url(assets/endcard/icon.png) center/cover no-repeat; flex: none; }
+      #endcard h1 { font-size: 100px; font-weight: 800; letter-spacing: -0.045em; color: var(--ink); line-height: 1; }
+      #endcard h1 b { color: var(--orange); font-weight: 800; }
+      #endcard p { margin-top: 12px; white-space: nowrap; font-size: 28px; font-weight: 600; color: #6b625b; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 880px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .next { position: absolute; top: 1090px; left: 60px; right: 140px; text-align: center; }
+      #endcard .next span { display: inline-block; background: var(--orange2); color: #fff; font-size: 40px; font-weight: 800; padding: 14px 36px; border-radius: 26px; }
+        </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="38.42" data-width="1080" data-height="1920">
+      <div id="bg"><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="floor"></div></div>
+
+      <div id="main-scene" class="clip" data-start="0" data-duration="32.15" data-track-index="0">
+        <div id="top" data-layout-allow-safe-zone><div class="lab">Vocabigo · Lig arenası</div><div class="leg">Rakipler: <b>BOT</b></div></div>
+        <div id="board"></div>
+        <div id="cards">
+          <div class="card big" id="cHook"><div class="t">Hepsini geçmem lazım<br /><em>Hangi kelimelerle?</em></div></div>
+          <div class="card" id="c0"><div class="w">surpass</div><div class="m">Geçmek, üstün gelmek</div><div class="x">pass içinde saklı: önündekini geç</div></div>
+          <div class="card" id="c1"><div class="w">formidable</div><div class="m">Zorlu</div><div class="x">a formidable opponent = zorlu rakip</div></div>
+          <div class="card" id="c2"><div class="w">relentless</div><div class="m">Yılmaz, amansız</div><div class="x">a relentless effort = yılmaz çaba</div></div>
+          <div class="card" id="c3"><div class="w">triumph</div><div class="m">Zafer</div><div class="x">ligin en üstündeki yer</div></div>
+          <div class="card big" id="cTers"><div class="t">Yukarı çıkaran <em>hız</em> değil</div><div class="s">kelimeyi gerçekten tanımak</div></div>
+          <div class="card big" id="cCom"><div class="t">💬 Takıldığın kelimeyi<br />yoruma yaz</div><div class="s">Sıradaki bölümde bakalım</div></div>
+        </div>
+      </div>
+
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="38.42" data-track-index="1" data-volume="1"></audio>
+
+<div id="endcard" class="clip" data-start="32.15" data-duration="6.27" data-track-index="2">
+        <div class="sheet">
+          <div class="rw">
+            <div class="icon"></div>
+            <div><h1>Voca<b>bigo</b></h1><p>Easy to Learn. Fast to Grow. Fun to Play.</p></div>
+          </div>
+        </div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="next"><span>Kaydet ve indir 🔖</span></div>
+      </div>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="32.35" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
+
+      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="38.42" data-track-index="4" data-layout-allow-safe-zone>
+        <div id="av">
+          <div class="face" id="face">
+            <img class="m0" src="assets/avatar/m0.png" alt="" /><img class="m1" src="assets/avatar/m1.png" alt="" /><img class="m2" src="assets/avatar/m2.png" alt="" /><img class="m3" src="assets/avatar/m3.png" alt="" />
+          </div>
+          <div class="hand" id="hL"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+          <div class="hand" id="hR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+        </div>
+      </div>
+    </div>
+
+
+      
+      <div id="capsw" class="clip" data-start="0" data-duration="38.42" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const S = window.T.S;
+      // Lig tablosu: yalnızca sıra ve göreli çubuklar var, sayı yok. Rakipler Bot etiketli.
+      const ROWS = [["🦅", "Kartal", 92], ["🦁", "Aslan", 80], ["🐆", "Pars", 68], ["🦊", "Şahin", 56], ["⭐", "Sen", 40]];
+      const H = 124, board = document.getElementById("board");
+      ROWS.forEach((r, i) => {
+        const d = document.createElement("div"); d.className = "row" + (i === 4 ? " me" : ""); d.id = "r" + i; d.style.top = i * H + "px";
+        d.innerHTML = `<div class="em">${r[0]}</div><div class="nm">${r[1]}${i === 4 ? "" : '<span class="tag">BOT</span>'}</div><div class="bar"><i id="bar${i}" style="width:${r[2]}%"></i></div>`;
+        board.appendChild(d);
+      });
+      const slot = [0, 1, 2, 3, 4]; // slot[i] = satır sırası (üstten)
+      const fade = (sel, t) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, t);
+      const show = (sel, t, o = {}) => tl.fromTo(sel, { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.8)", immediateRender: false, ...o }, t);
+      const hide = (sel, t) => tl.to(sel, { opacity: 0, y: -30, duration: 0.2, ease: "power2.in" }, t);
+
+      tl.from("#board .row", { x: -300, opacity: 0, duration: 0.4, stagger: 0.08, ease: "power3.out" }, S.hook);
+      show("#cHook", S.hook + 0.3); hide("#cHook", S.words[0].show - 0.25);
+
+      // Her kelimede "Sen" satırı bir rakibi geçer: sen yukarı, rakip bir aşağı
+      S.words.forEach((p, i) => {
+        const me = 4 - i, other = me - 1;
+        show("#c" + i, p.show);
+        tl.fromTo("#c" + i + " .m", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, immediateRender: false }, p.mean);
+        fade("#c" + i + " .x", p.mean + 0.4);
+        tl.to("#r4", { y: "-=" + H, duration: 0.55, ease: "back.out(1.5)" }, p.climb);
+        tl.to("#r" + other, { y: "+=" + H, duration: 0.55, ease: "power2.inOut" }, p.climb);
+        tl.fromTo("#bar4", { width: (40 + i * 14) + "%" }, { width: (40 + (i + 1) * 14) + "%", duration: 0.55, immediateRender: false }, p.climb);
+        hide("#c" + i, i < 3 ? S.words[i + 1].show - 0.25 : S.stopLast);
+      });
+      tl.to("#r4", { y: "-=0", scale: 1.04, duration: 0.3, yoyo: true, repeat: 1 }, S.words[3].climb + 0.7);
+      tl.call(() => { document.querySelector("#r4 .em").textContent = "👑"; }, null, S.words[3].climb + 0.6);
+      tl.call(() => { document.querySelector("#r4 .em").textContent = "⭐"; }, null, S.words[3].climb - 0.3);
+      show("#cTers", S.ters); hide("#cTers", S.comment - 0.2);
+      show("#cCom", S.comment);
+      tl.fromTo("#cCom", { y: 0 }, { y: -10, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, S.comment + 0.9);
+
+// Altyazılar
+      const capsEl = document.getElementById("caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        c.words.forEach((w, j) => { const s = document.createElement("span"); s.className = "w"; s.id = `cap${i}w${j}`; s.textContent = w.t; el.appendChild(s); });
+        capsEl.appendChild(el);
+        tl.fromTo(el, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, c.start);
+        tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, j) => {
+          tl.set(`#cap${i}w${j}`, { color: "#ffc83d" }, w.s);
+          if (j < c.words.length - 1) tl.set(`#cap${i}w${j}`, { color: "#fff" }, c.words[j + 1].s);
+        });
+      });
+
+      // Avatar: ağız (T.mouth), baş sallanması, eller (T.gest)
+      const imgs = [0, 1, 2, 3].map((k) => "#av .m" + k);
+      window.T.mouth.forEach(([t, v]) => { if (t === 0) return; imgs.forEach((sel, k) => tl.set(sel, { opacity: k === v ? 1 : 0 }, t)); });
+      tl.fromTo("#av", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 0.05);
+      const bobs = Math.floor(S.end / 1.4);
+      for (let k = 0; k < bobs; k++) tl.to("#face", { rotation: k % 2 ? -1.5 : 1.5, y: k % 2 ? 2 : -4, duration: 1.4, ease: "sine.inOut" }, k * 1.4);
+      const DOWN = 300;
+      const up = (h, t, o = {}) => tl.fromTo(h, { y: DOWN, x: 0, rotation: 0 }, { y: 40, x: 0, rotation: 0, duration: 0.2, ease: "power2.out", immediateRender: false, ...o }, t);
+      const down = (h, t) => tl.to(h, { y: DOWN, x: 0, rotation: 0, duration: 0.25, ease: "power2.in" }, t);
+      window.T.gest.forEach(([t, g]) => {
+        if (g === "beatL" || g === "beatR") {
+          const h = g === "beatL" ? "#hL" : "#hR", r = g === "beatL" ? -1 : 1;
+          up(h, t, { y: 70, rotation: 6 * r });
+          tl.to(h, { y: 95, rotation: -2 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.22);
+          tl.to(h, { y: 65, rotation: 5 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.4);
+          down(h, t + 0.6);
+        } else if (g === "both") {
+          ["#hL", "#hR"].forEach((h, i) => {
+            const r = i ? 1 : -1;
+            up(h, t, { y: 25, rotation: 10 * r });
+            tl.to(h, { rotation: -6 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.2);
+            tl.to(h, { rotation: 8 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.32);
+            down(h, t + 0.62);
+          });
+        } else if (g === "wave") {
+          up("#hR", t, { y: 10, rotation: -12 });
+          for (let k = 0; k < 5; k++) tl.to("#hR", { rotation: k % 2 ? -14 : 16, duration: 0.16, ease: "sine.inOut" }, t + 0.2 + k * 0.16);
+          down("#hR", t + 1.05);
+        }
+      });
+
+      // Kapanış kartı
+      tl.from("#endcard .sheet", { y: -400, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, S.end + 0.05);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, S.end + 0.2);
+      tl.from("#endcard .next", { scale: 0.6, opacity: 0, duration: 0.3, ease: "back.out(2)" }, S.end + 0.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
