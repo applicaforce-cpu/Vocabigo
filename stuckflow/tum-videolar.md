@@ -1,4 +1,4 @@
-# StuckFlow: tüm videolar (v01–v15), prompt formatında
+# StuckFlow: tüm videolar (v01–v18), prompt formatında
 
 Her blok tek başına bir prompt olarak kopyalanabilir (ör. ChatGPT'ye vererek benzer ama tekrarsız yeni bir video yazdırmak ya da başka dilde yeniden üretmek için).
 
@@ -490,4 +490,103 @@ Türkçe karşılığı:
 - StuckFlow'da hazır beş dakikalık rutinler var. Başlat'a dokun, sayaç çalışsın.
 - Her adımı yaptıkça işaretle. Üç işaret ve bitti.
 - Söyle bakalım. En çok neyi erteliyorsun?
+```
+
+## v16: Gece 2'de beynin toplantı yaptı
+
+```
+StuckFlow için 9:16 dikey kısa video (v16).
+Başlık: Gece 2. Vücudun bitkin. Beynin toplantı çağırdı.
+Problem: Gece susmayan düşünceler, uyuyamamak
+Uygulama özelliği: Mind > Slow Anchor (gözle takip edilen yavaş ışık) + Warm light (sıcak ekran)
+Ses: Google Chirp3-HD Achird, sıcak ve hafif hızlı
+Kapanış türü: Paylaşım çağrısı
+Kapanış sloganı: StuckFlow. Let your mind land.
+
+İngilizce seslendirme:
+- It's 2 AM. Your body is exhausted. Your brain just called a meeting.
+- That thing you said in 2019. Tomorrow's to-do list. A song you haven't heard in years.
+- And telling yourself to stop thinking? That only makes it louder.
+- So don't fight your thoughts. Give your mind something slower to follow.
+- One soft light, moving in a slow loop. Follow it with your eyes, and let your breathing slow down with it.
+- And turn your screen warm and dim. A bright screen at night keeps the day going.
+- In StuckFlow, open Mind and tap Slow Anchor. A warm light drifts on a slow loop. Just follow it.
+- Then switch Warm light on, and the screen softens for the night.
+- Send this to someone who is still awake right now.
+
+Türkçe karşılığı:
+- Saat gece 2. Vücudun bitkin. Beynin az önce bir toplantı çağırdı.
+- 2019'da söylediğin o şey. Yarının yapılacaklar listesi. Yıllardır duymadığın bir şarkı.
+- Peki kendine "düşünmeyi bırak" demek? Bu sadece sesi daha da açar.
+- O yüzden düşüncelerinle savaşma. Zihnine takip edecek daha yavaş bir şey ver.
+- Yavaş bir döngüde hareket eden tek bir yumuşak ışık. Gözlerinle takip et, nefesin de onunla birlikte yavaşlasın.
+- Ve ekranını sıcak ve loş yap. Gece parlak bir ekran günü uzatır.
+- StuckFlow'da Mind'ı aç ve Slow Anchor'a dokun. Sıcak bir ışık yavaş bir döngüde süzülür. Sadece takip et.
+- Sonra Warm light'ı aç, ekran gece için yumuşasın.
+- Bunu şu an hâlâ uyanık olan birine gönder.
+```
+
+## v17: Alarm 40 dakika önce çaldı, ama başlayamıyorsun
+
+```
+StuckFlow için 9:16 dikey kısa video (v17).
+Başlık: Alarm 40 dakika önce çaldı. Uyanıksın. Ama başlayamıyorsun.
+Problem: Sabah kalkıp güne başlayamamak
+Uygulama özelliği: Routines > kendi sabah rutini + Reminder (07:30 hatırlatma, adımları işaretleme)
+Ses: Google Chirp3-HD Aoede, sıcak ve hafif hızlı
+Kapanış türü: Yorum çağrısı
+Kapanış sloganı: StuckFlow. Start with one tick.
+
+İngilizce seslendirme:
+- Your alarm went off forty minutes ago. You're awake. You just can't start.
+- Phone in hand. Ceiling. Five more minutes. And the whole morning starts to feel like a cliff.
+- You're not lazy. A morning is a pile of tiny decisions, and your brain is still loading.
+- So take the decisions away. Pick three easy moves. Same ones, same order, every day.
+- Water. Curtains. One important task. No thinking. Just the next tick.
+- In StuckFlow, open your morning routine, set the reminder to seven thirty, and save.
+- At seven thirty, it gives you a gentle nudge. Then tick, tick, tick.
+- Be honest. What's the first thing you do after your alarm? Tell me in the comments.
+
+Türkçe karşılığı:
+- Alarmın kırk dakika önce çaldı. Uyanıksın. Sadece başlayamıyorsun.
+- Elinde telefon. Tavan. Beş dakika daha. Ve bütün sabah bir uçurum gibi görünmeye başlıyor.
+- Tembel değilsin. Sabah, küçük kararlardan oluşan bir yığın ve beynin hâlâ yükleniyor.
+- O yüzden kararları ortadan kaldır. Üç kolay hamle seç. Hep aynıları, aynı sırayla, her gün.
+- Su. Perde. Tek önemli iş. Düşünmek yok. Sadece sıradaki tik.
+- StuckFlow'da sabah rutinini aç, hatırlatmayı yedi buçuğa ayarla ve kaydet.
+- Saat yedi buçukta sana nazikçe hatırlatır. Sonra tik, tik, tik.
+- Dürüst ol. Alarm çaldıktan sonra yaptığın ilk şey ne? Yorumlarda anlat.
+```
+
+## v18: O e-posta altı gündür taslaklarda bekliyor
+
+```
+StuckFlow için 9:16 dikey kısa video (v18).
+Başlık: O e-posta altı gündür taslaklarda bekliyor
+Problem: Bir e-postayı gönderememek, ertelemek
+Uygulama özelliği: Quick Reset ("I keep putting things off" > "I don't know where to start") > Magic Split + Start now
+Ses: Google Chirp3-HD Achird, sıcak ve hafif hızlı
+Kapanış türü: Seri kancası + takip çağrısı (bir sonraki videoya bağlanır)
+Kapanış sloganı: StuckFlow. One line, then send.
+Kapak: son karede (TikTok/Reels/Shorts, Instagram ızgarası, YouTube sürümleri v18/kapak/ altında)
+
+İngilizce seslendirme:
+- That email has been sitting in your drafts for six days.
+- It's a two-minute job. You open it. You read it. You close it again.
+- So why does one email feel impossible?
+- Because it isn't one task. It's five hidden ones. Find the details. Pick the tone. Guess how they'll react.
+- Your brain sees all five at once, and freezes. So shrink it. Write just the first line. Ugly is fine.
+- In StuckFlow, tap Quick Reset. Tell it what's going on. I keep putting it off. I don't know where to start.
+- It suggests Magic Split. Tap Start now, and that email turns into small steps.
+- And if even tiny decisions wear you out, there's a reason for that too. It's the next video. Follow so you catch it.
+
+Türkçe karşılığı:
+- O e-posta altı gündür taslaklarında bekliyor.
+- İki dakikalık bir iş. Açıyorsun. Okuyorsun. Yine kapatıyorsun.
+- Peki tek bir e-posta neden imkânsız geliyor?
+- Çünkü o tek bir iş değil. Beş gizli iş. Detayları bul. Tonu seç. Nasıl tepki vereceklerini tahmin et.
+- Beynin beşini birden görüyor ve donup kalıyor. O yüzden küçült. Sadece ilk satırı yaz. Çirkin olması sorun değil.
+- StuckFlow'da Quick Reset'e dokun. Neler olduğunu anlat. Sürekli erteliyorum. Nereden başlayacağımı bilmiyorum.
+- Sana Magic Split'i öneriyor. Start now'a dokun ve o e-posta küçük adımlara dönüşsün.
+- Ve küçük kararlar bile seni yoruyorsa, onun da bir sebebi var. Sonraki videoda. Kaçırmamak için takip et.
 ```
