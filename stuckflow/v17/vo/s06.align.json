@@ -1,0 +1,74 @@
+{
+"words": [
+{
+"text": "In",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "StuckFlow,",
+"start": 0.1,
+"end": 0.58
+},
+{
+"text": "open",
+"start": 0.88,
+"end": 1.12
+},
+{
+"text": "your",
+"start": 1.12,
+"end": 1.28
+},
+{
+"text": "morning",
+"start": 1.28,
+"end": 1.48
+},
+{
+"text": "routine,",
+"start": 1.48,
+"end": 1.9
+},
+{
+"text": "set",
+"start": 2.32,
+"end": 2.52
+},
+{
+"text": "the",
+"start": 2.52,
+"end": 2.66
+},
+{
+"text": "reminder",
+"start": 2.66,
+"end": 2.94
+},
+{
+"text": "to",
+"start": 2.94,
+"end": 3.18
+},
+{
+"text": "seven",
+"start": 3.18,
+"end": 3.38
+},
+{
+"text": "thirty,",
+"start": 3.38,
+"end": 3.7
+},
+{
+"text": "and",
+"start": 3.7,
+"end": 4.12
+},
+{
+"text": "save.",
+"start": 4.12,
+"end": 4.4
+}
+]
+}

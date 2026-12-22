@@ -36,7 +36,8 @@ kırpılmış ya da yarım yazı bırakılmaz.
 - v14: "bu uygulama tam bu an için yapıldı" türü ("That's the exact moment StuckFlow was made for.")
 - v15: kişisel soru ("So tell me. What do you put off the most?") + konuya özel slogan ve kapanış ekranı
 - v16: paylaşım çağrısı ("Send this to someone who is still awake right now.") + slogan "Let your mind land."
-- Sıradakiler: yorum çağrısı ya da yeni bir tür; zorlamadan videoya uygun olanı.
+- v17: yorum çağrısı ("What's the first thing you do after your alarm? Tell me in the comments.") + slogan "Start with one tick."
+- Sıradakiler: döngü (kaydet, soru, paylaş, uygulama tam bunun için, yorum) tekrar etmeden; zorlamadan videoya uygun olanı.
 
 ## Yeni üretim kuralları (v14 ile)
 - Uygulama sahneleri gerçek ekran kaydı (Playwright CDP screencast, 780x1688; `html{zoom:2}`), HyperFrames içinde <video> olarak, dokunuşlar seslendirmedeki kelimeye hizalı.
@@ -49,7 +50,7 @@ kırpılmış ya da yarım yazı bırakılmaz.
 - Soru kapanışı doğrudan ve kişisel olsun: ör. "What do you put off the most?" (En çok neye üşeniyorsun / neyi erteliyorsun?)
 
 ## Seri 3 listesi (kullanıcıdan, v16 sırasında)
-Sıra: v16 gece (Slow Anchor + Warm light, YAPILDI), v17 sabah (hatırlatmalı sabah rutini), sonra aşağıdaki liste sırayla. Her biri story-loop yapısıyla, aceleye getirilmeden.
+Sıra: v16 gece (Slow Anchor + Warm light, YAPILDI), v17 sabah (hatırlatmalı sabah rutini, YAPILDI), sonra aşağıdaki liste sırayla. Her biri story-loop yapısıyla, aceleye getirilmeden.
 
 | # | Konu | Bağlanacak özellik | Durum |
 |---|---|---|---|
