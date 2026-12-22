@@ -41,3 +41,8 @@ kırpılmış ya da yarım yazı bırakılmaz.
 - Uygulama sahneleri gerçek ekran kaydı (Playwright CDP screencast, 780x1688; `html{zoom:2}`), HyperFrames içinde <video> olarak, dokunuşlar seslendirmedeki kelimeye hizalı.
 - Soyut AI metaforları kullanılabilir (kullanıcı izni). Görseller HeyGen GPT Image 2.6, 9:16; Gemini görsel API bu anahtarda kapalı (403).
 - HeyGen ücretsiz görsel hakkı aylık 3; dolunca metaforlar kodla (SVG/CSS) çizilir.
+
+## Kapanış kuralları (kullanıcı geri bildirimi, v15 sonrası)
+- Seslendirmede "StuckFlow. Get unstuck, find your flow!" her videoda tekrar edilmez. İsimden sonra gelen slogan videonun konusuna göre değişir (ör. üşengeçlik: "StuckFlow. Five minutes is enough to start.").
+- Kapanış ekranı her videoda aynı olmaz: düzen, renk, logo yerleşimi ve ekrandaki slogan videoya göre değişir. App Store ve Google Play rozetleri her zaman kalır.
+- Soru kapanışı doğrudan ve kişisel olsun: ör. "What do you put off the most?" (En çok neye üşeniyorsun / neyi erteliyorsun?)
