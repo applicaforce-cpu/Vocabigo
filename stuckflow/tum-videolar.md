@@ -1,0 +1,493 @@
+# StuckFlow: tüm videolar (v01–v15), prompt formatında
+
+Her blok tek başına bir prompt olarak kopyalanabilir (ör. ChatGPT'ye vererek benzer ama tekrarsız yeni bir video yazdırmak ya da başka dilde yeniden üretmek için).
+
+**Ortak kurallar (her prompta eklenebilir):** 9:16 dikey, 25–40 sn, sinematik ve premium (koyu/mat zemin, metalik vurgular, her videoda farklı palet). İlk 2 sn'de güçlü kanca, empatik ve sıcak ton, kelime kelime büyük altyazı. Anlatıcı kişisel sağlık iddiasında bulunmaz, tıbbi/bilimsel ifade yok. Pro ve fiyat gösterilmez. Sonda logo, isim, konuya özel slogan, App Store ve Google Play rozetleri; veda cümlesi yok. Kapanış türü ve kapanış ekranı videodan videoya değişir.
+
+Not: v01–v14'ün sonunda ortak slogan "StuckFlow. Get unstuck, find your flow!" kullanıldı. v15'ten itibaren slogan konuya göre değişiyor.
+
+## v01: 3 saattir başlamak üzeresin
+
+```
+StuckFlow için 9:16 dikey kısa video (v01).
+Başlık: 3 saattir başlamak üzeresin
+Problem: Başlayamamak, ilk adımı görememek
+Uygulama özelliği: Magic Split (Sihirli Böl) + Start now
+Ses: Google Chirp3-HD Achird, sıcak ve hafif hızlı
+Kapanış türü: Yorum çağrısı
+Kapanış sloganı: StuckFlow. Get unstuck, find your flow!
+
+İngilizce seslendirme:
+- You've been about to start for three hours.
+- Twelve tabs open. Third snack. Still nothing.
+- And that voice in your head says: why are you so lazy?
+- Hey, you're not lazy.
+- Your brain can't see the first step so the whole task turns into a wall.
+- Make it tiny. Open the doc. Write the title. That counts.
+- So I built StuckFlow. Magic Split cuts the wall into tiny steps and you just tap Start now.
+- Do you get stuck before you even start, too? Tell me in the comments.
+
+Türkçe karşılığı:
+- Üç saattir "başlamak üzeresin".
+- On iki sekme açık. Üçüncü atıştırmalık. Hâlâ hiçbir şey yok.
+- Ve kafandaki ses diyor ki: neden bu kadar tembelsin?
+- Hey, tembel değilsin.
+- Beynin ilk adımı göremiyor, o yüzden görevin tamamı bir duvara dönüşüyor.
+- Küçült onu. Belgeyi aç. Başlığı yaz. Bu da sayılır.
+- Ben de bu yüzden StuckFlow'u yaptım. Sihirli Böl (Magic Split) duvarı küçücük adımlara ayırır, sen de sadece Şimdi Başla'ya (Start now) dokunursun.
+- Sen de başlamadan önce takılıp kalıyor musun? Yorumlarda anlat bana.
+```
+
+## v02: Gece 11'de gelen enerji
+
+```
+StuckFlow için 9:16 dikey kısa video (v02).
+Başlık: Gece 11'de gelen enerji
+Problem: Gece geç saatte gelen verim patlaması, uykusuzluk
+Uygulama özelliği: 5 dakikalık beyin boşaltma rutini
+Ses: Google Chirp3-HD Aoede, sıcak ve hafif hızlı
+Kapanış türü: Soru
+Kapanış sloganı: StuckFlow. Get unstuck, find your flow!
+
+İngilizce seslendirme:
+- It's 11 PM, and suddenly you want to do everything.
+- The inbox. The laundry. That email from last week.
+- All day, nothing. And now you're unstoppable. Why?
+- Maybe because the day finally got quiet. Nobody needs you. Nothing else is competing.
+- But a late burst costs sleep, and tomorrow starts tired.
+- So catch it earlier. Five minutes. Write everything down. Pick one thing for tomorrow.
+- StuckFlow has a five minute brain dump for exactly this. Write it out, pick one task, phone away.
+- Is 11 PM your only productive hour, too?
+
+Türkçe karşılığı:
+- Saat gece 11 ve birden her şeyi yapmak istiyorsun.
+- Gelen kutusu. Çamaşır. Geçen haftaki o e-posta.
+- Bütün gün hiçbir şey. Şimdi ise durdurulamazsın. Neden?
+- Belki de gün sonunda sessizleştiği için. Kimse senden bir şey istemiyor. Rekabet eden başka bir şey yok.
+- Ama geç gelen bu enerji uykudan çalar, yarın yorgun başlar.
+- O yüzden daha erken yakala. Beş dakika. Aklındaki her şeyi yaz. Yarın için tek bir şey seç.
+- StuckFlow'da tam bunun için beş dakikalık bir "beyin boşaltma" rutini var. Yaz, tek görevi seç, telefonu bırak.
+- Senin de tek verimli saatin gece 11 mi?
+```
+
+## v03: Sabah başlayacaktın, saat 4 oldu
+
+```
+StuckFlow için 9:16 dikey kısa video (v03).
+Başlık: Sabah başlayacaktın, saat 4 oldu
+Problem: Kendine verdiğin sözü tutamamak
+Uygulama özelliği: Tek görev + tek sonraki adım + Start now
+Ses: Google Chirp3-HD Achird, sıcak ve hafif hızlı
+Kapanış türü: Soru
+Kapanış sloganı: StuckFlow. Get unstuck, find your flow!
+
+İngilizce seslendirme:
+- You promised yourself you'd start this morning.
+- It's 4 PM. The file is still closed.
+- That's not weak willpower. Promises like this break for three common reasons.
+- One. The promise had no first step. Work on the project is a wall, not a step.
+- Two. It only lived in your head. And out of sight is out of mind.
+- Three. Something louder showed up, and it won.
+- So make the promise tiny, and put it where you'll see it. StuckFlow shows one task, one next step, and Start now.
+- Are you one of those people who decide to start, and then never quite do?
+
+Türkçe karşılığı:
+- Sabah başlayacağına kendine söz vermiştin.
+- Saat akşam 4. Dosya hâlâ kapalı.
+- Bu irade zayıflığı değil. Böyle sözler üç yaygın nedenle tutulmaz.
+- Bir. Sözün ilk bir adımı yoktu. "Projeyle ilgilen" bir adım değil, duvardır.
+- İki. Söz sadece kafanın içinde yaşadı. Gözden uzak, gönülden de uzak.
+- Üç. Daha gürültülü bir şey çıktı ve kazandı.
+- O yüzden sözü küçült ve göreceğin yere koy. StuckFlow tek görev, tek sonraki adım ve "Şimdi başla" gösterir.
+- Sen de başlamaya karar verip sonra bir türlü başlayamayanlardan mısın?
+```
+
+## v04: Bacağın zıplamayı bırakmıyor
+
+```
+StuckFlow için 9:16 dikey kısa video (v04).
+Başlık: Bacağın zıplamayı bırakmıyor
+Problem: Yerinde duramamak, huzursuz beden
+Uygulama özelliği: 5 dakikalık hareket molası
+Ses: Google Chirp3-HD Aoede, sıcak ve hafif hızlı
+Kapanış türü: Soru
+Kapanış sloganı: StuckFlow. Get unstuck, find your flow!
+
+İngilizce seslendirme:
+- You finally want to finish the thing you have been putting off.
+- But your leg will not stop bouncing. You stand up. Sit down. Stand up again.
+- That is not you being difficult. Maybe your body just needs to move before your mind can settle.
+- So do not fight it. Give it five minutes first. Stretch. Walk. Shake it out.
+- Then sit down, with one tiny step in front of you.
+- StuckFlow has a five minute movement break. Tap Start, and the timer keeps it short.
+- When the five minutes end, you are ready to begin.
+- Does your body refuse to sit still, right when you finally want to work?
+
+Türkçe karşılığı:
+- Ertelediğin işi sonunda bitirmek istiyorsun.
+- Ama bacağın zıplamayı bırakmıyor. Kalkıyorsun. Oturuyorsun. Yine kalkıyorsun.
+- Bu senin zor biri olman değil. Belki de bedenin, zihnin yatışmadan önce hareket etmek istiyor.
+- O yüzden onunla savaşma. Önce ona beş dakika ver. Gerin. Yürü. Silkele.
+- Sonra otur, önünde tek bir küçücük adımla.
+- StuckFlow'da beş dakikalık bir hareket molası var. Başlat'a dokun, zamanlayıcı süreyi kısa tutsun.
+- Beş dakika bitince başlamaya hazırsın.
+- Sen de tam çalışmak istediğinde bedeninin yerinde durmayı reddettiği oluyor mu?
+```
+
+## v05: Kafanda beş radyo çalıyor
+
+```
+StuckFlow için 9:16 dikey kısa video (v05).
+Başlık: Kafanda beş radyo çalıyor
+Problem: Zihinsel gürültü yüzünden odaklanamamak
+Uygulama özelliği: Neuro-Resonance (basılı tutarak 4-2-6 nefes)
+Ses: Google Chirp3-HD Kore, sıcak ve hafif hızlı
+Kapanış türü: Soru
+Kapanış sloganı: StuckFlow. Get unstuck, find your flow!
+
+İngilizce seslendirme:
+- You think you just have a focus problem.
+- But the truth is, you are trying to concentrate in a room where five radios are playing at once.
+- Unfinished thoughts. Old conversations. Tomorrow's to-do list. All running in the background while you stare at a blank page.
+- That is why pushing harder usually backfires. You do not need more willpower. You need to turn the volume down first.
+- Before you try to work, try one quiet reset. Breathe in for four seconds. Hold for two. Let it out slowly for six.
+- That is why we built Neuro-Resonance into StuckFlow. Press and hold your finger on the ring, and breathe along with the glow.
+- Five cycles. About sixty seconds. If your mind drifts and you lift your finger, it gently pauses and waits for you. No score. No rush. No guilt.
+- Lower the noise first, and focus follows much more easily.
+- Is your head a room with five radios, too?
+
+Türkçe karşılığı:
+- Sadece odaklanma sorunun olduğunu düşünüyorsun.
+- Ama gerçek şu: aynı anda beş radyonun çaldığı bir odada konsantre olmaya çalışıyorsun.
+- Bitmemiş düşünceler. Eski konuşmalar. Yarının yapılacaklar listesi. Sen boş sayfaya bakarken hepsi arka planda çalışıyor.
+- Bu yüzden daha çok zorlamak çoğu zaman ters teper. Daha fazla irade gücüne ihtiyacın yok. Önce sesi kısman gerekiyor.
+- Çalışmaya başlamadan önce sessiz bir sıfırlama dene. Dört saniye nefes al. İki saniye tut. Altı saniyede yavaşça ver.
+- İşte bu yüzden StuckFlow'a Nöro-Rezonans'ı ekledik. Parmağını halkanın üstüne bas ve basılı tut, ışıkla birlikte nefes al.
+- Beş döngü. Yaklaşık altmış saniye. Aklın dağılır ve parmağını kaldırırsan nazikçe duraklar ve seni bekler. Puan yok. Acele yok. Suçluluk yok.
+- Önce gürültüyü azalt, odak çok daha kolay gelir.
+- Senin kafan da beş radyolu bir oda mı?
+```
+
+## v06: Soru bitmeden evet dedin
+
+```
+StuckFlow için 9:16 dikey kısa video (v06).
+Başlık: Soru bitmeden evet dedin
+Problem: Dürtüsellik, düşünmeden karar vermek
+Uygulama özelliği: Impulse Brake oyunu (yeşilde dokun, turuncuda bekle)
+Ses: Google Chirp3-HD Achird, sıcak ve hafif hızlı
+Kapanış türü: Soru
+Kapanış sloganı: StuckFlow. Get unstuck, find your flow!
+
+İngilizce seslendirme:
+- You said yes before they finished the question.
+- You bought it before you finished thinking. You hit send before you finished reading.
+- Three seconds later, the regret arrives.
+- That is not carelessness. Your brake just fires a little late.
+- So do not try to think harder. Practice the pause.
+- StuckFlow has a game called Impulse Brake. Tap when the green circle appears. When the orange square shows up, wait.
+- No score. No penalty. You just notice the urge, and let it pass.
+- Do you say yes first, and think later?
+
+Türkçe karşılığı:
+- Soru daha bitmeden "evet" demiştin.
+- Düşünmeyi bitirmeden satın aldın. Okumayı bitirmeden gönder'e bastın.
+- Üç saniye sonra pişmanlık geliyor.
+- Bu özensizlik değil. Frenin sadece biraz geç devreye giriyor.
+- O yüzden daha çok düşünmeye çalışma. Duraklamayı çalış.
+- StuckFlow'da Impulse Brake (Dürtü Freni) diye bir oyun var. Yeşil daire çıkınca dokun. Turuncu kare çıkınca bekle.
+- Puan yok. Ceza yok. Sadece dürtüyü fark ediyorsun ve geçmesine izin veriyorsun.
+- Sen de önce evet deyip sonra mı düşünüyorsun?
+```
+
+## v07: Beş dakika demiştin, bir saat oldu
+
+```
+StuckFlow için 9:16 dikey kısa video (v07).
+Başlık: Beş dakika demiştin, bir saat oldu
+Problem: Zaman körlüğü, geç kalmak
+Uygulama özelliği: Chronos Calibration (iç saat egzersizi)
+Ses: Google Chirp3-HD Aoede, sıcak ve hafif hızlı
+Kapanış türü: Soru
+Kapanış sloganı: StuckFlow. Get unstuck, find your flow!
+
+İngilizce seslendirme:
+- You said five minutes. That was an hour ago.
+- You are late again. Not because you do not care.
+- It is because, for many of us, time does not feel like a clock. It feels like now, or not now.
+- So five minutes feels like two. And an hour feels like ten minutes.
+- You do not have to fight the clock. You can practice feeling it.
+- StuckFlow has Chronos Calibration. You see only a target time. Tap the ring to start, and tap again when you feel it is up.
+- No countdown. No progress bar. No right or wrong. Just you, and your inner clock.
+- Do you also lose track of time?
+
+Türkçe karşılığı:
+- "Beş dakika" demiştin. O bir saat önceydi.
+- Yine geç kaldın. Umursamadığın için değil.
+- Çünkü çoğumuz için zaman bir saat gibi hissettirmiyor. "Şimdi" ya da "şimdi değil" gibi hissettiriyor.
+- Bu yüzden beş dakika iki dakika gibi, bir saat de on dakika gibi geliyor.
+- Saatle savaşmak zorunda değilsin. Zamanı hissetmeyi çalışabilirsin.
+- StuckFlow'da Chronos Calibration (Zaman Ayarı) var. Sadece hedef süreyi görüyorsun. Başlamak için halkaya dokun, süre doldu hissettiğinde tekrar dokun.
+- Geri sayım yok. İlerleme çubuğu yok. Doğru ya da yanlış yok. Sadece sen ve iç saatin.
+- Sen de zamanın nasıl geçtiğini kaçırıyor musun?
+```
+
+## v08: Bir düşünce 40 dakikanı yedi
+
+```
+StuckFlow için 9:16 dikey kısa video (v08).
+Başlık: Bir düşünce 40 dakikanı yedi
+Problem: Araya giren düşünceler odağı kaçırıyor
+Uygulama özelliği: Odak zamanlayıcısındaki Park it düğmesi + Notes
+Ses: Google Chirp3-HD Achird, sıcak ve hafif hızlı
+Kapanış türü: Soru
+Kapanış sloganı: StuckFlow. Get unstuck, find your flow!
+
+İngilizce seslendirme:
+- You were deep in focus. Then one tiny thought popped up. And forty minutes disappeared.
+- Did I reply to that email? Is the oven off? What was that song?
+- To a busy mind, every new thought feels urgent.
+- So you chase it. Or you hold it in your head, and lose your task.
+- You do not have to ignore it. You just have to park it.
+- StuckFlow has a Park it button right inside the focus timer. Tap it. Type a few words. Park it. The timer keeps running.
+- Your thought waits in Notes. When you are ready, one tap turns it into a real task.
+- Do your thoughts also hijack your focus?
+
+Türkçe karşılığı:
+- Tam odaklanmıştın. Sonra küçücük bir düşünce çıktı ortaya. Ve kırk dakika yok oldu.
+- O e-postaya cevap verdim mi? Fırın kapalı mı? Neydi o şarkı?
+- Meşgul bir zihne her yeni düşünce acil gibi gelir.
+- Ya peşinden gidersin. Ya da kafanda tutarsın ve işini kaybedersin.
+- Onu görmezden gelmek zorunda değilsin. Sadece park etmen yeter.
+- StuckFlow'da odak zamanlayıcısının içinde "Park et" düğmesi var. Dokun. Birkaç kelime yaz. Park et. Zamanlayıcı çalışmaya devam eder.
+- Düşüncen Notlar'da bekler. Hazır olduğunda tek dokunuşla gerçek bir işe dönüşür.
+- Senin de düşüncelerin odağını kaçırıyor mu?
+```
+
+## v09: 3 saat planladın, 20 dakika dayandın
+
+```
+StuckFlow için 9:16 dikey kısa video (v09).
+Başlık: 3 saat planladın, 20 dakika dayandın
+Problem: Büyük planlayıp çabuk tükenmek
+Uygulama özelliği: Pomodoro odak zamanlayıcısı (25+5, 4 tur, uzun mola)
+Ses: Google Chirp3-HD Aoede, sıcak ve hafif hızlı
+Kapanış türü: Soru
+Kapanış sloganı: StuckFlow. Get unstuck, find your flow!
+
+İngilizce seslendirme:
+- You planned to work for three hours. You lasted twenty minutes.
+- Then you felt guilty, and gave up on the whole day.
+- Three hours is a wall. Your brain looks at it and says no.
+- So make the wall smaller. Twenty-five minutes of focus. Then five minutes of rest.
+- That is the Pomodoro method. Four rounds, then a longer break.
+- In StuckFlow, open your task and tap Start. The ring counts down while you focus on one thing.
+- When time is up, it asks if you finished. Either way, your break begins.
+- After four rounds, you get a long break. And you can set the minutes to fit you.
+- Do you also plan big, and burn out fast?
+
+Türkçe karşılığı:
+- Üç saat çalışmayı planladın. Yirmi dakika dayanabildin.
+- Sonra suçluluk duydun ve bütün günden vazgeçtin.
+- Üç saat bir duvar. Beynin ona bakıyor ve "hayır" diyor.
+- O zaman duvarı küçült. Yirmi beş dakika odak. Sonra beş dakika dinlenme.
+- İşte Pomodoro yöntemi bu. Dört tur, sonra daha uzun bir mola.
+- StuckFlow'da işini aç ve Başla'ya dokun. Sen tek bir şeye odaklanırken halka geri sayar.
+- Süre dolunca bitirip bitirmediğini sorar. Cevabın ne olursa olsun, molan başlar.
+- Dört turdan sonra uzun bir mola gelir. Dakikaları da kendine göre ayarlayabilirsin.
+- Sen de büyük planlayıp çabuk tükenenlerden misin?
+```
+
+## v10: Bir saattir notlarına bakıyorsun
+
+```
+StuckFlow için 9:16 dikey kısa video (v10).
+Başlık: Bir saattir notlarına bakıyorsun
+Problem: Hazır hissetmeyi beklemek, ilk dakika duvarı
+Uygulama özelliği: 5 dakikalık odak süresi + Start
+Ses: Google Chirp3-HD Achird, sıcak ve hafif hızlı
+Kapanış türü: Soru
+Kapanış sloganı: StuckFlow. Get unstuck, find your flow!
+
+İngilizce seslendirme:
+- You have been staring at your notes for an hour. And you have not read a single line.
+- It is not laziness. The hardest part of any task is the first minute.
+- Your brain sees the whole mountain, so it will not take one step.
+- So make a deal with yourself. Just five minutes. Then you are allowed to stop. No guilt.
+- Often, once you start, you want to keep going.
+- In StuckFlow, set the focus time to five minutes, and tap Start. One task. Five minutes.
+- When time is up, you choose. Take a break, or go another round.
+- You did not need to feel ready. You just needed to start.
+- Do you also wait to feel ready before you start?
+
+Türkçe karşılığı:
+- Bir saattir notlarına bakıyorsun. Ve tek bir satır bile okumadın.
+- Bu tembellik değil. Her işin en zor kısmı ilk dakikadır.
+- Beynin bütün dağı görüyor, bu yüzden tek bir adım bile atmıyor.
+- O zaman kendinle bir anlaşma yap. Sadece beş dakika. Sonra bırakmaya iznin var. Suçluluk yok.
+- Çoğu zaman bir kez başlayınca devam etmek istersin.
+- StuckFlow'da odak süresini beş dakikaya ayarla ve Başla'ya dokun. Tek iş. Beş dakika.
+- Süre dolunca sen seçersin. Mola ver ya da bir tur daha yap.
+- Hazır hissetmene gerek yoktu. Sadece başlaman gerekiyordu.
+- Sen de başlamadan önce hazır hissetmeyi mi bekliyorsun?
+```
+
+## v11: 10 iş var, hiçbirini yapmıyorsun
+
+```
+StuckFlow için 9:16 dikey kısa video (v11).
+Başlık: 10 iş var, hiçbirini yapmıyorsun
+Problem: Her şey üst üste gelince donup kalmak
+Uygulama özelliği: Quick Reset (birkaç soru, tek çıkış yolu: Magic Split)
+Ses: Google Chirp3-HD Aoede, sıcak ve hafif hızlı
+Kapanış türü: Soru
+Kapanış sloganı: StuckFlow. Get unstuck, find your flow!
+
+İngilizce seslendirme:
+- You have ten things to do. And you are doing none of them.
+- You open one. Then another. Then you just stare at the list.
+- When everything is urgent, your mind freezes. That is not weakness. That is overload.
+- In that moment, you do not need a plan for the whole day. You need one small step.
+- StuckFlow has Quick Reset. Tap it, and answer a few short questions.
+- Tell it what is hard. Too many things to do. Something small feels easiest.
+- It suggests one way out. Here, Magic Split. Tap Start now, and your task breaks into small steps.
+- Not ten things. Just the first step.
+- Do you also freeze when everything piles up?
+
+Türkçe karşılığı:
+- Yapacak on işin var. Ve hiçbirini yapmıyorsun.
+- Birini açıyorsun. Sonra bir başkasını. Sonra listeye öylece bakıp kalıyorsun.
+- Her şey acil olunca zihnin donup kalır. Bu zayıflık değil. Bu aşırı yüklenme.
+- O anda bütün günün planına ihtiyacın yok. Tek bir küçük adıma ihtiyacın var.
+- StuckFlow'da Hızlı Toparlanma var. Dokun ve birkaç kısa soruyu cevapla.
+- Neyin zor olduğunu söyle. Yapacak çok fazla şey var. Küçük bir şeye başlamak en kolayı.
+- Sana bir çıkış yolu önerir. Burada Sihirli Böl. Şimdi Başla'ya dokun, işin küçük adımlara bölünsün.
+- On iş değil. Sadece ilk adım.
+- Sen de her şey üst üste gelince donup kalıyor musun?
+```
+
+## v12: Zihnini susturmaya çalışma, düşüncelerini düzenle
+
+```
+StuckFlow için 9:16 dikey kısa video (v12).
+Başlık: Zihnini susturmaya çalışma, düşüncelerini düzenle
+Problem: Zihindeki karmaşa, 50 açık sekme
+Uygulama özelliği: Cognitive Filter (düşünceleri kaydırarak ayıklama)
+Ses: Google Chirp3-HD Achird, sıcak ve hafif hızlı
+Kapanış türü: CTA (Explore StuckFlow)
+Kapanış sloganı: StuckFlow. Get unstuck, find your flow!
+
+İngilizce seslendirme:
+- Your mind has fifty tabs open. And every single one is making noise.
+- Try something right now. Write down everything in your head, one thing at a time.
+- Then sort it into three groups. What I will do now. What I will do later. And what is out of my control.
+- Suddenly, the noise has a shape.
+- You do not have to do this alone every time. StuckFlow's Cognitive Filter is designed to help you sort the clutter in your mind.
+- Swipe each thought. Do it now, or let it go.
+- Don't silence your mind. Give it a little order. Explore StuckFlow.
+
+Türkçe karşılığı:
+- Zihninde elli sekme açık. Ve her biri ses çıkarıyor.
+- Şimdi bir şey dene. Aklındaki her şeyi tek tek yaz.
+- Sonra üç gruba ayır. Şimdi yapacağım. Sonra yapacağım. Ve kontrolüm dışında olanlar.
+- Birden gürültünün bir şekli oluyor.
+- Bunu her seferinde tek başına yapmak zorunda değilsin. StuckFlow'daki Bilişsel Filtre (Düşünce Ayıklama), zihnindeki karmaşayı düzenlemene yardımcı olmak için tasarlandı.
+- Her düşünceyi kaydır. Ya şimdi yap ya da bırak.
+- Zihnini susturma. Ona biraz düzen ver. StuckFlow'u keşfet.
+```
+
+## v13: Bir saat oturdun, 9 dakika odaklandın
+
+```
+StuckFlow için 9:16 dikey kısa video (v13).
+Başlık: Bir saat oturdun, 9 dakika odaklandın
+Problem: Sürekli dikkat dağılması
+Uygulama özelliği: Flow / kronometre modu + Wins'teki en uzun odak
+Ses: Google Chirp3-HD Aoede, sıcak ve hafif hızlı
+Kapanış türü: Kaydet
+Kapanış sloganı: StuckFlow. Get unstuck, find your flow!
+
+İngilizce seslendirme:
+- Phone. New tab. Snack. Phone again.
+- You sat at your desk for an hour. You focused for maybe nine minutes.
+- A big countdown only makes it worse. Miss the goal once, and you give up.
+- Try this instead. Start a stopwatch. When your mind drifts, stop it, and write the number down.
+- Next time, just try to beat it. By one minute.
+- StuckFlow's focus screen has a stopwatch mode. Pick a task and tap Start. Time counts up, no pressure.
+- When you drift, tap Finish. Your minutes are saved, and your longest focus shows up in Wins.
+- Save this for the next time you open your phone, just for a second.
+
+Türkçe karşılığı:
+- Telefon. Yeni sekme. Atıştırmalık. Yine telefon.
+- Bir saattir masandasın. Belki dokuz dakika odaklandın.
+- Büyük bir geri sayım bunu daha da kötüleştirir. Hedefi bir kez kaçırırsın ve bırakırsın.
+- Bunun yerine şunu dene. Bir kronometre başlat. Aklın dağıldığında durdur ve sayıyı not et.
+- Bir dahaki sefere sadece onu geçmeye çalış. Bir dakikayla.
+- StuckFlow'un odak ekranında bir kronometre modu var. Bir görev seç ve Başlat'a dokun. Süre ileri sayar, baskı yok.
+- Aklın dağıldığında Bitir'e dokun. Dakikaların kaydedilir, en uzun odaklanman da Kazanımlar'da görünür.
+- Bunu kaydet; telefonunu bir dahaki sefere "bir saniyeliğine" açtığında lazım olacak.
+```
+
+## v14: Beynin tembel değil, şarjı bitmiş
+
+```
+StuckFlow için 9:16 dikey kısa video (v14).
+Başlık: Beynin tembel değil, şarjı bitmiş
+Problem: Zihinsel yorgunluk
+Uygulama özelliği: Calm my mind (60 sn nefes) + Mind Brake köprüsü
+Ses: Google Chirp3-HD Achird, sıcak ve hafif hızlı
+Kapanış türü: Uygulama tam bu an için
+Kapanış sloganı: StuckFlow. Get unstuck, find your flow!
+
+İngilizce seslendirme:
+- Your brain isn't lazy. It's out of battery.
+- Hours of messages, choices, and noise. By evening, even replying okay feels heavy.
+- And scrolling won't recharge it. It only pours more in.
+- Try this. Breathe in for four. Hold for two. Breathe out slowly for six.
+- Five rounds. About one minute. A long, slow exhale can help your body slow down.
+- In StuckFlow, tap Calm my mind. The circle breathes with you for sixty seconds.
+- Then it asks one gentle question. Shall we pick just one small step? Tap yes, and you're already moving.
+- That's the exact moment StuckFlow was made for. When your head is full, and your day isn't over.
+
+Türkçe karşılığı:
+- Beynin tembel değil. Şarjı bitmiş.
+- Saatlerce mesaj, seçim ve gürültü. Akşam olunca "tamam" yazmak bile ağır geliyor.
+- Kaydırmak da onu şarj etmez. Sadece daha fazlasını doldurur.
+- Şunu dene. Dört saniye nefes al. İki saniye tut. Altı saniyede yavaşça ver.
+- Beş tur. Yaklaşık bir dakika. Uzun ve yavaş bir nefes verişi, bedeninin yavaşlamasına yardımcı olabilir.
+- StuckFlow'da "Zihnimi Sakinleştir"e dokun. Halka altmış saniye boyunca seninle birlikte nefes alır.
+- Sonra tek bir nazik soru sorar: Sadece küçük bir adım seçelim mi? Evet'e dokun, zaten yola çıkmış olursun.
+- İşte StuckFlow tam da bu an için yapıldı. Kafan dolu ve günün henüz bitmemişken.
+```
+
+## v15: O dağınıklığın önünden bugün 11 kez geçtin
+
+```
+StuckFlow için 9:16 dikey kısa video (v15).
+Başlık: O dağınıklığın önünden bugün 11 kez geçtin
+Problem: Üşengeçlik, erteleme
+Uygulama özelliği: 5 dakikalık rutinler (5-min desk reset)
+Ses: Google Chirp3-HD Aoede, sıcak ve hafif hızlı
+Kapanış türü: Kişisel soru
+Kapanış sloganı: StuckFlow. Five minutes is enough to start.
+
+İngilizce seslendirme:
+- You've walked past that mess eleven times today.
+- Not because you don't care. Clean the desk just sounds like an hour. So your brain says: later.
+- Here's the trick. Don't promise the whole thing. Promise five minutes. When the timer ends, you're allowed to stop.
+- Then make it tiny. Throw away the rubbish. Stack the papers. Put the pens back.
+- Starting was the hard part. Once you're moving, you'll often keep going.
+- StuckFlow has ready-made five-minute routines. Tap Start, and the timer runs.
+- Tick each step as you go. Three ticks, and it's done.
+- So tell me. What do you put off the most?
+
+Türkçe karşılığı:
+- O dağınıklığın önünden bugün on bir kez geçtin.
+- Umursamadığından değil. "Masayı topla" kulağa bir saatlik iş gibi geliyor. Beynin de diyor ki: sonra.
+- İşin püf noktası şu. İşin tamamına söz verme. Beş dakikaya söz ver. Süre bitince bırakmaya hakkın var.
+- Sonra küçült. Çöpleri at. Kâğıtları üst üste koy. Kalemleri yerine koy.
+- Zor olan başlamaktı. Bir kez harekete geçince çoğu zaman devam edersin.
+- StuckFlow'da hazır beş dakikalık rutinler var. Başlat'a dokun, sayaç çalışsın.
+- Her adımı yaptıkça işaretle. Üç işaret ve bitti.
+- Söyle bakalım. En çok neyi erteliyorsun?
+```

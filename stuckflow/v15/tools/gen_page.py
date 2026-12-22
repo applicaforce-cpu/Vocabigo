@@ -28,7 +28,8 @@ css='''      #glow { position: absolute; left: 140px; top: 520px; width: 800px; 
       .sx i { font-style: normal; color: var(--a1); margin-right: 14px; }
       #app { left: 90px; width: 900px; top: 290px; height: 1246px; }
       #app img { width: 900px; }
-      #q1 { top: 470px; text-align: center; font-size: 112px; line-height: 1.02; }
+      #q0 { top: 380px; text-align: center; font-size: 64px; font-weight: 700; letter-spacing: -0.02em; color: var(--mute); }
+      #q1 { top: 480px; text-align: center; font-size: 124px; line-height: 1.02; }
 '''
 stones=[(395,1270,290,96,"#x1","Throw away rubbish",(720,1290)),(430,1080,220,74,"#x2","Stack papers",(690,1092)),(460,920,160,54,"#x3","Pens back",(660,922))]
 st=''
@@ -53,7 +54,8 @@ scene=f'''        <div id="glow"></div>
         {dims}{st}{lb}
         <div id="appt" class="abs">5-minute <em>routines</em></div>
         <div id="app" class="abs"><img class="f" src="assets/app/a0.jpg" alt="" /></div>
-        <div class="big abs" id="q1">What have you been <em>walking past</em> all week?</div>
+        <div class="big abs" id="q0">So tell me.</div>
+        <div class="big abs" id="q1">What do you <em>put off</em> the most?</div>
 '''
 js='''      tl.set(["#tw", ".sl", ".big", "#n11", "#hr", "#lt", "#ring", ".st", ".sx", "#appt", "#app", "#ov2", ".ovx"], { opacity: 0 }, 0);
       // s01: iş dağı (ilk karede hazır)
@@ -101,11 +103,38 @@ js='''      tl.set(["#tw", ".sl", ".big", "#n11", "#hr", "#lt", "#ring", ".st", 
       // s08: soru, dağ geri gelir
       tl.set(".sl", { opacity: 1 }, C.s08 - 0.3);
       tl.set("#tw", { scale: 0.6 }, C.s08 - 0.3); tl.fromTo("#tw", { opacity: 0 }, { opacity: 0.22, duration: 0.5, immediateRender: false }, C.s08 - 0.3);
-      pop("#q1", C.s08 - 0.2);
+      pop("#q0", C.s08 - 0.2);
+      pop("#q1", C.what8 - 0.15);
 '''
 out='/home/user/Vocabigo/stuckflow/v15/index.html'
 page(vars_,fix,css,scene,js,'A focus tool. Not medical advice.',out)
 h=open(out).read()
+import re as _r
+h=_r.sub(r'      #endcard \{.*?#endcard \.d \{[^\n]*\n', '''      #endcard { background: linear-gradient(170deg, #0f2329 0%, #0a171b 60%, #13211f 100%); opacity: 0; color: var(--fg); }
+      #endcard .hdr { position: absolute; left: 0; right: 0; top: 250px; display: flex; align-items: center; justify-content: center; gap: 30px; }
+      #endcard .lg { width: 150px; height: 150px; border-radius: 34px; background: url(assets/endcard/logo.png) center/cover; box-shadow: 0 18px 44px rgba(0,0,0,.45); flex: none; }
+      #endcard .w { font-size: 112px; font-weight: 800; letter-spacing: -0.05em; }
+      #endcard .w b { color: var(--a1); font-weight: 800; }
+      #endcard .rg { position: absolute; left: 340px; top: 520px; width: 400px; height: 400px; }
+      #endcard .rg svg { width: 400px; height: 400px; transform: rotate(-90deg); }
+      #endcard .rg span { position: absolute; left: 0; right: 0; top: 140px; text-align: center; font-size: 104px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+      #endcard .tg { position: absolute; left: 80px; right: 80px; top: 990px; text-align: center; font-size: 82px; font-weight: 800; line-height: 1.05; letter-spacing: -0.035em; }
+      #endcard .tg b { color: var(--a1); font-weight: 800; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 1240px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1430px; text-align: center; font-size: 34px; font-weight: 600; color: var(--mute); }
+''', h, count=1, flags=_r.S)
+h=_r.sub(r'(<div id="endcard"[^>]*>).*?(<div class="badges">)', lambda m: m.group(1)+'''
+        <div class="hdr"><div class="lg"></div><div class="w">Stuck<b>Flow</b></div></div>
+        <div class="rg"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#22393f" stroke-width="4"/><circle id="erc" cx="50" cy="50" r="45" fill="none" stroke="#d08a5c" stroke-width="4" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/></svg><span>5:00</span></div>
+        <div class="tg">Five minutes is<br/><b>enough to start.</b></div>
+        '''+m.group(2), h, count=1, flags=_r.S)
+h=_r.sub(r'      tl\.from\("#endcard \.lg".*?\n.*?\n.*?\n.*?#endcard \.f span.*?\n', '''      tl.from("#endcard .hdr", { y: -40, opacity: 0, duration: 0.4, ease: "power3.out" }, C.end + 0.05);
+      tl.fromTo("#erc", { strokeDashoffset: 282.7 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.out", immediateRender: false }, C.end + 0.2);
+      tl.from("#endcard .rg span", { scale: 0.7, opacity: 0, duration: 0.35, ease: "back.out(2)" }, C.end + 0.3);
+      tl.from("#endcard .tg", { y: 40, opacity: 0, duration: 0.4, ease: "power3.out" }, C.end + 0.5);
+''', h, count=1, flags=_r.S)
 vids='''      <video id="vA" class="vid" src="assets/app/rout.mp4" muted playsinline data-start="20" data-duration="5" data-media-start="1" data-track-index="3"></video>
       <video id="vB" class="vid" src="assets/app/rout.mp4" muted playsinline data-start="25" data-duration="5" data-media-start="5" data-track-index="4"></video>
       <div id="ov2" class="clip" data-start="0" data-duration="36" data-track-index="6">

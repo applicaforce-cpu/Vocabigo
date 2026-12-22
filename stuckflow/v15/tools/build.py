@@ -35,7 +35,7 @@ C = dict(
     s05=pl["s05"], hard=wt("s05", "hard"), moving=wt("s05", "moving"), going=wt("s05", "going"),
     s06=pl["s06"], routines=wt("s06", "routines"), start6=wt("s06", "Start"), runs=wt("s06", "runs"),
     s07=pl["s07"], tick=wt("s07", "Tick"), step7=wt("s07", "step"), three=wt("s07", "Three"), done=wt("s07", "done"),
-    s08=pl["s08"], walking=wt("s08", "walking"), week=wt("s08", "week"), end=END,
+    s08=pl["s08"], what8=wt("s08", "What"), most=wt("s08", "most"), end=END,
 )
 json.dump({"pl": pl, "C": C, "root": ROOT_DUR}, open("data/place.json", "w"), indent=1)
 open("data/timing.js", "w").write("window.T = " + json.dumps({"pl": pl, "C": C, "root": ROOT_DUR}) + ";\n")

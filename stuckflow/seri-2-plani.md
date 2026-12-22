@@ -34,7 +34,7 @@ kırpılmış ya da yarım yazı bırakılmaz.
 - v12: CTA "Explore StuckFlow"
 - v13: kaydet ("Save this for the next time you open your phone, just for a second.")
 - v14: "bu uygulama tam bu an için yapıldı" türü ("That's the exact moment StuckFlow was made for.")
-- v15: soru ("So what have you been walking past all week?")
+- v15: kişisel soru ("So tell me. What do you put off the most?") + konuya özel slogan ve kapanış ekranı
 - Sıradakiler: yorum çağrısı ya da yeni bir tür; zorlamadan videoya uygun olanı.
 
 ## Yeni üretim kuralları (v14 ile)

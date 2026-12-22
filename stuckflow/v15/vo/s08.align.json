@@ -3,47 +3,52 @@
 {
 "text": "So",
 "start": 0.0,
-"end": 0.12
+"end": 0.1
 },
 {
-"text": "what",
-"start": 0.12,
-"end": 0.28
+"text": "tell",
+"start": 0.1,
+"end": 0.26
 },
 {
-"text": "have",
-"start": 0.28,
-"end": 0.4
+"text": "me.",
+"start": 0.26,
+"end": 0.46
 },
 {
-"text": "you",
-"start": 0.4,
-"end": 0.48
+"text": "What",
+"start": 0.82,
+"end": 1.1
 },
 {
-"text": "been",
-"start": 0.48,
-"end": 0.62
-},
-{
-"text": "walking",
-"start": 0.62,
-"end": 0.86
-},
-{
-"text": "past",
-"start": 0.86,
+"text": "do",
+"start": 1.1,
 "end": 1.18
 },
 {
-"text": "all",
+"text": "you",
 "start": 1.18,
-"end": 1.38
+"end": 1.26
 },
 {
-"text": "week?",
-"start": 1.38,
-"end": 1.56
+"text": "put",
+"start": 1.26,
+"end": 1.44
+},
+{
+"text": "off",
+"start": 1.44,
+"end": 1.58
+},
+{
+"text": "the",
+"start": 1.58,
+"end": 1.7
+},
+{
+"text": "most?",
+"start": 1.7,
+"end": 1.9
 }
 ]
 }
