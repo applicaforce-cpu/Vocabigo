@@ -1,4 +1,4 @@
-# StuckFlow: tüm videolar (v01–v20), prompt formatında
+# StuckFlow: tüm videolar (v01–v21), prompt formatında
 
 Her blok tek başına bir prompt olarak kopyalanabilir (ör. ChatGPT'ye vererek benzer ama tekrarsız yeni bir video yazdırmak ya da başka dilde yeniden üretmek için).
 
@@ -655,4 +655,37 @@ Türkçe karşılığı:
 - StuckFlow'da işindeki Start now'a dokun. Odak zamanlayıcısı işi ve üzerinde olduğun adımı gösterir.
 - Adım bitti mi? İşaretle, sıradaki gelsin. Dalıp gitsen bile o hâlâ seni bekliyor.
 - Bunu bir daha izle ve kaç kez neredeyse kaydırıp geçtiğini say.
+```
+
+## v21: Kötü başlamaktansa hiç başlamamak
+
+```
+StuckFlow için 9:16 dikey kısa video (v21).
+Başlık: Kötü başlamaktansa hiç başlamamayı tercih ediyorsun. Değil mi?
+Problem: Mükemmeliyetçilik yüzünden hiç başlayamamak
+Uygulama özelliği: Magic Split (işi 5 küçük adıma böler) + Start now (Focus: Current step)
+Ses: Google Chirp3-HD Aoede, sıcak ve hafif hızlı
+Kapanış türü: İzin belgesi (sıcak onay)
+Kapanış sloganı: StuckFlow. Rough first. Right later.
+Kapak: son karede (v21/kapak/)
+
+İngilizce seslendirme:
+- You'd rather not start than start badly. Right?
+- So the presentation waits. In your head, it's already flawless. On the screen, it's still blank.
+- So why does wanting it perfect stop you from starting at all?
+- Because you're comparing step one to the finished thing. No first step ever looks finished. Your brain sees the gap, and calls it failure before you even begin.
+- So shrink the first step until it's too small to get wrong. Not, make the presentation. Just, one sentence.
+- In StuckFlow, tap Magic Split on the task you keep avoiding. It becomes five small steps.
+- Step one? Write the main message in one sentence. That's it. Tap Start now, and do just that.
+- Consider this your permission to do it badly today. Badly still counts.
+
+Türkçe karşılığı:
+- Kötü başlamaktansa hiç başlamamayı tercih ediyorsun. Değil mi?
+- Sunum da bekliyor. Kafanda çoktan kusursuz. Ekranda hâlâ bomboş.
+- Peki mükemmel olmasını istemek neden başlamanı tamamen engelliyor?
+- Çünkü ilk adımı bitmiş hâliyle kıyaslıyorsun. Hiçbir ilk adım bitmiş görünmez. Beynin aradaki boşluğu görüyor ve daha başlamadan buna başarısızlık diyor.
+- O yüzden ilk adımı yanlış yapılamayacak kadar küçült. "Sunumu hazırla" değil. Sadece tek bir cümle.
+- StuckFlow'da sürekli kaçtığın işte Magic Split'e dokun. Beş küçük adıma dönüşür.
+- İlk adım mı? Ana mesajı tek cümleyle yaz. Bu kadar. Start now'a dokun ve sadece onu yap.
+- Bunu, bugün kötü yapman için iznin say. Kötü de olsa sayılır.
 ```

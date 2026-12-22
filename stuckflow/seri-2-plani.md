@@ -40,6 +40,7 @@ kırpılmış ya da yarım yazı bırakılmaz.
 - v18 (Seri 3 #1, e-posta): yeniden kanca + takip ("It's the next video. Follow so you catch it."), bir sonraki konuya (küçük kararlar) bağlanır; slogan "One line, then send."
 - v19 (Seri 3 #2, küçük kararlar): meydan okuma ("Try it today. Pick three maybes in your head, and close them before lunch."); slogan "Fewer maybes. More room."
 - v20 (Seri 3 #3, işten işe geçmek): tekrar izleme daveti ("Watch this again, and count how many times you almost scrolled away."); slogan "Drift. Then land."
+- v21 (Seri 3 #4, mükemmeliyetçilik): izin belgesi ("Consider this your permission to do it badly today. Badly still counts."); slogan "Rough first. Right later."
 - Sıradakiler: döngü (kaydet, soru, paylaş, uygulama tam bunun için, yorum) tekrar etmeden; zorlamadan videoya uygun olanı.
 
 ## Yeni üretim kuralları (v14 ile)
@@ -60,7 +61,7 @@ Sıra: v16 gece (Slow Anchor + Warm light, YAPILDI), v17 sabah (hatırlatmalı s
 | 1 | Bir e-postayı göndermek neden bu kadar zor? (kullanıcı: mesaj değil e-posta; YAPILDI, v18) | Quick Reset | |
 | 2 | Küçük bir karar vermek neden yoruyor? (YAPILDI, v19) | Cognitive Filter | |
 | 3 | Bir işe başladın ama sürekli başka şeylere geçiyorsun (YAPILDI, v20) | Focus Timer | |
-| 4 | Mükemmel yapamayacaksan hiç başlamamak | Magic Split | |
+| 4 | Mükemmel yapamayacaksan hiç başlamamak (YAPILDI, v21) | Magic Split | |
 | 5 | Dinlenirken bile suçlu hissetmek | Calm My Mind | |
 | 6 | Yapılacaklar listeni hazırlamakla günü bitirmek | Today ekranı ("Your one task now", diğer işler gizli) | |
 | 7 | Bir işi bitirince neden diğerine geçemiyorsun? | Routines > + New routine (sabah, akşam, yatmadan önce gibi kendi rutinlerini kurup takip etmek) | |
