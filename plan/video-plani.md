@@ -75,3 +75,4 @@ mandatory, mandate, benevolent, malevolent, bene, mal, spect, inspect, prospect 
 predict, contradict, dictate, verdict, edict, dict (35 - Aynı kökten kelimeler, bonus)
 phrasal verb, put, put off, put up with, put forward, put out, put across (36 - Phrasal verb put, bonus)
 surpass, formidable, relentless, triumph (26 - Ligde yarışıyorum, Gün 10)
+phrasal verb, break, break out, break down, break up, break through (39 - Phrasal verb break, bonus)
