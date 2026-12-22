@@ -12,7 +12,7 @@ Pipe & Ball is a fast, colorful one-finger brick breaker. Swipe to slide your pi
 ● Meaningful shapes – hearts, stars, skulls, invaders, a snake, letters and numbers
 ● 10 worlds with their own colors and rules: speed strips, cracking bricks, lava rain, wind, regrowing bricks, black hole…
 ● Speed bumpers and deflectors
-● Power-ups: wide pipe, slow-mo, multi-ball, laser, fire ball
+● Power-ups: wide pipe, slow-mo, multi-ball, extra ball, laser, fire ball, plus ×3 bricks that triple your balls
 ● Permanent perk choice every 5 levels
 ● Bomb and chain bricks, tough neon and metal bricks
 ● Combo system, spin the ball by sliding the pipe

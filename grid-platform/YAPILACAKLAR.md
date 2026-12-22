@@ -12,3 +12,10 @@
 8. **Play Console formları**: mağaza metni (`store/listing.md`), ekran görüntüleri (`store/screenshots/`), öne çıkan grafik (`store/feature-graphic-1024x500.png`), Veri güvenliği (`store/data-safety.md`), içerik derecelendirme anketi, hedef kitle, reklam yok beyanı.
 9. **Kapalı test**: Yeni kişisel hesaplarda üretime çıkmadan önce en az 12 test kullanıcısıyla 14 gün kapalı test gerekir.
 10. **Üretime gönder** ve inceleme sonucunu bekle.
+
+## iOS / App Store ek işleri
+11. **Mac + Xcode** gerekli: `npm install && npm run ios` → Xcode'da imza ekibini seç, Bundle ID `com.applicaforce.borutop`, Archive → App Store Connect'e yükle.
+12. **Apple Developer hesabı** (99 $/yıl) ve App Store Connect'te uygulama kaydı (ad, alt başlık, anahtar kelimeler `store/listing.md`).
+13. Ekran görüntüleri: `store/screenshots/iphone-6.7-*`, `iphone-6.5-*`, `ipad-12.9-*`.
+14. App Privacy: "Data Not Collected" (`store/data-safety.md`), yaş 4+, destek ve gizlilik URL'si.
+15. İnceleme notuna: "Fully offline game, no account, no ads, no purchases."

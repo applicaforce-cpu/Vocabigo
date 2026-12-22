@@ -29,7 +29,7 @@ function drawIcon(S,pad,bg,fgOnly){
   await save('store/feature-graphic-1024x500.png',420,0.06,undefined,false,1024,500);
   await b.close();
   // ---- ekran görüntüleri
-  const sizes=[['android-phone',360,640,3],['android-7in-tablet',600,960,2],['android-10in-tablet',800,1280,2]];
+  const sizes=[['android-phone',360,640,3],['android-7in-tablet',600,960,2],['android-10in-tablet',800,1280,2],['iphone-6.7',430,932,3],['iphone-6.5',414,896,3],['ipad-12.9',1024,1366,2]];
   const br=await chromium.launch();
   for(const [name,w,h,dsf] of sizes){
     const ctx=await br.newContext({viewport:{width:w,height:h},deviceScaleFactor:dsf,hasTouch:true,isMobile:true}); const p=await ctx.newPage(); await p.goto(url); await p.waitForTimeout(400);

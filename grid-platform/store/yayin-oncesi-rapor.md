@@ -1,47 +1,69 @@
-# Yayın öncesi kontrol raporu – Boru ve Top (Android / Google Play)
-Tarih: 2026-12-18. Kapsam: yalnızca Android (iOS maddeleri bu sürüm için geçerli değil).
+# Yayın öncesi kontrol raporu – Pipe & Ball (iOS + Android)
+Tarih: 2026-12-22 · Sürüm 1.0.0 (build 1) · Paket: com.applicaforce.borutop
 
-## ✅ Tamam
-- **Derleme doğrulandı:** Android SDK 36 kuruldu (targetSdk/compileSdk 36); debug APK (17 MB) ve release AAB (13,8 MB) başarıyla derlendi, imzalama yapılandırması test anahtarıyla doğrulandı (jar verified). Paket: com.applicaforce.borutop, v1.0.0 (1), minSdk 23, targetSdk 35
-- Sürüm: versionCode 1 / versionName 1.0.0 (ilk sürüm)
-- Debug log / test kodu yok (console, alert, debugger taraması temiz)
-- API anahtarı / gizli bilgi yok (anahtar gerektiren hiçbir hizmet kullanılmıyor)
-- Çevrimdışı çalışma: servis çalışanı + yerel dosyalar, internet gerekmez
-- Yerel veri: yalnızca localStorage; anahtarlar sabit, sürüm güncellemesinde korunur (kayıt yapısı geriye uyumlu)
-- Ekran uyumu: 17 boyut test edildi (280×653 katlanabilir → 1920×1080), güvenli alan, yatay kilit (telefon), tablet döndürme
-- Karanlık mod: oyun tek koyu temada, tüm ekranlar koyu
-- Simge (adaptive + maskeli), özellik grafiği 1024×500, telefon/7"/10" ekran görüntüleri hazır
-- Üyelik yok, abonelik yok, reklam yok → ilgili maddeler uygulanamaz
-- İzinler: yalnızca titreşim (+ Capacitor'un standart INTERNET izni)
-- Yaş derecelendirmesi: şiddet/kumar/satın alma yok → Everyone / PEGI 3
-- Lisans: yazı tipi sistem fontu, sesler kodla üretiliyor, görseller bu proje için üretildi
+**Güncel iletişim e-postası: BOŞ – kullanıcıdan alınacak.** Projede başka kişisel e-posta yok (yalnızca Capacitor'un otomatik ürettiği `hi@example.com` podspec yazar alanları var; kullanıcıya görünmez).
 
-## ⚠️ Eksikti, düzeltildi
-- Açılış ekranı Capacitor'un varsayılan logosuydu → oyunun kendi açılış ekranı üretildi (resources/splash*.png, 74 Android kaynağı)
-- Gizlilik politikası uygulama içinden açılamıyordu → Ayarlar'a "🔒 Gizlilik politikası" paneli eklendi (çevrimdışı çalışır)
-- Kenardan kenara (edge-to-edge, Android 15+) → capacitor.config'e adjustMarginsForEdgeToEdge=auto
-- Release imzalama tanımı yoktu → build.gradle'a keystore.properties tabanlı imza + örnek dosya (anahtar repoya girmez)
-- Gizlilik metni "internet yok" diyordu ama manifestte INTERNET izni var → ifade "hiçbir sunucuya veri göndermez" olarak düzeltildi
+## 1. Teknik hazırlık
+- ✅ Android release AAB (13,8 MB) ve debug APK derlendi; targetSdk/compileSdk 36, minSdk 23. İmza ayarı `android/keystore.properties` ile (örnek dosya İngilizceye çevrildi).
+- ✅ Sürüm 1.0.0 / versionCode 1 (ilk yayın, artırmaya gerek yok; sonraki her yüklemede artır).
+- ✅ Debug log, API anahtarı, test kodu yok (arama temiz).
+- ✅ Çevrimdışı çalışır; yerel kayıtlar güncellemede korunur (localStorage).
+- ⚠️ Çökme raporlama yok (bilinçli: veri beyanını değiştirmez). Play "Android vitals" ve App Store Connect çökme raporları yeterli.
+- ❌ iOS: bu ortamda Mac/Xcode yok; `ios/` projesi senkron ve hazır ama **derlenip imzalanamadı**. Mac'te `npm run ios` → Archive.
 
-## ❌ Senin kararın / işlemin gerekiyor (öncelik sırasıyla)
-1. ✅ **Android hedef sürümü yükseltildi: targetSdk/compileSdk 36** (derleme doğrulandı).
-2. **İletişim e-postası.** Kontrol listesindeki "güncel e-posta" alanı boş. `store/privacy-policy.md`, `store/privacy.html` içindeki `[E-POSTA ADRESİ]` ve `[E-MAIL]` yerine yazılacak adresi bana ver; mağaza destek e-postası da aynı olmalı.
-3. **Gizlilik politikası URL'si.** Play Console zorunlu tutar. `store/privacy.html` bir adreste yayınlanmalı (ör. GitHub Pages).
-4. **Uygulama kimliği** `com.applicaforce.borutop` — benim uydurduğum; kendinle değiştir (yayından sonra değişmez).
-5. ✅ **Dil: İngilizce.** Oyun arayüzü, mağaza metni, gizlilik politikası, simgeler ve görseller İngilizceye çevrildi.
-6. **Ad / slogan.** "Boru ve Top: Neon Tuğla" ve kısa açıklamayı onayla; Play'de başka uygulamayla marka çakışması var mı sen kontrol et.
-7. **Yeni kişisel geliştirici hesabı:** üretimden önce 12 test kullanıcısıyla 14 günlük kapalı test.
-8. **Gerçek cihaz testi** (en az 1 küçük, 1 büyük telefon, 1 tablet): temiz kurulum, eski sürümden güncelleme, ses/titreşim, geri tuşu, uygulama arka plana alınıp dönme.
-9. **İmza anahtarı:** `keytool` ile oluştur, yedekle, `android/keystore.properties` dosyasını doldur. Release AAB'yi Android Studio ya da `./gradlew bundleRelease` ile al.
-10. Başka yapay zekalara inceletme, Play Console formları (veri güvenliği, içerik derecelendirme, hedef kitle): `store/data-safety.md` cevapları hazır.
+## 2. Cihaz ve ekran uyumu
+- ✅ 17 ekran boyutu (280×653 katlanabilir → 1920×1080) otomatik testten geçti; iPhone/iPad/Android telefon ve tablet boyutları dahil.
+- ✅ Güvenli alan (çentik, Dynamic Island, alt çubuk) için `env(safe-area-inset-*)`, `viewport-fit=cover` ve Capacitor kenardan kenara ayarı var.
+- ❌ Edge-to-edge gerçek cihazda doğrulanmadı (Android 15/16, iPhone Dynamic Island).
+- ✅ Yatay mod: iPhone/Android telefon dikey kilitli, iPad tüm yönler (yatay yerleşim var).
+- ⚠️ Sistem yazı boyutu %130-150 gerçek cihazda denenmeli (üst çubuk).
+- ✅ Karanlık mod: oyun zaten koyu tema, sistem moduna bağlı değil.
+
+## 3. Kullanıcı deneyimi ve tasarım
+- ✅ Kontrast ve dokunma alanları büyük; ikon ve splash üretildi (Android + iOS).
+- ✅ İlk açılış ipucu eklendi (kaydır/nişan al/bırak). Giriş ekranı ve hesap yok.
+- ⚠️ Puan isteme (rate prompt) yok; ilk sürümde gerekmez.
+- 🟡 Gizli bölümler (101-108) sayfa kodunda yazan 7 dokunuşla açılıyor; mağaza sürümünde de var. Zararsız ama kapatmak istersen söyle.
+
+## 4. Üyelik ve veri
+- ✅ Üyelik yok. ⚠️ Telefon değişince ilerleme kaybolur (yedek/dışa aktarma yok); mağaza açıklamasında belirtmeye gerek yok ama destek sorusu gelebilir.
+
+## 5. Abonelik ve reklam
+- ✅ Abonelik, satın alma ve reklam yok → ATT/consent/Restore gerekmez.
+
+## 6. Yasal
+- ✅ Gizlilik politikası İngilizce, uygulama içinden açılıyor (Ayarlar). ❌ Web URL'si: `store/privacy.html` bir adreste yayınlanmalı, içindeki `[CONTACT EMAIL]` doldurulmalı.
+- ✅ Veri güvenliği / App Privacy cevapları: `store/data-safety.md` (veri toplanmıyor).
+- ✅ İzinler: yalnızca internet (Capacitor şablonu) ve titreşim; iOS'ta kullanım açıklaması gerektiren izin yok.
+- ❌ Yaş derecelendirme anketi konsolda doldurulacak (öneri: şiddet/kumar yok → 3+/4+).
+- ✅ Font sistemden, sesler kodla üretiliyor, görseller proje için üretildi; lisans sorunu yok.
+
+## 7. Mağaza politikaları ve ASO
+- ✅ Başlık, kısa açıklama, uzun açıklama, anahtar kelimeler: `store/listing.md` (yalnızca İngilizce, ×3 ve +1 top eklendi).
+- ✅ Ekran görüntüleri yeniden üretildi (`store/screenshots/`, 30 dosya, 7,8 MB): Android telefon + 7" + 10" tablet; iPhone 6.7" (1290×2796), 6.5" (1242×2688), iPad 12.9" (2048×2732). Öne çıkan grafik 1024×500 hazır.
+- ❌ Ad "Pipe & Ball: Neon Bricks" için marka/müsaitlik kontrolü sende. Slogan: "100 levels of neon breakout".
+- ❌ Destek URL'si + destek e-postası.
+- ❌ Google Play yeni kişisel hesapsa kapalı test (12 test kullanıcısı, 14 gün).
+- ❌ Apple Developer hesabı (99 $/yıl) ve App Store Connect kaydı.
+
+## 8. Dil, bölge, para birimi
+- ✅ Arayüz ve mağaza metni tamamen İngilizce; para birimi yok; sayı biçimi basit.
+- ⚠️ Letter bölümlerinde Türkçe harfler (Ç Ğ İ Ö Ş Ü) var; zararsız.
+- ❌ Kapalı ülke kararı sende (öneri: hepsi açık).
+
+## 9. İletişim bilgileri
+- ❌ Gizlilik politikasında ve mağaza kayıtlarında e-posta yok; senin adresin gerekiyor.
+
+## 10. Son kontroller
+- ✅ Otomatik oynanış testi: kural dünyalarından 9 bölüm, 17 ekran boyutu, gizli bölümler ve ×3/+1 mekanikleri geçti.
+- ❌ Gerçek iPhone ve Android'de temiz kurulum + güncelleme testi.
+- ❌ Başka yapay zekalara inceletme.
 
 ## Claude'un önerileri ve uyarıları
-🟢 **Hedef SDK 36'ya yükseltildi** (Capacitor 7 ile derleniyor).
-🟡 **Çökme raporlama yok.** Crashlytics eklemek veri toplama beyanını değiştirir. İlk sürümde Play Console'un "Android vitals" raporu yeterli (SDK gerekmez).
-🟡 **INTERNET izni.** Oyun ağ kullanmıyor; Capacitor şablonu izni ekliyor. Kaldırılabilir ama cihazda boş ekran riskine karşı derlemeyle test edilmeli.
-🟡 **Sistem yazı boyutu büyütüldüğünde** üst çubuktaki yazılar taşabilir; gerçek cihazda %130 / %150 ile dene.
-🟡 **Zorluk ve yıldız eşiği** (`STAR_PER_WORLD=13`) gerçek oyuncu verisiyle ayarlanmalı; 100 bölüm içeriğinin tamamı test edilmedi (yalnızca otomatik oyuncuyla örnek bölümler).
-🟡 **Yedekleme.** android:allowBackup=true; WebView yerel depolaması yeni telefona taşınabilir ama garanti değil. Hesap olmadığı için dışa aktarma yok; reklam/satın alma eklediğinde ilerleme kaybı destek yükü getirir.
-🟢 Ekran görüntüleri yalnızca Android (telefon, 7" ve 10" tablet) olarak yeniden üretildi ve sıkıştırıldı (3,5 MB).
-🟢 Oyunda gerçek "ses kapalı" varsayılanı yok; ilk açılışta ses hemen çalar. Sessiz modda ya da toplu taşımada rahatsız edebilir; ilk açılışta kısık ses düşünülebilir.
-🟢 Yeni dünyaya geçiş eşiği ve kilit mesajı net, ama ilk 10 bölümde öğretici yok (onboarding yok). Atlanabilir tek ekranlık "kaydır, topu yönlendir" ipucu kayıpları azaltır.
+🔴 **Capacitor/hedef SDK:** Android 36 ile derlendi, ama Play'in yeni zorunlu seviyesi çıkarsa yükseltme gerekebilir. iOS için Xcode'un güncel sürümü ve Mac şart.
+🔴 **Edge-to-edge:** Android 15+ zorunlu kılıyor; gerçek cihaz görüntüsü gelmeden "çözüldü" denmez.
+🟡 **Zorluk dengesi:** Bölümler yalnızca bot ile test edildi. Metal koridor bölümleri (101-108) uzun sürebilir; gerçek oyuncuyla ayarla.
+🟡 **Alev/lazer/×3:** ×3 top ve sınırsız top hakkı oyunu kolaylaştırabilir; kapalı testte oran izlenmeli.
+🟡 **INTERNET izni:** Oyun ağ kullanmıyor; cihazda test edildikten sonra kaldırılabilir (Play "izin" sorularını azaltır).
+🟡 **Apple 4.2 (minimum işlevsellik):** Web görünümü tabanlı oyunlar bazen sorgulanır. Oyun içeriği zengin (100+ bölüm, ses, titreşim), ama inceleme notuna "tamamen çevrimdışı oyun" yazmak iyi olur.
+🟢 İlerleme yedeği/dışa aktarma ve ilk açılışta ses uyarısı sonraki sürümde düşünülebilir.
