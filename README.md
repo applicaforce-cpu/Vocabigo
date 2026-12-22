@@ -74,3 +74,10 @@ Seriden bağımsız, gerçekçi yapay zekâ sunuculu (HeyGen, "Blue-shirted coff
 - `tools/record_broll.js`: Seviye listeleri, Kelime Kaydır, Öğrenilmedi → Defterim → Testi Çöz kaydı (tam uygulama derlemesi gerekir; `uygulama-build` içinde WordListScreen parçası eksik)
 - `tools/build_assets.py`: klipleri keser, altyazıları üretir (kelime zamanları whisper ile); `tools/make_mix.py`: ses
 - Yüklerken platformlarda "yapay zekâ ile oluşturuldu" etiketini aç (YouTube: altered/synthetic content, TikTok: AI-generated content)
+
+
+## KORUMA KURALI: Videolar silinmez
+
+Bitmiş videolar (`*/vocabigo-*.mp4`) ve kaynak dosyaları hiçbir oturumda silinmez, üzerine yazılmaz.
+Bir videoyu değiştirmek gerekirse yeni sürüm olarak kaydedilir; eski dosya yerinde kalır.
+Her video bitince commit edilip `origin main`'e push edilir.
