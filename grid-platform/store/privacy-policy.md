@@ -10,4 +10,4 @@ Pipe & Ball ("the app") **does not collect, store, share or sell personal data**
 - **Permissions:** vibration (for game feel). No location, camera, microphone, contacts or storage permissions are requested.
 - **Children:** because the app collects no personal data, it is safe for children as well.
 
-Questions: [CONTACT EMAIL]
+Questions: erdalfiratapp@gmail.com

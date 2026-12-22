@@ -1,6 +1,6 @@
 # Senin yapman gerekenler (Google Play yayını)
 
-1. **İletişim e-postası** → `store/privacy-policy.md` ve `store/privacy.html` içindeki `[CONTACT EMAIL]` yerine yaz (veya bana söyle, ben yazayım). Play Console destek e-postası da aynı olsun.
+1. ~~İletişim e-postası~~ (erdalfiratapp@gmail.com gizlilik dosyalarına yazıldı; Play/App Store destek e-postası da aynı olmalı) → `store/privacy-policy.md` ve `store/privacy.html` içindeki `[CONTACT EMAIL]` yerine yaz (veya bana söyle, ben yazayım). Play Console destek e-postası da aynı olsun.
 2. **Gizlilik politikasını yayınla** → `store/privacy.html` dosyasını bir web adresinde (GitHub Pages, Google Sites vb.) yayınla; URL'yi Play Console'a gir.
 3. **Uygulama kimliği** → `com.applicaforce.borutop` benim seçtiğim değer; yayından sonra değişmez. Beğenmezsen söyle, değiştirip yeniden derleyeyim.
 4. **Ad kontrolü** → "Pipe & Ball: Neon Bricks" adının Play'de başkasıyla çakışmadığını kontrol et.

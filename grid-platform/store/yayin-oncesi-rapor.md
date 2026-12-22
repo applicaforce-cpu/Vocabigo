@@ -1,7 +1,7 @@
 # Yayın öncesi kontrol raporu – Pipe & Ball (iOS + Android)
 Tarih: 2026-12-22 · Sürüm 1.0.0 (build 1) · Paket: com.applicaforce.borutop
 
-**Güncel iletişim e-postası: BOŞ – kullanıcıdan alınacak.** Projede başka kişisel e-posta yok (yalnızca Capacitor'un otomatik ürettiği `hi@example.com` podspec yazar alanları var; kullanıcıya görünmez).
+**Güncel iletişim e-postası: erdalfiratapp@gmail.com** (gizlilik politikasına yazıldı). Projede başka kişisel e-posta yok (yalnızca Capacitor'un otomatik ürettiği `hi@example.com` podspec yazar alanları var; kullanıcıya görünmez).
 
 ## 1. Teknik hazırlık
 - ✅ Android release AAB (13,8 MB) ve debug APK derlendi; targetSdk/compileSdk 36, minSdk 23. İmza ayarı `android/keystore.properties` ile (örnek dosya İngilizceye çevrildi).
@@ -32,7 +32,7 @@ Tarih: 2026-12-22 · Sürüm 1.0.0 (build 1) · Paket: com.applicaforce.borutop
 - ✅ Abonelik, satın alma ve reklam yok → ATT/consent/Restore gerekmez.
 
 ## 6. Yasal
-- ✅ Gizlilik politikası İngilizce, uygulama içinden açılıyor (Ayarlar). ❌ Web URL'si: `store/privacy.html` bir adreste yayınlanmalı, içindeki `[CONTACT EMAIL]` doldurulmalı.
+- ✅ Gizlilik politikası İngilizce, uygulama içinden açılıyor (Ayarlar). ❌ Web URL'si: `store/privacy.html` (e-posta eklendi) bir adreste yayınlanmalı.
 - ✅ Veri güvenliği / App Privacy cevapları: `store/data-safety.md` (veri toplanmıyor).
 - ✅ İzinler: yalnızca internet (Capacitor şablonu) ve titreşim; iOS'ta kullanım açıklaması gerektiren izin yok.
 - ❌ Yaş derecelendirme anketi konsolda doldurulacak (öneri: şiddet/kumar yok → 3+/4+).
@@ -52,7 +52,7 @@ Tarih: 2026-12-22 · Sürüm 1.0.0 (build 1) · Paket: com.applicaforce.borutop
 - ❌ Kapalı ülke kararı sende (öneri: hepsi açık).
 
 ## 9. İletişim bilgileri
-- ❌ Gizlilik politikasında ve mağaza kayıtlarında e-posta yok; senin adresin gerekiyor.
+- ✅ Gizlilik politikasına erdalfiratapp@gmail.com yazıldı. ❌ Mağaza konsollarındaki destek e-postası aynı adres olmalı (sende).
 
 ## 10. Son kontroller
 - ✅ Otomatik oynanış testi: kural dünyalarından 9 bölüm, 17 ekran boyutu, gizli bölümler ve ×3/+1 mekanikleri geçti.
