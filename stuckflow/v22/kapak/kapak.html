@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<style>
+@font-face { font-family: "PJS"; font-weight: 200 800; src: url(../assets/fonts/pjs-latin.woff2) format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "PJS", sans-serif; color: #eef1f7; background: radial-gradient(ellipse at 50% 25%, #17213b 0%, #0b1222 65%); overflow: hidden; position: relative; }
+.lg { position: absolute; display: flex; align-items: center; gap: 18px; font-weight: 800; letter-spacing: -0.04em; }
+.lg i { display: block; border-radius: 22%; background: url(../assets/endcard/logo.png) center/cover; box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+.lg b { color: #e0a3b3; font-weight: 800; }
+.tag { position: absolute; padding: 10px 26px; border-radius: 16px; background: rgba(212,154,106,.16); color: #e0a3b3; font-weight: 800; }
+h1 { position: absolute; font-weight: 800; line-height: .98; letter-spacing: -0.05em; }
+h1 em { font-style: normal; color: #e0a3b3; }
+.sub { position: absolute; font-weight: 700; color: #98a3b8; letter-spacing: -0.02em; }
+.sub b { color: #cfd8e6; font-weight: 800; }
+.ps { position: absolute; border-radius: 10px; background: #eef1f7; color: #1b2337; box-shadow: 0 30px 80px rgba(0,0,0,.5); transform: rotate(-3deg); }
+.ps .k { position: absolute; font-weight: 800; letter-spacing: .16em; color: #1b2337; }
+.ps .v { position: absolute; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+.ps .v b { color: #9a4a5c; }
+.ps .ok { position: absolute; border: 6px solid #9a4a5c; color: #9a4a5c; border-radius: 16px; font-weight: 800; letter-spacing: .1em; transform: rotate(-10deg); padding: 4px 22px; }
+.ps hr { position: absolute; border: 0; border-top: 5px dotted #c9bdb0; }
+</style></head>
+<body>
+<div class="lg"><i></i><span>Stuck<b>Flow</b></span></div>
+<div class="tag">🔒 Rest: not earned yet</div>
+<h1></h1>
+<div class="sub">Rest. <b>No receipt needed.</b></div>
+<div class="ps"><div class="k">REST RECEIPT</div><hr/><div class="v">Tasks done: 0/5<br/>Balance: <b>DENIED</b></div><div class="ok">VOID</div></div>
+<script>
+const M = location.hash.slice(1), $ = s => document.querySelector(s);
+const HL = "Why you feel<br/><em>guilty</em> even<br/>when resting";
+const L = {
+  v:  { W:1080,H:1920, lg:[90,290,70,52], tag:[90,410,38], h1:[90,500,132,HL], sub:[90,930,60], ps:[130,1080,820,430], f:64 },
+  ig: { W:1080,H:1440, lg:[90,70,66,48], tag:[90,180,36], h1:[90,265,118,HL], sub:[90,640,54], ps:[130,790,820,430], f:64 },
+  yt: { W:1280,H:720,  lg:[60,46,56,40], tag:[60,140,28], h1:[60,200,96,HL], sub:[60,545,44], ps:[740,150,480,420], f:50 },
+}[M];
+document.body.style.width = L.W + "px"; document.body.style.height = L.H + "px";
+const pos = (el, x, y) => { el.style.left = x + "px"; el.style.top = y + "px"; };
+let e = $(".lg"); pos(e, L.lg[0], L.lg[1]); e.style.fontSize = L.lg[3] + "px"; e.querySelector("i").style.width = e.querySelector("i").style.height = L.lg[2] + "px";
+e = $(".tag"); pos(e, L.tag[0], L.tag[1]); e.style.fontSize = L.tag[2] + "px";
+e = $("h1"); pos(e, L.h1[0], L.h1[1]); e.style.fontSize = L.h1[2] + "px"; e.innerHTML = L.h1[3];
+e = $(".sub"); pos(e, L.sub[0], L.sub[1]); e.style.fontSize = L.sub[2] + "px";
+const [px, py, pw, ph] = L.ps, p = $(".ps"), f = L.f; pos(p, px, py); p.style.width = pw + "px"; p.style.height = ph + "px";
+p.querySelector(".k").style.cssText = `left:44px;top:40px;font-size:${f*0.5}px`;
+p.querySelector("hr").style.cssText = `left:30px;right:30px;top:${40+f*0.5+30}px`;
+p.querySelector(".v").style.cssText = `left:44px;right:44px;top:${40+f*0.5+60}px;font-size:${f}px`;
+p.querySelector(".ok").style.cssText += `;right:40px;bottom:36px;font-size:${f*0.8}px`;
+</script></body></html>

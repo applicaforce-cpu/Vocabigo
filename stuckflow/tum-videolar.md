@@ -1,4 +1,4 @@
-# StuckFlow: tüm videolar (v01–v21), prompt formatında
+# StuckFlow: tüm videolar (v01–v22), prompt formatında
 
 Her blok tek başına bir prompt olarak kopyalanabilir (ör. ChatGPT'ye vererek benzer ama tekrarsız yeni bir video yazdırmak ya da başka dilde yeniden üretmek için).
 
@@ -688,4 +688,37 @@ Türkçe karşılığı:
 - StuckFlow'da sürekli kaçtığın işte Magic Split'e dokun. Beş küçük adıma dönüşür.
 - İlk adım mı? Ana mesajı tek cümleyle yaz. Bu kadar. Start now'a dokun ve sadece onu yap.
 - Bunu, bugün kötü yapman için iznin say. Kötü de olsa sayılır.
+```
+
+## v22: Sonunda oturdun, bir ses "bunu hak etmedin" diyor
+
+```
+StuckFlow için 9:16 dikey kısa video (v22).
+Başlık: Sonunda oturdun. Ve bir ses diyor ki: bunu hak etmedin.
+Problem: Dinlenirken bile suçlu hissetmek
+Uygulama özelliği: Today > Calm my mind (60 s Breathing, Brown noise) > My mind is calmer > Mind Brake > Not now
+Ses: Google Chirp3-HD Achird, sıcak ve hafif hızlı
+Kapanış türü: Birlikte bir nefes (videonun içinde)
+Kapanış sloganı: StuckFlow. Rest. No receipt needed.
+Kapak: son karede (v22/kapak/)
+
+İngilizce seslendirme:
+- You finally sit down. And a voice says, you haven't earned this.
+- So you don't really rest. You scroll. Or you get up and do one more thing. Then another.
+- So why does rest feel like something you have to earn?
+- Because your to-do list never closes. Every open task keeps ticking in the background. So a break doesn't feel like a break. It feels like falling behind.
+- So give rest a start and an end. One minute, on purpose. Not stolen time. Planned time.
+- In StuckFlow, tap Calm my mind. One minute of slow breathing, with brown noise if you like.
+- When it ends, tap, my mind is calmer. It may offer a small step. Not ready? Tap, not now. That's allowed.
+- Before you scroll on, breathe with me once. In. And out. That one was free.
+
+Türkçe karşılığı:
+- Sonunda oturdun. Ve bir ses diyor ki: bunu hak etmedin.
+- O yüzden gerçekten dinlenmiyorsun. Ekranı kaydırıyorsun. Ya da kalkıp bir şey daha yapıyorsun. Sonra bir tane daha.
+- Peki dinlenmek neden kazanman gereken bir şey gibi geliyor?
+- Çünkü yapılacaklar listen hiç kapanmıyor. Her açık iş arka planda tıklamaya devam ediyor. O yüzden mola mola gibi gelmiyor. Geride kalmak gibi geliyor.
+- O yüzden dinlenmeye bir başlangıç ve bir son ver. Bir dakika, bilerek. Çalınmış zaman değil. Planlanmış zaman.
+- StuckFlow'da Calm my mind'a dokun. Bir dakikalık yavaş nefes; istersen kahverengi gürültüyle.
+- Bitince "my mind is calmer"a dokun. Sana küçük bir adım önerebilir. Hazır değil misin? "Not now"a dokun. Bu da olur.
+- Kaydırıp geçmeden önce benimle bir kez nefes al. Al. Ve ver. Bu bedavaydı.
 ```

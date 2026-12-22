@@ -41,6 +41,7 @@ kırpılmış ya da yarım yazı bırakılmaz.
 - v19 (Seri 3 #2, küçük kararlar): meydan okuma ("Try it today. Pick three maybes in your head, and close them before lunch."); slogan "Fewer maybes. More room."
 - v20 (Seri 3 #3, işten işe geçmek): tekrar izleme daveti ("Watch this again, and count how many times you almost scrolled away."); slogan "Drift. Then land."
 - v21 (Seri 3 #4, mükemmeliyetçilik): izin belgesi ("Consider this your permission to do it badly today. Badly still counts."); slogan "Rough first. Right later."
+- v22 (Seri 3 #5, dinlenme suçluluğu): birlikte bir nefes ("Before you scroll on, breathe with me once. In. And out. That one was free."); slogan "Rest. No receipt needed."
 - Sıradakiler: döngü (kaydet, soru, paylaş, uygulama tam bunun için, yorum) tekrar etmeden; zorlamadan videoya uygun olanı.
 
 ## Yeni üretim kuralları (v14 ile)
@@ -62,7 +63,7 @@ Sıra: v16 gece (Slow Anchor + Warm light, YAPILDI), v17 sabah (hatırlatmalı s
 | 2 | Küçük bir karar vermek neden yoruyor? (YAPILDI, v19) | Cognitive Filter | |
 | 3 | Bir işe başladın ama sürekli başka şeylere geçiyorsun (YAPILDI, v20) | Focus Timer | |
 | 4 | Mükemmel yapamayacaksan hiç başlamamak (YAPILDI, v21) | Magic Split | |
-| 5 | Dinlenirken bile suçlu hissetmek | Calm My Mind | |
+| 5 | Dinlenirken bile suçlu hissetmek (YAPILDI, v22) | Calm My Mind | |
 | 6 | Yapılacaklar listeni hazırlamakla günü bitirmek | Today ekranı ("Your one task now", diğer işler gizli) | |
 | 7 | Bir işi bitirince neden diğerine geçemiyorsun? | Routines > + New routine (sabah, akşam, yatmadan önce gibi kendi rutinlerini kurup takip etmek) | |
 | 8 | ~~Çalışırken müzik mi sessizlik mi?~~ (konu değişti) → "Bir gün kaçırdın, her şey bitti mi?" (hep ya da hiç düşüncesi) | Wins: "Missed days don't count against you" | |

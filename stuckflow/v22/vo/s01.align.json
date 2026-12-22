@@ -1,0 +1,64 @@
+{
+"words": [
+{
+"text": "You",
+"start": 0.0,
+"end": 0.08
+},
+{
+"text": "finally",
+"start": 0.08,
+"end": 0.32
+},
+{
+"text": "sit",
+"start": 0.32,
+"end": 0.54
+},
+{
+"text": "down.",
+"start": 0.54,
+"end": 0.82
+},
+{
+"text": "And",
+"start": 0.82,
+"end": 1.52
+},
+{
+"text": "a",
+"start": 1.52,
+"end": 1.74
+},
+{
+"text": "voice",
+"start": 1.74,
+"end": 1.96
+},
+{
+"text": "says,",
+"start": 1.96,
+"end": 2.2
+},
+{
+"text": "you",
+"start": 2.2,
+"end": 2.56
+},
+{
+"text": "haven't",
+"start": 2.56,
+"end": 2.88
+},
+{
+"text": "earned",
+"start": 2.88,
+"end": 3.04
+},
+{
+"text": "this.",
+"start": 3.04,
+"end": 3.28
+}
+]
+}
