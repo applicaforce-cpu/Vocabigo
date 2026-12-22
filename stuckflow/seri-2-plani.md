@@ -6,7 +6,7 @@ Her video tek problem + tek StuckFlow özelliği. Kullanıcıya sorarak, birer b
 |---|---|---|---|---|
 | 1 | Zihnindeki karmaşa ("Zihnini susturmaya çalışma, düşüncelerini düzenle") | Düşünce Ayıklama | Cognitive Filter / Bilişsel Filtre (Do now / Let it go) | v12 bitti (paket.md) |
 | 2 | Bir işe başlayamamak | Sihirli Böl | Magic Split | sırada (v01 da Sihirli Böl'dü, yeni açı gerekir) |
-| 3 | Beş dakika bile odaklanamamak | 5 Dakika Rutini | 5-minute routines (Routines sekmesi, Start 5 min) | sırada (v10 5 dk odak süresiydi) |
+| 3 | Beş dakika bile odaklanamamak | 5 Dakika Rutini | 5-minute routines (Routines sekmesi, Start 5 min) | v15 (üşengeçlik temalı, soru kapanışı) |
 | 4 | Sürekli dikkatin dağılması | Odak Ekranı / Kronometre | Focus: Flow (stopwatch) | v13 (kaydet çağrısıyla bitiyor) |
 | 5 | Bunaldığında ne yapacağını bilememek | Kriz Anı | Quick Reset / Hızlı Toparlanma | sırada (v11 aynı özellik, yeni açı gerekir) |
 | 6 | Zihinsel yorgunluk | Nefes Egzersizi | Calm my mind (60 s) / Neuro-Resonance | v14 (gerçek ekran kaydı, "tam bu an için" kapanışı) |
@@ -34,8 +34,10 @@ kırpılmış ya da yarım yazı bırakılmaz.
 - v12: CTA "Explore StuckFlow"
 - v13: kaydet ("Save this for the next time you open your phone, just for a second.")
 - v14: "bu uygulama tam bu an için yapıldı" türü ("That's the exact moment StuckFlow was made for.")
-- Sıradakiler: soru / yorum çağrısı; zorlamadan videoya uygun olanı.
+- v15: soru ("So what have you been walking past all week?")
+- Sıradakiler: yorum çağrısı ya da yeni bir tür; zorlamadan videoya uygun olanı.
 
 ## Yeni üretim kuralları (v14 ile)
 - Uygulama sahneleri gerçek ekran kaydı (Playwright CDP screencast, 780x1688; `html{zoom:2}`), HyperFrames içinde <video> olarak, dokunuşlar seslendirmedeki kelimeye hizalı.
 - Soyut AI metaforları kullanılabilir (kullanıcı izni). Görseller HeyGen GPT Image 2.6, 9:16; Gemini görsel API bu anahtarda kapalı (403).
+- HeyGen ücretsiz görsel hakkı aylık 3; dolunca metaforlar kodla (SVG/CSS) çizilir.

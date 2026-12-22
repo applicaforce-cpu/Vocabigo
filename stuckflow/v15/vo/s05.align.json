@@ -1,0 +1,64 @@
+{
+"words": [
+{
+"text": "Starting",
+"start": 0.0,
+"end": 0.3
+},
+{
+"text": "was",
+"start": 0.3,
+"end": 0.5
+},
+{
+"text": "the",
+"start": 0.5,
+"end": 0.62
+},
+{
+"text": "hard",
+"start": 0.62,
+"end": 0.76
+},
+{
+"text": "part.",
+"start": 0.76,
+"end": 1.0
+},
+{
+"text": "Once",
+"start": 1.52,
+"end": 1.8
+},
+{
+"text": "you're",
+"start": 1.8,
+"end": 1.98
+},
+{
+"text": "moving,",
+"start": 1.98,
+"end": 2.2
+},
+{
+"text": "you'll",
+"start": 2.48,
+"end": 2.64
+},
+{
+"text": "often",
+"start": 2.64,
+"end": 2.92
+},
+{
+"text": "keep",
+"start": 2.92,
+"end": 3.14
+},
+{
+"text": "going.",
+"start": 3.14,
+"end": 3.4
+}
+]
+}

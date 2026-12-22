@@ -128,3 +128,4 @@ Kural: Videoda gösterilen her özellik canlı uygulamada gerçekten erişilebil
 - v12: Zihindeki karmaşa / Cognitive Filter (Seri 2, #1). Palet: kömür + parşömen + hardal. Ses: Achird 1.18. CTA ile bitiyor (kullanıcı metni).
 - v13: Sürekli dikkat dağılması / Flow (stopwatch) modu (Seri 2, #4). Kronometre başlat, Finish ile kaydet, Wins > Longest focus. Palet: koyu çam + kemik + pirinç + terracotta. Ses: Aoede 1.18. Kaydet çağrısıyla bitiyor.
 - v14: Zihinsel yorgunluk / Calm my mind (60 sn nefes) + köprü sorusu (Seri 2, #6). İlk gerçek ekran kaydı ve ilk AI metafor görselleri (pil beyin, taşan kavanoz, su halkası). Palet: gece mavisi + gümüş lila + nane. Ses: Achird 1.18. "Tam bu an için yapıldı" kapanışı.
+- v15: Üşengeçlik / 5 dakikalık rutin (5-min desk reset) (Seri 2, #3). Gerçek ekran kaydı; kodla çizilmiş metaforlar (iş dağı, 5 dk halkası, basamak taşları). Palet: petrol mavisi + bakır + fildişi + deniz yeşili. Ses: Aoede 1.18. Soru kapanışı.

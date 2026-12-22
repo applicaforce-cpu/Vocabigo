@@ -1,0 +1,44 @@
+{
+"words": [
+{
+"text": "You've",
+"start": 0.0,
+"end": 0.16
+},
+{
+"text": "walked",
+"start": 0.16,
+"end": 0.3
+},
+{
+"text": "past",
+"start": 0.3,
+"end": 0.56
+},
+{
+"text": "that",
+"start": 0.56,
+"end": 0.76
+},
+{
+"text": "mess",
+"start": 0.76,
+"end": 0.98
+},
+{
+"text": "eleven",
+"start": 0.98,
+"end": 1.42
+},
+{
+"text": "times",
+"start": 1.42,
+"end": 1.8
+},
+{
+"text": "today.",
+"start": 1.8,
+"end": 2.1
+}
+]
+}
