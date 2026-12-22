@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<style>
+@font-face { font-family: "PJS"; font-weight: 200 800; src: url(../assets/fonts/pjs-latin.woff2) format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "PJS", sans-serif; color: #eeeaf6; background: radial-gradient(ellipse at 50% 25%, #1d1d3a 0%, #0f1020 65%); overflow: hidden; position: relative; }
+.lg { position: absolute; display: flex; align-items: center; gap: 18px; font-weight: 800; letter-spacing: -0.04em; }
+.lg i { display: block; border-radius: 22%; background: url(../assets/endcard/logo.png) center/cover; box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+.lg b { color: #e3c79a; font-weight: 800; }
+.tag { position: absolute; padding: 10px 26px; border-radius: 16px; background: rgba(194,176,245,.16); color: #c2b0f5; font-weight: 800; }
+h1 { position: absolute; font-weight: 800; line-height: .98; letter-spacing: -0.05em; }
+h1 em { font-style: normal; color: #c2b0f5; }
+.sub { position: absolute; font-weight: 700; color: #b8b6cc; letter-spacing: -0.02em; }
+.sub b { color: #e3c79a; font-weight: 800; }
+.hd { position: absolute; border-radius: 34px; background: #13152a; border: 3px solid #2a2c45; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.hd .k { position: absolute; font-weight: 800; letter-spacing: .1em; color: #9a9cb8; }
+.tb { position: absolute; border-radius: 16px 16px 6px 6px; background: #181a2e; border: 2px solid #34375a; font-weight: 700; color: #d4d1e6; display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+.tb i { border-radius: 50%; border: 3px solid #c2b0f5; border-top-color: transparent; flex: none; }
+.tb s { margin-left: auto; text-decoration: none; color: #9a9cb8; }
+</style></head>
+<body>
+<div class="lg"><i></i><span>Stuck<b>Flow</b></span></div>
+<div class="tag">⏱ 20 min to pick lunch</div>
+<h1></h1>
+<div class="sub">They never <b>close</b>.</div>
+<div class="hd"><div class="k">YOUR HEAD</div></div>
+<script>
+const M = location.hash.slice(1), $ = s => document.querySelector(s);
+const L = {
+  v:  { W:1080,H:1920, lg:[90,290,70,52], tag:[90,410,40], h1:[90,500,138,"Why <em>tiny</em><br/>choices<br/>drain you"], sub:[90,930,62], hd:[90,1050,900,500], cols:4, tf:30 },
+  ig: { W:1080,H:1440, lg:[90,70,66,48], tag:[90,180,38], h1:[90,265,122,"Why <em>tiny</em><br/>choices<br/>drain you"], sub:[90,640,56], hd:[90,750,900,560], cols:4, tf:30 },
+  yt: { W:1280,H:720,  lg:[60,46,56,40], tag:[60,140,30], h1:[60,200,104,"Why <em>tiny</em><br/>choices<br/>drain you"], sub:[60,545,46], hd:[700,60,530,600], cols:2, tf:32 },
+}[M];
+document.body.style.width = L.W + "px"; document.body.style.height = L.H + "px";
+const pos = (el, x, y) => { el.style.left = x + "px"; el.style.top = y + "px"; };
+let e = $(".lg"); pos(e, L.lg[0], L.lg[1]); e.style.fontSize = L.lg[3] + "px"; e.querySelector("i").style.width = e.querySelector("i").style.height = L.lg[2] + "px";
+e = $(".tag"); pos(e, L.tag[0], L.tag[1]); e.style.fontSize = L.tag[2] + "px";
+e = $("h1"); pos(e, L.h1[0], L.h1[1]); e.style.fontSize = L.h1[2] + "px"; e.innerHTML = L.h1[3];
+e = $(".sub"); pos(e, L.sub[0], L.sub[1]); e.style.fontSize = L.sub[2] + "px";
+const [hx, hy, hw, hh] = L.hd, hd = $(".hd"); pos(hd, hx, hy); hd.style.width = hw + "px"; hd.style.height = hh + "px";
+const k = hd.querySelector(".k"); k.style.cssText = `left:30px;top:22px;font-size:${L.tf}px`;
+const T = ["shirt?","reply?","lunch?","call?","gym?","task?","gift?","text?","wash?","buy it?","sign up?","return?","email?","plans?","later?","cancel?"];
+const cols = L.cols, gap = 16, tw = (hw - 60 - gap * (cols - 1)) / cols, th = L.tf * 2.2, rows = Math.floor((hh - 90) / (th + gap));
+T.slice(0, cols * rows).forEach((t, i) => {
+  const d = document.createElement("div"); d.className = "tb";
+  d.style.cssText = `left:${30 + (i % cols) * (tw + gap)}px;top:${80 + Math.floor(i / cols) * (th + gap)}px;width:${tw}px;height:${th}px;font-size:${L.tf}px;padding:0 ${L.tf*0.5}px;gap:${L.tf*0.35}px`;
+  d.innerHTML = `<i style="width:${L.tf*0.6}px;height:${L.tf*0.6}px"></i>${t}<s style="font-size:${L.tf}px">×</s>`;
+  hd.appendChild(d);
+});
+</script></body></html>

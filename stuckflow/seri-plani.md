@@ -138,3 +138,4 @@ Kural: Videoda gösterilen her özellik canlı uygulamada gerçekten erişilebil
 - Bir video yeniden render edilmeden önce mevcut MP4, `vNN/arsiv/StuckFlow vNN (surum K, tarih).mp4` olarak arşive kopyalanır; sonra yeni sürüm aynı adla yazılır.
 - v01–v07 ve v15'in eski sürümleri git geçmişinden çıkarılıp `arsiv/` klasörlerine kondu (toplam 31 dosya).
 - Kapak görselleri `vNN/kapak/` altında tutulur (TikTok/Reels/Shorts 1080x1920, Instagram ızgarası 1080x1440, YouTube 1280x720).
+- v19: Küçük bir karar vermek neden yoruyor? → Mind > Cognitive Filter (gerçek ekran kaydı, kartlar sola Do now / sağa Let it go). Kodla çizilmiş metaforlar: 20 dakikalık öğle yemeği kararı, "YOUR HEAD" içinde 20 açık sekme, 20 küçük belki > 1 büyük evet terazisi, iki kutu. Palet: gece indigosu + lila + şampanya. Ses: Aoede 1.18. Kapanış: meydan okuma, slogan "Fewer maybes. More room." Kapak son karede.

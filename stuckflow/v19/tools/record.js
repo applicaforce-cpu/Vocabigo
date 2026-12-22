@@ -1,0 +1,33 @@
+// v19: küçük kararlar. Mind > Cognitive Filter > Start > 4 kart kaydırma (sol: Do now, sağ: Let it go).
+const {chromium}=require('playwright');const fs=require('fs');
+const R=process.argv[2],O='/home/user/Vocabigo/stuckflow/v19/rec/';
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:780,height:1688},deviceScaleFactor:1});const p=await c.newPage();
+p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('file://'+R+'/app/index.html');await p.waitForTimeout(600);
+await p.evaluate(()=>{const st=fresh('en');st.onb=true;st.pal='gece';localStorage.setItem('dehb-asistani-v1',JSON.stringify(st))});
+await p.addInitScript(()=>{const R0=Math.random.bind(Math);window.__seq=[];Math.random=()=>window.__seq.length?window.__seq.shift():R0()});
+await p.reload();
+await p.addStyleTag({content:'#splash{display:none!important} html{zoom:2} #view .gcat,#view .gcatsub,.gneuro,#sheet p.note,#view p.note{display:none!important} [data-a=gopen2] small{display:none!important} #view h2.calmh + p{visibility:hidden} #view .rv{opacity:1!important;transform:none!important;transition:none!important}'});
+await p.waitForTimeout(1200);
+const cdp=await c.newCDPSession(p);const fr=[];let t0=null;const W0=Date.now();const mark={};
+cdp.on('Page.screencastFrame',async e=>{const ts=e.metadata.timestamp;if(t0===null)t0=ts;const n=fr.length;fs.writeFileSync(O+'x'+String(n).padStart(4,'0')+'.jpg',Buffer.from(e.data,'base64'));fr.push(ts-t0);cdp.send('Page.screencastFrameAck',{sessionId:e.sessionId}).catch(()=>{})});
+const M=k=>{mark[k]=(Date.now()-W0)/1000};const bb=async l=>JSON.stringify(await l.boundingBox());
+await cdp.send('Page.startScreencast',{format:'jpeg',quality:92,maxWidth:780,maxHeight:1688,everyNthFrame:1});
+await p.waitForTimeout(1200);
+const nav=p.locator('nav button').nth(1);console.log('nav',await bb(nav));M('mind');await nav.click();
+await p.waitForTimeout(250);
+await p.evaluate(()=>{const e=document.querySelector('[data-a=gopen2][data-g=sorter]');const y=e.getBoundingClientRect().top+window.scrollY-window.innerHeight*0.42;window.scrollTo({top:y,behavior:'smooth'})});
+await p.waitForTimeout(650);
+const cf=p.locator('[data-a=gopen2][data-g=sorter]');console.log('cf',await bb(cf));M('cf');await cf.click();
+await p.waitForTimeout(1150);
+const st=p.locator('#sheet [data-a=gstart]');console.log('start',await bb(st));await p.evaluate(()=>{const n=20,b=[...Array(n).keys()],tg=[0,13,3,12,9,18,1,10,2,11,4,14,5,15,6,16,7,17,8,19];const q=[];for(let i=n-1;i>0;i--){const j=b.indexOf(tg[i]);q.push((j+0.5)/(i+1));[b[i],b[j]]=[b[j],b[i]]}window.__seq=q});
+M('start');await st.click();
+// (kart sırası Start'tan önce __seq ile belirlendi)
+await p.waitForTimeout(300);console.log('card',await bb(p.locator('#sortCard')));
+const sw=async(k,right,at)=>{const w=at-((Date.now()-W0)/1000);if(w>0)await p.waitForTimeout(w*1000);const r=await p.locator('#sortCard').boundingBox();const x=r.x+r.width/2,y=r.y+r.height/2;M(k);await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+(right?230:-230),y,{steps:9});await p.mouse.up();console.log(k,x,y)};
+const base=mark.mind;
+await sw('sw1',false,base+4.85);await sw('sw2',true,base+6.40);await sw('sw3',false,base+7.25);await sw('sw4',true,base+8.05);
+await p.waitForTimeout(1800);M('end');
+await cdp.send('Page.stopScreencast');await p.waitForTimeout(300);
+fs.writeFileSync(O+'frames.json',JSON.stringify({fr,mark}));console.log(fr.length,'frames',JSON.stringify(mark));
+await b.close()})();

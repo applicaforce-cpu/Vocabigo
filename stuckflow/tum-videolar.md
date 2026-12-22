@@ -1,4 +1,4 @@
-# StuckFlow: tüm videolar (v01–v18), prompt formatında
+# StuckFlow: tüm videolar (v01–v19), prompt formatında
 
 Her blok tek başına bir prompt olarak kopyalanabilir (ör. ChatGPT'ye vererek benzer ama tekrarsız yeni bir video yazdırmak ya da başka dilde yeniden üretmek için).
 
@@ -589,4 +589,37 @@ Türkçe karşılığı:
 - StuckFlow'da Quick Reset'e dokun. Neler olduğunu anlat. Sürekli erteliyorum. Nereden başlayacağımı bilmiyorum.
 - Sana Magic Split'i öneriyor. Start now'a dokun ve o e-posta küçük adımlara dönüşsün.
 - Ve küçük kararlar bile seni yoruyorsa, onun da bir sebebi var. Sonraki videoda. Kaçırmamak için takip et.
+```
+
+## v19: Öğle yemeği seçmek 20 dakika sürmemeli
+
+```
+StuckFlow için 9:16 dikey kısa video (v19).
+Başlık: Öğle yemeği seçmek 20 dakika sürmemeli. Ama işte buradasın.
+Problem: Küçük kararların yorması, kararsızlık
+Uygulama özelliği: Mind > Cognitive Filter (kartları sola "Do now", sağa "Let it go" kaydırmak)
+Ses: Google Chirp3-HD Aoede, sıcak ve hafif hızlı
+Kapanış türü: Meydan okuma (bugün dene)
+Kapanış sloganı: StuckFlow. Fewer maybes. More room.
+Kapak: son karede (v19/kapak/)
+
+İngilizce seslendirme:
+- Choosing lunch shouldn't take twenty minutes. And yet, here you are.
+- Which shirt. Reply now or later. Which task first. By noon you're drained, and you haven't even started.
+- So why do the smallest choices wear you out the most?
+- Because they don't close. Every maybe stays open in your head, like tabs running in the background. Twenty small maybes can weigh more than one big yes.
+- So close the tabs. Pull each thought out of your head, and give it only two options. Do it now, or let it go.
+- In StuckFlow, open Mind and tap Cognitive Filter. Each thought becomes a card.
+- Pay the bill? Do now. An old argument? Let it go. One swipe, one tab closed.
+- Try it today. Pick three maybes in your head, and close them before lunch.
+
+Türkçe karşılığı:
+- Öğle yemeği seçmek yirmi dakika sürmemeli. Ama işte buradasın.
+- Hangi gömlek. Şimdi mi cevap versem, sonra mı. Önce hangi iş. Öğlene kadar tükeniyorsun, üstelik daha başlamadın bile.
+- Peki neden en küçük seçimler seni en çok yoruyor?
+- Çünkü kapanmıyorlar. Her "belki" kafanda açık kalıyor, arka planda çalışan sekmeler gibi. Yirmi küçük "belki", tek bir büyük "evet"ten daha ağır gelebilir.
+- O yüzden sekmeleri kapat. Her düşünceyi kafandan çıkar ve ona sadece iki seçenek ver. Ya şimdi yap ya da bırak gitsin.
+- StuckFlow'da Mind'ı aç ve Cognitive Filter'a dokun. Her düşünce bir karta dönüşür.
+- Faturayı öde? Şimdi yap. Eski bir tartışma? Bırak gitsin. Bir kaydırma, bir sekme kapandı.
+- Bugün dene. Kafandaki üç "belki"yi seç ve öğle yemeğinden önce kapat.
 ```

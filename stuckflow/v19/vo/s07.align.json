@@ -1,0 +1,84 @@
+{
+"words": [
+{
+"text": "Pay",
+"start": 0.0,
+"end": 0.12
+},
+{
+"text": "the",
+"start": 0.12,
+"end": 0.22
+},
+{
+"text": "bill?",
+"start": 0.22,
+"end": 0.46
+},
+{
+"text": "Do",
+"start": 0.84,
+"end": 0.96
+},
+{
+"text": "now.",
+"start": 0.96,
+"end": 1.2
+},
+{
+"text": "An",
+"start": 1.54,
+"end": 1.66
+},
+{
+"text": "old",
+"start": 1.66,
+"end": 1.82
+},
+{
+"text": "argument?",
+"start": 1.82,
+"end": 2.14
+},
+{
+"text": "Let",
+"start": 2.42,
+"end": 2.52
+},
+{
+"text": "it",
+"start": 2.52,
+"end": 2.62
+},
+{
+"text": "go.",
+"start": 2.62,
+"end": 2.8
+},
+{
+"text": "One",
+"start": 3.16,
+"end": 3.44
+},
+{
+"text": "swipe,",
+"start": 3.44,
+"end": 3.7
+},
+{
+"text": "one",
+"start": 4.04,
+"end": 4.22
+},
+{
+"text": "tab",
+"start": 4.22,
+"end": 4.48
+},
+{
+"text": "closed.",
+"start": 4.48,
+"end": 4.78
+}
+]
+}
