@@ -1,0 +1,64 @@
+{
+"words": [
+{
+"text": "Üç",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "sorudan",
+"start": 0.1,
+"end": 0.5
+},
+{
+"text": "iki",
+"start": 0.5,
+"end": 0.68
+},
+{
+"text": "doğru.",
+"start": 0.68,
+"end": 0.96
+},
+{
+"text": "Sen",
+"start": 1.26,
+"end": 1.36
+},
+{
+"text": "hangi",
+"start": 1.36,
+"end": 1.7
+},
+{
+"text": "çifti",
+"start": 1.7,
+"end": 1.92
+},
+{
+"text": "karıştırıyorsun,",
+"start": 1.92,
+"end": 2.42
+},
+{
+"text": "yoruma",
+"start": 2.42,
+"end": 2.84
+},
+{
+"text": "yaz,",
+"start": 2.84,
+"end": 3.04
+},
+{
+"text": "birlikte",
+"start": 3.24,
+"end": 3.46
+},
+{
+"text": "bakalım.",
+"start": 3.46,
+"end": 3.8
+}
+]
+}
