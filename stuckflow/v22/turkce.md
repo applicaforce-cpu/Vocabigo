@@ -9,7 +9,8 @@
 2. "Resting shouldn't need a receipt." (Dinlenmek için fiş gerekmemeli.)
 3. "You're on the couch. Your to-do list isn't." (Sen kanepedesin. Yapılacaklar listen değil.)
 
-## 3. Saniye saniye akış (video 47,4 sn + kapanış kartı 4,1 sn + 0,5 sn kapak karesi)
+## 3. Saniye saniye akış (sürüm 2: video 52,3 sn + kapanış kartı 4,1 sn + 0,5 sn kapak karesi)
+Sürüm 2 değişiklikleri (Gemini eleştirisi sonrası): dokunma halkaları belirginleşti; "Not now" sonrası Today listesi karartılıp "One small step. When you're ready." yazısı geldi; "That one was free." sonrasına 1,2 sn nefes boşluğu ve köprü cümlesi eklendi. Sürüm 1 arşivde.
 Story-loop: Risk (oturunca gelen "hak etmedin" sesi) → Büyük soru (dinlenmek neden kazanılması gereken bir şey gibi geliyor?) → Ters köşe (liste hiç kapanmıyor; mola, geride kalmak gibi hissettiriyor) → Mini çözüm (dinlenmeye bir başlangıç ve bir son ver: planlı bir dakika) → Birlikte bir nefes.
 | Saniye | Ses | Görüntü |
 |---|---|---|
@@ -21,8 +22,9 @@ Story-loop: Risk (oturunca gelen "hak etmedin" sesi) → Büyük soru (dinlenmek
 | 25,0–30,5 | In StuckFlow, tap Calm my mind. One minute of slow breathing, with brown noise if you like. | **Gerçek ekran kaydı:** Today → Calm my mind → "60 s Breathing" (Breathe in / Hold) → Brown noise On. Başlık: "One minute. On purpose." |
 | 30,9–37,8 | When it ends, tap, my mind is calmer. It may offer a small step. Not ready? Tap, not now. That's allowed. | **Gerçek ekran kaydı:** My mind is calmer → Mind Brake ("Shall we pick just 1 small step now?") → Not now → Today. Başlık: "\"Not now\" is an answer." |
 | 38,3–47,1 | Before you scroll on, breathe with me once. In. And out. That one was free. | "Breathe with me once." Ay ışığı küresi "In…" ile büyür (2,4 sn), "…out" ile küçülür (2,4 sn); "That one was free." |
-| 47,4–51,5 | StuckFlow. Rest. No receipt needed. | v22'ye özel kapanış: ufuk çizgisinden yükselen ay; büyük "Rest.", altında "No receipt needed.", logo ve isim, App Store ve Google Play rozetleri |
-| 51,5–52,0 | (sessiz) | Kapak karesi (kapak seçimi için) |
+| 48,3–52,0 | Next time the guilt shows up mid-rest, that minute is one tap away. | "Next time the guilt shows up, it's one tap away." + "≈ Calm my mind (60 s)" düğmesi belirir, "tap" kelimesinde dokunma halkası ve parlama |
+| 52,3–56,4 | StuckFlow. Rest. No receipt needed. | v22'ye özel kapanış: ufuk çizgisinden yükselen ay; büyük "Rest.", altında "No receipt needed.", logo ve isim, App Store ve Google Play rozetleri |
+| 56,4–56,9 | (sessiz) | Kapak karesi (kapak seçimi için) |
 
 ## 4. Seslendirme metni
 **EN (Achird, hız 1.18; slogan 1.25; "In / out" arasına nefes için sessizlik eklendi)**
@@ -34,6 +36,7 @@ Story-loop: Risk (oturunca gelen "hak etmedin" sesi) → Büyük soru (dinlenmek
 > In StuckFlow, tap Calm my mind. One minute of slow breathing, with brown noise if you like.
 > When it ends, tap, my mind is calmer. It may offer a small step. Not ready? Tap, not now. That's allowed.
 > Before you scroll on, breathe with me once. In. And out. That one was free.
+> Next time the guilt shows up mid-rest, that minute is one tap away.
 > StuckFlow. Rest. No receipt needed.
 
 **TR (çeviri)**

@@ -22,7 +22,7 @@
       #app { left: 150px; width: 780px; top: 270px; height: 1190px; border-radius: 36px; overflow: hidden; border: 2px solid var(--frame); box-shadow: 0 40px 90px rgba(0,0,0,.5); background: #071113; opacity: 0; }
       #app img { position: absolute; left: 0; top: 0; width: 780px; max-width: none; opacity: 0; }
       #app img.f { opacity: 1; }
-      .tp { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.5); opacity: 0; }
+      .tp { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: rgba(255,255,255,.32); border: 5px solid #fff; box-shadow: 0 0 34px rgba(255,255,255,.75); opacity: 0; }
       .hl { position: absolute; border-radius: 22px; border: 6px solid var(--a2); opacity: 0; }
       #ask { top: 380px; font-size: 150px; }
       #cbox { left: 70px; right: 70px; top: 1060px; height: 160px; border-radius: 26px; background: var(--card); border: 2px solid var(--a1); opacity: 0; padding: 0 50px; display: flex; align-items: center; gap: 22px; font-size: 52px; font-weight: 700; color: var(--mute); }
@@ -65,6 +65,10 @@
       #h8 { left: 60px; right: 60px; top: 240px; text-align: center; font-size: 90px; line-height: 1.02; }
       #br { position: absolute; left: 540px; top: 900px; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; background: radial-gradient(circle at 45% 40%, rgba(238,241,247,.9), rgba(207,216,230,.55) 50%, rgba(224,163,179,.25)); box-shadow: 0 0 90px rgba(207,216,230,.35); opacity: 0; }
       #brt { position: absolute; left: 0; right: 0; top: 860px; text-align: center; font-size: 72px; font-weight: 800; color: #0b1222; opacity: 0; }
+      #h9 { left: 60px; right: 60px; top: 520px; text-align: center; font-size: 92px; line-height: 1.04; }
+      #pill { position: absolute; left: 150px; width: 780px; top: 1020px; height: 150px; border-radius: 40px; border: 4px solid var(--a2); background: rgba(207,216,230,.08); display: flex; align-items: center; justify-content: center; gap: 24px; font-size: 50px; white-space: nowrap; font-weight: 800; color: var(--fg); }
+      #pill i { font-style: normal; font-size: 64px; color: var(--a2); }
+      #ptp { left: 540px; top: 1095px; }
       #fr { position: absolute; left: 0; right: 0; top: 1260px; text-align: center; font-size: 66px; font-weight: 800; color: var(--a2); opacity: 0; }
       #endcard { background: linear-gradient(#0b1222 0%, #121c36 55%, #0b1222 100%); opacity: 0; color: var(--fg); overflow: hidden; }
       #endcard .mo { position: absolute; left: 390px; top: 470px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle at 40% 38%, #f4f6fb, #cfd8e6 60%, #9aa8c2); box-shadow: 0 0 120px rgba(207,216,230,.45); }
@@ -87,14 +91,15 @@
       .vid { position: absolute; left: 190px; top: 300px; width: 700px; height: 952px; border-radius: 36px; border: 2px solid var(--frame); }
       #ov2 .tp { z-index: 2; }
       #vfd { position: absolute; left: 192px; top: 1110px; width: 696px; height: 140px; border-radius: 0 0 34px 34px; background: linear-gradient(rgba(7,18,20,0), #071214 75%); }
+      #vcalm { position: absolute; left: 192px; top: 302px; width: 696px; height: 948px; border-radius: 34px; background: rgba(8,14,28,.9); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 60px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--fg); }
       #vfd2 { position: absolute; left: 192px; top: 1200px; width: 696px; height: 50px; border-radius: 0 0 34px 34px; background: linear-gradient(rgba(7,18,20,0), #060f12 55%); }
       #appt2 { position: absolute; left: 70px; right: 70px; top: 150px; font-size: 76px; font-weight: 800; letter-spacing: -0.04em; color: var(--fg); }
       #appt2 em { font-style: normal; color: var(--a2); }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="51.47" data-width="1080" data-height="1920">
-      <div id="scene" class="clip" data-start="0" data-duration="51.47" data-track-index="0">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="56.34" data-width="1080" data-height="1920">
+      <div id="scene" class="clip" data-start="0" data-duration="56.34" data-track-index="0">
         <div class="abs" id="h0">You finally <em>sit down</em>.</div>
         <div id="tok">REST</div>
         <svg id="lock" viewBox="0 0 140 170"><path d="M30 70 V48 a40 40 0 0 1 80 0 V70" fill="none" stroke="#e0a3b3" stroke-width="14"/><rect x="10" y="70" width="120" height="96" rx="18" fill="#e0a3b3"/><circle cx="70" cy="112" r="12" fill="#0b1222"/></svg>
@@ -115,19 +120,23 @@
         <div id="br"></div>
         <div id="brt">In…</div>
         <div id="fr">That one was free.</div>
+        <div class="big abs" id="h9">Next time the guilt shows up, it's <em>one tap away</em>.</div>
+        <div id="pill"><i>≈</i>Calm my mind (60 s)</div>
+        <div class="tp" id="ptp"></div>
       </div>
-      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="51.47" data-track-index="1" data-volume="1"></audio>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="56.34" data-track-index="1" data-volume="1"></audio>
       <video id="vA" class="vid" src="assets/app/calm.mp4" muted playsinline data-start="24.72" data-duration="13.31" data-media-start="3.1" data-track-index="3"></video>
-      <div id="ov2" class="clip" data-start="0" data-duration="51.47" data-track-index="6">
+      <div id="ov2" class="clip" data-start="0" data-duration="56.34" data-track-index="6">
         <div class="tp" id="tcm" style="left:376px;top:615px"></div>
         <div class="tp" id="tbn" style="left:617px;top:1000px"></div>
         <div class="tp" id="tok2" style="left:540px;top:1134px"></div>
         <div class="tp" id="tnn" style="left:540px;top:948px"></div>
         <div id="vfd"></div>
         <div id="vfd2"></div>
+        <div id="vcalm"><span>One small step.<br/>When you're ready.</span></div>
         <div id="appt2" class="ovx">"Not now" is <em>an answer</em>.</div>
       </div>
-      <div id="endcard" class="clip" data-start="47.39" data-duration="4.08" data-track-index="2">
+      <div id="endcard" class="clip" data-start="52.26" data-duration="4.08" data-track-index="2">
         <div class="mo"></div>
         <div class="hz"></div>
         <div class="tg">Rest.</div>
@@ -136,16 +145,16 @@
         <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
         <div class="d">A focus tool. Not medical advice.</div>
       </div>
-      <div id="capsw" class="clip" data-start="0" data-duration="47.39" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+      <div id="capsw" class="clip" data-start="0" data-duration="52.26" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
       const C = window.T.C, $ = (s) => document.querySelector(s);
       const hide = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.25 }, t);
       const pop = (sel, t, from = {}) => tl.fromTo(sel, { opacity: 0, y: 60, ...from }, { opacity: 1, y: 0, x: 0, rotation: 0, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, t);
-      const dot = (sel, t) => tl.fromTo(sel, { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.6, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
+      const dot = (sel, t) => { tl.fromTo(sel, { opacity: 0, scale: 0.45 }, { opacity: 1, scale: 0.7, duration: 0.14, ease: "power2.out", immediateRender: false }, t - 0.14); tl.to(sel, { opacity: 0, scale: 1.9, duration: 0.65, ease: "power2.out" }, t); };
       const show = (id, t) => tl.to(id, { opacity: 1, duration: 0.06 }, t);
-      tl.set([".big", "#lock", "#bub", ".lp", "#rc", ".tk", "#trk", "#me", "#sb", "#sbm", "#cap", ".tb", "#appt", "#app", "#br", "#brt", "#fr", "#ov2", ".ovx"], { opacity: 0 }, 0);
+      tl.set([".big", "#lock", "#bub", ".lp", "#rc", ".tk", "#trk", "#me", "#sb", "#sbm", "#cap", ".tb", "#appt", "#app", "#br", "#brt", "#fr", "#ov2", ".ovx", "#vcalm", "#h9", "#pill"], { opacity: 0 }, 0);
       // s01: başlık ve REST küresi ilk karede hazır; ses "kazanmadın" der, kilit iner
       tl.fromTo("#tok", { scale: 0.96 }, { scale: 1.03, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
       tl.fromTo("#bub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.voice - 0.1);
@@ -184,6 +193,7 @@
       tl.set("#ov2", { opacity: 1 }, C.s06 - 0.5);
       dot("#tcm", vt("vA", 1.383) - 0.1); dot("#tbn", vt("vA", 4.708) - 0.1); dot("#tok2", vt("vA", 7.346) - 0.1); dot("#tnn", vt("vA", 11.719) - 0.1);
       tl.set("#vfd", { opacity: 0 }, vt("vA", 1.383) + 0.25); tl.set("#vfd", { opacity: 1 }, vt("vA", 11.719) + 0.3);
+      tl.to("#vcalm", { opacity: 1, duration: 0.5, ease: "power1.out" }, vt("vA", 11.719) + 0.45);
       tl.to("#appt", { opacity: 0, duration: 0.2 }, C.s07 - 0.2);
       tl.fromTo("#appt2", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.s07 - 0.05);
       tl.set(["#app", "#ov2"], { opacity: 0 }, C.s08 - 0.25); tl.to("#appt2", { opacity: 0, duration: 0.2 }, C.s08 - 0.25);
@@ -196,6 +206,13 @@
       tl.to("#br", { scale: 0.6, duration: C.free8 - C.out8 - 0.4, ease: "sine.inOut" }, C.out8 - 0.1);
       tl.to("#brt", { opacity: 0, duration: 0.3 }, C.free8 - 0.6);
       tl.fromTo("#fr", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, C.free8 - 0.5);
+      // s09: köprü, suçluluk bir dahaki gelişinde o dakika bir dokunuş uzakta
+      tl.to(["#h8", "#br", "#fr"], { opacity: 0, duration: 0.45 }, C.s09 - 0.5);
+      pop("#h9", C.s09 - 0.05);
+      tl.fromTo("#pill", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, C.minute9 - 0.3);
+      tl.to("#pill", { scale: 0.94, duration: 0.12, yoyo: true, repeat: 1 }, C.tap9);
+      dot("#ptp", C.tap9 + 0.02);
+      tl.to("#pill", { boxShadow: "0 0 0 6px rgba(207,216,230,.35), 0 0 70px rgba(207,216,230,.45)", duration: 0.4 }, C.tap9 + 0.1);
       // kapanış
       tl.to("#scene", { opacity: 0, duration: 0.3 }, C.end);
       tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.3 }, C.end);

@@ -147,3 +147,10 @@ Kural: Videoda gösterilen her özellik canlı uygulamada gerçekten erişilebil
 
 ## Zip kuralı (kullanıcı talebi, 2026-12-22)
 Her videonun yalnızca EN GÜNCEL hâli (`vNN/StuckFlow vNN.mp4`) `stuckflow/zip/StuckFlow-tum-videolar.zip` (90 MB'lık parçalara bölünmüş) içinde toplanır. Eski sürümler zip'e girmez, `vNN/arsiv/` içinde kalır. Zip asla silinmez; bir video güncellenirse zip de yenilenir; her yeni video bittiğinde `./zip-guncelle.sh` çalıştırılır ve yeni video zip'e eklenir, sonra commit/push edilir.
+
+## Gemini eleştirisinden alınan kurallar (2026-12-22, v22 sürüm 2 ile uygulandı)
+- Dokunma geri bildirimi belirgin: beyaz çerçeveli, parlayan, önce basılan sonra genişleyen halka (seslendirmenin bahsettiği her düğmede).
+- Sıcak kapanış cümlesinden (ör. "That one was free.") hemen sonra video "bitti" sinyali vermez: 1–1,5 sn boşluk + sorunun bir dahaki gelişine bağlanan tek cümlelik yumuşak köprü (her videoda yeniden yazılır, "Download now" dili yok).
+- "Not now" gibi rahatlatan bir seçimden sonra ekran stresli listeye çıplak dönmez; karartılır ya da sakin bir yazıyla kapanır.
+- Her videoda nefes/ses dışında en az bir somut özellik kesiti (Magic Split, Next step, Quick Reset vb. dönüşümlü).
+- Doğrulanmamış ücretsiz/kayıt vaadi yok. Ekran metinleri doğal, gündelik İngilizce.

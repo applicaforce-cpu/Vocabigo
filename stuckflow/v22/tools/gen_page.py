@@ -41,6 +41,10 @@ css='''      #h0 { left: 70px; right: 70px; top: 230px; font-size: 104px; font-w
       #h8 { left: 60px; right: 60px; top: 240px; text-align: center; font-size: 90px; line-height: 1.02; }
       #br { position: absolute; left: 540px; top: 900px; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; background: radial-gradient(circle at 45% 40%, rgba(238,241,247,.9), rgba(207,216,230,.55) 50%, rgba(224,163,179,.25)); box-shadow: 0 0 90px rgba(207,216,230,.35); opacity: 0; }
       #brt { position: absolute; left: 0; right: 0; top: 860px; text-align: center; font-size: 72px; font-weight: 800; color: #0b1222; opacity: 0; }
+      #h9 { left: 60px; right: 60px; top: 520px; text-align: center; font-size: 92px; line-height: 1.04; }
+      #pill { position: absolute; left: 150px; width: 780px; top: 1020px; height: 150px; border-radius: 40px; border: 4px solid var(--a2); background: rgba(207,216,230,.08); display: flex; align-items: center; justify-content: center; gap: 24px; font-size: 50px; white-space: nowrap; font-weight: 800; color: var(--fg); }
+      #pill i { font-style: normal; font-size: 64px; color: var(--a2); }
+      #ptp { left: 540px; top: 1095px; }
       #fr { position: absolute; left: 0; right: 0; top: 1260px; text-align: center; font-size: 66px; font-weight: 800; color: var(--a2); opacity: 0; }
 '''
 scene=f'''        <div class="abs" id="h0">You finally <em>sit down</em>.</div>
@@ -63,8 +67,11 @@ scene=f'''        <div class="abs" id="h0">You finally <em>sit down</em>.</div>
         <div id="br"></div>
         <div id="brt">In…</div>
         <div id="fr">That one was free.</div>
+        <div class="big abs" id="h9">Next time the guilt shows up, it's <em>one tap away</em>.</div>
+        <div id="pill"><i>≈</i>Calm my mind (60 s)</div>
+        <div class="tp" id="ptp"></div>
 '''
-js='''      tl.set([".big", "#lock", "#bub", ".lp", "#rc", ".tk", "#trk", "#me", "#sb", "#sbm", "#cap", ".tb", "#appt", "#app", "#br", "#brt", "#fr", "#ov2", ".ovx"], { opacity: 0 }, 0);
+js='''      tl.set([".big", "#lock", "#bub", ".lp", "#rc", ".tk", "#trk", "#me", "#sb", "#sbm", "#cap", ".tb", "#appt", "#app", "#br", "#brt", "#fr", "#ov2", ".ovx", "#vcalm", "#h9", "#pill"], { opacity: 0 }, 0);
       // s01: başlık ve REST küresi ilk karede hazır; ses "kazanmadın" der, kilit iner
       tl.fromTo("#tok", { scale: 0.96 }, { scale: 1.03, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
       tl.fromTo("#bub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.voice - 0.1);
@@ -103,6 +110,7 @@ js='''      tl.set([".big", "#lock", "#bub", ".lp", "#rc", ".tk", "#trk", "#me",
       tl.set("#ov2", { opacity: 1 }, C.s06 - 0.5);
       dot("#tcm", vt("vA", 1.383) - 0.1); dot("#tbn", vt("vA", 4.708) - 0.1); dot("#tok2", vt("vA", 7.346) - 0.1); dot("#tnn", vt("vA", 11.719) - 0.1);
       tl.set("#vfd", { opacity: 0 }, vt("vA", 1.383) + 0.25); tl.set("#vfd", { opacity: 1 }, vt("vA", 11.719) + 0.3);
+      tl.to("#vcalm", { opacity: 1, duration: 0.5, ease: "power1.out" }, vt("vA", 11.719) + 0.45);
       tl.to("#appt", { opacity: 0, duration: 0.2 }, C.s07 - 0.2);
       tl.fromTo("#appt2", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.s07 - 0.05);
       tl.set(["#app", "#ov2"], { opacity: 0 }, C.s08 - 0.25); tl.to("#appt2", { opacity: 0, duration: 0.2 }, C.s08 - 0.25);
@@ -115,6 +123,13 @@ js='''      tl.set([".big", "#lock", "#bub", ".lp", "#rc", ".tk", "#trk", "#me",
       tl.to("#br", { scale: 0.6, duration: C.free8 - C.out8 - 0.4, ease: "sine.inOut" }, C.out8 - 0.1);
       tl.to("#brt", { opacity: 0, duration: 0.3 }, C.free8 - 0.6);
       tl.fromTo("#fr", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, C.free8 - 0.5);
+      // s09: köprü, suçluluk bir dahaki gelişinde o dakika bir dokunuş uzakta
+      tl.to(["#h8", "#br", "#fr"], { opacity: 0, duration: 0.45 }, C.s09 - 0.5);
+      pop("#h9", C.s09 - 0.05);
+      tl.fromTo("#pill", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, C.minute9 - 0.3);
+      tl.to("#pill", { scale: 0.94, duration: 0.12, yoyo: true, repeat: 1 }, C.tap9);
+      dot("#ptp", C.tap9 + 0.02);
+      tl.to("#pill", { boxShadow: "0 0 0 6px rgba(207,216,230,.35), 0 0 70px rgba(207,216,230,.45)", duration: 0.4 }, C.tap9 + 0.1);
 '''
 out='/home/user/Vocabigo/stuckflow/v22/index.html'
 page(vars_,fix,css,scene,js,'A focus tool. Not medical advice.',out)
@@ -153,6 +168,7 @@ vids='''      <video id="vA" class="vid" src="assets/app/calm.mp4" muted playsin
         <div class="tp" id="tnn" style="left:540px;top:948px"></div>
         <div id="vfd"></div>
         <div id="vfd2"></div>
+        <div id="vcalm"><span>One small step.<br/>When you're ready.</span></div>
         <div id="appt2" class="ovx">"Not now" is <em>an answer</em>.</div>
       </div>
 '''
@@ -160,6 +176,7 @@ h=h.replace('      <div id="endcard"',vids+'      <div id="endcard"',1)
 h=h.replace('    </style>','''      .vid { position: absolute; left: 190px; top: 300px; width: 700px; height: 952px; border-radius: 36px; border: 2px solid var(--frame); }
       #ov2 .tp { z-index: 2; }
       #vfd { position: absolute; left: 192px; top: 1110px; width: 696px; height: 140px; border-radius: 0 0 34px 34px; background: linear-gradient(rgba(7,18,20,0), #071214 75%); }
+      #vcalm { position: absolute; left: 192px; top: 302px; width: 696px; height: 948px; border-radius: 34px; background: rgba(8,14,28,.9); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 60px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--fg); }
       #vfd2 { position: absolute; left: 192px; top: 1200px; width: 696px; height: 50px; border-radius: 0 0 34px 34px; background: linear-gradient(rgba(7,18,20,0), #060f12 55%); }
       #appt2 { position: absolute; left: 70px; right: 70px; top: 150px; font-size: 76px; font-weight: 800; letter-spacing: -0.04em; color: var(--fg); }
       #appt2 em { font-style: normal; color: var(--a2); }

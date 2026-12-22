@@ -6,8 +6,8 @@ import json, os, re, subprocess, wave
 import numpy as np
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); os.chdir(ROOT)
-KEYS = [f"s0{i}" for i in range(1, 9)]
-GAP = {"s02": 0.35, "s03": 0.4, "s04": 0.4, "s05": 0.45, "s06": 0.45, "s07": 0.4, "s08": 0.5}
+KEYS = [f"s0{i}" for i in range(1, 10)]
+GAP = {"s02": 0.35, "s03": 0.4, "s04": 0.4, "s05": 0.45, "s06": 0.45, "s07": 0.4, "s08": 0.5, "s09": 1.2}
 SR = 44100
 rng = np.random.default_rng(11)
 
@@ -35,7 +35,8 @@ C = dict(
     s05=pl["s05"], start5=wt("s05", "start"), end5=wt("s05", "end"), minute5=wt("s05", "minute"), stolen=wt("s05", "stolen"), planned=wt("s05", "Planned"),
     s06=pl["s06"], calm6=wt("s06", "Calm"), brown6=wt("s06", "brown"),
     s07=pl["s07"], tap7=wt("s07", "tap"), offer7=wt("s07", "offer"), not7=wt("s07", "not", 1), allowed=wt("s07", "allowed"),
-    s08=pl["s08"], breathe8=wt("s08", "breathe"), in8=wt("s08", "In"), out8=wt("s08", "out"), free8=wt("s08", "free"), end=END,
+    s08=pl["s08"], breathe8=wt("s08", "breathe"), in8=wt("s08", "In"), out8=wt("s08", "out"), free8=wt("s08", "free"),
+    s09=pl["s09"], minute9=wt("s09", "minute"), tap9=wt("s09", "tap"), end=END,
 )
 json.dump({"pl": pl, "C": C, "root": ROOT_DUR}, open("data/place.json", "w"), indent=1)
 open("data/timing.js", "w").write("window.T = " + json.dumps({"pl": pl, "C": C, "root": ROOT_DUR}) + ";\n")
@@ -94,6 +95,7 @@ add(sfx, pop(), C["calm6"], 0.3)
 add(sfx, pop(), C["tap7"], 0.3)
 add(sfx, chime(784), C["allowed"], 0.25)
 add(sfx, chime(523), C["free8"], 0.25)
+add(sfx, pop(), C["tap9"], 0.3)
 add(sfx, whoosh(0.5), END - 0.15, 0.3)
 
 # müzik: çok yavaş gece pad (Am9 - Fmaj7 - Cmaj7 - G6), konuşmada kısılır

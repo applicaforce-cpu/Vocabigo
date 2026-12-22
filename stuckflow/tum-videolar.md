@@ -711,6 +711,7 @@ Kapak: son karede (v22/kapak/)
 - In StuckFlow, tap Calm my mind. One minute of slow breathing, with brown noise if you like.
 - When it ends, tap, my mind is calmer. It may offer a small step. Not ready? Tap, not now. That's allowed.
 - Before you scroll on, breathe with me once. In. And out. That one was free.
+- Next time the guilt shows up mid-rest, that minute is one tap away.
 
 Türkçe karşılığı:
 - Sonunda oturdun. Ve bir ses diyor ki: bunu hak etmedin.
