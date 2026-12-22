@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; src: url(assets/fonts/pjs-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+      :root { --font: "Plus Jakarta Sans", sans-serif; --bg: #0d1120; --fg: #e9e7f1; --a1: #bdb3ea; --a2: #8fcac2; --a3: #d9a86c; --card: #161b2e; --line: #2a3150; --mute: #9da2b8; --frame: rgba(233,231,241,.26); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: var(--bg); color: var(--fg); }
+      .clip { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .big { left: 70px; right: 70px; font-weight: 800; line-height: 1; letter-spacing: -0.045em; opacity: 0; }
+      .big em { font-style: normal; color: var(--a1); }
+      .big u { text-decoration: none; color: var(--a2); }
+      #appt { left: 70px; right: 70px; top: 160px; font-size: 76px; font-weight: 800; letter-spacing: -0.04em; opacity: 0; }
+      #appt em { font-style: normal; color: var(--a1); }
+      #app { left: 150px; width: 780px; top: 270px; height: 1190px; border-radius: 36px; overflow: hidden; border: 2px solid var(--frame); box-shadow: 0 40px 90px rgba(0,0,0,.5); background: #071113; opacity: 0; }
+      #app img { position: absolute; left: 0; top: 0; width: 780px; max-width: none; opacity: 0; }
+      #app img.f { opacity: 1; }
+      .tp { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.5); opacity: 0; }
+      .hl { position: absolute; border-radius: 22px; border: 6px solid var(--a2); opacity: 0; }
+      #ask { top: 380px; font-size: 150px; }
+      #cbox { left: 70px; right: 70px; top: 1060px; height: 160px; border-radius: 26px; background: var(--card); border: 2px solid var(--a1); opacity: 0; padding: 0 50px; display: flex; align-items: center; gap: 22px; font-size: 52px; font-weight: 700; color: var(--mute); }
+      #cbox i { width: 22px; height: 22px; border-radius: 50%; background: var(--a1); display: inline-block; flex: none; }
+      .ai { position: absolute; left: -4px; top: 0; width: 1088px; height: 1920px; opacity: 0; }
+      #shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,17,32,.92) 0%, rgba(13,17,32,.7) 16%, rgba(13,17,32,0) 30%, rgba(13,17,32,0) 62%, rgba(13,17,32,.85) 84%); opacity: 0; }
+      .hd { left: 70px; right: 70px; top: 200px; font-size: 118px; text-shadow: 0 6px 40px rgba(13,17,32,.95), 0 2px 12px rgba(13,17,32,.9); }
+      .chip { position: absolute; padding: 22px 34px; border-radius: 26px; background: rgba(22,27,46,.82); border: 2px solid var(--line); font-size: 44px; font-weight: 700; white-space: nowrap; opacity: 0; box-shadow: 0 18px 40px rgba(0,0,0,.4); }
+      .chip i { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--a3); margin-right: 16px; vertical-align: middle; }
+      #ok { left: 600px; top: 1180px; font-size: 64px; padding: 20px 46px; border-radius: 34px 34px 8px 34px; background: var(--a1); color: #0d1120; border: none; }
+      #br { position: absolute; left: 240px; top: 660px; width: 600px; height: 600px; opacity: 0; }
+      #brr { position: absolute; inset: 0; border-radius: 50%; border: 4px solid var(--a1); background: radial-gradient(circle, rgba(13,17,32,.82) 0%, rgba(13,17,32,.6) 62%, rgba(189,179,234,.16) 100%); transform: scale(.55); }
+      .bl { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-size: 76px; font-weight: 800; letter-spacing: -0.03em; opacity: 0; text-shadow: 0 2px 16px rgba(13,17,32,.9); }
+      .bl small { display: block; font-size: 42px; font-weight: 800; color: var(--fg); letter-spacing: .14em; margin-top: 6px; }
+      #r5 { left: 0; right: 0; top: 1330px; text-align: center; font-size: 64px; font-weight: 800; letter-spacing: -0.02em; color: var(--a2); opacity: 0; }
+      #e1 { top: 380px; text-shadow: 0 6px 40px rgba(13,17,32,.9); text-align: center; font-size: 124px; }
+      #e2 { top: 1270px; text-align: center; font-size: 64px; font-weight: 700; letter-spacing: -0.02em; color: var(--mute); }
+      #endcard { background: radial-gradient(ellipse at 50% 30%, #232a45 0, #0a0d18 72%); opacity: 0; color: #fff; }
+      #endcard .lg { position: absolute; left: 410px; top: 290px; width: 260px; height: 260px; border-radius: 58px; background: url(assets/endcard/logo.png) center/cover; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+      #endcard .tg { position: absolute; left: 0; right: 0; top: 770px; text-align: center; font-size: 54px; font-weight: 700; opacity: .92; }
+      #endcard .w { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font-size: 140px; font-weight: 800; letter-spacing: -0.05em; }
+      #endcard .w b { color: var(--a1); font-weight: 800; }
+      #endcard .f { position: absolute; left: 0; right: 0; top: 930px; text-align: center; }
+      #endcard .f span { display: inline-block; padding: 28px 70px; border-radius: 22px; background: var(--fg); color: #0d1120; font-size: 68px; font-weight: 800; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 1120px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1330px; text-align: center; font-size: 34px; font-weight: 600; color: #9da2b8; }
+      #caps { position: absolute; left: 60px; right: 60px; top: 1580px; height: 220px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; font-size: 90px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
+      .cap b { display: inline-block; padding: 8px 30px 14px; border-radius: 18px; background: rgba(10,13,24,.92); border: 2px solid #2a3150; font-weight: 800; }
+      .cap span { display: inline-block; margin: 0 .1em; }
+      .cap span.on { color: var(--a1); }
+      .vid { position: absolute; left: 150px; top: 290px; width: 780px; height: 1225px; object-fit: none; object-position: 0 0; border-radius: 36px; border: 2px solid var(--frame); }
+      #ov2 .tp { z-index: 2; }
+      #mask { position: absolute; left: 152px; top: 1415px; width: 776px; height: 98px; border-radius: 0 0 34px 34px; background: #071113; }
+      #appt2 { position: absolute; left: 70px; right: 70px; top: 160px; font-size: 76px; font-weight: 800; letter-spacing: -0.04em; color: var(--fg); }
+      #appt2 em { font-style: normal; color: var(--a1); }
+      #app { left: 150px; width: 780px; top: 290px; height: 1225px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="42.85" data-width="1080" data-height="1920">
+      <div id="scene" class="clip" data-start="0" data-duration="42.85" data-track-index="0">
+        <img class="ai" id="ai1" src="assets/ai/battery.png" alt="" />
+        <img class="ai" id="ai2" src="assets/ai/overflow.png" alt="" />
+        <img class="ai" id="ai3" src="assets/ai/ripple.png" alt="" />
+        <div id="shade"></div>
+        <div class="big abs hd" id="h1">Not lazy.</div>
+        <div class="big abs hd" id="h2">Out of <em>battery</em>.</div>
+        <div class="chip" id="c1" style="left:100px;top:660px"><i></i>12 new messages</div><div class="chip" id="c2" style="left:520px;top:780px"><i></i>Which one first?</div><div class="chip" id="c3" style="left:90px;top:910px"><i></i>Reply to Sam</div><div class="chip" id="c4" style="left:620px;top:1040px"><i></i>Pay the bill</div><div class="chip" id="c5" style="left:150px;top:1360px"><i></i>Don't forget</div><div class="chip" id="c6" style="left:640px;top:1420px"><i></i>Dinner?</div><div class="chip" id="c7" style="left:80px;top:1170px"><i></i>3 more tabs</div><div class="chip" id="c8" style="left:600px;top:540px"><i></i>Call back</div>
+        <div class="chip" id="ok">ok</div>
+        <div class="big abs hd" id="h3">Scrolling isn't <em>rest</em>.</div>
+        <div class="big abs hd" id="h4">Try <em>this</em>.</div>
+        <div class="big abs hd" id="h5">A long, slow <em>exhale</em>.</div>
+        <div id="br"><div id="brr"></div><div class="bl" id="bl1">In<small>4 SEC</small></div><div class="bl" id="bl2">Hold<small>2 SEC</small></div><div class="bl" id="bl3">Out<small>6 SEC</small></div></div>
+        <div id="r5" class="abs">5 rounds · about 1 minute</div>
+        <div id="appt" class="abs">Calm my <em>mind</em></div>
+        <div id="app" class="abs"><img class="f" src="assets/app/a0.jpg" alt="" /></div>
+        <div class="big abs" id="e1">Made for <em>exactly</em> this moment.</div>
+        <div class="big abs" id="e2">Full head. Day not over.</div>
+      </div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="42.85" data-track-index="1" data-volume="1"></audio>
+      <video id="vA" class="vid" src="assets/app/calm.mp4" muted playsinline data-start="21.84" data-duration="5.95" data-media-start="1.06" data-track-index="3"></video>
+      <video id="vB" class="vid" src="assets/app/calm.mp4" muted playsinline data-start="27.79" data-duration="6.29" data-media-start="17.53" data-track-index="4"></video>
+      <div id="ov2" class="clip" data-start="0" data-duration="42.85" data-track-index="6">
+        <div class="tp" id="tp1" style="left:357px;top:641px"></div>
+        <div class="tp" id="tp2" style="left:540px;top:884px"></div>
+        <div id="mask" class="ovx"></div>
+        <div id="appt2" class="ovx">One small <em>step</em></div>
+      </div>
+      <div id="endcard" class="clip" data-start="38.71" data-duration="4.14" data-track-index="2">
+        <div class="lg"></div>
+        <div class="w">Stuck<b>Flow</b></div>
+        <div class="tg">Get Unstuck. Find Your Flow.</div>
+        <div class="f"><span>Get StuckFlow</span></div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="d">A relaxation exercise. Not medical advice.</div>
+      </div>
+      <div id="capsw" class="clip" data-start="0" data-duration="38.71" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const C = window.T.C, $ = (s) => document.querySelector(s);
+      const hide = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.25 }, t);
+      const pop = (sel, t, from = {}) => tl.fromTo(sel, { opacity: 0, y: 60, ...from }, { opacity: 1, y: 0, x: 0, rotation: 0, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, t);
+      const dot = (sel, t) => tl.fromTo(sel, { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.6, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
+      const show = (id, t) => tl.to(id, { opacity: 1, duration: 0.06 }, t);
+      tl.set([".ai", "#shade", ".big", ".chip", "#br", ".bl", "#r5", "#appt", "#app", "#ov2", ".ovx"], { opacity: 0 }, 0);
+      const kb = (id, a, b, s0, s1) => { tl.to(id, { opacity: 1, duration: 0.5 }, a); tl.fromTo(id, { scale: s0 }, { scale: s1, duration: b - a, ease: "none", immediateRender: false }, a); };
+      // s01: pil
+      kb("#ai1", 0, C.s02, 1.0, 1.1); tl.set(["#ai1", "#shade"], { opacity: 1 }, 0);
+      pop("#h1", C.lazy - 0.15);
+      hide(["#h1"], C.battery - 0.3); pop("#h2", C.battery - 0.25);
+      hide(["#h2", "#ai1"], C.s02 - 0.15);
+      // s02: taşan zihin
+      kb("#ai2", C.s02 - 0.2, C.s04, 1.04, 1.14);
+      [["#c1", "#c8"], ["#c2", "#c3"], ["#c4", "#c7"]].forEach((g, i) => tl.fromTo(g, { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, stagger: 0.12, ease: "back.out(2)", immediateRender: false }, [C.messages, C.choices, C.noise][i] - 0.05));
+      tl.fromTo(["#c5", "#c6"], { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.15, immediateRender: false }, C.evening);
+      tl.to(".chip:not(#ok)", { opacity: 0.35, duration: 0.3 }, C.okay - 0.3);
+      tl.fromTo("#ok", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, C.okay - 0.1);
+      tl.to("#ok", { y: 160, duration: 0.7, ease: "power2.in" }, C.heavy - 0.2);
+      hide(["#ok"], C.s03 - 0.1);
+      // s03: kaydırma doldurur
+      tl.to(".chip:not(#ok)", { opacity: 0, duration: 0.2 }, C.s03 - 0.1);
+      pop("#h3", C.scrolling - 0.05);
+      tl.fromTo(".chip:not(#ok)", { opacity: 0, y: 260, scale: 0.7 }, { opacity: 0.9, y: 0, scale: 1, duration: 0.45, stagger: 0.05, ease: "power2.out", immediateRender: false }, C.pours - 0.1);
+      hide([".chip", "#h3", "#ai2"], C.s04 - 0.15);
+      // s04-s05: nefes halkası
+      kb("#ai3", C.s04 - 0.2, C.s06, 1.0, 1.08);
+      pop("#h4", C.s04);
+      tl.to("#br", { opacity: 1, duration: 0.4 }, C.s04 + 0.3);
+      const cyc = (tIn, tHold, tOut, tEnd, lab) => {
+        tl.to("#brr", { scale: 1, duration: tHold - tIn, ease: "sine.inOut" }, tIn);
+        tl.to("#brr", { scale: 0.55, duration: tEnd - tOut, ease: "sine.inOut" }, tOut);
+        if (lab) {
+          tl.fromTo("#bl1", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, tIn); tl.to("#bl1", { opacity: 0, duration: 0.15 }, tHold - 0.15);
+          tl.fromTo("#bl2", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, tHold); tl.to("#bl2", { opacity: 0, duration: 0.15 }, tOut - 0.15);
+          tl.fromTo("#bl3", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, tOut); tl.to("#bl3", { opacity: 0, duration: 0.2 }, tEnd - 0.2);
+        }
+      };
+      cyc(C.in4, C.hold, C.out4, C.five - 0.1, true);
+      cyc(C.five, C.minute, C.minute + 0.6, C.exhale + 1.4, false);
+      tl.to("#br", { opacity: 0.5, duration: 0.4 }, C.exhale - 0.3);
+      pop("#r5", C.five);
+      hide(["#h4"], C.exhale - 0.45); pop("#h5", C.exhale - 0.4);
+      hide(["#h5", "#br", "#r5", "#ai3"], C.s06 - 0.8);
+      // s06-s07: gerçek ekran kaydı (videolar ayrı katmanda)
+      tl.to("#shade", { opacity: 0, duration: 0.3 }, C.s06 - 0.8);
+      tl.fromTo("#appt", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, C.s06 - 0.35);
+      tl.fromTo("#app", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, C.s06 - 0.65);
+      tl.set("#ov2", { opacity: 1 }, C.s06 - 0.3);
+      dot("#tp1", C.calm - 0.1);
+      tl.to("#appt", { opacity: 0, duration: 0.2 }, C.shall - 0.3);
+      tl.fromTo("#appt2", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, C.shall - 0.1);
+      dot("#tp2", C.tap7 - 0.1);
+      tl.set("#mask", { opacity: 1 }, C.tap7 + 0.05);
+      tl.set(["#app", "#ov2"], { opacity: 0 }, C.s08 - 0.3); tl.to("#appt2", { opacity: 0, duration: 0.2 }, C.s08 - 0.3);
+      // s08: tam bu an için
+      tl.to("#shade", { opacity: 1, duration: 0.3 }, C.s08 - 0.3);
+      kb("#ai3", C.s08 - 0.3, C.end, 1.08, 1.16);
+      pop("#e1", C.exact - 0.2);
+      pop("#e2", C.head - 0.2);
+      // kapanış
+      tl.to("#scene", { opacity: 0, duration: 0.3 }, C.end);
+      tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.3 }, C.end);
+      tl.from("#endcard .lg", { scale: 0.5, rotation: -8, opacity: 0, duration: 0.5, ease: "back.out(1.7)" }, C.end + 0.05);
+      tl.from("#endcard .tg", { opacity: 0, y: 20, duration: 0.35 }, C.end + 0.3);
+      tl.from("#endcard .w", { y: 60, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, C.end + 0.1);
+      tl.from("#endcard .f span", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, C.end + 0.35);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, C.end + 0.55);
+      tl.from("#endcard .d", { opacity: 0, duration: 0.3 }, C.end + 0.9);
+      // altyazı
+      const caps = $("#caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div"); el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = "<b>" + c.words.map((w, k) => `<span id="cw${i}_${k}">${w.t}</span>`).join(" ") + "</b>";
+        caps.appendChild(el);
+        tl.set(el, { opacity: 1 }, c.start); tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, k) => { const s = `#cw${i}_${k}`; tl.call(() => $(s).classList.add("on"), null, w.s); tl.call(() => $(s).classList.remove("on"), null, w.e); });
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

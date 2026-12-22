@@ -1,0 +1,27 @@
+// v14: Calm my mind akışının gerçek ekran kaydı (CDP screencast kareleri)
+const {chromium}=require('playwright');const fs=require('fs');
+const R=process.argv[2],O='/home/user/Vocabigo/stuckflow/v14/rec/';
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:780,height:1688},deviceScaleFactor:1});const p=await c.newPage();
+p.on('pageerror',e=>console.log('ERR',e.message));
+await p.addInitScript(()=>{const rn=Date.now.bind(Date);window.__off=0;Date.now=()=>rn()+window.__off;});
+await p.goto('file://'+R+'/app/index.html');await p.waitForTimeout(600);
+await p.evaluate(()=>{const st=fresh('en');st.onb=true;st.pal='gece';const d=new Date().toISOString().slice(0,10);
+ st.tasks=[{id:'t1',title:'Finish the history essay',day:d,done:false,doneDay:null,steps:[{t:'Write one sentence',done:false},{t:'Add two sources',done:false}]},{id:'t2',title:'Reply to the group chat',day:d,done:false,doneDay:null,steps:[]},{id:'t3',title:'Tidy your desk',day:d,done:false,doneDay:null,steps:[]}];
+ localStorage.setItem('dehb-asistani-v1',JSON.stringify(st))});
+await p.reload();await p.addStyleTag({content:'#splash{display:none!important} html{zoom:2}'});await p.waitForTimeout(1500);
+const cdp=await c.newCDPSession(p);const fr=[];let t0=null;
+cdp.on('Page.screencastFrame',async e=>{const ts=e.metadata.timestamp;if(t0===null)t0=ts;const n=fr.length;fs.writeFileSync(O+'x'+String(n).padStart(4,'0')+'.jpg',Buffer.from(e.data,'base64'));fr.push(ts-t0);cdp.send('Page.screencastFrameAck',{sessionId:e.sessionId}).catch(()=>{})});
+const mark={};const M=k=>{mark[k]=fr.length?fr[fr.length-1]:0};
+await cdp.send('Page.startScreencast',{format:'jpeg',quality:92,maxWidth:780,maxHeight:1688,everyNthFrame:1});
+await p.waitForTimeout(1500);M('today');
+const tile=p.locator('[data-a=calmgo][data-t=breath]').first();await tile.scrollIntoViewIfNeeded();await p.waitForTimeout(800);
+const bb=await tile.boundingBox();console.log('tile',JSON.stringify(bb));M('tap');await tile.click();
+await p.waitForTimeout(13500);M('breath_end');
+await p.evaluate(()=>{window.__off+=44000});await p.waitForTimeout(3500);M('done');
+await p.waitForTimeout(2500);M('bridge');
+const y=p.locator('[data-a=bridgego]');console.log('yes',JSON.stringify(await y.boundingBox()),await y.innerText());M('tapyes');await y.click();
+await p.waitForTimeout(3000);M('end');
+await cdp.send('Page.stopScreencast');await p.waitForTimeout(300);
+fs.writeFileSync(O+'frames.json',JSON.stringify({fr,mark}));console.log(fr.length,'frames',JSON.stringify(mark));
+console.log(await p.evaluate(()=>document.body.innerText.slice(0,300)));
+await b.close()})();

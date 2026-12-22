@@ -9,7 +9,7 @@ Her video tek problem + tek StuckFlow özelliği. Kullanıcıya sorarak, birer b
 | 3 | Beş dakika bile odaklanamamak | 5 Dakika Rutini | 5-minute routines (Routines sekmesi, Start 5 min) | sırada (v10 5 dk odak süresiydi) |
 | 4 | Sürekli dikkatin dağılması | Odak Ekranı / Kronometre | Focus: Flow (stopwatch) | v13 (kaydet çağrısıyla bitiyor) |
 | 5 | Bunaldığında ne yapacağını bilememek | Kriz Anı | Quick Reset / Hızlı Toparlanma | sırada (v11 aynı özellik, yeni açı gerekir) |
-| 6 | Zihinsel yorgunluk | Nefes Egzersizi | Calm my mind (60 s) / Neuro-Resonance | sırada (v05 Neuro-Resonance'tı) |
+| 6 | Zihinsel yorgunluk | Nefes Egzersizi | Calm my mind (60 s) / Neuro-Resonance | v14 (gerçek ekran kaydı, "tam bu an için" kapanışı) |
 
 ## Her video için kurallar (brif)
 1. İlk 2 saniye güçlü kanca, reklamla başlamaz.
@@ -33,4 +33,9 @@ kırpılmış ya da yarım yazı bırakılmaz.
 ## Kapanış çeşitliliği (tekrar yok)
 - v12: CTA "Explore StuckFlow"
 - v13: kaydet ("Save this for the next time you open your phone, just for a second.")
-- Sıradakiler: soru / yorum çağrısı / "bu uygulama tam bu sorunu çözüyor" türü, zorlamadan videoya uygun olanı.
+- v14: "bu uygulama tam bu an için yapıldı" türü ("That's the exact moment StuckFlow was made for.")
+- Sıradakiler: soru / yorum çağrısı; zorlamadan videoya uygun olanı.
+
+## Yeni üretim kuralları (v14 ile)
+- Uygulama sahneleri gerçek ekran kaydı (Playwright CDP screencast, 780x1688; `html{zoom:2}`), HyperFrames içinde <video> olarak, dokunuşlar seslendirmedeki kelimeye hizalı.
+- Soyut AI metaforları kullanılabilir (kullanıcı izni). Görseller HeyGen GPT Image 2.6, 9:16; Gemini görsel API bu anahtarda kapalı (403).
