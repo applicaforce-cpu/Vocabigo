@@ -1,0 +1,39 @@
+{
+"words": [
+{
+"text": "Just",
+"start": 0.0,
+"end": 0.16
+},
+{
+"text": "repeating",
+"start": 0.16,
+"end": 0.52
+},
+{
+"text": "after",
+"start": 0.52,
+"end": 0.8
+},
+{
+"text": "it",
+"start": 0.8,
+"end": 0.94
+},
+{
+"text": "is",
+"start": 0.94,
+"end": 1.04
+},
+{
+"text": "not",
+"start": 1.04,
+"end": 1.2
+},
+{
+"text": "enough.",
+"start": 1.2,
+"end": 1.48
+}
+]
+}

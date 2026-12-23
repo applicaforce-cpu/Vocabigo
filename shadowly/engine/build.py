@@ -12,7 +12,7 @@ ref = f"{TOP}/06-not-enough-words"
 shutil.copy(f"{ref}/hyperframes.json", ROOT); shutil.copy(f"{ref}/assets/gsap.min.js", f"{ROOT}/assets/")
 for f in os.listdir(f"{ref}/assets/fonts"): shutil.copy(f"{ref}/assets/fonts/{f}", f"{ROOT}/assets/fonts/")
 for f in ("cta.js", "appstore.svg", "googleplay.png"): shutil.copy(f"{TOP}/cta/{f}", f"{ROOT}/assets/cta/")
-for ext in ("wav", "align.json") if S.get("cta") else (): shutil.copy(f"{TOP}/cta/vo/{S['cta']}.{ext}", f"{ROOT}/assets/vo/cta.{ext}")
+for ext in ("wav", "align.json") if S.get("cta") else (): shutil.copy(f"{TOP}/cta/vo/{S.get("ctavoice", S["cta"])}.{ext}", f"{ROOT}/assets/vo/cta.{ext}")
 # seslendirme (yalnız eksik olanlar).  Satır: [ses, hız, ekranda görünen metin, (isteğe bağlı) sese okutulan yazım]
 # Ses: "J" -> en-US-Neural2-J; tam ad da verilebilir. tr-TR sesi + Türkçe okunuşla yazım = gerçek acemi aksanı.
 groups = {}
@@ -77,14 +77,14 @@ with wave.open(raw, "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(voice + sfx * 0.5 + music * 0.7, -1, 1) * 32767).astype("<i2").tobytes())
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", "highpass=f=60,loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), "-ac", "2", f"{ROOT}/assets/audio/mix.wav"], check=True)
 os.remove(raw)
-data = {"duration": DUR, "cta": cta_at, "theme": S["cta"], "scenes": scenes, "colors": S["colors"]}
+data = {"duration": DUR, "cta": cta_at, "theme": S["cta"], "slogan": S.get("slogan"), "scenes": scenes, "colors": S["colors"]}
 json.dump(data, open(f"{ROOT}/data/timing.json", "w"))
 open(f"{ROOT}/data/timing.js", "w").write("window.T=" + json.dumps(data) + ";")
 sty = lambda sc: f' data-accent="{sc["accent"]}" style="background:{sc["bg"]};color:{sc["fg"]}"' if "bg" in sc else ""
 clips = "".join(f'<div id="c{i}" class="clip {sc["type"]} {sc.get("tone", "")}" data-start="{sc["start"]}" data-duration="{round(sc["end"] - sc["start"], 3)}" data-track-index="1"{sty(sc)}></div>\n  ' for i, sc in enumerate(scenes))
 h = open(f"{HERE}/template.html").read()
 if not S.get("cta"):
-    h = h.replace('<div id="s5" class="clip" data-start="{{CTA}}" data-duration="{{CTA_D}}" data-track-index="1"></div>', "").replace("window.CTA(tl, T.cta, T.theme);", "")
+    h = h.replace('<div id="s5" class="clip" data-start="{{CTA}}" data-duration="{{CTA_D}}" data-track-index="1"></div>', "").replace("window.CTA(tl, T.cta, T.theme, T.slogan);", "")
 for k, v in {"DUR": DUR, "CTA": cta_at, "CTA_D": round(DUR - cta_at, 3), "CLIPS": clips, "BG": S["colors"]["dark"], **{c.upper(): v for c, v in S["colors"].items()}}.items():
     h = h.replace("{{" + k + "}}", str(v))
 open(f"{ROOT}/index.html", "w").write(h)

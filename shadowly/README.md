@@ -103,3 +103,9 @@ Kuruluş: `python3 final/make.py`. 08'de "Do you think…" ek sorusu kaldırıld
 
 **Zip notu:** `shadowly-videos.zip` 100 MB'ı geçtiği için GitHub'a güncellenemiyor; depodaki kopya 09–10 öncesi haldir.
 Tam zip `./zip.sh` ile depodaki videolardan yeniden kurulur. Yayın videoları: `shadowly-yayin.zip`.
+
+## 11 ve favori slogan
+
+- `final/shadowly-final-11-how-to-shadow.mp4`: doğru shadowing 4 adımda (dinle, hemen arkasından söyle, ritmi kopyala, döngüye al).
+- **Favori slogan, sık kullan:** "Stop studying the wrong way. Try shadowing." (cta/vo/wrongway; script.json'da
+  `"ctavoice": "wrongway"` ve `"slogan"` alanı). 11'in son kancası "How many minutes a day?": 12 bunu cevaplamalı.
