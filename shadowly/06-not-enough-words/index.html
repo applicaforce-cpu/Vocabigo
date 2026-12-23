@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="data/timing.js"></script>
+<script src="assets/cta/cta.js"></script>
+<style>
+@font-face{font-family:"PJS";font-weight:200 800;src:url(assets/fonts/pjs-latin.woff2) format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#5b2a1e}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"PJS",sans-serif;background:#5b2a1e;color:#3a1a12}
+.clip{position:absolute;inset:0}
+.sun{background:#5b2a1e;color:#fff}.blue{background:#fbe3da}
+.tile{position:absolute;left:0;top:0;width:220px;height:140px;border-radius:28px;background:#fff;color:#3a1a12;font-size:66px;font-weight:800;text-align:center;line-height:128px;border:6px solid #3a1a12;box-shadow:0 14px 0 rgba(0,0,0,.25)}
+.cup{position:absolute;left:400px;top:760px;width:250px;height:230px;border-radius:20px 20px 110px 110px;background:#fbe3da}
+.cup:after{content:"";position:absolute;right:-78px;top:40px;width:70px;height:100px;border:26px solid #fbe3da;border-left:0;border-radius:0 70px 70px 0}
+.steam{position:absolute;top:640px;width:26px;height:100px;border-radius:13px;background:rgba(255,255,255,.55)}
+.words{position:absolute;left:80px;right:120px;text-align:center;font-weight:800;line-height:1.2;font-size:80px}
+.words span{display:inline-block;margin:0 9px;padding:0 8px;border-radius:14px}
+.row{position:absolute;left:60px;right:60px;display:flex;justify-content:center;align-items:center;gap:22px}
+.shape{width:130px;height:130px;background:#3a1a12}
+.gear{position:absolute;left:430px;top:640px;width:220px;height:220px}
+.chip{background:#fff;border:6px solid #3a1a12;border-radius:30px;padding:18px 34px;font-size:62px;font-weight:800}
+.load{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:56px;font-weight:800}
+.bubble{position:absolute;left:90px;right:130px;border-radius:50px;padding:44px 40px;text-align:center;font-weight:800;font-size:76px;line-height:1.25;border:7px solid #3a1a12;background:#fff}
+.bubble small{display:block;font-size:36px;opacity:.6;margin-bottom:10px}
+.bubble span.w{display:inline-block;margin:0 9px}
+.card{position:absolute;left:90px;width:900px;overflow:hidden;border-radius:44px;background:#070b14;border:7px solid #3a1a12}
+.card img{position:absolute;left:-15px;width:916px}
+ #cbad{top:340px;height:785px}#cbad img{top:-272px}
+#cgood{top:290px;height:935px}#cgood img{top:-272px}
+.below{top:1280px}
+.block{position:absolute;left:90px;right:90px;top:680px;background:#3a1a12;color:#fff;border-radius:50px;padding:60px 20px;text-align:center;font-size:74px;line-height:1.3;font-weight:800}
+.block span{display:inline-block;margin:0 10px}
+.tag{position:absolute;left:0;right:0;text-align:center;font-size:44px;font-weight:800}
+.pbar{position:absolute;left:150px;width:780px;height:30px;border-radius:15px;background:#fff;overflow:hidden}
+.pbar i{position:absolute;inset:0;transform-origin:left}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="31.84" data-width="1080" data-height="1920">
+  <div id="s1" class="clip sun" data-start="0" data-duration="6.018" data-track-index="1">
+    <div id="tiles"></div>
+    <div class="cup"></div><div class="steam" style="left:450px"></div><div class="steam" style="left:525px"></div><div class="steam" style="left:600px"></div>
+    <div class="words" style="top:1210px" id="c-n1"></div><div class="words" style="top:1210px" id="c-n2"></div>
+  </div>
+  <div id="s2" class="clip blue" data-start="6.018" data-duration="4.092" data-track-index="1">
+    <div class="tag" style="top:420px">At a café...</div>
+    <div class="bubble" id="bar" style="top:560px;background:#3a1a12;color:#fff"><small>BARISTA</small><div id="c-barista"></div></div>
+    <div class="bubble" id="me" style="top:960px"><small>YOU</small><div id="c-bad"></div></div>
+  </div>
+  <div id="s3" class="clip blue" data-start="10.11" data-duration="3.045" data-track-index="1">
+    <div class="card" id="cbad"><img src="assets/bad.png" alt="" /></div><div class="words below" id="c-m1"></div>
+  </div>
+  <div id="s4" class="clip sun" data-start="13.155" data-duration="11.717" data-track-index="1">
+    <div class="words" style="top:340px;font-size:64px" id="c-m2"></div><div class="words" style="top:340px;font-size:64px" id="c-m3"></div>
+    <div class="block" id="block"><div id="c-model1"></div><div id="c-model2"></div><div id="c-good2"></div></div>
+    <div class="tag" style="top:1090px" id="lm">MODEL</div><div class="pbar" style="top:1160px"><i id="pm" style="background:#3b6ee8"></i></div>
+    <div class="tag" style="top:1240px">YOU</div><div class="pbar" style="top:1310px"><i id="py" style="background:#e4572e"></i></div>
+  </div>
+  <div id="s5a" class="clip blue" data-start="24.872" data-duration="3.571" data-track-index="1">
+    <div class="card" id="cgood"><img src="assets/good.png" alt="" /></div><div class="words below" id="c-n4"></div>
+  </div>
+  <div id="s5" class="clip" data-start="28.443" data-duration="3.397" data-track-index="1"></div>
+  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="31.84" data-track-index="2" data-volume="1"></audio>
+</div>
+<script>
+const T = window.T, C = T.caps, M = T.marks, $ = s => document.querySelector(s);
+const tl = gsap.timeline({ paused: true });
+const scatter = [[90, 190, -12], [430, 160, 8], [770, 230, -7], [150, 430, 10], [520, 400, -9], [780, 500, 12], [330, 560, 6]];
+["here", "card", "I", "For", "by", "Can", "pay"].forEach((w, i) => {
+  const d = document.createElement("div"); d.className = "tile"; d.textContent = w; $("#tiles").appendChild(d);
+  const [x, y, r] = scatter[i];
+  tl.fromTo(d, { x, y: y - 120, rotate: r * 3, opacity: 0 }, { x, y, rotate: r, opacity: 1, duration: 0.45, ease: "back.out(1.7)" }, 0.05 + i * 0.12);
+  tl.to(d, { y: y - 18, duration: 0.7, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.1 + i * 0.06);
+  tl.to(d, { backgroundColor: "#ff8a65", duration: 0.2 }, M.tr + 0.1 + i * 0.1);
+});
+function karaoke(sel, ws, bg, fg = "#3a1a12") {
+  ws.forEach(([w, a]) => {
+    const s = document.createElement("span"); s.textContent = w; s.className = "w"; $(sel).appendChild(s);
+    tl.fromTo(s, { opacity: 0.18 }, { opacity: 1, duration: 0.12 }, a);
+    if (bg) tl.to(s, { backgroundColor: bg, color: fg, duration: 0.05 }, a);
+  });
+}
+["n1", "n2", "m1", "m2", "m3", "n4"].forEach(k => karaoke("#c-" + k, C[k], "#ff8a65", "#3a1a12"));
+karaoke("#c-bad", C.bad); karaoke("#c-barista", C.barista);
+["model1", "model2", "good2"].forEach(k => karaoke("#c-" + k, C[k]));
+const at = k => C[k][0][1] - 0.05;
+tl.set("#c-n2", { opacity: 0 }, 0); tl.set("#c-n1", { opacity: 0 }, at("n2")); tl.set("#c-n2", { opacity: 1 }, at("n2"));
+tl.set("#c-m3", { opacity: 0 }, 0); tl.set("#c-m2", { opacity: 0 }, M.try2); tl.set("#c-m3", { opacity: 1 }, M.try2);
+tl.set(["#c-model2", "#c-good2"], { display: "none" }, 0);
+tl.set("#c-model1", { display: "none" }, at("model2")); tl.set("#c-model2", { display: "block" }, at("model2"));
+tl.set("#c-model2", { display: "none" }, at("good2")); tl.set("#c-good2", { display: "block" }, at("good2"));
+document.querySelectorAll(".steam").forEach((e, i) => tl.fromTo(e, { y: 40, opacity: 0.1 }, { y: -30, opacity: 0.8, duration: 0.9, yoyo: true, repeat: 3, ease: "sine.inOut" }, i * 0.25));
+tl.from("#bar", { x: -80, opacity: 0, duration: 0.3 }, M.try1 + 0.05);
+tl.set("#me", { opacity: 0 }, 0); tl.to("#me", { opacity: 1, duration: 0.2 }, M.me);
+tl.from("#cbad", { y: 90, opacity: 0, duration: 0.35, ease: "power3.out" }, M.bad);
+tl.from("#block", { scale: 0.7, duration: 0.35, ease: "back.out(2)" }, M.shadow);
+tl.from("#cgood", { scale: 0.85, opacity: 0, duration: 0.4, ease: "back.out(2)" }, M.good);
+const span = k => [C[k][0][1], C[k].at(-1)[2] - C[k][0][1]];
+tl.set(["#pm", "#py"], { scaleX: 0 }, 0);
+const fill = (el, start, d) => tl.fromTo(el, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "none", immediateRender: false }, start);
+["model1", "model2"].forEach(k => { const [a, d] = span(k); fill("#pm", a, d); fill("#py", a + 0.5, d); });
+tl.set("#pm", { scaleX: 0 }, M.try2); tl.set("#py", { scaleX: 0 }, M.try2); tl.set("#lm", { opacity: 0.25 }, M.try2);
+fill("#py", ...span("good2"));
+window.CTA(tl, M.cta, "zipper");
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

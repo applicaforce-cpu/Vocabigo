@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "Say",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "whole",
+"start": 0.24,
+"end": 0.62
+},
+{
+"text": "sentences,",
+"start": 0.62,
+"end": 1.1
+},
+{
+"text": "and",
+"start": 1.54,
+"end": 1.66
+},
+{
+"text": "your",
+"start": 1.66,
+"end": 1.78
+},
+{
+"text": "words",
+"start": 1.78,
+"end": 2.14
+},
+{
+"text": "can",
+"start": 2.14,
+"end": 2.38
+},
+{
+"text": "come",
+"start": 2.38,
+"end": 2.56
+},
+{
+"text": "out.",
+"start": 2.56,
+"end": 2.8
+}
+]
+}

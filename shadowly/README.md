@@ -16,6 +16,7 @@ Shorts / Reels / TikTok için dikey (1080x1920) tanıtım videoları. Anlatım y
 | `03-nervous-in-meetings-v2/shadowly-03-nervous-in-meetings-v2.mp4` | 03'ün güncel sürümü (puan notu kaldırıldı) | 29 sn |
 | `04-think-in-english/shadowly-04-think-in-english.mp4` | Neden İngilizce düşünemiyorsun? (kelime kelime çeviri hatası; ücretsiz alışveriş diyaloğu) | 28 sn |
 | `05-grammar-mistakes/shadowly-05-grammar-mistakes.mp4` | Gramer hatalarına mı takılıyorsun? (havalimanı; ücretsiz diyalog g-b1-2) | 34 sn |
+| `06-not-enough-words/shadowly-06-not-enough-words.mp4` | Yeterince kelime bilmediğini mi düşünüyorsun? (kafe; ücretsiz diyalog g-a2-6) | 32 sn |
 
 ## Yeniden üretim
 1. `node 01-say-it-out-loud/tools/capture.js` – uygulama ekranları (`app/index.html`, İngilizce arayüz)
@@ -41,7 +42,7 @@ Her videoda bir sonraki tema kullanılır (`cta/temalar.png`): `python3 cta/appl
 | 4 | chat | Your turn to talk. | 03 |
 | 5 | daily | One line a day. | 04 |
 
-06. videoda sıradaki tema 2 (zipper).
+06. videoda tema 2 (zipper) kullanıldı; 07'de sıra tema 3 (echo).
 
 Rozetler gösterildiği için video, uygulama iki mağazada da yayındayken paylaşılır.
 
@@ -59,4 +60,4 @@ Rozetler gösterildiği için video, uygulama iki mağazada da yayındayken payl
 | Why are you nervous in meetings? | Maybe the sentences are new to your mouth. Repeat them until they come easily. | 03 |
 | Why can't you think in English? | Repeating full sentences can help them come faster. | 04 |
 | Always stuck on grammar mistakes? | Practice whole sentences, not only rules. | 05 |
-| Think you don't know enough words? | Maybe words are not the problem. Say the ones you know. | |
+| Think you don't know enough words? | Maybe words are not the problem. Say the ones you know. | 06 |
