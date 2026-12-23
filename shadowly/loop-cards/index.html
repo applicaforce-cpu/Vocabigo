@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="data/timing.js"></script>
+<script src="assets/cta/cta.js"></script>
+<style>
+@font-face{font-family:"PJS";font-weight:200 800;src:url(assets/fonts/pjs-latin.woff2) format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b132b}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"PJS",sans-serif;background:#0b132b;color:#fff}
+.clip{position:absolute;inset:0;background:#0b132b}
+.clip.light{background:#fff;color:#10161c}
+.cap{position:absolute;left:80px;right:120px;top:1350px;text-align:center;font-size:68px;font-weight:800;line-height:1.22}
+.hook .cap{top:1060px;font-size:84px}
+.cap span,.bubble span,.title span{display:inline-block;margin:0 8px;padding:0 8px;border-radius:14px}
+.title{position:absolute;left:60px;right:60px;top:170px;text-align:center;font-size:66px;font-weight:800}
+.title small{display:inline-block;margin-right:18px;background:#ffd23f;color:#10161c;border-radius:40px;padding:2px 26px;font-size:46px;vertical-align:8px}
+.phone{position:absolute;left:220px;top:300px;width:640px;height:1000px;border-radius:52px;overflow:hidden;background:#070b14;border:10px solid #000;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.phone img{position:absolute;left:0;top:0;width:620px}
+.bubble{position:absolute;left:90px;right:130px;border-radius:50px;padding:42px 36px;text-align:center;font-weight:800;font-size:68px;line-height:1.25;background:#fff;color:#10161c}
+.bubble small{display:block;font-size:34px;opacity:.6;margin-bottom:10px}
+.bubble.me{background:#ffd23f}
+.block{position:absolute;left:90px;right:90px;top:560px;background:#fff;color:#10161c;border-radius:50px;padding:60px 30px;text-align:center;font-size:72px;font-weight:800;line-height:1.3}
+.block span{display:inline-block;margin:0 10px}
+.tag{position:absolute;left:0;right:0;text-align:center;font-size:44px;font-weight:800}
+.pbar{position:absolute;left:150px;width:780px;height:30px;border-radius:15px;background:rgba(255,255,255,.25);overflow:hidden}
+.pbar i{position:absolute;inset:0;transform-origin:left}
+.book{position:absolute;height:92px;border-radius:14px;left:0}
+.paper{position:absolute;width:640px;left:220px;top:330px;height:620px;border-radius:26px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.paper h3{font-size:54px;text-align:center;color:#10161c;margin:44px 0 30px}
+.paper i{display:block;height:20px;border-radius:10px;background:#d7dbe6;margin:30px 60px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="23.426" data-width="1080" data-height="1920">
+  <div id="c0" class="clip hook " data-start="0" data-duration="3.186" data-track-index="1" data-accent="#ffd23f" style="background:#0b132b;color:#ffffff"></div>
+  <div id="c1" class="clip hook " data-start="3.186" data-duration="4.112" data-track-index="1" data-accent="#7ee8c0" style="background:#10312b;color:#ffffff"></div>
+  <div id="c2" class="clip hook " data-start="7.298" data-duration="4.156" data-track-index="1" data-accent="#f6a6ff" style="background:#2b0f3f;color:#ffffff"></div>
+  <div id="c3" class="clip hook " data-start="11.454" data-duration="3.963" data-track-index="1" data-accent="#ffb703" style="background:#14213d;color:#ffffff"></div>
+  <div id="c4" class="clip hook " data-start="15.417" data-duration="4.16" data-track-index="1" data-accent="#ff9f1c" style="background:#08424d;color:#ffffff"></div>
+  <div id="c5" class="clip hook " data-start="19.577" data-duration="3.849" data-track-index="1" data-accent="#ff8a65" style="background:#3a1a12;color:#ffffff"></div>
+  
+  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="23.426" data-track-index="2" data-volume="1"></audio>
+</div>
+<script>
+const T = window.T, C = T.colors;
+const tl = gsap.timeline({ paused: true });
+const make = (parent, tag, cls, html, css) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; if (css) e.style.cssText = css; parent.appendChild(e); return e; };
+function karaoke(box, v, bg, fg) {
+  v.words.forEach(([w, a]) => {
+    const s = make(box, "span", "", w);
+    tl.fromTo(s, { opacity: 0.18 }, { opacity: 1, duration: 0.12 }, a);
+    if (bg) tl.to(s, { backgroundColor: bg, color: fg || C.ink, duration: 0.05 }, a);
+  });
+}
+function captions(el, list, cls = "cap") {   // aynı yerde sırayla görünen altyazılar
+  list.forEach((v, i) => {
+    const d = make(el, "div", cls); karaoke(d, v, cls === "cap" && el.dataset.accent || C.accent);
+    if (i) { tl.set(d, { opacity: 0 }, 0); tl.set(d, { opacity: 1 }, v.at - 0.05); }
+    if (i < list.length - 1) tl.set(d, { opacity: 0 }, list[i + 1].at - 0.05);
+  });
+}
+T.scenes.forEach((sc, n) => {
+  const el = document.querySelector("#c" + n), a = sc.start;
+  if (sc.type === "hook") {
+    if (sc.art === "books") ["#ef6b6b", "#ffb347", "#5fd0a5", "#6aa8ff", "#c58cf2", "#ffd84d"].forEach((c, i) => {
+      const b = make(el, "div", "book", "", `background:${c};width:${620 - (i % 3) * 70}px;left:${230 + (i % 2) * 40}px;top:${860 - i * 104}px`);
+      tl.from(b, { y: -500, opacity: 0, duration: 0.4, ease: "bounce.out" }, 0.1 + i * 0.22);
+    });
+    if (sc.art === "exam") {
+      const p = make(el, "div", "paper", "<h3>SPEAKING TEST</h3><i></i><i></i><i></i><i></i><i></i>");
+      const q = make(el, "div", "", "...", `position:absolute;left:0;right:0;top:720px;text-align:center;font-size:190px;font-weight:800;color:${C.ink}`);
+      tl.from(p, { y: 120, rotate: -6, opacity: 0, duration: 0.45, ease: "back.out(1.6)" }, 0.05);
+      tl.fromTo(q, { opacity: 0.15 }, { opacity: 1, duration: 0.4, yoyo: true, repeat: 7 }, 0.5);
+    }
+    captions(el, sc.voice);
+  }
+  if (sc.type === "screen") {
+    make(el, "div", "title", (sc.step ? `<small>${sc.step}</small>` : "") + sc.title);
+    const ph = make(el, "div", "phone"); const im = make(ph, "img"); im.src = `assets/s/${sc.img}.png`; im.alt = "";
+    tl.set(im, { y: -(sc.y || 0) }, 0);
+    if (sc.pan) tl.to(im, { y: -sc.pan, duration: sc.end - a - 0.6, ease: "sine.inOut" }, a + 0.3);
+    tl.from(ph, { x: 120, opacity: 0, duration: 0.3, ease: "power3.out" }, a);
+    if (sc.sfx === "wrong") tl.fromTo(ph, { rotate: -2 }, { rotate: 0, duration: 0.6, ease: "elastic.out(1,0.3)", immediateRender: false }, a + 0.35);
+    captions(el, sc.voice);
+  }
+  if (sc.type === "talk") {
+    if (sc.title) make(el, "div", "title", sc.title, "top:250px");
+    sc.voice.forEach((v, i) => {
+      const [who, me] = sc.who[i];
+      const b = make(el, "div", "bubble" + (me ? " me" : ""), `<small>${who}</small>`, `top:${sc.tops[i]}px`);
+      karaoke(make(b, "div"), v);
+      tl.set(b, { opacity: 0 }, 0); tl.fromTo(b, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, v.at - 0.1);
+    });
+  }
+  if (sc.type === "shadow") {
+    if (sc.intro) captions(el, [sc.intro], "title");
+    karaoke(make(el, "div", "block"), sc.m, C.accent);
+    const bar = (label, top, color, start, d) => {
+      make(el, "div", "tag", label, `top:${top}px`);
+      const i = make(make(el, "div", "pbar", "", `top:${top + 70}px`), "i", "", "", `background:${color}`);
+      tl.set(i, { scaleX: 0 }, 0); tl.fromTo(i, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "none", immediateRender: false }, start);
+    };
+    bar("MODEL", 1110, "#7fa8ff", sc.m.words[0][1], sc.m.words.at(-1)[2] - sc.m.words[0][1]);
+    bar("YOU", 1270, C.accent, sc.y[0], sc.y[1]);
+  }
+});
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+"words": [
+{
+"text": "I",
+"start": 0.0,
+"end": 0.12
+},
+{
+"text": "usually...",
+"start": 0.12,
+"end": 0.62
+},
+{
+"text": "get",
+"start": 0.62,
+"end": 1.4
+},
+{
+"text": "up",
+"start": 1.4,
+"end": 1.62
+},
+{
+"text": "seven...",
+"start": 1.62,
+"end": 2.02
+},
+{
+"text": "I",
+"start": 2.6,
+"end": 2.78
+},
+{
+"text": "have",
+"start": 2.78,
+"end": 3.02
+},
+{
+"text": "breakfast.",
+"start": 3.02,
+"end": 3.38
+}
+]
+}

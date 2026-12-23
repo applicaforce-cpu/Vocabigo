@@ -1,0 +1,59 @@
+{
+"words": [
+{
+"text": "I",
+"start": 0.0,
+"end": 0.08
+},
+{
+"text": "usually",
+"start": 0.08,
+"end": 0.46
+},
+{
+"text": "get",
+"start": 0.46,
+"end": 0.78
+},
+{
+"text": "up",
+"start": 0.78,
+"end": 0.94
+},
+{
+"text": "at",
+"start": 0.94,
+"end": 1.12
+},
+{
+"text": "seven,",
+"start": 1.12,
+"end": 1.46
+},
+{
+"text": "and",
+"start": 1.46,
+"end": 1.9
+},
+{
+"text": "then",
+"start": 1.9,
+"end": 2.02
+},
+{
+"text": "I",
+"start": 2.02,
+"end": 2.18
+},
+{
+"text": "have",
+"start": 2.18,
+"end": 2.36
+},
+{
+"text": "breakfast.",
+"start": 2.36,
+"end": 2.66
+}
+]
+}

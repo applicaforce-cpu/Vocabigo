@@ -1,0 +1,44 @@
+{
+"words": [
+{
+"text": "What",
+"start": 0.0,
+"end": 0.12
+},
+{
+"text": "is",
+"start": 0.12,
+"end": 0.24
+},
+{
+"text": "the",
+"start": 0.24,
+"end": 0.38
+},
+{
+"text": "busiest",
+"start": 0.38,
+"end": 0.86
+},
+{
+"text": "part",
+"start": 0.86,
+"end": 1.12
+},
+{
+"text": "of",
+"start": 1.12,
+"end": 1.28
+},
+{
+"text": "your",
+"start": 1.28,
+"end": 1.36
+},
+{
+"text": "day?",
+"start": 1.36,
+"end": 1.62
+}
+]
+}

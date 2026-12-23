@@ -1,0 +1,128 @@
+{
+ "cta": null,
+ "colors": {
+  "dark": "#0b132b",
+  "light": "#fff",
+  "ink": "#10161c",
+  "accent": "#ffd23f"
+ },
+ "music": {
+  "bpm": 96,
+  "chords": [
+   [
+    262,
+    330,
+    392
+   ],
+   [
+    220,
+    262,
+    330
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1
+  ]
+ },
+ "lines": {
+  "k01": [
+   "J",
+   0.95,
+   "But what is shadowing? That is next."
+  ],
+  "k02": [
+   "J",
+   0.95,
+   "But why do you freeze in meetings? Follow to find out."
+  ],
+  "k03": [
+   "J",
+   0.95,
+   "But can you think in English under stress? Next video."
+  ],
+  "k04": [
+   "J",
+   0.95,
+   "But what about your grammar mistakes? That is next."
+  ],
+  "k05": [
+   "J",
+   0.95,
+   "But what if you don't know enough words? Watch the next one."
+  ],
+  "k06": [
+   "J",
+   0.95,
+   "So how does the app do all this? See it next."
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "say": [
+    "k01"
+   ],
+   "bg": "#0b132b",
+   "fg": "#ffffff",
+   "accent": "#ffd23f",
+   "hold": 0.3
+  },
+  {
+   "type": "hook",
+   "say": [
+    "k02"
+   ],
+   "bg": "#10312b",
+   "fg": "#ffffff",
+   "accent": "#7ee8c0",
+   "hold": 0.3
+  },
+  {
+   "type": "hook",
+   "say": [
+    "k03"
+   ],
+   "bg": "#2b0f3f",
+   "fg": "#ffffff",
+   "accent": "#f6a6ff",
+   "hold": 0.3
+  },
+  {
+   "type": "hook",
+   "say": [
+    "k04"
+   ],
+   "bg": "#14213d",
+   "fg": "#ffffff",
+   "accent": "#ffb703",
+   "hold": 0.3
+  },
+  {
+   "type": "hook",
+   "say": [
+    "k05"
+   ],
+   "bg": "#08424d",
+   "fg": "#ffffff",
+   "accent": "#ff9f1c",
+   "hold": 0.3
+  },
+  {
+   "type": "hook",
+   "say": [
+    "k06"
+   ],
+   "bg": "#3a1a12",
+   "fg": "#ffffff",
+   "accent": "#ff8a65",
+   "hold": 0.3
+  }
+ ]
+}
