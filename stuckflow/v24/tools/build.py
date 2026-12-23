@@ -6,8 +6,8 @@ import json, os, re, subprocess, wave
 import numpy as np
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); os.chdir(ROOT)
-KEYS = [f"s0{i}" for i in range(1, 9)]
-GAP = {"s02": 0.35, "s03": 0.4, "s04": 0.35, "s05": 0.45, "s06": 0.45, "s07": 0.35, "s08": 0.5}
+KEYS = [f"s0{i}" for i in range(1, 8)]
+GAP = {"s02": 0.3, "s03": 0.35, "s04": 0.35, "s05": 0.8, "s06": 0.3, "s07": 0.45}
 SR = 44100
 rng = np.random.default_rng(11)
 
@@ -29,13 +29,12 @@ def wt(k, w, n=0, d=0.0):
 
 C = dict(
     s01=pl["s01"], task1=wt("s01", "task"), sit1=wt("s01", "sit"),
-    s02=pl["s02"], twenty=wt("s02", "Twenty"), between2=wt("s02", "between"), phone2=wt("s02", "Phone"), next2=wt("s02", "next"),
-    s03=pl["s03"], gap3=wt("s03", "gap"), cross3=wt("s03", "cross"),
-    s04=pl["s04"], ending4=wt("s04", "ending"), whats4=wt("s04", "Whats"), where4=wt("s04", "Where"), decision4=wt("s04", "decision"), tired4=wt("s04", "tired"), gap4=wt("s04", "gap"), scrolling4=wt("s04", "scrolling"),
-    s05=pl["s05"], bridge5=wt("s05", "bridge"), chain5=wt("s05", "chain"), after5=wt("s05", "After"), that5=wt("s05", "that"),
-    s06=pl["s06"], tap6=wt("s06", "tap"), name6=wt("s06", "name"), set6=wt("s06", "set"), silence6=wt("s06", "silence"), create6=wt("s06", "Create"),
-    s07=pl["s07"], decide7=wt("s07", "decide"), tick7=wt("s07", "tick"),
-    s08=pl["s08"], bridge8=wt("s08", "bridge"), free8=wt("s08", "Free"), end=END,
+    s02=pl["s02"], twenty=wt("s02", "Twenty"), phone2=wt("s02", "Phone"), next2=wt("s02", "Next"),
+    s03=pl["s03"], start3=wt("s03", "start"), decision3=wt("s03", "decision"), tired3=wt("s03", "tired"), gap3=wt("s03", "gap"),
+    s04=pl["s04"], bridge4=wt("s04", "bridge"),
+    s05=pl["s05"], tap5=wt("s05", "tap"), add5=wt("s05", "Add"), create5=wt("s05", "Create"),
+    s06=pl["s06"], tick6=wt("s06", "tick"),
+    s07=pl["s07"], bridge7=wt("s07", "bridge"), free7=wt("s07", "Free"), end=END,
 )
 json.dump({"pl": pl, "C": C, "root": ROOT_DUR}, open("data/place.json", "w"), indent=1)
 open("data/timing.js", "w").write("window.T = " + json.dumps({"pl": pl, "C": C, "root": ROOT_DUR}) + ";\n")
@@ -87,12 +86,12 @@ add(voice, rd("vo/s99.wav"), BR_AT)
 sfx = np.zeros(N)
 # efektler az
 add(sfx, thud(), C["sit1"], 0.22)
-add(sfx, tick(), C["whats4"], 0.2); add(sfx, tick(), C["where4"], 0.2)
-add(sfx, whoosh(0.5), C["gap4"] - 0.1, 0.22)
-for i in range(3): add(sfx, tick(), C["bridge5"] + 0.15 + i * 0.3, 0.2)
-add(sfx, pop(), C["tap6"], 0.3)
-add(sfx, pop(), C["create6"], 0.3)
-add(sfx, chime(784), C["tick7"], 0.28)
+add(sfx, tick(), C["start3"], 0.2); add(sfx, tick(), C["decision3"], 0.2)
+add(sfx, whoosh(0.5), C["gap3"] - 0.1, 0.22)
+for i in range(3): add(sfx, tick(), C["bridge4"] + i * 0.25, 0.2)
+add(sfx, pop(), C["tap5"], 0.3)
+add(sfx, pop(), C["create5"], 0.3)
+add(sfx, chime(784), C["tick6"], 0.28)
 add(sfx, whoosh(0.5), END - 0.15, 0.3)
 
 # müzik: sakin, ileri akan pad (Dmaj9 - Bm7 - Gmaj7 - A6), konuşmada kısılır
@@ -113,9 +112,9 @@ _h = _re.sub(r'(id="(?:root|scene|mix|ov2)"[^>]*data-duration=")[\d.]+', lambda 
 _h = _re.sub(r'(id="root"[^>]*data-duration=")[\d.]+', lambda m: m.group(1) + _f(ROOT_DUR), _h)
 _h = _re.sub(r'(id="endcard"[^>]*data-start=")[\d.]+(" data-duration=")[\d.]+', lambda m: m.group(1) + _f(END) + m.group(2) + _f(ROOT_DUR - END), _h)
 _h = _re.sub(r'(id="capsw"[^>]*data-duration=")[\d.]+', lambda m: m.group(1) + _f(END), _h)
-# ekran kaydı (başa 3 sn sabit kare): + New routine dokunuşu 1.535 sn
-V = (C["s06"] - 0.3, C["s08"] - 0.25)
-VID = {"vA": (V[0], V[1] - V[0], 1.535 + 3 - (C["tap6"] - V[0]))}
+# ekran kaydı (başa 3 sn sabit kare): + New routine dokunuşu 1.534 sn
+V = (C["s05"] - 0.3, C["s07"] - 0.25)
+VID = {"vA": (V[0], V[1] - V[0], 1.534 + 3 - (C["tap5"] - V[0]))}
 for vid, (st, du, ms) in VID.items():
     _h = _re.sub(r'(id="%s"[^>]*data-start=")[\d.]+(" data-duration=")[\d.]+(" data-media-start=")[\d.]+' % vid, lambda m: m.group(1) + _f(st) + m.group(2) + _f(du) + m.group(3) + _f(ms), _h)
 open("index.html", "w").write(_h)

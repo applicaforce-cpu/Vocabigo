@@ -1,5 +1,5 @@
 // v24: Routines > + New routine > ad + 3 hızlı adım > Create > yeni rutinde ilk adım işaretlenir
-const REL={"name": 1.56, "q1": 3.8000000000000003, "q2": 4.92, "create": 6.300000000000001, "tick": 9.308186000000001};
+const REL={"name":0.3,"q1":1.12,"q2":1.5,"q3":1.85,"create":2.82,"tick":5.01};
 const {chromium}=require('playwright');const fs=require('fs');
 const R=process.argv[2],O='/home/user/Vocabigo/stuckflow/v24/rec/';
 (async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:780,height:1688},deviceScaleFactor:1});const p=await c.newPage();
@@ -20,8 +20,8 @@ const M=k=>{mark[k]=(Date.now()-W0)/1000};const bb=async l=>{const r=await l.bou
 await cdp.send('Page.startScreencast',{format:'jpeg',quality:92,maxWidth:780,maxHeight:1688,everyNthFrame:1});
 await p.waitForTimeout(1200);
 const nw=p.locator('#view [data-a=rnew]').first();await nw.scrollIntoViewIfNeeded();await p.waitForTimeout(300);console.log('rnew',await bb(nw));M('rnew');const T0=Date.now();const at=async k=>{const w=T0+REL[k]*1000-Date.now();if(w>0)await p.waitForTimeout(w)};await nw.click();await p.waitForTimeout(900);
-const nm=p.locator('#rName');console.log('name',await bb(nm));await at('name');M('name');await nm.click();await p.keyboard.type('Between tasks',{delay:70});await p.waitForTimeout(400);
-for(const [k,txt] of [['q1','Set up your desk'],['q2','Silence your phone'],['q3','Pick today']]){const q=p.locator('.sheet [data-a=rsug]',{hasText:txt}).first();console.log(k,await bb(q));if(k!='q3')await at(k);M(k);await q.click();await p.waitForTimeout(450)}
+const nm=p.locator('#rName');console.log('name',await bb(nm));await at('name');M('name');await nm.click();await p.keyboard.type('Between tasks',{delay:22});
+for(const [k,txt] of [['q1','Set up your desk'],['q2','Silence your phone'],['q3','Pick today']]){const q=p.locator('.sheet [data-a=rsug]',{hasText:txt}).first();console.log(k,await bb(q));await at(k);M(k);await q.click();await p.waitForTimeout(150)}
 console.log(await p.evaluate(()=>[...document.querySelectorAll('.sheet .rstepin')].map(i=>i.value).join(' | ')));
 const cr=p.locator('.sheet button.go');console.log('create',await bb(cr));await at('create');M('create');await cr.click();await p.waitForTimeout(1000);
 console.log(await p.evaluate(()=>document.querySelector('#view').innerText.replace(/\n/g,' / ').slice(0,500)));

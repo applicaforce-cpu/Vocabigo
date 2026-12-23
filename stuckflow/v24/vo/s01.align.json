@@ -3,47 +3,47 @@
 {
 "text": "You",
 "start": 0.0,
-"end": 0.1
+"end": 0.08
 },
 {
 "text": "finish",
-"start": 0.1,
-"end": 0.34
+"start": 0.08,
+"end": 0.26
 },
 {
 "text": "one",
-"start": 0.34,
-"end": 0.58
+"start": 0.26,
+"end": 0.52
 },
 {
 "text": "task.",
-"start": 0.58,
-"end": 0.9
+"start": 0.52,
+"end": 0.84
 },
 {
 "text": "Then",
-"start": 1.26,
-"end": 1.44
+"start": 1.4,
+"end": 1.68
 },
 {
 "text": "you",
-"start": 1.44,
-"end": 1.54
+"start": 1.68,
+"end": 1.78
 },
 {
 "text": "just...",
-"start": 1.54,
-"end": 1.74
+"start": 1.78,
+"end": 2.02
 },
 {
 "text": "sit",
-"start": 1.74,
-"end": 2.38
+"start": 2.02,
+"end": 2.48
 },
 {
 "text": "there.",
-"start": 2.38,
-"end": 2.62
+"start": 2.48,
+"end": 2.68
 }
 ]
 }

@@ -46,8 +46,6 @@ scene='''        <div class="abs" id="h0">You finish <em>one task</em>.</div>
         <div class="qc" id="qa"><span>What's next?</span></div>
         <div class="qc" id="qb"><span>Where do I begin?</span></div>
         <div id="bat"><div class="k">ENERGY</div><div class="t"><div class="f"></div></div></div>
-        <div id="ad">After this, <b>I do that.</b></div>
-        <div class="big abs" id="h3">Why is the gap <em>so hard</em> to cross?</div>
         <div class="big abs" id="h4">Every ending asks for a <em>new start</em>.</div>
         <div class="big abs" id="h5">Build the bridge <em>before</em> you need it.</div>
         <div id="appt" class="abs">Tap <em>New routine.</em></div>
@@ -55,7 +53,7 @@ scene='''        <div class="abs" id="h0">You finish <em>one task</em>.</div>
         <div class="big abs" id="h8">Next time, the bridge is <em>already there</em>.</div>
         <div id="fs"><span>Free to start</span></div>
 '''
-js='''      tl.set([".big", "#tmr", "#feed", ".pk", "#ph", ".qc", "#bat", "#ad", "#appt", "#app", "#fs", "#ov2", ".ovx"], { opacity: 0 }, 0);
+js='''      tl.set([".big", "#tmr", "#feed", ".pk", "#ph", ".qc", "#bat", "#appt", "#app", "#fs", "#ov2", ".ovx"], { opacity: 0 }, 0);
       // s01: görev bitti, nokta adanın kenarında durur
       tl.fromTo("#me", { x: -220 }, { x: 0, duration: 0.9, ease: "power2.out" }, C.task1);
       tl.to("#me", { y: 6, duration: 0.15, yoyo: true, repeat: 1 }, C.sit1);
@@ -64,46 +62,39 @@ js='''      tl.set([".big", "#tmr", "#feed", ".pk", "#ph", ".qc", "#bat", "#ad",
       tl.fromTo("#ph", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, immediateRender: false }, C.phone2 - 0.1);
       tl.to("#ph i", { y: -120, duration: 2.4, ease: "none" }, C.phone2 + 0.2);
       tl.to("#isR", { opacity: 0.25, duration: 0.4, yoyo: true, repeat: 1 }, C.next2);
-      // s03
+      // s03: her son yeni başlangıç ve karar ister; enerji biter, boşluk akışla dolar
       hide(["#h0", "#tmr", "#ph"], C.s03 - 0.15);
-      pop("#h3", C.s03 + 0.05);
-      tl.to("#me", { scale: 1.25, duration: 0.25, yoyo: true, repeat: 1 }, C.gap3);
-      // s04: her son yeni bir başlangıç ister; sorular, tükenen enerji, boşluğu dolduran akış
-      hide(["#h3"], C.s04 - 0.15);
-      pop("#h4", C.s04 + 0.05);
-      tl.fromTo("#qa", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.whats4 - 0.1);
-      tl.fromTo("#qb", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.where4 - 0.1);
-      tl.fromTo("#bat", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, C.decision4 - 0.3);
-      tl.to("#bat .f", { width: "12%", backgroundColor: "#d98a6a", duration: 1.0, ease: "power2.in" }, C.decision4);
-      tl.fromTo("#feed", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, C.gap4 - 0.1);
-      tl.to("#feed .ln", { y: -400, duration: 2.0, ease: "none" }, C.gap4);
-      // s05: köprüyü önceden kur; nokta karşıya geçer
-      hide(["#h4", ".qc", "#bat", "#feed"], C.s05 - 0.15);
-      pop("#h5", C.s05 + 0.05);
-      ["#pk0", "#pk1", "#pk2"].forEach((p, i) => tl.fromTo(p, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, C.bridge5 + 0.15 + i * 0.3));
-      tl.to("#isR", { opacity: 1, borderColor: "#d4ae62", duration: 0.4 }, C.chain5);
-      tl.fromTo("#ad", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, C.after5 - 0.1);
-      tl.to("#me", { x: 400, duration: 1.0, ease: "power1.inOut" }, C.after5 + 0.1);
-      tl.to("#me", { y: -30, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, C.after5 + 0.1);
-      tl.set("#ns", { display: "none" }, C.that5 + 0.1); tl.set("#st", { display: "inline", color: "#d4ae62" }, C.that5 + 0.1);
-      tl.fromTo("#st", { scale: 0.8 }, { scale: 1, duration: 0.25, ease: "back.out(3)", immediateRender: false }, C.that5 + 0.1);
-      hide(["#h5", "#ad", "#isL", "#isR", ".pk", "#me"], C.s06 - 0.85);
-      // s06-s07: gerçek ekran kaydı
+      pop("#h4", C.s03 + 0.05);
+      tl.fromTo("#qa", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.start3 - 0.1);
+      tl.fromTo("#qb", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.decision3 - 0.1);
+      tl.fromTo("#bat", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, C.tired3 - 0.5);
+      tl.to("#bat .f", { width: "12%", backgroundColor: "#d98a6a", duration: 0.8, ease: "power2.in" }, C.tired3 - 0.2);
+      tl.fromTo("#feed", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, C.gap3 - 0.1);
+      tl.to("#feed .ln", { y: -400, duration: 1.6, ease: "none" }, C.gap3);
+      // s04: köprü, nokta karşıya geçer
+      hide(["#h4", ".qc", "#bat", "#feed"], C.s04 - 0.15);
+      pop("#h5", C.s04 + 0.05);
+      ["#pk0", "#pk1", "#pk2"].forEach((p, i) => tl.fromTo(p, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)", immediateRender: false }, C.bridge4 + i * 0.25));
+      tl.to("#isR", { opacity: 1, borderColor: "#d4ae62", duration: 0.3 }, C.bridge4 + 0.5);
+      tl.to("#me", { x: 400, duration: 0.6, ease: "power1.inOut" }, C.bridge4 + 0.55);
+      tl.to("#me", { y: -30, duration: 0.15, yoyo: true, repeat: 3, ease: "sine.inOut" }, C.bridge4 + 0.55);
+      tl.set("#ns", { display: "none" }, C.bridge4 + 1.15); tl.set("#st", { display: "inline", color: "#d4ae62" }, C.bridge4 + 1.15);
+      tl.fromTo("#st", { scale: 0.8 }, { scale: 1, duration: 0.25, ease: "back.out(3)", immediateRender: false }, C.bridge4 + 1.15);
+      hide(["#h5", "#isL", "#isR", ".pk", "#me"], C.s05 - 0.55);
+      // s05-s06: gerçek ekran kaydı
       const vt = (id, src) => { const v = document.getElementById(id); return +v.dataset.start + (src + 3 - +v.dataset.mediaStart); };
-      tl.fromTo("#appt", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, C.s06 - 0.5);
-      tl.fromTo("#app", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, C.s06 - 0.75);
-      tl.set("#ov2", { opacity: 1 }, C.s06 - 0.5);
-      [["#t1", 1.535], ["#t2", 3.097], ["#t3", 5.336], ["#t4", 6.456], ["#t5", 6.951], ["#t6", 7.836], ["#t7", 10.846]].forEach(([s, src]) => dot(s, vt("vA", src)));
-      tl.to("#appt", { opacity: 0, duration: 0.2 }, C.s07 - 0.2);
-      tl.fromTo("#appt2", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.s07 - 0.05);
-      tl.set(["#app", "#ov2"], { opacity: 0 }, C.s08 - 0.25); tl.to("#appt2", { opacity: 0, duration: 0.2 }, C.s08 - 0.25);
-      // s08: yumuşak köprü; köprü hazır, nokta karşıda
-      pop("#h8", C.s08 - 0.15);
-      tl.set("#me", { x: 400, y: 0 }, C.s08 - 0.2);
-      tl.set(["#isR"], { opacity: 1 }, C.s08 - 0.2);
-      tl.fromTo(["#isL", "#isR", ".pk", "#me"], { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, C.s08 + 0.1);
-      tl.to(".pk", { boxShadow: "0 0 40px rgba(212,174,98,.7)", duration: 0.4 }, C.bridge8);
-      tl.fromTo("#fs", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.free8 - 0.1);
+      tl.fromTo("#appt", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, C.s05 - 0.1);
+      tl.fromTo("#app", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, C.s05 - 0.15);
+      tl.set("#ov2", { opacity: 1 }, C.s05 - 0.1);
+      [["#t1", 1.534], ["#t2", 2.484], ["#t3", 2.858], ["#t4", 3.061], ["#t5", 3.385], ["#t6", 4.356], ["#t7", 6.546]].forEach(([s, src]) => dot(s, vt("vA", src)));
+      tl.to("#appt", { opacity: 0, duration: 0.2 }, C.s06 - 0.2);
+      tl.fromTo("#appt2", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.s06 - 0.05);
+      tl.set(["#app", "#ov2"], { opacity: 0 }, C.s07 - 0.25); tl.to("#appt2", { opacity: 0, duration: 0.2 }, C.s07 - 0.25);
+      // s07: yumuşak köprü; köprü hazır, nokta karşıda
+      pop("#h8", C.s07 - 0.15);
+      tl.fromTo(["#isL", "#isR", ".pk", "#me"], { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, C.s07 + 0.1);
+      tl.to(".pk", { boxShadow: "0 0 40px rgba(212,174,98,.7)", duration: 0.4 }, C.bridge7);
+      tl.fromTo("#fs", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.free7 - 0.1);
 '''
 out='/home/user/Vocabigo/stuckflow/v24/index.html'
 page(vars_,fix,css,scene,js,'A focus tool. Not medical advice.',out)

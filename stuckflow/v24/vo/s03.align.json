@@ -1,64 +1,109 @@
 {
 "words": [
 {
-"text": "So",
+"text": "Every",
 "start": 0.0,
-"end": 0.12
+"end": 0.2
 },
 {
-"text": "why",
-"start": 0.12,
-"end": 0.34
+"text": "ending",
+"start": 0.2,
+"end": 0.48
 },
 {
-"text": "is",
-"start": 0.34,
-"end": 0.54
+"text": "asks",
+"start": 0.48,
+"end": 0.78
 },
 {
-"text": "the",
-"start": 0.54,
-"end": 0.66
+"text": "for",
+"start": 0.78,
+"end": 0.98
 },
 {
-"text": "gap",
-"start": 0.66,
-"end": 0.86
+"text": "a",
+"start": 0.98,
+"end": 1.08
 },
 {
-"text": "between",
-"start": 0.86,
+"text": "new",
+"start": 1.08,
 "end": 1.16
 },
 {
-"text": "two",
+"text": "start,",
 "start": 1.16,
-"end": 1.42
+"end": 1.4
 },
 {
-"text": "tasks",
-"start": 1.42,
-"end": 1.74
+"text": "and",
+"start": 1.4,
+"end": 1.96
+},
+{
+"text": "a",
+"start": 1.96,
+"end": 2.08
+},
+{
+"text": "new",
+"start": 2.08,
+"end": 2.16
+},
+{
+"text": "decision.",
+"start": 2.16,
+"end": 2.5
+},
+{
+"text": "Your",
+"start": 3.02,
+"end": 3.14
+},
+{
+"text": "brain",
+"start": 3.14,
+"end": 3.34
+},
+{
+"text": "is",
+"start": 3.34,
+"end": 3.5
+},
+{
+"text": "tired,",
+"start": 3.5,
+"end": 3.86
 },
 {
 "text": "so",
-"start": 1.74,
-"end": 1.98
+"start": 4.18,
+"end": 4.44
 },
 {
-"text": "hard",
-"start": 1.98,
-"end": 2.2
+"text": "the",
+"start": 4.44,
+"end": 4.54
 },
 {
-"text": "to",
-"start": 2.2,
-"end": 2.36
+"text": "gap",
+"start": 4.54,
+"end": 4.74
 },
 {
-"text": "cross?",
-"start": 2.36,
-"end": 2.56
+"text": "fills",
+"start": 4.74,
+"end": 4.94
+},
+{
+"text": "with",
+"start": 4.94,
+"end": 5.12
+},
+{
+"text": "scrolling.",
+"start": 5.12,
+"end": 5.4
 }
 ]
 }

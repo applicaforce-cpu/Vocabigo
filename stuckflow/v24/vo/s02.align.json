@@ -8,72 +8,47 @@
 {
 "text": "minutes",
 "start": 0.18,
-"end": 0.36
+"end": 0.34
 },
 {
-"text": "later,",
-"start": 0.36,
-"end": 0.68
-},
-{
-"text": "you're",
-"start": 0.94,
-"end": 1.08
-},
-{
-"text": "still",
-"start": 1.08,
-"end": 1.24
-},
-{
-"text": "in",
-"start": 1.24,
-"end": 1.38
-},
-{
-"text": "between.",
-"start": 1.38,
-"end": 1.6
+"text": "later.",
+"start": 0.34,
+"end": 0.66
 },
 {
 "text": "Phone",
-"start": 2.02,
-"end": 2.32
+"start": 1.08,
+"end": 1.5
 },
 {
 "text": "in",
-"start": 2.32,
-"end": 2.52
+"start": 1.5,
+"end": 1.66
 },
 {
 "text": "hand.",
-"start": 2.52,
-"end": 2.78
+"start": 1.66,
+"end": 1.88
 },
 {
-"text": "The",
-"start": 3.22,
-"end": 3.32
+"text": "Next",
+"start": 2.2,
+"end": 2.44
 },
 {
-"text": "next",
-"start": 3.32,
-"end": 3.54
+"text": "task?",
+"start": 2.44,
+"end": 2.74
 },
 {
-"text": "thing",
-"start": 3.54,
-"end": 3.8
-},
-{
-"text": "hasn't",
-"start": 3.8,
-"end": 4.24
+"text": "Not",
+"start": 3.14,
+"end": 3.44
 },
 {
 "text": "started.",
-"start": 4.24,
-"end": 4.44
+"start": 3.44,
+"end": 3.74
 }
 ]
 }

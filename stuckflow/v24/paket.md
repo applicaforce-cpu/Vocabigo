@@ -9,42 +9,39 @@
 2. "The hardest part isn't the task. It's the gap after it." (En zor kısım iş değil. İşten sonraki boşluk.)
 3. "Task done. Now what? Twenty minutes later, still nothing." (İş bitti. Şimdi ne? Yirmi dakika sonra hâlâ hiçbir şey.)
 
-## 3. Saniye saniye akış (video 44,3 sn + şerit kapanış 4,0 sn + 0,5 sn kapak karesi)
-Story-loop: Risk (iş bitti, arada kaldın) → Büyük soru (iki iş arasındaki boşluk neden bu kadar zor geçiliyor?) → Ters köşe (her son yeni bir başlangıç ve yeni kararlar ister; yorgun beyin boşluğu ekranla doldurur) → Çözüm (köprüyü ihtiyaç duymadan önce kur: rutin) → Yumuşak köprü kapanışı.
+## 3. Saniye saniye akış (sürüm 2, kısa: video 27,0 sn + şerit kapanış 4,0 sn + 0,5 sn kapak karesi = 31,5 sn)
+Sürüm 1 (48,8 sn) arşivde. Story-loop: Risk (iş bitti, arada kaldın) → Ters köşe (her son yeni bir başlangıç ve karar ister; yorgun beyin boşluğu ekranla doldurur) → Çözüm (köprüyü önceden kur: rutin) → Yumuşak köprü kapanışı.
 | Saniye | Ses | Görüntü |
 |---|---|---|
-| 0,0–3,0 | You finish one task. Then you just... sit there. | "You finish one task." ilk karede; "TASK 1 ✓ Done" adası ve soluk "NEXT TASK Not started" adası; altın nokta soldan gelip ilk adanın kenarında durur |
-| 3,4–8,1 | Twenty minutes later, you're still in between. Phone in hand. The next thing hasn't started. | "+20 min"; parlayan telefon belirir, içindeki akış kayar; sağdaki ada bir an söner |
-| 8,5–11,2 | So why is the gap between two tasks so hard to cross? | "Why is the gap so hard to cross?" Nokta bir an büyür |
-| 11,6–21,2 | Because every ending asks for a new start. What's next? Where do I begin? Each answer is a decision, and your brain is already tired. So the gap fills with scrolling. | "Every ending asks for a new start." "What's next?" ve "Where do I begin?" baloncukları; ENERGY çubuğu boşalıp mercana döner; iki ada arasındaki boşluk kayan akış çizgileriyle dolar |
-| 21,6–27,6 | The fix is to build the bridge before you need it. A tiny chain you don't have to think about. After this, I do that. | "Build the bridge before you need it." 1-2-3 numaralı üç altın tahta boşluğa iner; sağ ada altın çerçeve alır; "After this, I do that."; nokta zıplayarak köprüden geçer ve sağ ada "▶ Started" olur |
-| 28,0–35,9 | In StuckFlow, tap New routine. Give it a name, then add three small steps, like set up your desk, or silence your phone. Tap Create. | **Gerçek ekran kaydı:** Routines → + New routine → ad "Between tasks" yazılır → Quick add: Set up your desk, Silence your phone, Pick today's one important task → Create. Her dokunuşta belirgin halka. Başlık: "Tap New routine." |
-| 36,3–39,4 | Now when a task ends, you don't decide anything. You just tick the next box. | **Gerçek ekran kaydı:** "Between tasks" kartında ilk adım işaretlenir, ilerleme çubuğu dolar. Başlık: "Just tick the next box." |
-| 39,9–44,0 | Next time you're stuck between two things, the bridge is already there. Free to start. | "Next time, the bridge is already there." Adalar ve köprü geri gelir, nokta karşıda; tahtalar parlar; "Free to start" rozeti |
-| 44,3–48,3 | StuckFlow. Build the bridge once. | v24'e özel **şerit kapanış:** son uygulama ekranı (işaretli rutin) üstte kalır, alttan logo + isim, "Build the bridge once.", App Store ve Google Play rozetleri ve küçük alt bilgi içeren şerit kayarak gelir |
-| 48,3–48,8 | (sessiz) | Kapak karesi |
+| 0,0–3,1 | You finish one task. Then you just... sit there. | "You finish one task." ilk karede; "TASK 1 ✓ Done" ve soluk "NEXT TASK Not started" adaları; altın nokta gelip ilk adanın kenarında durur |
+| 3,4–7,3 | Twenty minutes later. Phone in hand. Next task? Not started. | "+20 min"; parlayan telefon, içinde akış kayar; sağ ada bir an söner |
+| 7,7–13,3 | Every ending asks for a new start, and a new decision. Your brain is tired, so the gap fills with scrolling. | "Every ending asks for a new start." "What's next?" / "Where do I begin?" baloncukları; ENERGY çubuğu mercana dönerek boşalır; boşluk kayan akış çizgileriyle dolar |
+| 13,7–15,2 | So build the bridge before you need it. | "Build the bridge before you need it." 1-2-3 numaralı tahtalar iner, nokta zıplayarak geçer, sağ ada "▶ Started" olur |
+| 16,0–20,4 | In StuckFlow, tap New routine. Add three small steps. Tap Create. | **Gerçek ekran kaydı:** Routines → + New routine → "Between tasks" → Quick add ile 3 adım → Create; her dokunuşta belirgin halka. Başlık: "Tap New routine." |
+| 20,7–22,8 | When a task ends, just tick the next box. | **Gerçek ekran kaydı:** ilk adım işaretlenir, ilerleme çubuğu dolar. Başlık: "Just tick the next box." |
+| 23,3–26,7 | Next time you're stuck in between, the bridge is already there. Free to start. | "Next time, the bridge is already there." Adalar ve köprü geri gelir, tahtalar parlar; "Free to start" rozeti |
+| 27,0–31,0 | StuckFlow. Build the bridge once. | Şerit kapanış: son uygulama ekranı üstte, alttan logo, slogan, App Store ve Google Play rozetleri, küçük alt bilgi |
+| 31,0–31,5 | (sessiz) | Kapak karesi |
 
 ## 4. Seslendirme metni
 **EN (Achird, hız 1.18; slogan 1.25)**
 > You finish one task. Then you just... sit there.
-> Twenty minutes later, you're still in between. Phone in hand. The next thing hasn't started.
-> So why is the gap between two tasks so hard to cross?
-> Because every ending asks for a new start. What's next? Where do I begin? Each answer is a decision, and your brain is already tired. So the gap fills with scrolling.
-> The fix is to build the bridge before you need it. A tiny chain you don't have to think about. After this, I do that.
-> In StuckFlow, tap New routine. Give it a name, then add three small steps, like set up your desk, or silence your phone. Tap Create.
-> Now when a task ends, you don't decide anything. You just tick the next box.
-> Next time you're stuck between two things, the bridge is already there. Free to start.
+> Twenty minutes later. Phone in hand. Next task? Not started.
+> Every ending asks for a new start, and a new decision. Your brain is tired, so the gap fills with scrolling.
+> So build the bridge before you need it.
+> In StuckFlow, tap New routine. Add three small steps. Tap Create.
+> When a task ends, just tick the next box.
+> Next time you're stuck in between, the bridge is already there. Free to start.
 > StuckFlow. Build the bridge once.
 
 **TR**
 > Bir işi bitiriyorsun. Sonra öylece oturuyorsun.
-> Yirmi dakika sonra hâlâ arada kalmışsın. Telefon elinde. Sıradaki iş başlamamış.
-> Peki iki iş arasındaki boşluğu geçmek neden bu kadar zor?
-> Çünkü her son yeni bir başlangıç istiyor. Sırada ne var? Nereden başlayayım? Her cevap bir karar ve beynin zaten yorgun. O yüzden boşluk ekranı kaydırmakla doluyor.
-> Çözüm, köprüyü ihtiyacın olmadan önce kurmak. Düşünmek zorunda olmadığın küçük bir zincir. Bundan sonra şunu yaparım.
-> StuckFlow'da New routine'e dokun. Ona bir ad ver, sonra üç küçük adım ekle: masanı hazırla ya da telefonunu sessize al gibi. Create'e dokun.
-> Artık bir iş bittiğinde hiçbir şeye karar vermiyorsun. Sadece sıradaki kutuyu işaretliyorsun.
-> Bir dahaki sefere iki şey arasında takıldığında köprü zaten orada. Başlamak ücretsiz.
+> Yirmi dakika sonra. Telefon elinde. Sıradaki iş? Başlamadı.
+> Her son yeni bir başlangıç ve yeni bir karar istiyor. Beynin yorgun, o yüzden boşluk ekranı kaydırmakla doluyor.
+> O yüzden köprüyü ihtiyacın olmadan önce kur.
+> StuckFlow'da New routine'e dokun. Üç küçük adım ekle. Create'e dokun.
+> Bir iş bittiğinde sadece sıradaki kutuyu işaretle.
+> Bir dahaki sefere arada takıldığında köprü zaten orada. Başlamak ücretsiz.
 > StuckFlow. Köprüyü bir kez kur.
 
 ## 5. Sahne sahne görsel ve video promptları
@@ -58,7 +55,7 @@ Story-loop: Risk (iş bitti, arada kaldın) → Büyük soru (iki iş arasındak
 8. **Şerit kapanış (44–48 sn):** Son uygulama ekranı üstte durur; alttan yumuşak geçişli şerit: logo, "Build the bridge once.", rozetler, küçük alt bilgi.
 
 ## 6. Ekran yazıları
-You finish one task. · TASK 1 ✓ Done · NEXT TASK Not started / ▶ Started · +20 min · Why is the gap so hard to cross? · Every ending asks for a new start. · What's next? · Where do I begin? · ENERGY · Build the bridge before you need it. · After this, I do that. · Tap New routine. · Just tick the next box. · Next time, the bridge is already there. · Free to start · Build the bridge once.
+You finish one task. · TASK 1 ✓ Done · NEXT TASK Not started / ▶ Started · +20 min · Every ending asks for a new start. · What's next? · Where do I begin? · ENERGY · Build the bridge before you need it. · Tap New routine. · Just tick the next box. · Next time, the bridge is already there. · Free to start · Build the bridge once.
 (Altyazılar kelime kelime, büyük ve tek satır.)
 
 ## 7. Özelliğin bağlanma şekli
@@ -69,7 +66,7 @@ Sorun (iş bitince sıradakine geçememek) doğrudan Routines > + New routine ak
 
 ## 9. Açıklamalar
 **TikTok:** Task done. Now what? 20 minutes later you're still in between 📱 Every ending asks for a new start. Build the bridge before you need it 🌉 #adhd #taskswitching
-**Reels:** Why is the gap between two tasks so hard to cross? Because every ending asks for a new start, and each "what's next?" is a decision your tired brain has to make. So the gap fills with scrolling. Build the bridge before you need it: a tiny chain of steps you don't have to think about. In StuckFlow, tap New routine, add three small steps, tap Create, then just tick the next box.
+**Reels:** Task done, and twenty minutes later you're still in between. Every ending asks for a new start and a new decision, so a tired brain fills the gap with scrolling. Build the bridge before you need it: in StuckFlow, tap New routine, add three small steps, tap Create. When a task ends, just tick the next box.
 **Shorts:** Why you get stuck between two tasks #shorts #adhd
 
 ## 10. Hashtagler
