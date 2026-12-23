@@ -61,17 +61,18 @@
       #endcard { background: radial-gradient(ellipse at 50% 28%, #1a1e27 0%, #101216 62%); opacity: 0; color: var(--fg); }
       #endcard .hg { position: absolute; left: 50%; top: 250px; width: 300px; height: 420px; margin-left: -150px; }
       #endcard .hg svg { width: 300px; height: 420px; overflow: visible; }
-      #endcard .tg { position: absolute; left: 0; right: 0; top: 730px; text-align: center; font-size: 104px; font-weight: 800; line-height: 1.02; letter-spacing: -0.05em; }
+      #endcard .tg { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-size: 104px; font-weight: 800; line-height: 1.02; letter-spacing: -0.05em; }
       #endcard .tg b { color: var(--a1); font-weight: 800; }
-      #endcard .hdr { position: absolute; left: 0; right: 0; top: 1000px; display: flex; align-items: center; justify-content: center; gap: 22px; }
+      #endcard .hdr { position: absolute; left: 0; right: 0; top: 955px; display: flex; align-items: center; justify-content: center; gap: 22px; }
       #endcard .lg { width: 86px; height: 86px; border-radius: 22px; background: url(assets/endcard/logo.png) center/cover; box-shadow: 0 10px 28px rgba(0,0,0,.45); }
       #endcard .w { font-size: 62px; font-weight: 800; letter-spacing: -0.05em; }
       #endcard .w b { color: var(--a1); font-weight: 800; }
-      #endcard .badges { position: absolute; left: 0; right: 0; top: 1170px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .sb { position: absolute; left: 0; right: 0; top: 1062px; text-align: center; font-size: 32px; font-weight: 800; letter-spacing: .2em; color: var(--mute); }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 1150px; display: flex; gap: 22px; justify-content: center; }
       #endcard .as { width: 440px; height: 146px; display: block; }
       #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
-      #endcard .fs { position: absolute; left: 0; right: 0; top: 1345px; text-align: center; font-size: 40px; font-weight: 800; color: var(--fg); }
-      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1420px; text-align: center; font-size: 30px; font-weight: 600; color: var(--mute); }
+      #endcard .fs { position: absolute; left: 0; right: 0; top: 1325px; text-align: center; font-size: 40px; font-weight: 800; color: var(--fg); }
+      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1400px; text-align: center; font-size: 30px; font-weight: 600; color: var(--mute); }
       #caps { position: absolute; left: 60px; right: 60px; top: 1580px; height: 220px; }
       .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; font-size: 90px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
       .cap b { display: inline-block; padding: 8px 30px 14px; border-radius: 18px; background: rgba(16,18,22,.92); border: 2px solid #2a2f38; font-weight: 800; }
@@ -86,8 +87,8 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="29.62" data-width="1080" data-height="1920">
-      <div id="scene" class="clip" data-start="0" data-duration="29.62" data-track-index="0">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31.47" data-width="1080" data-height="1920">
+      <div id="scene" class="clip" data-start="0" data-duration="31.47" data-track-index="0">
         <div class="abs" id="h0">It's <em>midnight</em>.</div>
         <div id="clk">11:58 PM</div>
         <div id="prod"><div class="img"><i></i><b style="left:6px"></b><b style="right:6px"></b></div><div class="nm">Noise-cancelling headphones</div><div class="pr">You didn't want these this morning.</div><div id="buy">Buy now</div></div>
@@ -104,9 +105,9 @@
         <div class="ch" id="cn">I'll pass</div><div class="ch" id="cy">Yes, I do</div>
         <div id="cc">A <b>choice</b>, not a <s>click</s>.</div>
       </div>
-      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="29.62" data-track-index="1" data-volume="1"></audio>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="31.47" data-track-index="1" data-volume="1"></audio>
       <video id="vA" class="vid" src="assets/app/notes.mp4" muted playsinline data-start="10.27" data-duration="9.59" data-media-start="3.02" data-track-index="3"></video>
-      <div id="ov2" class="clip" data-start="0" data-duration="29.62" data-track-index="6">
+      <div id="ov2" class="clip" data-start="0" data-duration="31.47" data-track-index="6">
         <div class="tp" id="t1" style="left:658px;top:1530px"></div>
         <div class="tp" id="t2" style="left:416px;top:623px"></div>
         <div class="tp" id="t3" style="left:702px;top:623px"></div>
@@ -114,13 +115,14 @@
         <div id="lat"><span>⏱ 10 minutes later</span></div>
         <div id="appt2" class="ovx">Still want it? <em>Tap.</em></div>
       </div>
-      <div id="endcard" class="clip" data-start="24.69" data-duration="4.93" data-track-index="2">
+      <div id="endcard" class="clip" data-start="24.69" data-duration="6.78" data-track-index="2">
         <div class="hg"><svg viewBox="0 0 300 420"><path d="M20,10 H280 M20,410 H280 M40,10 C40,150 150,170 150,210 C150,250 40,270 40,410 M260,10 C260,150 150,170 150,210 C150,250 260,270 260,410" fill="none" stroke="#ece8e1" stroke-width="8" stroke-linecap="round"/>
 <path id="sT" d="M58,40 L242,40 C238,130 160,165 150,200 C140,165 62,130 58,40 Z" fill="#7f9cf5"/>
 <rect id="sS" x="146" y="200" width="8" height="190" rx="4" fill="#7f9cf5"/>
 <path id="sB" d="M58,395 L242,395 C232,330 175,300 150,290 C125,300 68,330 58,395 Z" fill="#7f9cf5"/></svg></div>
         <div class="tg">Pause.<br/><b>Then flow.</b></div>
         <div class="hdr"><div class="lg"></div><div class="w">Stuck<b>Flow</b></div></div>
+        <div class="sb">ADHD LIFE ASSISTANT</div>
         <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
         <div class="fs">Free to start</div>
         <div class="d">A focus tool. Not medical advice.</div>
@@ -179,7 +181,7 @@
       tl.fromTo("#sB", { scaleY: 0.05 }, { scaleY: 1, transformOrigin: "50% 100%", duration: 2.6, ease: "none" }, C.end + 0.3);
       tl.fromTo("#sS", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, C.end + 0.3); tl.to("#sS", { opacity: 0, duration: 0.2 }, C.end + 2.8);
       tl.from("#endcard .tg", { y: 30, opacity: 0, duration: 0.45, ease: "power3.out" }, C.end + 0.25);
-      tl.from(["#endcard .hdr", "#endcard .fs"], { y: 20, opacity: 0, duration: 0.4, ease: "power3.out" }, C.end + 0.6);
+      tl.from(["#endcard .hdr", "#endcard .sb", "#endcard .fs"], { y: 20, opacity: 0, duration: 0.4, ease: "power3.out" }, C.end + 0.6);
       tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, C.end + 0.55);
       tl.from("#endcard .d", { opacity: 0, duration: 0.3 }, C.end + 0.9);
       // altyazı

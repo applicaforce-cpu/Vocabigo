@@ -1,9 +1,29 @@
 {
 "words": [
 {
-"text": "StuckFlow.",
+"text": "StuckFlow,",
 "start": 0.0,
-"end": 0.54
+"end": 0.56
+},
+{
+"text": "your",
+"start": 0.98,
+"end": 1.1
+},
+{
+"text": "ADHD",
+"start": 1.1,
+"end": 1.46
+},
+{
+"text": "life",
+"start": 1.46,
+"end": 1.92
+},
+{
+"text": "assistant.",
+"start": 1.92,
+"end": 2.2
 }
 ]
 }

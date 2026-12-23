@@ -93,17 +93,18 @@ h=open(out).read()
 h=_r.sub(r'      #endcard \{.*?#endcard \.d \{[^\n]*\n', '''      #endcard { background: radial-gradient(ellipse at 50% 28%, #1a1e27 0%, #101216 62%); opacity: 0; color: var(--fg); }
       #endcard .hg { position: absolute; left: 50%; top: 250px; width: 300px; height: 420px; margin-left: -150px; }
       #endcard .hg svg { width: 300px; height: 420px; overflow: visible; }
-      #endcard .tg { position: absolute; left: 0; right: 0; top: 730px; text-align: center; font-size: 104px; font-weight: 800; line-height: 1.02; letter-spacing: -0.05em; }
+      #endcard .tg { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-size: 104px; font-weight: 800; line-height: 1.02; letter-spacing: -0.05em; }
       #endcard .tg b { color: var(--a1); font-weight: 800; }
-      #endcard .hdr { position: absolute; left: 0; right: 0; top: 1000px; display: flex; align-items: center; justify-content: center; gap: 22px; }
+      #endcard .hdr { position: absolute; left: 0; right: 0; top: 955px; display: flex; align-items: center; justify-content: center; gap: 22px; }
       #endcard .lg { width: 86px; height: 86px; border-radius: 22px; background: url(assets/endcard/logo.png) center/cover; box-shadow: 0 10px 28px rgba(0,0,0,.45); }
       #endcard .w { font-size: 62px; font-weight: 800; letter-spacing: -0.05em; }
       #endcard .w b { color: var(--a1); font-weight: 800; }
-      #endcard .badges { position: absolute; left: 0; right: 0; top: 1170px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .sb { position: absolute; left: 0; right: 0; top: 1062px; text-align: center; font-size: 32px; font-weight: 800; letter-spacing: .2em; color: var(--mute); }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 1150px; display: flex; gap: 22px; justify-content: center; }
       #endcard .as { width: 440px; height: 146px; display: block; }
       #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
-      #endcard .fs { position: absolute; left: 0; right: 0; top: 1345px; text-align: center; font-size: 40px; font-weight: 800; color: var(--fg); }
-      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1420px; text-align: center; font-size: 30px; font-weight: 600; color: var(--mute); }
+      #endcard .fs { position: absolute; left: 0; right: 0; top: 1325px; text-align: center; font-size: 40px; font-weight: 800; color: var(--fg); }
+      #endcard .d { position: absolute; left: 80px; right: 80px; top: 1400px; text-align: center; font-size: 30px; font-weight: 600; color: var(--mute); }
 ''', h, count=1, flags=_r.S)
 HG='''<svg viewBox="0 0 300 420"><path d="M20,10 H280 M20,410 H280 M40,10 C40,150 150,170 150,210 C150,250 40,270 40,410 M260,10 C260,150 150,170 150,210 C150,250 260,270 260,410" fill="none" stroke="#ece8e1" stroke-width="8" stroke-linecap="round"/>
 <path id="sT" d="M58,40 L242,40 C238,130 160,165 150,200 C140,165 62,130 58,40 Z" fill="#7f9cf5"/>
@@ -113,6 +114,7 @@ h=_r.sub(r'(<div id="endcard"[^>]*>).*?(<div class="badges">)', lambda m: m.grou
         <div class="hg">{HG}</div>
         <div class="tg">Pause.<br/><b>Then flow.</b></div>
         <div class="hdr"><div class="lg"></div><div class="w">Stuck<b>Flow</b></div></div>
+        <div class="sb">ADHD LIFE ASSISTANT</div>
         '''+m.group(2), h, count=1, flags=_r.S)
 h=h.replace('<div class="d">','<div class="fs">Free to start</div>\n        <div class="d">',1) if 'class="fs"' not in h else h
 h=_r.sub(r'      tl\.from\("#endcard \.lg".*?\n.*?\n.*?\n.*?#endcard \.f span.*?\n', '''      tl.from("#endcard .hg", { y: -30, opacity: 0, duration: 0.4, ease: "power3.out" }, C.end);
@@ -120,7 +122,7 @@ h=_r.sub(r'      tl\.from\("#endcard \.lg".*?\n.*?\n.*?\n.*?#endcard \.f span.*?
       tl.fromTo("#sB", { scaleY: 0.05 }, { scaleY: 1, transformOrigin: "50% 100%", duration: 2.6, ease: "none" }, C.end + 0.3);
       tl.fromTo("#sS", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, C.end + 0.3); tl.to("#sS", { opacity: 0, duration: 0.2 }, C.end + 2.8);
       tl.from("#endcard .tg", { y: 30, opacity: 0, duration: 0.45, ease: "power3.out" }, C.end + 0.25);
-      tl.from(["#endcard .hdr", "#endcard .fs"], { y: 20, opacity: 0, duration: 0.4, ease: "power3.out" }, C.end + 0.6);
+      tl.from(["#endcard .hdr", "#endcard .sb", "#endcard .fs"], { y: 20, opacity: 0, duration: 0.4, ease: "power3.out" }, C.end + 0.6);
 ''', h, count=1, flags=_r.S)
 T=[(658,1530),(416,623),(702,623),(343,815)]
 tps=''.join(f'        <div class="tp" id="t{i+1}" style="left:{x}px;top:{y}px"></div>\n' for i,(x,y) in enumerate(T))

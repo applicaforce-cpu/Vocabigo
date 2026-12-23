@@ -797,7 +797,7 @@ Problem: Gece yarısı anlık satın alma dürtüsü
 Uygulama özelliği: Notes > Impulse note > Write and wait > (10 dk sonra) Do you still want it? > I'll pass
 Ses: Google Chirp3-HD Aoede, sıcak ve hafif hızlı
 Kapanış türü: Senin kararın + kartta "Free to start"
-Kapanış sloganı: StuckFlow. Pause. Then flow.
+Kapanış sloganı: StuckFlow, your ADHD life assistant. Pause. Then flow.
 Kapak: son karede (v25/kapak/)
 
 İngilizce seslendirme:

@@ -165,3 +165,4 @@ Videolar 30–35 sn (kapanış ve kapak karesi dahil). Seslendirme yaklaşık 22
 
 ## Slogan kuralı (kullanıcı talebi, 2026-12-23)
 Sloganlar genel olsun: konuya bağlanabilir ama uygulamayı tek bir işi yapan bir araç gibi göstermesin (ör. "Wait ten. Then decide." fazla özel; "Pause. Then flow." uygun). Mümkünse "flow / akış" fikrine ya da genel bir tutuma işaret etsin. Kapak başlığı slogandan bağımsız olarak konunun kancasını taşır.
+- "ADHD Life Assistant" ibaresi her kapanışta yer alır (kullanıcı talebi, 2026-12-23): ses "StuckFlow, your ADHD life assistant." (1.18) + konuya bağlı genel slogan (1.25); kartta logonun altında "ADHD LIFE ASSISTANT". v25 sürüm 3 ile başladı.
