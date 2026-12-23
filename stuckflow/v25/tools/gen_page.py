@@ -111,7 +111,7 @@ HG='''<svg viewBox="0 0 300 420"><path d="M20,10 H280 M20,410 H280 M40,10 C40,15
 <path id="sB" d="M58,395 L242,395 C232,330 175,300 150,290 C125,300 68,330 58,395 Z" fill="#7f9cf5"/></svg>'''
 h=_r.sub(r'(<div id="endcard"[^>]*>).*?(<div class="badges">)', lambda m: m.group(1)+f'''
         <div class="hg">{HG}</div>
-        <div class="tg">Wait ten.<br/><b>Then decide.</b></div>
+        <div class="tg">Pause.<br/><b>Then flow.</b></div>
         <div class="hdr"><div class="lg"></div><div class="w">Stuck<b>Flow</b></div></div>
         '''+m.group(2), h, count=1, flags=_r.S)
 h=h.replace('<div class="d">','<div class="fs">Free to start</div>\n        <div class="d">',1) if 'class="fs"' not in h else h
@@ -139,4 +139,4 @@ h=h.replace('    </style>','''      .vid { position: absolute; left: 232px; top:
       #appt2 em { font-style: normal; color: var(--a1); }
     </style>''',1)
 open(out,'w').write(h)
-assert 'Then decide' in h and 'C.end + 0.6' in h and 'class="fs"' in h and 'id="t4"' in h, 'endcard regex'
+assert "Then flow" in h and 'C.end + 0.6' in h and 'class="fs"' in h and 'id="t4"' in h, 'endcard regex'
