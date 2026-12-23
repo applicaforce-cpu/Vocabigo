@@ -9,6 +9,7 @@ Shorts / Reels / TikTok için dikey (1080x1920) tanıtım videoları. Anlatım y
 | Dosya | Konu | Süre |
 |---|---|---|
 | `01-say-it-out-loud/shadowly-01-say-it-out-loud.mp4` | Anlıyorsun ama konuşabiliyor musun? (fermuar metaforu + gerçek uygulama ekranı) | 19,8 sn |
+| `01-say-it-out-loud-v2/shadowly-01-say-it-out-loud-v2.mp4` | Güncel sürüm: 6 satırlık restoran diyaloğu, kısa beklemeler | 29 sn |
 
 ## Yeniden üretim
 1. `node 01-say-it-out-loud/tools/capture.js` – uygulama ekranları (`app/index.html`, İngilizce arayüz)

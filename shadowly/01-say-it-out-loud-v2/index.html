@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="data/timing.js"></script>
+<style>
+@font-face{font-family:"PJS";font-weight:200 800;src:url(assets/fonts/pjs-latin.woff2) format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070b14}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"PJS",sans-serif;background:#070b14}
+.clip{position:absolute;inset:0}
+.cream{background:radial-gradient(circle at 50% 38%,#fff6e4,#f6dfb8 70%,#eecb97)}
+.night{background:radial-gradient(circle at 50% 40%,#1b2744,#070b14 75%)}
+.face{overflow:visible;position:absolute;left:0;top:200px;width:1080px;height:980px}
+.cap{position:absolute;left:80px;right:120px;top:1260px;text-align:center;font-size:88px;font-weight:800;line-height:1.16;color:#1a0f02}
+.night .cap.dlg{opacity:0}
+.night .cap{color:#fff;top:1330px;font-size:70px}
+.cap span{display:inline-block;margin:0 10px;padding:0 8px;border-radius:14px}
+.tag{position:absolute;left:0;right:0;top:1340px;text-align:center}
+.phone{position:absolute;left:270px;top:130px;width:540px;height:1070px;border-radius:64px;border:12px solid #000;background:#070b14;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 0 3px #2b3550}
+.phone img{position:absolute;left:0;top:0;width:516px}
+.turn{position:absolute;left:80px;right:120px;top:1218px;text-align:center}
+.turn b{display:inline-block;background:#f28c28;color:#1a0f02;font-size:62px;font-weight:800;padding:10px 46px;border-radius:60px}
+.brand{position:absolute;left:0;right:0;top:620px;text-align:center;color:#fff}
+.brand h1{font-size:150px;font-weight:800;letter-spacing:-.04em}
+.brand h1 em{font-style:normal;color:#f28c28}
+.bars{display:flex;justify-content:center;align-items:center;gap:14px;height:200px;margin-bottom:30px}
+.bars i{width:22px;border-radius:11px;background:#f28c28}
+.brand p{font-size:58px;font-weight:700;margin-top:24px;color:#c9d4ee}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="29.81" data-width="1080" data-height="1920">
+  <div id="s1" class="clip cream" data-start="0" data-duration="3.0" data-track-index="1">
+    <svg class="face" id="f1" viewBox="0 0 1080 980"></svg>
+    <div class="cap" id="c1"></div>
+  </div>
+  <div id="s2" class="clip cream" data-start="3.0" data-duration="3.0" data-track-index="1">
+    <svg class="face" id="f2" viewBox="0 0 1080 980"></svg>
+    <div class="cap" id="c2"></div>
+  </div>
+  <div id="s3" class="clip night" data-start="6.0" data-duration="18.579" data-track-index="1">
+    <div class="phone" id="phone"></div>
+    <div class="turn" id="turn"><b>YOUR TURN 🎤</b></div>
+    <div class="cap dlg" id="c3-1"></div><div class="cap dlg" id="c3-2"></div><div class="cap dlg" id="c3-3"></div><div class="cap dlg" id="c3-4"></div><div class="cap dlg" id="c3-5"></div><div class="cap dlg" id="c3-6"></div>
+  </div>
+  <div id="s4" class="clip cream" data-start="24.579" data-duration="2.153" data-track-index="1">
+    <svg class="face" id="f4" viewBox="0 0 1080 980"></svg>
+    <div class="cap" id="c4"></div>
+  </div>
+  <div id="s5" class="clip night" data-start="26.732" data-duration="3.078" data-track-index="1">
+    <div class="brand" id="brand"><div class="bars" id="bars"></div><h1>Shadow<em>ly</em></h1><p>Speak English out loud.</p></div>
+  </div>
+  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="29.81" data-track-index="2" data-volume="1"></audio>
+</div>
+<script>
+const T = window.T, $ = s => document.querySelector(s);
+const tl = gsap.timeline({ paused: true });
+
+/* Özgün çizgi karakter: ağzında fermuar. Kelimeler içeride sıkışmış, fermuar açılınca dışarı çıkar. */
+function face(id, open) {
+  const words = [["hello", 190, 165], ["water", 860, 135], ["please", 180, 530], ["thank you", 875, 475], ["menu", 290, 65], ["yes", 790, 790]];
+  let z = "";
+  for (let i = 0; i < 13; i++) z += `<rect x="${384 + i * 24}" y="${i % 2 ? 640 : 622}" width="16" height="30" rx="5" fill="#c8ced9" stroke="#2a1a10" stroke-width="4"/>`;
+  $(id).innerHTML = `
+  <path d="M230 980 C250 830 390 780 540 780 C690 780 830 830 850 980 Z" fill="#e4572e"/>
+  <circle cx="250" cy="480" r="55" fill="#f2b48a"/><circle cx="830" cy="480" r="55" fill="#f2b48a"/>
+  <circle cx="540" cy="450" r="300" fill="#f7c29a"/>
+  <path d="M245 420 C220 190 420 100 560 130 C740 120 870 240 838 420 C780 300 700 300 640 250 C540 340 360 300 245 420Z" fill="#3b2418"/>
+  <g class="eyes"><ellipse cx="430" cy="445" rx="52" ry="${open ? 20 : 62}" fill="#fff"/><ellipse cx="650" cy="445" rx="52" ry="${open ? 20 : 62}" fill="#fff"/>
+  <circle cx="436" cy="${open ? 445 : 455}" r="${open ? 19 : 26}" fill="#2a1a10"/><circle cx="644" cy="${open ? 445 : 455}" r="${open ? 19 : 26}" fill="#2a1a10"/></g>
+  <path d="M370 ${open ? 385 : 350} Q430 ${open ? 355 : 345} 485 ${open ? 385 : 375}" stroke="#3b2418" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <path d="M595 ${open ? 385 : 375} Q650 ${open ? 355 : 345} 710 ${open ? 385 : 350}" stroke="#3b2418" stroke-width="18" fill="none" stroke-linecap="round"/>
+  ${open
+    ? `<path class="mouth" d="M400 575 Q540 560 680 575 Q660 730 540 735 Q420 730 400 575Z" fill="#5a1620" stroke="#2a1a10" stroke-width="8"/><path d="M460 700 Q540 650 620 700 Q540 740 460 700Z" fill="#e8737f"/>`
+    : `<g class="zip">${z}<path d="M370 645 H710" stroke="#2a1a10" stroke-width="10"/><g class="pull"><rect x="694" y="628" width="42" height="34" rx="8" fill="#8d97a8" stroke="#2a1a10" stroke-width="5"/><rect x="704" y="660" width="22" height="62" rx="11" fill="#8d97a8" stroke="#2a1a10" stroke-width="5"/></g></g>`}
+  ${words.map(([w, x, y]) => `<g class="w"><rect x="${x - 115}" y="${y - 45}" width="230" height="90" rx="45" fill="#fff" stroke="#2a1a10" stroke-width="5"/><text x="${x}" y="${y + 16}" text-anchor="middle" font-size="46" font-weight="700" font-family="PJS" fill="#2a1a10">${w}</text></g>`).join("")}`;
+}
+face("#f1", false); face("#f2", false); face("#f4", true);
+
+function caption(box, keys, accent) {
+  keys.forEach(k => T.caps[k].forEach(([w, a]) => {
+    const s = document.createElement("span"); s.textContent = w; $(box).appendChild(s);
+    tl.fromTo(s, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.16 }, a);
+    tl.to(s, { backgroundColor: accent, color: "#1a0f02", duration: 0.05 }, a);
+  }));
+}
+caption("#c1", ["n1", "n2"], "#ffb45c");
+caption("#c2", ["n3", "n4"], "#ffb45c");
+T.segs.forEach(g => { caption("#c3-" + g.i, [g.k], "#f28c28"); tl.set("#c3-" + g.i, { opacity: 1 }, g.at); tl.set("#c3-" + g.i, { opacity: 0 }, g.end - 0.01); });
+caption("#c4", ["n5"], "#ffb45c");
+
+const shots = [];
+T.segs.forEach(g => { shots.push(["l" + g.i, g.at]); if (g.turn) [0, 1, 2, 3, 4].forEach(k => shots.push([`l${g.i}t${k}`, g.turn + k * (g.end - g.turn) / 5])); });
+shots.forEach(([n, at], i) => {
+  const im = document.createElement("img"); im.src = `assets/shots/${n}.png`; im.id = "shot-" + n; $("#phone").appendChild(im);
+  if (i) tl.fromTo(im, { opacity: 0 }, { opacity: 1, duration: 0.05 }, at);
+});
+
+tl.from("#f1 .w", { scale: 0, transformOrigin: "50% 50%", stagger: 0.18, duration: 0.3, ease: "back.out(2)" }, 0.15);
+tl.fromTo("#f1", { scale: 1.08 }, { scale: 1, duration: 3.2, ease: "none" }, 0);
+tl.to("#f1 .eyes", { x: 14, duration: 0.25, yoyo: true, repeat: 3 }, 1.9);
+tl.fromTo("#f2 .zip", { x: -7 }, { x: 7, duration: 0.08, yoyo: true, repeat: 11 }, 3.1);
+tl.fromTo("#f2 .w", { y: 0 }, { y: -26, duration: 0.7, yoyo: true, repeat: 3, stagger: 0.07, ease: "sine.inOut" }, 3.0);
+tl.from("#phone", { y: 120, opacity: 0, duration: 0.35, ease: "power3.out" }, 6.0);
+tl.set("#turn", { opacity: 0 }, 0);
+T.segs.filter(g => g.turn).forEach(g => {
+  tl.set("#turn", { opacity: 1 }, g.turn); tl.set("#turn", { opacity: 0 }, g.end - 0.01);
+  tl.fromTo("#turn b", { scale: 0.85 }, { scale: 1, duration: 0.25, ease: "back.out(3)", immediateRender: false }, g.turn);
+});
+tl.from("#f4 .w", { x: i => 540 - [190, 860, 180, 875, 290, 790][i], y: i => 640 - [165, 135, 530, 475, 65, 790][i], scale: 0.1, transformOrigin: "50% 50%", duration: 0.7, stagger: 0.09, ease: "back.out(1.4)" }, 24.679);
+tl.from("#f4", { scale: 0.93, duration: 0.5, ease: "back.out(2)" }, 24.579);
+
+[70, 120, 180, 110, 160, 90, 140].forEach((h, i) => {
+  const b = document.createElement("i"); b.style.height = h + "px"; $("#bars").appendChild(b);
+  tl.fromTo(b, { scaleY: 0.3 }, { scaleY: 1, duration: 0.3 + (i % 3) * 0.08, yoyo: true, repeat: 7, ease: "sine.inOut" }, 26.732 + i * 0.04);
+});
+tl.from("#brand", { y: 80, opacity: 0, duration: 0.4, ease: "power3.out" }, 26.732);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
