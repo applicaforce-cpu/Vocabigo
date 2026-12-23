@@ -11,6 +11,7 @@ Shorts / Reels / TikTok için dikey (1080x1920) tanıtım videoları. Anlatım y
 | `01-say-it-out-loud/shadowly-01-say-it-out-loud.mp4` | Anlıyorsun ama konuşabiliyor musun? (fermuar metaforu + gerçek uygulama ekranı) | 19,8 sn |
 | `01-say-it-out-loud-v2/shadowly-01-say-it-out-loud-v2.mp4` | 6 satırlık restoran diyaloğu, kısa beklemeler | 29 sn |
 | `01-say-it-out-loud-v4/shadowly-01-say-it-out-loud-v4.mp4` | Güncel sürüm: fermuar temalı kapanış + mağaza rozetleri | 30 sn |
+| `02-what-is-shadowing/shadowly-02-what-is-shadowing.mp4` | What is shadowing? (dinle → gölgele → tek başına, iki dalga formu) | 41 sn |
 
 ## Yeniden üretim
 1. `node 01-say-it-out-loud/tools/capture.js` – uygulama ekranları (`app/index.html`, İngilizce arayüz)
@@ -32,8 +33,22 @@ Her videoda bir sonraki tema kullanılır (`cta/temalar.png`): `python3 cta/appl
 |---|---|---|---|
 | 1 | night | Speak English out loud. | |
 | 2 | zipper | Unzip your English. | 01 (v4) |
-| 3 | echo | Hear it. Say it. | sıradaki (02) |
-| 4 | chat | Your turn to talk. | |
+| 3 | echo | Hear it. Say it. | 02 |
+| 4 | chat | Your turn to talk. | sıradaki (03) |
 | 5 | daily | One line a day. | |
 
 Rozetler gösterildiği için video, uygulama iki mağazada da yayındayken paylaşılır.
+
+## İçerik kuralları (her video)
+- Ücret, abonelik, Pro ya da deneme süresinden bahsedilmez.
+- Araya kısa bir shadowing bilgisi sıkıştırılır.
+- Neden-sonuç iddiası kesin söylenmez: soru, "maybe" veya "can help" kullanılır.
+
+## Kanca bankası
+| Kanca | Shadowing bağlantısı | Kullanıldı |
+|---|---|---|
+| Why can't you speak English? | Maybe you don't say the words out loud enough. | 02 |
+| Why are you nervous in meetings? | Maybe the sentences are new to your mouth. Repeat them until they come easily. | |
+| Why can't you think in English? | Repeating full sentences can help them come faster. | |
+| Always stuck on grammar mistakes? | Practice whole sentences, not only rules. | |
+| Think you don't know enough words? | Maybe words are not the problem. Say the ones you know. | |

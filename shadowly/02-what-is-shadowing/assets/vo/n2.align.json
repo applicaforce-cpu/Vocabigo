@@ -1,0 +1,69 @@
+{
+"words": [
+{
+"text": "Maybe",
+"start": 0.0,
+"end": 0.26
+},
+{
+"text": "you",
+"start": 0.26,
+"end": 0.48
+},
+{
+"text": "know",
+"start": 0.48,
+"end": 0.64
+},
+{
+"text": "the",
+"start": 0.64,
+"end": 0.8
+},
+{
+"text": "words.",
+"start": 0.8,
+"end": 1.12
+},
+{
+"text": "But",
+"start": 1.66,
+"end": 1.9
+},
+{
+"text": "you",
+"start": 1.9,
+"end": 2.08
+},
+{
+"text": "don't",
+"start": 2.08,
+"end": 2.42
+},
+{
+"text": "say",
+"start": 2.42,
+"end": 2.54
+},
+{
+"text": "them",
+"start": 2.54,
+"end": 2.74
+},
+{
+"text": "out",
+"start": 2.74,
+"end": 2.9
+},
+{
+"text": "loud",
+"start": 2.9,
+"end": 3.14
+},
+{
+"text": "enough.",
+"start": 3.14,
+"end": 3.4
+}
+]
+}

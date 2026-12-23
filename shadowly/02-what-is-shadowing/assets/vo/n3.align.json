@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "Shadowing",
+"start": 0.0,
+"end": 0.5
+},
+{
+"text": "can",
+"start": 0.5,
+"end": 0.78
+},
+{
+"text": "help.",
+"start": 0.78,
+"end": 1.12
+},
+{
+"text": "You",
+"start": 1.42,
+"end": 1.6
+},
+{
+"text": "follow",
+"start": 1.6,
+"end": 1.9
+},
+{
+"text": "the",
+"start": 1.9,
+"end": 2.12
+},
+{
+"text": "voice,",
+"start": 2.12,
+"end": 2.48
+},
+{
+"text": "like",
+"start": 2.78,
+"end": 2.98
+},
+{
+"text": "an",
+"start": 2.98,
+"end": 3.12
+},
+{
+"text": "echo.",
+"start": 3.12,
+"end": 3.32
+}
+]
+}

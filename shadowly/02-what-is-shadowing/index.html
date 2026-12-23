@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="data/timing.js"></script>
+<script src="assets/cta/cta.js"></script>
+<style>
+@font-face{font-family:"PJS";font-weight:200 800;src:url(assets/fonts/pjs-latin.woff2) format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a1630}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"PJS",sans-serif;background:#0a1630}
+.clip{position:absolute;inset:0}
+.light{background:#e9eef7;color:#0a1630}
+.deep{background:linear-gradient(180deg,#10234a,#070b14);color:#fff}
+.words{position:absolute;left:80px;right:120px;text-align:center;font-weight:800;line-height:1.18}
+.words span{display:inline-block;margin:0 9px;padding:0 8px;border-radius:14px}
+#c-n1{top:640px;font-size:128px;letter-spacing:-.03em}
+#c-n2,#c-n3{top:560px;font-size:84px}
+.bub{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:190px;font-weight:800;color:#f28c28}
+.steps{position:absolute;left:60px;right:60px;top:190px;display:flex;gap:18px}
+.steps b{flex:1;text-align:center;font-size:42px;font-weight:800;padding:22px 0;border-radius:50px;border:4px solid #3a4c78;color:#c9d4ee}
+.cue{position:absolute;left:80px;right:120px;top:345px;text-align:center;font-size:54px;font-weight:700;color:#9fc0ff}
+.sent{top:500px;font-size:80px}
+.track{position:absolute;left:90px;width:900px;height:200px}
+.track label{position:absolute;left:0;top:-52px;font-size:36px;font-weight:800}
+.track i{position:absolute;bottom:0;width:10px;border-radius:5px;top:auto}
+#model{top:960px;color:#a9c4ff}
+#echo{top:1260px;color:#f28c28}
+#solo{position:absolute;left:80px;right:120px;top:1500px;text-align:center}
+#solo b{display:inline-block;background:#f28c28;color:#1a0f02;font-size:56px;font-weight:800;padding:12px 44px;border-radius:60px}
+#bar{height:18px;margin:26px 60px 0;border-radius:9px;background:#f28c28;transform-origin:left}
+.card{position:absolute;left:160px;top:150px;width:760px;height:1080px;border-radius:40px;overflow:hidden;border:4px solid #2b3550;background:#070b14}
+.card img{position:absolute;left:0;top:-390px;width:752px}
+#ring{position:absolute;left:504px;top:835px;width:228px;height:130px;border-radius:70px;border:10px solid #5fb0ff}
+#c-n4{top:1275px;font-size:76px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="40.55" data-width="1080" data-height="1920">
+  <div id="s1" class="clip light" data-start="0" data-duration="1.93" data-track-index="1">
+    <div class="bub" id="q">?</div><div class="words" id="c-n1"></div>
+  </div>
+  <div id="s2" class="clip light" data-start="1.93" data-duration="7.671" data-track-index="1">
+    <div class="words" id="c-n2"></div><div class="words" id="c-n3"></div>
+  </div>
+  <div id="s3" class="clip deep" data-start="9.601" data-duration="23.471" data-track-index="1">
+    <div class="steps"><b id="st-listen">1 Listen</b><b id="st-shadow">2 Shadow</b><b id="st-solo">3 Solo</b></div>
+    <div id="cues"></div><div id="sents"></div>
+    <div class="track" id="model"><label>MODEL</label></div>
+    <div class="track" id="echo"><label>YOU (echo)</label></div>
+    <div id="solo"><b>Your turn!</b><div id="bar"></div></div>
+  </div>
+  <div id="s4" class="clip deep" data-start="33.072" data-duration="4.076" data-track-index="1">
+    <div class="card" id="card"><img src="assets/app.png" alt="" /><div id="ring"></div></div><div class="words" id="c-n4"></div>
+  </div>
+  <div id="s5" class="clip" data-start="37.148" data-duration="3.402" data-track-index="1"></div>
+  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="40.55" data-track-index="2" data-volume="1"></audio>
+</div>
+<script>
+const T = window.T, $ = s => document.querySelector(s), M = T.marks;
+const tl = gsap.timeline({ paused: true });
+const make = (tag, parent, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; $(parent).appendChild(e); return e; };
+function karaoke(sel, ws, bg, fg) {
+  ws.forEach(([w, a]) => {
+    const s = make("span", sel, "", w);
+    tl.fromTo(s, { opacity: 0.18 }, { opacity: 1, duration: 0.12 }, a);
+    tl.to(s, { backgroundColor: bg, color: fg, duration: 0.05 }, a);
+  });
+}
+["n1", "n2", "n4"].forEach(k => karaoke("#c-" + k, T.caps[k], "#f28c28", "#1a0f02"));
+karaoke("#c-n3", T.caps.n3, "#f28c28", "#1a0f02");
+const n3at = T.caps.n3[0][1];
+tl.set("#c-n3", { opacity: 0 }, 0); tl.set("#c-n2", { opacity: 0 }, n3at - 0.05); tl.set("#c-n3", { opacity: 1 }, n3at - 0.05);
+tl.from("#q", { scale: 0, rotate: -40, duration: 0.5, ease: "back.out(2)" }, 0.05);
+
+[["s1", M.listen], ["s2", M.shadow], ["s3", M.solo]].forEach(([k, at], i) => {
+  const c = make("div", "#cues", "cue", T.caps[k].map(w => w[0]).join(" "));
+  const next = [M.shadow, M.solo, M.app][i];
+  tl.set(c, { opacity: 0 }, 0); tl.set(c, { opacity: 1 }, at); if (i < 2) tl.set(c, { opacity: 0 }, next);
+  const step = "#st-" + ["listen", "shadow", "solo"][i];
+  tl.to(step, { backgroundColor: "#f28c28", borderColor: "#f28c28", color: "#1a0f02", duration: 0.15 }, at);
+  if (i < 2) tl.to(step, { backgroundColor: "rgba(0,0,0,0)", borderColor: "#3a4c78", color: "#c9d4ee", duration: 0.15 }, next);
+});
+tl.set("#echo", { opacity: 0.15 }, 0); tl.set("#solo", { opacity: 0 }, 0);
+tl.to("#echo", { opacity: 1, duration: 0.2 }, M.shadow);
+tl.to("#model", { opacity: 0.2, duration: 0.2 }, M.solo);
+T.lines.forEach((l, n) => {
+  const box = make("div", "#sents", "words sent"); box.id = "sent" + n;
+  tl.set(box, { opacity: 0 }, 0); tl.set(box, { opacity: 1 }, l.at - 0.05); tl.set(box, { opacity: 0 }, l.end);
+  karaoke("#sent" + n, l.words, l.mode === "listen" ? "#a9c4ff" : "#f28c28", "#0a1630");
+  const tracks = l.mode === "listen" ? [["#model", 0]] : l.mode === "shadow" ? [["#model", 0], ["#echo", T.delay]] : [["#echo", 0]];
+  tracks.forEach(([tr, off]) => l.env.forEach((v, i) => {
+    const b = make("i", tr); const h = 16 + v * 150;
+    b.style.cssText = `left:${i * 16}px;height:${h}px;background:currentColor`;
+    const at = l.at + off + (l.dur * i) / l.env.length;
+    tl.set(b, { opacity: 0 }, 0); tl.set(b, { opacity: 0.3 }, l.at - 0.05); tl.fromTo(b, { opacity: 0.3, scaleY: 0.6 }, { opacity: 1, scaleY: 1, transformOrigin: "50% 100%", duration: 0.12, immediateRender: false }, at); tl.set(b, { opacity: 0 }, l.end);
+  }));
+  if (l.mode === "solo") { tl.set("#solo", { opacity: 1 }, l.at); tl.fromTo("#bar", { scaleX: 1 }, { scaleX: 0, duration: l.end - l.at, ease: "none", immediateRender: false }, l.at); tl.set("#solo", { opacity: 0 }, l.end); }
+});
+tl.from("#card", { y: 90, opacity: 0, duration: 0.35, ease: "power3.out" }, M.app);
+tl.fromTo("#ring", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, T.caps.n4[2][1]);
+window.CTA(tl, M.cta, "echo");
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "Sorry",
+"start": 0.0,
+"end": 0.28
+},
+{
+"text": "to",
+"start": 0.28,
+"end": 0.46
+},
+{
+"text": "interrupt,",
+"start": 0.46,
+"end": 0.94
+},
+{
+"text": "but",
+"start": 1.34,
+"end": 1.46
+},
+{
+"text": "may",
+"start": 1.46,
+"end": 1.68
+},
+{
+"text": "I",
+"start": 1.68,
+"end": 1.82
+},
+{
+"text": "add",
+"start": 1.82,
+"end": 2.04
+},
+{
+"text": "something",
+"start": 2.04,
+"end": 2.3
+},
+{
+"text": "here?",
+"start": 2.3,
+"end": 2.68
+}
+]
+}
