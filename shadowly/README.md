@@ -109,3 +109,10 @@ Tam zip `./zip.sh` ile depodaki videolardan yeniden kurulur. Yayın videoları: 
 - `final/shadowly-final-11-how-to-shadow.mp4`: doğru shadowing 4 adımda (dinle, hemen arkasından söyle, ritmi kopyala, döngüye al).
 - **Favori slogan, sık kullan:** "Stop studying the wrong way. Try shadowing." (cta/vo/wrongway; script.json'da
   `"ctavoice": "wrongway"` ve `"slogan"` alanı). 11'in son kancası "How many minutes a day?": 12 bunu cevaplamalı.
+
+## 12 ve slogan
+
+- `final/shadowly-final-12-minutes-a-day.mp4`: günde kaç dakika? (2 dk dinle, 5 dk gölgele, 3 dk rol; öneri, bilimsel iddia değil).
+- **Ana slogan: "Speak fluently."** (night teması; `"cta":"night"`). Sık kullan.
+- 11'in yayın sürümü artık "Speak fluently." ile bitiyor (`11-how-to-shadow-v2`).
+- 12'nin son kancası "What should you shadow first?": 13 bunu cevaplamalı.

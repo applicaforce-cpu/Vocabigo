@@ -1,0 +1,39 @@
+{
+"words": [
+{
+"text": "I",
+"start": 0.0,
+"end": 0.12
+},
+{
+"text": "have",
+"start": 0.12,
+"end": 0.26
+},
+{
+"text": "breakfast",
+"start": 0.26,
+"end": 0.62
+},
+{
+"text": "and",
+"start": 0.62,
+"end": 0.92
+},
+{
+"text": "go",
+"start": 0.92,
+"end": 1.06
+},
+{
+"text": "to",
+"start": 1.06,
+"end": 1.16
+},
+{
+"text": "work.",
+"start": 1.16,
+"end": 1.34
+}
+]
+}

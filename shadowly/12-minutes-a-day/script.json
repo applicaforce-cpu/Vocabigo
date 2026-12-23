@@ -1,0 +1,197 @@
+{
+ "cta": "night",
+ "colors": {
+  "dark": "#1a1240",
+  "light": "#fff8d9",
+  "ink": "#1a1240",
+  "accent": "#ffd23f"
+ },
+ "music": {
+  "bpm": 112,
+  "chords": [
+   [
+    262,
+    330,
+    392
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    196,
+    247,
+    294
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   2,
+   1,
+   0,
+   1
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Stop studying for hours, just once a week!"
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "So how many minutes a day?"
+  ],
+  "n3": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Start with just ten. Every single day!"
+  ],
+  "p": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Two minutes: listen. Five minutes: shadow. Three minutes: play a role."
+  ],
+  "bad": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.95,
+   "I have breakfast... and go... job.",
+   "Ay hev brekf\u0131st... end go... cab."
+  ],
+  "m1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Miss a word? The app shows it."
+  ],
+  "s": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Shadow it!"
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   1.0,
+   "I have breakfast and go to work."
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   1.05,
+   "I have breakfast and go to work.",
+   "Ay hev brekf\u0131st end go tu v\u00f6rk."
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Small steps, every day!"
+  ],
+  "end": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "But what should you shadow first? Watch the next one!"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "books",
+   "say": [
+    "n1"
+   ],
+   "gap": 0.15
+  },
+  {
+   "type": "hook",
+   "tone": "light",
+   "art": "surprise",
+   "say": [
+    "n2"
+   ]
+  },
+  {
+   "type": "hook",
+   "art": "plan",
+   "items": [
+    [
+     "2",
+     "Listen"
+    ],
+    [
+     "5",
+     "Shadow"
+    ],
+    [
+     "3",
+     "Play a role"
+    ]
+   ],
+   "say": [
+    "n3",
+    "p"
+   ],
+   "hold": 0.7
+  },
+  {
+   "type": "talk",
+   "tone": "light",
+   "title": "Your turn",
+   "say": [
+    "bad"
+   ],
+   "who": [
+    [
+     "YOU",
+     true
+    ]
+   ],
+   "tops": [
+    650
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "y": 130,
+   "sfx": "wrong",
+   "hold": 0.7
+  },
+  {
+   "type": "shadow",
+   "say": "s",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "title": "Much better",
+   "img": "good",
+   "say": [
+    "n4"
+   ],
+   "y": 130,
+   "sfx": "right",
+   "hold": 0.7
+  },
+  {
+   "type": "hook",
+   "art": "books",
+   "say": [
+    "end"
+   ]
+  }
+ ]
+}

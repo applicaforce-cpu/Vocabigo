@@ -22,4 +22,5 @@ shutil.copy("07-app-tour-v2/shadowly-07-app-tour-v2.mp4", "final/shadowly-final-
 shutil.copy("08-ielts-v3/shadowly-08-ielts-v3.mp4", "final/shadowly-final-08-ielts.mp4")
 shutil.copy("09-ielts-surprise/shadowly-09-ielts-surprise.mp4", "final/shadowly-final-09-ielts-surprise.mp4")
 shutil.copy("10-why-shadowing/shadowly-10-why-shadowing.mp4", "final/shadowly-final-10-why-shadowing.mp4")
-shutil.copy("11-how-to-shadow/shadowly-11-how-to-shadow.mp4", "final/shadowly-final-11-how-to-shadow.mp4")
+shutil.copy("11-how-to-shadow-v2/shadowly-11-how-to-shadow-v2.mp4", "final/shadowly-final-11-how-to-shadow.mp4")
+shutil.copy("12-minutes-a-day/shadowly-12-minutes-a-day.mp4", "final/shadowly-final-12-minutes-a-day.mp4")

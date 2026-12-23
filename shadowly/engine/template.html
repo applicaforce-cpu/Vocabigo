@@ -80,6 +80,11 @@ T.scenes.forEach((sc, n) => {
       tl.fromTo(row, { x: i % 2 ? 700 : -700, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: true }, a + 0.1 + i * 0.45);
       tl.to(row, { rotate: i % 2 ? 2 : -2, duration: 0.2 }, a + 0.5 + i * 0.45);
     });
+    if (sc.art === "plan") sc.items.forEach(([min, txt], i) => {
+      const row = make(el, "div", "", `<span style="display:inline-block;width:250px;background:${C.accent};border-radius:28px;text-align:center;margin-right:40px;padding:14px 0">${min} min</span>${txt}`, `position:absolute;left:90px;right:90px;top:${380 + i * 200}px;background:#fff;color:${C.ink};border-radius:40px;padding:30px;font-size:60px;font-weight:800`);
+      const at = sc.voice.at(-1).words.filter(w => w[0].startsWith("minutes"))[i];
+      tl.fromTo(row, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, at ? at[1] - 0.35 : a + 0.3 + i);
+    });
     captions(el, sc.voice);
   }
   if (sc.type === "screen") {

@@ -1,0 +1,44 @@
+{
+"words": [
+{
+"text": "Stop",
+"start": 0.0,
+"end": 0.22
+},
+{
+"text": "studying",
+"start": 0.22,
+"end": 0.62
+},
+{
+"text": "for",
+"start": 0.62,
+"end": 0.82
+},
+{
+"text": "hours,",
+"start": 0.82,
+"end": 1.14
+},
+{
+"text": "just",
+"start": 1.48,
+"end": 1.68
+},
+{
+"text": "once",
+"start": 1.68,
+"end": 2.0
+},
+{
+"text": "a",
+"start": 2.0,
+"end": 2.16
+},
+{
+"text": "week!",
+"start": 2.16,
+"end": 2.3
+}
+]
+}

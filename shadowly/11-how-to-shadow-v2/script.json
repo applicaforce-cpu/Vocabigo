@@ -1,0 +1,190 @@
+{
+ "cta": "night",
+ "colors": {
+  "dark": "#06281f",
+  "light": "#f2ffe9",
+  "ink": "#06281f",
+  "accent": "#c9ff4d"
+ },
+ "music": {
+  "bpm": 120,
+  "chords": [
+   [
+    220,
+    277,
+    330
+   ],
+   [
+    185,
+    220,
+    277
+   ],
+   [
+    147,
+    185,
+    220
+   ],
+   [
+    165,
+    208,
+    247
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   0,
+   1,
+   2,
+   1,
+   0
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Stop! You're shadowing the wrong way!"
+  ],
+  "bad": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.9,
+   "I... visit... my grandmother... in Saturday.",
+   "Ay... vizit... may gren-mader... in sat\u0131rdey."
+  ],
+  "m1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Just repeating after it is not enough."
+  ],
+  "s1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "One. Listen first."
+  ],
+  "s2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Two. Speak right behind the voice!"
+  ],
+  "s3": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Three. Copy the rhythm!"
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   1.0,
+   "I'm visiting my grandmother on Saturday."
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   1.05,
+   "I'm visiting my grandmother on Saturday.",
+   "Aym viziting may grandmader on sat\u0131rdey."
+  ],
+  "s4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Four. Loop it until it flows."
+  ],
+  "end": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "How many minutes a day? Watch the next one!"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "wrong",
+   "items": [
+    "Just repeating after",
+    "Reading with your eyes",
+    "Saying it only once"
+   ],
+   "say": [
+    "n1"
+   ],
+   "gap": 0.1
+  },
+  {
+   "type": "talk",
+   "tone": "light",
+   "title": "The mistake",
+   "say": [
+    "bad"
+   ],
+   "who": [
+    [
+     "YOU",
+     true
+    ]
+   ],
+   "tops": [
+    650
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "y": 130,
+   "sfx": "wrong"
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "step": "1",
+   "title": "Listen",
+   "img": "listen",
+   "say": [
+    "s1"
+   ],
+   "y": 0
+  },
+  {
+   "type": "shadow",
+   "say": "s2",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "shadow",
+   "say": "s3",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "step": "4",
+   "title": "Loop",
+   "img": "loop",
+   "say": [
+    "s4"
+   ],
+   "y": 210
+  },
+  {
+   "type": "screen",
+   "title": "Now it flows!",
+   "img": "good",
+   "say": [],
+   "y": 130,
+   "sfx": "right",
+   "hold": 1.1
+  },
+  {
+   "type": "hook",
+   "art": "books",
+   "say": [
+    "end"
+   ]
+  }
+ ]
+}
