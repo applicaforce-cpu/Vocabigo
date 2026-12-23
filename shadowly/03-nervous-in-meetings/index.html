@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="data/timing.js"></script>
+<script src="assets/cta/cta.js"></script>
+<style>
+@font-face{font-family:"PJS";font-weight:200 800;src:url(assets/fonts/pjs-latin.woff2) format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1b1622}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"PJS",sans-serif;background:#1b1622;color:#fff}
+.clip{position:absolute;inset:0}
+.room{background:radial-gradient(circle at 50% 36%,#3a2f45,#1b1622 70%)}
+.words{position:absolute;left:80px;right:120px;text-align:center;font-weight:800;line-height:1.2;font-size:76px}
+.words span{display:inline-block;margin:0 9px;padding:0 8px;border-radius:14px}
+.table{position:absolute;left:150px;top:500px;width:780px;height:430px;border-radius:50%;background:#6b4a35;border:14px solid #8a6248}
+.p{position:absolute;width:170px;height:170px;border-radius:85px;border:8px solid #1b1622}
+.p i{position:absolute;top:58px;width:34px;height:42px;border-radius:20px;background:#fff}
+.p i:after{content:"";position:absolute;left:9px;top:16px;width:16px;height:16px;border-radius:8px;background:#1b1622}
+.p i:first-child{left:38px}.p i+i{right:38px}
+#you{left:455px;top:860px;background:#ffcf4d}
+#you b{position:absolute;left:0;right:0;top:172px;text-align:center;font-size:40px;color:#ffcf4d}
+#drop{position:absolute;left:628px;top:850px;width:36px;height:36px;border-radius:0 50% 50% 50%;background:#7fd0ff;transform:rotate(45deg)}
+.heart{position:absolute;left:90px;top:170px;width:900px;height:130px}
+.say{position:absolute;left:90px;right:130px;border-radius:44px;padding:34px 40px;font-size:58px;font-weight:700;line-height:1.25;text-align:center}
+.say small{display:block;font-size:34px;font-weight:800;opacity:.65;margin-bottom:8px}
+#c-bad span{display:inline-block;margin:0 8px}
+#boss{top:1110px;background:#fff;color:#1b1622}
+#mine{top:1400px;background:#ffcf4d;color:#1b1622}
+.card{position:absolute;left:90px;width:900px;overflow:hidden;border-radius:44px;background:#070b14;border:4px solid #3a3350}
+.card img{position:absolute;left:-12px;width:916px}
+#cbad{top:200px;height:1036px}
+#cbad img{top:-262px}
+#cgood{top:250px;height:890px}
+#cgood img{top:-300px}
+.below{top:1300px}
+#sh-model{top:560px}
+.lab{position:absolute;left:0;right:0;text-align:center;font-size:40px;font-weight:800;color:#ffcf4d}
+.wave{position:absolute;left:90px;width:900px;height:150px}
+.wave i{position:absolute;width:11px;border-radius:6px;bottom:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="29.02" data-width="1080" data-height="1920">
+  <div id="s1" class="clip room" data-start="0" data-duration="4.44" data-track-index="1">
+    <svg class="heart" viewBox="0 0 900 130"><path class="ecg" fill="none" stroke="#ff6b6b" stroke-width="9" stroke-linejoin="round" d="M0 65 H140 L170 10 L205 122 L235 65 H360 L390 5 L425 126 L455 65 H580 L610 10 L645 122 L675 65 H900"/></svg>
+    <div class="table"></div>
+    <div class="p" style="left:110px;top:520px;background:#8ad1c2"><i></i><i></i></div><div class="p" style="left:330px;top:390px;background:#f29e7a"><i></i><i></i></div>
+    <div class="p" style="left:580px;top:390px;background:#a9b7ff"><i></i><i></i></div><div class="p" style="left:800px;top:520px;background:#e6a1d4"><i></i><i></i></div>
+    <div class="p" id="you"><i></i><i></i><b>YOU</b></div><div id="drop"></div>
+    <div class="words" style="top:1150px" id="c-n1"></div><div class="words" style="top:1150px" id="c-n2"></div>
+  </div>
+  <div id="s2" class="clip room" data-start="4.44" data-duration="5.909" data-track-index="1">
+    <svg class="heart" viewBox="0 0 900 130"><path class="ecg" fill="none" stroke="#ff6b6b" stroke-width="9" stroke-linejoin="round" d="M0 65 H140 L170 10 L205 122 L235 65 H360 L390 5 L425 126 L455 65 H580 L610 10 L645 122 L675 65 H900"/></svg>
+    <div class="table" style="top:560px"></div>
+    <div class="p" style="left:110px;top:580px;background:#8ad1c2"><i></i><i></i></div><div class="p" style="left:330px;top:450px;background:#f29e7a"><i></i><i></i></div>
+    <div class="p" style="left:580px;top:450px;background:#a9b7ff"><i></i><i></i></div><div class="p" style="left:800px;top:580px;background:#e6a1d4"><i></i><i></i></div>
+    <div class="say" id="boss"><small>BOSS</small>Let's start with last week's results.</div>
+    <div class="say" id="mine"><small>YOU</small><span id="c-bad"></span></div>
+  </div>
+  <div id="s3" class="clip room" data-start="10.349" data-duration="3.045" data-track-index="1">
+    <div class="card" id="cbad"><img src="assets/bad.png" alt="" /></div><div class="words below" id="c-m1"></div>
+  </div>
+  <div id="s4" class="clip room" data-start="13.394" data-duration="9.628" data-track-index="1">
+    <div class="words" style="top:270px;font-size:60px" id="c-m2"></div><div class="words" style="top:270px;font-size:60px" id="c-m3"></div>
+    <div class="words" id="sh-model"></div><div class="words" style="top:560px" id="c-good2"></div>
+    <div class="lab" style="top:970px" id="lm">MODEL</div><div class="wave" style="top:1030px;color:#a9b7ff" id="wm"></div>
+    <div class="lab" style="top:1230px">YOU</div><div class="wave" style="top:1290px;color:#ffcf4d" id="wy"></div>
+  </div>
+  <div id="s5b" class="clip room" data-start="23.022" data-duration="2.594" data-track-index="1">
+    <div class="card" id="cgood"><img src="assets/good.png" alt="" /></div><div class="words below" id="c-n4"></div>
+  </div>
+  <div id="s5" class="clip" data-start="25.616" data-duration="3.404" data-track-index="1"></div>
+  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="29.02" data-track-index="2" data-volume="1"></audio>
+</div>
+<script>
+const T = window.T, C = T.caps, M = T.marks, $ = s => document.querySelector(s);
+const tl = gsap.timeline({ paused: true });
+function karaoke(sel, ws, bg, fg = "#1b1622") {
+  ws.forEach(([w, a]) => {
+    const s = document.createElement("span"); s.textContent = w; $(sel).appendChild(s);
+    tl.fromTo(s, { opacity: 0.18 }, { opacity: 1, duration: 0.12 }, a);
+    if (bg) tl.to(s, { backgroundColor: bg, color: fg, duration: 0.05 }, a);
+  });
+}
+["n1", "n2", "m1", "m2", "m3", "n4"].forEach(k => karaoke("#c-" + k, C[k], "#ffcf4d"));
+karaoke("#c-bad", C.bad);
+karaoke("#sh-model", C.model, "#a9b7ff");
+karaoke("#c-good2", C.good2, "#ffcf4d");
+const at = k => C[k][0][1] - 0.05;
+tl.set("#c-n2", { opacity: 0 }, 0); tl.set("#c-n1", { opacity: 0 }, at("n2")); tl.set("#c-n2", { opacity: 1 }, at("n2"));
+tl.set("#c-m3", { opacity: 0 }, 0); tl.set("#c-m2", { opacity: 0 }, M.try2); tl.set("#c-m3", { opacity: 1 }, M.try2);
+tl.set("#c-good2", { opacity: 0 }, 0); tl.set("#sh-model", { opacity: 0 }, at("good2")); tl.set("#c-good2", { opacity: 1 }, at("good2"));
+tl.set("#mine", { opacity: 0 }, 0); tl.to("#mine", { opacity: 1, duration: 0.2 }, M.try1);
+tl.from("#boss", { y: 60, opacity: 0, duration: 0.3, ease: "back.out(2)" }, M.meet + 0.1);
+tl.fromTo("#you", { x: -5 }, { x: 5, duration: 0.07, yoyo: true, repeat: 23 }, 0.2);
+tl.fromTo("#drop", { y: 0, opacity: 1 }, { y: 70, opacity: 0, duration: 0.8, repeat: 2 }, 0.3);
+document.querySelectorAll(".ecg").forEach((p, i) => tl.fromTo(p, { strokeDasharray: 2200, strokeDashoffset: 2200 }, { strokeDashoffset: 0, duration: 1.8, ease: "none", repeat: 2 }, i ? M.meet : 0));
+tl.from("#cbad", { y: 90, opacity: 0, duration: 0.35, ease: "power3.out" }, M.bad);
+tl.fromTo("#cbad", { x: -14 }, { x: 0, duration: 0.5, ease: "elastic.out(1,0.3)", immediateRender: false }, M.bad + 0.4);
+tl.from("#cgood", { scale: 0.85, opacity: 0, duration: 0.4, ease: "back.out(2)" }, M.good);
+// dalgalar: model ve 0,5 sn geriden sen; sonra yalnız sen
+function wave(sel, start, length, seed) {
+  for (let i = 0; i < 52; i++) {
+    const b = document.createElement("i"), h = 22 + Math.abs(Math.sin(i * seed) * Math.sin(i * 0.21 + seed)) * 125;
+    b.style.cssText = `left:${i * 17.4}px;height:${h}px;background:currentColor`; $(sel).appendChild(b);
+    tl.fromTo(b, { opacity: 0 }, { opacity: 1, duration: 0.08 }, start + (length * i) / 52);
+  }
+  return [...$(sel).children].slice(-52);
+}
+const span = k => [C[k][0][1], C[k].at(-1)[2] - C[k][0][1]];
+wave("#wm", ...span("model"), 1.7);
+const mine = wave("#wy", span("model")[0] + 0.5, span("good2")[1], 2.3);
+tl.set(mine, { opacity: 0 }, M.try2);
+tl.set(["#wm", "#lm"], { opacity: 0.2 }, M.try2);
+wave("#wy", ...span("good2"), 2.3);
+window.CTA(tl, M.cta, "chat");
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
