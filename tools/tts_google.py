@@ -53,7 +53,7 @@ model = WhisperModel("small", device="cpu", compute_type="int8")
 def align(text, wav):
     a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", wav, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                                      capture_output=True, check=True).stdout, np.float32)
-    segs, _ = model.transcribe(a, language=voice[:2], word_timestamps=True)
+    segs, _ = model.transcribe(a, language=os.environ.get("TTS_LANG", voice[:2]), word_timestamps=True)
     hw = [w for s in segs for w in s.words]
     dur = len(a) / 16000
     toks = re.sub(r"<[^>]+>", " ", text).split()  # SSML etiketleri hizalamada yok sayılır

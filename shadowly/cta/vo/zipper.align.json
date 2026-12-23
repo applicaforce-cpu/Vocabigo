@@ -3,22 +3,22 @@
 {
 "text": "Shadowly.",
 "start": 0.0,
-"end": 0.66
+"end": 0.5
 },
 {
 "text": "Speak",
-"start": 0.9,
-"end": 1.22
+"start": 0.84,
+"end": 1.08
 },
 {
 "text": "without",
-"start": 1.22,
-"end": 1.62
+"start": 1.08,
+"end": 1.36
 },
 {
 "text": "thinking.",
-"start": 1.62,
-"end": 2.02
+"start": 1.36,
+"end": 1.64
 }
 ]
 }

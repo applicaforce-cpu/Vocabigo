@@ -91,3 +91,15 @@ Slogan her videoda yeni üretilmez; sade havuzdan döner (cta/cta.js):
 night "Speak fluently." · zipper "Speak without thinking." · echo "Talk like a native." ·
 chat "More practice. More fluency." · daily "Practice daily. Speak fluently."
 Kuruluş: `python3 final/make.py`. 08'de "Do you think…" ek sorusu kaldırıldı.
+
+## 09 ve sonrası: ses ve seri
+
+- `final/shadowly-final-09-ielts-surprise.mp4` (IELTS, beklenmedik soru) ve `-10-why-shadowing.mp4` (neden shadowing?).
+- **Seri teması (10'dan itibaren):** "Çok çalıştın ama konuşamıyorsun, çünkü yanlış çalıştın. Yanlış çalışmayı bırak, shadowing dene."
+  10'un son kancası "how do you shadow the right way?": 11 bunu anlatmalı.
+- **Sesler (Google Chirp3-HD):** anlatıcı Orus 1.08 (enerjik, otoriter; cümleler ünlemli), model Kore, sınav görevlisi Charon.
+  Acemi konuşan ayrı ses: tr-TR-Chirp3-HD-Zephyr, İngilizceyi Türkçe okunuşla yazarak (script.json'da 4. alan). 01–08 eski seslerle.
+- Kapanış sesleri (cta/vo) artık Orus. Sıradaki kapanış teması: 11'de zipper.
+
+**Zip notu:** `shadowly-videos.zip` 100 MB'ı geçtiği için GitHub'a güncellenemiyor; depodaki kopya 09–10 öncesi haldir.
+Tam zip `./zip.sh` ile depodaki videolardan yeniden kurulur. Yayın videoları: `shadowly-yayin.zip`.

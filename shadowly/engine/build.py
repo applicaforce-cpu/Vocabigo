@@ -13,13 +13,20 @@ shutil.copy(f"{ref}/hyperframes.json", ROOT); shutil.copy(f"{ref}/assets/gsap.mi
 for f in os.listdir(f"{ref}/assets/fonts"): shutil.copy(f"{ref}/assets/fonts/{f}", f"{ROOT}/assets/fonts/")
 for f in ("cta.js", "appstore.svg", "googleplay.png"): shutil.copy(f"{TOP}/cta/{f}", f"{ROOT}/assets/cta/")
 for ext in ("wav", "align.json") if S.get("cta") else (): shutil.copy(f"{TOP}/cta/vo/{S['cta']}.{ext}", f"{ROOT}/assets/vo/cta.{ext}")
-# seslendirme (yalnız eksik olanlar)
+# seslendirme (yalnız eksik olanlar).  Satır: [ses, hız, ekranda görünen metin, (isteğe bağlı) sese okutulan yazım]
+# Ses: "J" -> en-US-Neural2-J; tam ad da verilebilir. tr-TR sesi + Türkçe okunuşla yazım = gerçek acemi aksanı.
 groups = {}
-for k, (voice, rate, text) in S["lines"].items():
-    if not os.path.exists(f"{ROOT}/assets/vo/{k}.wav"): groups.setdefault((voice, rate), []).append(f"{k}\t{text}\n")
+for k, (voice, rate, text, *spoken) in S["lines"].items():
+    if not os.path.exists(f"{ROOT}/assets/vo/{k}.wav"): groups.setdefault((voice, rate), []).append((k, text, spoken[0] if spoken else text))
 for (voice, rate), rows in groups.items():
-    tsv = f"{ROOT}/data/_tts.tsv"; open(tsv, "w").writelines(rows)
-    subprocess.run(["python3", f"{TOP}/../tools/tts_google.py", tsv, f"{ROOT}/assets/vo", f"en-US-Neural2-{voice}", str(rate)], check=True, stdout=subprocess.DEVNULL); os.remove(tsv)
+    tsv = f"{ROOT}/data/_tts.tsv"; open(tsv, "w").writelines(f"{k}\t{said}\n" for k, _, said in rows)
+    name = voice if "-" in voice else f"en-US-Neural2-{voice}"
+    subprocess.run(["python3", f"{TOP}/../tools/tts_google.py", tsv, f"{ROOT}/assets/vo", name, str(rate)], check=True, stdout=subprocess.DEVNULL, env={**os.environ, "TTS_LANG": "en"}); os.remove(tsv)
+    for k, text, said in rows:
+        if said == text: continue
+        f = f"{ROOT}/assets/vo/{k}.align.json"; w = json.load(open(f))["words"]; toks = text.split()
+        a0, a1 = w[0]["start"], w[-1]["end"]; L = [len(x) + 1 for x in toks]; acc = [sum(L[:i]) / sum(L) for i in range(len(L) + 1)]
+        json.dump({"words": [{"text": x, "start": round(a0 + (a1 - a0) * acc[i], 3), "end": round(a0 + (a1 - a0) * acc[i + 1], 3)} for i, x in enumerate(toks)]}, open(f, "w"))
 
 def read(k):
     with wave.open(f"{ROOT}/assets/vo/{k}.wav") as w:

@@ -20,3 +20,5 @@ for (name, src, keep, theme), c in zip(plan(), cards):
                     "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"final/shadowly-final-{name}.mp4"], check=True)
 shutil.copy("07-app-tour-v2/shadowly-07-app-tour-v2.mp4", "final/shadowly-final-07-app-tour.mp4")
 shutil.copy("08-ielts-v3/shadowly-08-ielts-v3.mp4", "final/shadowly-final-08-ielts.mp4")
+shutil.copy("09-ielts-surprise/shadowly-09-ielts-surprise.mp4", "final/shadowly-final-09-ielts-surprise.mp4")
+shutil.copy("10-why-shadowing/shadowly-10-why-shadowing.mp4", "final/shadowly-final-10-why-shadowing.mp4")
