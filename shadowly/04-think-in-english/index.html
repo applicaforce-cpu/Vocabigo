@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="data/timing.js"></script>
+<script src="assets/cta/cta.js"></script>
+<style>
+@font-face{font-family:"PJS";font-weight:200 800;src:url(assets/fonts/pjs-latin.woff2) format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#ffd23f}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"PJS",sans-serif;background:#ffd23f;color:#14213d}
+.clip{position:absolute;inset:0}
+.sun{background:#ffd23f}.blue{background:#dcebff}
+.words{position:absolute;left:80px;right:120px;text-align:center;font-weight:800;line-height:1.2;font-size:80px}
+.words span{display:inline-block;margin:0 9px;padding:0 8px;border-radius:14px}
+.row{position:absolute;left:60px;right:60px;display:flex;justify-content:center;align-items:center;gap:22px}
+.shape{width:130px;height:130px;background:#14213d}
+.gear{position:absolute;left:430px;top:640px;width:220px;height:220px}
+.chip{background:#fff;border:6px solid #14213d;border-radius:30px;padding:18px 34px;font-size:62px;font-weight:800}
+.load{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:56px;font-weight:800}
+.bubble{position:absolute;left:90px;right:130px;border-radius:50px;padding:44px 40px;text-align:center;font-weight:800;font-size:76px;line-height:1.25;border:7px solid #14213d;background:#fff}
+.bubble small{display:block;font-size:36px;opacity:.6;margin-bottom:10px}
+.bubble span.w{display:inline-block;margin:0 9px}
+.card{position:absolute;left:90px;width:900px;overflow:hidden;border-radius:44px;background:#070b14;border:7px solid #14213d}
+.card img{position:absolute;left:-15px;width:916px}
+#cbad{top:320px;height:826px}#cbad img{top:-272px}
+#cgood{top:340px;height:772px}#cgood img{top:-404px}
+.below{top:1280px}
+.block{position:absolute;left:90px;right:90px;top:700px;background:#14213d;color:#fff;border-radius:50px;padding:60px 20px;text-align:center;font-size:104px;font-weight:800}
+.block span{display:inline-block;margin:0 10px}
+.tag{position:absolute;left:0;right:0;text-align:center;font-size:44px;font-weight:800}
+.pbar{position:absolute;left:150px;width:780px;height:30px;border-radius:15px;background:#fff;overflow:hidden}
+.pbar i{position:absolute;inset:0;transform-origin:left}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="28.49" data-width="1080" data-height="1920">
+  <div id="s1" class="clip sun" data-start="0" data-duration="4.338" data-track-index="1">
+    <div class="load" id="load">translating...</div>
+    <div class="row" id="shapes" style="top:400px"><div class="shape" style="border-radius:65px"></div><div class="shape" style="clip-path:polygon(50% 0,100% 100%,0 100%)"></div><div class="shape" style="border-radius:20px"></div><div class="shape" style="clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)"></div></div>
+    <svg class="gear" id="gear" viewBox="-110 -110 220 220"></svg>
+    <div class="row" id="chips" style="top:920px"><div class="chip">try?</div><div class="chip">wear</div><div class="chip">for</div></div>
+    <div class="words" style="top:1180px" id="c-n1"></div><div class="words" style="top:1180px" id="c-n2"></div>
+  </div>
+  <div id="s2" class="clip blue" data-start="4.338" data-duration="2.665" data-track-index="1">
+    <div class="tag" style="top:420px">In a clothes shop...</div>
+    <div class="bubble" style="top:640px"><small>YOU</small><div id="c-bad"></div></div>
+  </div>
+  <div id="s3" class="clip blue" data-start="7.003" data-duration="3.045" data-track-index="1">
+    <div class="card" id="cbad"><img src="assets/bad.png" alt="" /></div><div class="words below" id="c-m1"></div>
+  </div>
+  <div id="s4" class="clip sun" data-start="10.048" data-duration="9.379" data-track-index="1">
+    <div class="words" style="top:340px;font-size:64px" id="c-m2"></div><div class="words" style="top:340px;font-size:64px" id="c-m3"></div>
+    <div class="block" id="block"><div id="c-model1"></div><div id="c-model2"></div><div id="c-good2"></div></div>
+    <div class="tag" style="top:1090px" id="lm">MODEL</div><div class="pbar" style="top:1160px"><i id="pm" style="background:#3b6ee8"></i></div>
+    <div class="tag" style="top:1240px">YOU</div><div class="pbar" style="top:1310px"><i id="py" style="background:#e4572e"></i></div>
+  </div>
+  <div id="s5a" class="clip blue" data-start="19.427" data-duration="2.587" data-track-index="1">
+    <div class="card" id="cgood"><img src="assets/good.png" alt="" /></div><div class="words below" id="c-n4"></div>
+  </div>
+  <div id="s6" class="clip blue" data-start="22.014" data-duration="3.078" data-track-index="1">
+    <div class="bubble" style="top:440px;background:#14213d;color:#fff"><small>YOU</small>Can I try it on?</div>
+    <div class="bubble" style="top:860px"><small>SELLER</small><div id="c-reply"></div></div>
+  </div>
+  <div id="s5" class="clip" data-start="25.092" data-duration="3.398" data-track-index="1"></div>
+  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="28.49" data-track-index="2" data-volume="1"></audio>
+</div>
+<script>
+const T = window.T, C = T.caps, M = T.marks, $ = s => document.querySelector(s);
+const tl = gsap.timeline({ paused: true });
+let g = "";
+for (let i = 0; i < 8; i++) g += `<rect x="-22" y="-108" width="44" height="50" rx="10" fill="#14213d" transform="rotate(${i * 45})"/>`;
+$("#gear").innerHTML = g + '<circle r="78" fill="#14213d"/><circle r="30" fill="#ffd23f"/>';
+function karaoke(sel, ws, bg, fg = "#14213d") {
+  ws.forEach(([w, a]) => {
+    const s = document.createElement("span"); s.textContent = w; s.className = "w"; $(sel).appendChild(s);
+    tl.fromTo(s, { opacity: 0.18 }, { opacity: 1, duration: 0.12 }, a);
+    if (bg) tl.to(s, { backgroundColor: bg, color: fg, duration: 0.05 }, a);
+  });
+}
+["n1", "n2", "m1", "m2", "m3", "n4"].forEach(k => karaoke("#c-" + k, C[k], "#fff"));
+karaoke("#c-bad", C.bad); karaoke("#c-reply", C.reply);
+["model1", "model2", "good2"].forEach(k => karaoke("#c-" + k, C[k]));
+const at = k => C[k][0][1] - 0.05;
+tl.set("#c-n2", { opacity: 0 }, 0); tl.set("#c-n1", { opacity: 0 }, at("n2")); tl.set("#c-n2", { opacity: 1 }, at("n2"));
+tl.set("#c-m3", { opacity: 0 }, 0); tl.set("#c-m2", { opacity: 0 }, M.try2); tl.set("#c-m3", { opacity: 1 }, M.try2);
+tl.set(["#c-model2", "#c-good2"], { display: "none" }, 0);
+tl.set("#c-model1", { display: "none" }, at("model2")); tl.set("#c-model2", { display: "block" }, at("model2"));
+tl.set("#c-model2", { display: "none" }, at("good2")); tl.set("#c-good2", { display: "block" }, at("good2"));
+tl.from("#shapes > div", { scale: 0, duration: 0.3, stagger: 0.12, ease: "back.out(2)" }, 0.05);
+tl.fromTo("#gear", { rotate: 0 }, { rotate: 540, duration: M.try1, ease: "none", transformOrigin: "50% 50%" }, 0);
+tl.from("#chips > div", { y: -220, opacity: 0, duration: 0.5, stagger: 0.35, ease: "bounce.out" }, M.tr);
+tl.fromTo("#load", { opacity: 0.2 }, { opacity: 1, duration: 0.3, yoyo: true, repeat: 11 }, 0.1);
+tl.from("#cbad", { y: 90, opacity: 0, duration: 0.35, ease: "power3.out" }, M.bad);
+tl.from("#block", { scale: 0.7, duration: 0.35, ease: "back.out(2)" }, M.shadow);
+tl.from("#cgood", { scale: 0.85, opacity: 0, duration: 0.4, ease: "back.out(2)" }, M.good);
+const span = k => [C[k][0][1], C[k].at(-1)[2] - C[k][0][1]];
+tl.set(["#pm", "#py"], { scaleX: 0 }, 0);
+const fill = (el, start, d) => tl.fromTo(el, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "none", immediateRender: false }, start);
+["model1", "model2"].forEach(k => { const [a, d] = span(k); fill("#pm", a, d); fill("#py", a + 0.5, d); });
+tl.set("#pm", { scaleX: 0 }, M.try2); tl.set("#py", { scaleX: 0 }, M.try2); tl.set("#lm", { opacity: 0.25 }, M.try2);
+fill("#py", ...span("good2"));
+window.CTA(tl, M.cta, "daily");
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

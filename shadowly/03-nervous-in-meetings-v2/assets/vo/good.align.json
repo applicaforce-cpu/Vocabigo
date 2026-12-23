@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "We're",
+"start": 0.0,
+"end": 0.2
+},
+{
+"text": "on",
+"start": 0.2,
+"end": 0.34
+},
+{
+"text": "track,",
+"start": 0.34,
+"end": 0.72
+},
+{
+"text": "but",
+"start": 1.0,
+"end": 1.1
+},
+{
+"text": "the",
+"start": 1.1,
+"end": 1.22
+},
+{
+"text": "report",
+"start": 1.22,
+"end": 1.58
+},
+{
+"text": "is",
+"start": 1.58,
+"end": 1.78
+},
+{
+"text": "a",
+"start": 1.78,
+"end": 1.88
+},
+{
+"text": "bit",
+"start": 1.88,
+"end": 2.0
+},
+{
+"text": "late.",
+"start": 2.0,
+"end": 2.28
+}
+]
+}

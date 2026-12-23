@@ -13,6 +13,8 @@ Shorts / Reels / TikTok için dikey (1080x1920) tanıtım videoları. Anlatım y
 | `01-say-it-out-loud-v4/shadowly-01-say-it-out-loud-v4.mp4` | Güncel sürüm: fermuar temalı kapanış + mağaza rozetleri | 30 sn |
 | `02-what-is-shadowing/shadowly-02-what-is-shadowing.mp4` | What is shadowing? (dinle → gölgele → tek başına, iki dalga formu) | 41 sn |
 | `03-nervous-in-meetings/shadowly-03-nervous-in-meetings.mp4` | Toplantıda neden heyecanlanıyorsun? (hata → uygulama geri bildirimi → tekrar; ücretsiz diyalog b-b1-1) | 29 sn |
+| `03-nervous-in-meetings-v2/shadowly-03-nervous-in-meetings-v2.mp4` | 03'ün güncel sürümü (puan notu kaldırıldı) | 29 sn |
+| `04-think-in-english/shadowly-04-think-in-english.mp4` | Neden İngilizce düşünemiyorsun? (kelime kelime çeviri hatası; ücretsiz alışveriş diyaloğu) | 28 sn |
 
 ## Yeniden üretim
 1. `node 01-say-it-out-loud/tools/capture.js` – uygulama ekranları (`app/index.html`, İngilizce arayüz)
@@ -36,14 +38,16 @@ Her videoda bir sonraki tema kullanılır (`cta/temalar.png`): `python3 cta/appl
 | 2 | zipper | Unzip your English. | 01 (v4) |
 | 3 | echo | Hear it. Say it. | 02 |
 | 4 | chat | Your turn to talk. | 03 |
-| 5 | daily | One line a day. | sıradaki (04) |
+| 5 | daily | One line a day. | 04 |
+
+05. videoda sıra yeniden 1. temaya (night) döner.
 
 Rozetler gösterildiği için video, uygulama iki mağazada da yayındayken paylaşılır.
 
 ## İçerik kuralları (her video)
 - Ücret, abonelik, Pro ya da deneme süresinden bahsedilmez.
 - Araya kısa bir shadowing bilgisi sıkıştırılır.
-- 03. videodan itibaren: diyalogda kişi bir hata yapar, uygulamanın gerçek geri bildirim ekranı hatayı gösterir, sonra doğrusu söylenir (`03-nervous-in-meetings/tools/capture_result.js`). Puan telaffuz puanı olarak anlatılmaz.
+- 03. videodan itibaren: diyalogda kişi bir hata yapar, uygulamanın gerçek geri bildirim ekranı hatayı gösterir, sonra doğrusu söylenir (`03-nervous-in-meetings/tools/capture_result.js`). Puan telaffuz puanı olarak anlatılmaz. Ekrandaki "telaffuz puanı değildir" notu videoda gizlenir; anlatımda telaffuzdan söz edilmez.
 - Tercihen ücretsiz diyalog kullanılır.
 - Neden-sonuç iddiası kesin söylenmez: soru, "maybe" veya "can help" kullanılır.
 
@@ -52,6 +56,6 @@ Rozetler gösterildiği için video, uygulama iki mağazada da yayındayken payl
 |---|---|---|
 | Why can't you speak English? | Maybe you don't say the words out loud enough. | 02 |
 | Why are you nervous in meetings? | Maybe the sentences are new to your mouth. Repeat them until they come easily. | 03 |
-| Why can't you think in English? | Repeating full sentences can help them come faster. | |
+| Why can't you think in English? | Repeating full sentences can help them come faster. | 04 |
 | Always stuck on grammar mistakes? | Practice whole sentences, not only rules. | |
 | Think you don't know enough words? | Maybe words are not the problem. Say the ones you know. | |
