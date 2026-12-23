@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "It",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "make",
+"start": 0.1,
+"end": 0.3
+},
+{
+"text": "contact",
+"start": 0.3,
+"end": 0.78
+},
+{
+"text": "instant...",
+"start": 0.78,
+"end": 1.44
+},
+{
+"text": "but",
+"start": 1.94,
+"end": 2.1
+},
+{
+"text": "conversation",
+"start": 2.1,
+"end": 2.76
+},
+{
+"text": "is",
+"start": 2.76,
+"end": 3.22
+},
+{
+"text": "often",
+"start": 3.22,
+"end": 3.5
+},
+{
+"text": "shallow.",
+"start": 3.5,
+"end": 3.98
+}
+]
+}

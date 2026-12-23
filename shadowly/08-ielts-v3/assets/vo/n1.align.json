@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "Your",
+"start": 0.0,
+"end": 0.14
+},
+{
+"text": "IELTS",
+"start": 0.14,
+"end": 0.68
+},
+{
+"text": "speaking",
+"start": 0.68,
+"end": 0.98
+},
+{
+"text": "test",
+"start": 0.98,
+"end": 1.4
+},
+{
+"text": "starts.",
+"start": 1.4,
+"end": 1.9
+},
+{
+"text": "Your",
+"start": 2.42,
+"end": 2.64
+},
+{
+"text": "mind",
+"start": 2.64,
+"end": 2.96
+},
+{
+"text": "goes",
+"start": 2.96,
+"end": 3.3
+},
+{
+"text": "blank.",
+"start": 3.3,
+"end": 3.62
+}
+]
+}

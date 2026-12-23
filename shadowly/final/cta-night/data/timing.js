@@ -1,0 +1,1 @@
+window.T={"duration": 3.55, "cta": 0.15, "theme": "night", "scenes": [], "colors": {"dark": "#070b14", "light": "#fff", "ink": "#10161c", "accent": "#ffd23f"}};

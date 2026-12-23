@@ -83,3 +83,11 @@ cd .. && python3 engine/verify.py 09-klasor/shadowly-09-klasor.mp4   # whisper i
 Kanca kartları: `python3 engine/build.py loop-cards`, render `cards.mp4`, `python3 loop-cards/splice.py`.
 
 08 açıklamasına "Not affiliated with IELTS." yazılmalı (IELTS tescilli bir marka).
+
+## Yayın sürümleri (güncel): `final/shadowly-final-01…08-*.mp4`
+
+Yayınlanacak olanlar yalnız bunlar; yukarıdaki dosyalar arşivdir. Kural: **en fazla 35 sn** (30–35).
+Slogan her videoda yeni üretilmez; sade havuzdan döner (cta/cta.js):
+night "Speak fluently." · zipper "Speak without thinking." · echo "Talk like a native." ·
+chat "More practice. More fluency." · daily "Practice daily. Speak fluently."
+Kuruluş: `python3 final/make.py`. 08'de "Do you think…" ek sorusu kaldırıldı.

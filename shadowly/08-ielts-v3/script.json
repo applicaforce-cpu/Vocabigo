@@ -1,0 +1,177 @@
+{
+ "cta": "chat",
+ "colors": {
+  "dark": "#7a1630",
+  "light": "#fff3e6",
+  "ink": "#3d0a18",
+  "accent": "#ffd166"
+ },
+ "music": {
+  "bpm": 92,
+  "chords": [
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    262,
+    330,
+    392
+   ],
+   [
+    196,
+    247,
+    294
+   ]
+  ],
+  "arp": [
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   1
+  ]
+ },
+ "lines": {
+  "n1": [
+   "J",
+   0.95,
+   "Your IELTS speaking test starts. Your mind goes blank."
+  ],
+  "n2": [
+   "J",
+   0.98,
+   "Why is it so slow?"
+  ],
+  "n3": [
+   "J",
+   0.98,
+   "Shadow strong answers."
+  ],
+  "q": [
+   "D",
+   0.95,
+   "How has technology changed the way people communicate?"
+  ],
+  "bad": [
+   "C",
+   0.84,
+   "It make contact instant... but conversation is often shallow."
+  ],
+  "m1": [
+   "J",
+   0.98,
+   "See what you missed."
+  ],
+  "m2": [
+   "J",
+   0.98,
+   "Now shadow it."
+  ],
+  "model": [
+   "F",
+   0.86,
+   "It has made contact instant, but conversations are often shallower."
+  ],
+  "good": [
+   "C",
+   0.96,
+   "It has made contact instant, but conversations are often shallower."
+  ],
+  "n4": [
+   "J",
+   0.98,
+   "Much better."
+  ],
+  "end": [
+   "J",
+   0.98,
+   "What if they ask something new? Follow."
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "exam",
+   "say": [
+    "n1"
+   ]
+  },
+  {
+   "type": "hook",
+   "tone": "light",
+   "art": "exam",
+   "say": [
+    "n2",
+    "n3"
+   ]
+  },
+  {
+   "type": "talk",
+   "title": "IELTS Speaking Part 3",
+   "say": [
+    "q",
+    "bad"
+   ],
+   "who": [
+    [
+     "EXAMINER",
+     false
+    ],
+    [
+     "YOU",
+     true
+    ]
+   ],
+   "tops": [
+    380,
+    950
+   ]
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "y": 130,
+   "sfx": "wrong",
+   "hold": 0.5
+  },
+  {
+   "type": "shadow",
+   "say": "m2",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "title": "Much better",
+   "img": "good",
+   "say": [
+    "n4"
+   ],
+   "y": 130,
+   "sfx": "right"
+  },
+  {
+   "type": "hook",
+   "art": "exam",
+   "say": [
+    "end"
+   ]
+  }
+ ]
+}

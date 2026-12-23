@@ -2,11 +2,11 @@
 window.CTA = function (tl, at, theme) {
   const root = document.querySelector("#s5");
   const T = {
-    night:  { bg: "radial-gradient(circle at 50% 40%,#1b2744,#070b14 75%)", fg: "#fff", acc: "#f28c28", slogan: "Think in English.<br>Speak in English." },
-    zipper: { bg: "radial-gradient(circle at 50% 38%,#fff6e4,#f6dfb8 70%,#eecb97)", fg: "#1a0f02", acc: "#e4572e", slogan: "Unzip your English." },
-    echo:   { bg: "linear-gradient(165deg,#ff6a4d,#c72c48)", fg: "#fff", acc: "#ffe27a", slogan: "Hear it. Say it." },
-    chat:   { bg: "linear-gradient(180deg,#0f5c4a,#06281f)", fg: "#fff", acc: "#5fe3b0", slogan: "Your turn to talk." },
-    daily:  { bg: "linear-gradient(180deg,#3b1d6e,#150a2e)", fg: "#fff", acc: "#ffd23f", slogan: "One line a day." },
+    night:  { bg: "radial-gradient(circle at 50% 40%,#1b2744,#070b14 75%)", fg: "#fff", acc: "#f28c28", slogan: "Speak fluently." },
+    zipper: { bg: "radial-gradient(circle at 50% 38%,#fff6e4,#f6dfb8 70%,#eecb97)", fg: "#1a0f02", acc: "#e4572e", slogan: "Speak without thinking." },
+    echo:   { bg: "linear-gradient(165deg,#ff6a4d,#c72c48)", fg: "#fff", acc: "#ffe27a", slogan: "Talk like a native." },
+    chat:   { bg: "linear-gradient(180deg,#0f5c4a,#06281f)", fg: "#fff", acc: "#5fe3b0", slogan: "More practice.<br>More fluency." },
+    daily:  { bg: "linear-gradient(180deg,#3b1d6e,#150a2e)", fg: "#fff", acc: "#ffd23f", slogan: "Practice daily.<br>Speak fluently." },
   }[theme];
   const el = (css, html, parent = root) => { const d = document.createElement("div"); d.style.cssText = css; d.innerHTML = html || ""; parent.appendChild(d); return d; };
   root.innerHTML = ""; root.style.background = T.bg;

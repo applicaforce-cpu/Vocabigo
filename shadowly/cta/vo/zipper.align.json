@@ -3,22 +3,22 @@
 {
 "text": "Shadowly.",
 "start": 0.0,
-"end": 0.68
+"end": 0.66
 },
 {
-"text": "Unzip",
+"text": "Speak",
 "start": 0.9,
-"end": 1.38
+"end": 1.22
 },
 {
-"text": "your",
-"start": 1.38,
-"end": 1.64
+"text": "without",
+"start": 1.22,
+"end": 1.62
 },
 {
-"text": "English.",
-"start": 1.64,
-"end": 1.94
+"text": "thinking.",
+"start": 1.62,
+"end": 2.02
 }
 ]
 }

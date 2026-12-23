@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "You",
+"start": 0.0,
+"end": 0.12
+},
+{
+"text": "studied",
+"start": 0.12,
+"end": 0.44
+},
+{
+"text": "a",
+"start": 0.44,
+"end": 0.64
+},
+{
+"text": "lot",
+"start": 0.64,
+"end": 0.84
+},
+{
+"text": "of",
+"start": 0.84,
+"end": 0.96
+},
+{
+"text": "English.",
+"start": 0.96,
+"end": 1.24
+},
+{
+"text": "You",
+"start": 1.84,
+"end": 2.06
+},
+{
+"text": "still",
+"start": 2.06,
+"end": 2.36
+},
+{
+"text": "freeze.",
+"start": 2.36,
+"end": 2.74
+}
+]
+}

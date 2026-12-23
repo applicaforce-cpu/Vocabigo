@@ -3,37 +3,17 @@
 {
 "text": "Shadowly.",
 "start": 0.0,
-"end": 0.68
-},
-{
-"text": "Think",
-"start": 0.98,
-"end": 1.18
-},
-{
-"text": "in",
-"start": 1.18,
-"end": 1.4
-},
-{
-"text": "English.",
-"start": 1.4,
-"end": 1.76
+"end": 0.66
 },
 {
 "text": "Speak",
-"start": 2.2,
-"end": 2.52
+"start": 0.92,
+"end": 1.22
 },
 {
-"text": "in",
-"start": 2.52,
-"end": 2.76
-},
-{
-"text": "English.",
-"start": 2.76,
-"end": 3.1
+"text": "fluently.",
+"start": 1.22,
+"end": 1.8
 }
 ]
 }
