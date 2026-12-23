@@ -1,4 +1,4 @@
-# StuckFlow: tüm videolar (v01–v25), prompt formatında
+# StuckFlow: tüm videolar (v01–v26), prompt formatında
 
 Her blok tek başına bir prompt olarak kopyalanabilir (ör. ChatGPT'ye vererek benzer ama tekrarsız yeni bir video yazdırmak ya da başka dilde yeniden üretmek için).
 
@@ -815,4 +815,33 @@ Türkçe karşılığı:
 - StuckFlow'da Notes'u aç, dürtüyü yaz ve "Write and wait"e dokun.
 - On dakika sonra soruyor: hâlâ istiyor musun? Çoğu zaman "I'll pass"e dokunacaksın.
 - Peki hâlâ istiyorsan? O senin kararın. Artık bir tık değil, bir seçim.
+```
+
+## v26: Beş şey aynı anda ters gitti
+
+```
+StuckFlow için 9:16 dikey kısa video (v26), 30–35 sn.
+Başlık: Beş şey aynı anda ters gitti. Şimdi hiçbir şey yapamıyorsun.
+Problem: Kriz anı; her şey üst üste gelince donup kalmak
+Uygulama özelliği: Quick Reset > I'm overwhelmed > Everything piled up at once > Calming down a bit > Neuro-Resonance
+Ses: Google Chirp3-HD Achird, sıcak ve hafif hızlı
+Kapanış türü: Kısa çağrı (kartta "Next time it all piles up, tap Quick Reset")
+Kapanış sloganı: StuckFlow, your ADHD life assistant.
+Kapak: son karede (v26/kapak/)
+
+İngilizce seslendirme:
+- Five things went wrong at once. Now you can't do anything at all.
+- That freeze isn't laziness. When everything piles up, even choosing a first step feels too big.
+- So in a hard moment, don't decide alone.
+- In StuckFlow, tap Quick Reset. Say you're overwhelmed, that it all piled up, and you need to calm down.
+- It picks one way for you. Slow breathing, about a minute.
+- You don't need the whole plan. Just the next minute.
+
+Türkçe karşılığı:
+- Beş şey aynı anda ters gitti. Şimdi hiçbir şey yapamıyorsun.
+- O donma tembellik değil. Her şey üst üste gelince, ilk adımı seçmek bile çok büyük gelir.
+- O yüzden zor bir anda tek başına karar verme.
+- StuckFlow'da Quick Reset'e dokun. Bunaldığını, her şeyin üst üste geldiğini ve sakinleşmen gerektiğini söyle.
+- Senin için tek bir yol seçer. Yavaş nefes, yaklaşık bir dakika.
+- Bütün plana ihtiyacın yok. Sadece sonraki bir dakikaya.
 ```

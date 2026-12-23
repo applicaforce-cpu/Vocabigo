@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "You",
+"start": 0.0,
+"end": 0.08
+},
+{
+"text": "don't",
+"start": 0.08,
+"end": 0.28
+},
+{
+"text": "need",
+"start": 0.28,
+"end": 0.38
+},
+{
+"text": "the",
+"start": 0.38,
+"end": 0.5
+},
+{
+"text": "whole",
+"start": 0.5,
+"end": 0.62
+},
+{
+"text": "plan.",
+"start": 0.62,
+"end": 0.92
+},
+{
+"text": "Just",
+"start": 1.16,
+"end": 1.5
+},
+{
+"text": "the",
+"start": 1.5,
+"end": 1.7
+},
+{
+"text": "next",
+"start": 1.7,
+"end": 1.88
+},
+{
+"text": "minute.",
+"start": 1.88,
+"end": 2.14
+}
+]
+}

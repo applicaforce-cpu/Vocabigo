@@ -1,0 +1,44 @@
+{
+"words": [
+{
+"text": "So",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "in",
+"start": 0.1,
+"end": 0.2
+},
+{
+"text": "a",
+"start": 0.2,
+"end": 0.26
+},
+{
+"text": "hard",
+"start": 0.26,
+"end": 0.48
+},
+{
+"text": "moment,",
+"start": 0.48,
+"end": 0.78
+},
+{
+"text": "don't",
+"start": 1.08,
+"end": 1.36
+},
+{
+"text": "decide",
+"start": 1.36,
+"end": 1.58
+},
+{
+"text": "alone.",
+"start": 1.58,
+"end": 1.94
+}
+]
+}

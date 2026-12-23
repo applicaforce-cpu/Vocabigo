@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<style>
+@font-face { font-family: "PJS"; font-weight: 200 800; src: url(../assets/fonts/pjs-latin.woff2) format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "PJS", sans-serif; color: #f1e6d8; background: radial-gradient(ellipse at 50% 25%, #241812 0%, #17110f 65%); overflow: hidden; position: relative; }
+.lg { position: absolute; display: flex; align-items: center; gap: 18px; font-weight: 800; letter-spacing: -0.04em; }
+.lg i { display: block; border-radius: 22%; background: url(../assets/endcard/logo.png) center/cover; box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+.lg b { color: #f2a35e; font-weight: 800; }
+.tag { position: absolute; padding: 10px 26px; border-radius: 16px; background: rgba(242,163,94,.16); color: #f2a35e; font-weight: 800; }
+h1 { position: absolute; font-weight: 800; line-height: .98; letter-spacing: -0.05em; }
+h1 em { font-style: normal; color: #f2a35e; }
+.sub { position: absolute; font-weight: 700; color: #a89585; letter-spacing: -0.02em; }
+.sub b { color: #f1e6d8; font-weight: 800; }
+.pl { position: absolute; border-radius: 28px; background: #221915; border: 2px solid #3a2c25; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.rw { position: absolute; border-radius: 14px; background: rgba(239,232,214,.05); display: flex; align-items: center; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.rw i { border-radius: 8px; border: 3px solid #a89585; flex: none; }
+.rw.on { background: rgba(242,163,94,.14); box-shadow: 0 0 0 3px #f2a35e; }
+.rw.dim { opacity: .35; }
+.rw u { text-decoration: none; margin-left: auto; padding: 2px 12px; border-radius: 8px; color: #17110f; font-weight: 800; letter-spacing: .06em; }
+</style></head>
+<body>
+<div class="lg"><i></i><span>Stuck<b>Flow</b></span></div>
+<div class="tag">Everything at once?</div>
+<h1></h1>
+<div class="sub">One question. <b>One minute.</b></div>
+<div class="pl"></div>
+<script>
+const M = location.hash.slice(1), $ = s => document.querySelector(s);
+const HL = "Frozen?<br/>Don't decide<br/><em>alone.</em>";
+const L = {
+  v:  { W:1080,H:1920, lg:[90,290,70,52], tag:[90,410,38], h1:[90,500,140,HL], sub:[90,930,60], pl:[90,1050,900,500], f:36 },
+  ig: { W:1080,H:1440, lg:[90,70,66,48], tag:[90,180,36], h1:[90,265,124,HL], sub:[90,640,54], pl:[90,750,900,560], f:36 },
+  yt: { W:1280,H:720,  lg:[60,46,56,40], tag:[60,140,28], h1:[60,200,104,HL], sub:[60,545,44], pl:[680,150,570,420], f:22 },
+}[M];
+document.body.style.width = L.W + "px"; document.body.style.height = L.H + "px";
+const pos = (el, x, y) => { el.style.left = x + "px"; el.style.top = y + "px"; };
+let e = $(".lg"); pos(e, L.lg[0], L.lg[1]); e.style.fontSize = L.lg[3] + "px"; e.querySelector("i").style.width = e.querySelector("i").style.height = L.lg[2] + "px";
+e = $(".tag"); pos(e, L.tag[0], L.tag[1]); e.style.fontSize = L.tag[2] + "px";
+e = $("h1"); pos(e, L.h1[0], L.h1[1]); e.style.fontSize = L.h1[2] + "px"; e.innerHTML = L.h1[3];
+e = $(".sub"); pos(e, L.sub[0], L.sub[1]); e.style.fontSize = L.sub[2] + "px";
+const [px, py, pw, ph] = L.pl, pl = $(".pl"); pos(pl, px, py); pl.style.width = pw + "px"; pl.style.height = ph + "px";
+const f = L.f;
+pl.style.background = "transparent"; pl.style.border = "none"; pl.style.boxShadow = "none";
+const items = ['"Urgent" email', "3 missed calls", "Coffee on the laptop", "Meeting moved to 9", "Rent is due today"], rot = [-2, 1.5, -1, 2, -1.5];
+const ch = ph / 7.4, fz = ch * 0.36;
+pl.innerHTML = items.map((t, i) => `<div style="position:absolute;left:${pw*0.04}px;width:${pw*0.92}px;top:${ph*0.05 + i*ch*1.32}px;height:${ch}px;border-radius:${ch*0.25}px;background:#221915;border:2px solid #3a2c25;display:flex;align-items:center;gap:${fz*0.6}px;padding:0 ${fz}px;font-size:${fz}px;font-weight:800;color:#f1e6d8;white-space:nowrap;overflow:hidden;transform:rotate(${rot[i]}deg);box-shadow:0 12px 30px rgba(0,0,0,.5);${i<4?'filter:grayscale(1) brightness(.7);':''}"><i style="width:${fz*0.6}px;height:${fz*0.6}px;border-radius:50%;background:#f2a35e;flex:none"></i>${t}</div>`).join("");
+</script></body></html>

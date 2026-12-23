@@ -8,7 +8,7 @@ Her video tek problem + tek StuckFlow özelliği. Kullanıcıya sorarak, birer b
 | 2 | Bir işe başlayamamak | Sihirli Böl | Magic Split | sırada (v01 da Sihirli Böl'dü, yeni açı gerekir) |
 | 3 | Beş dakika bile odaklanamamak | 5 Dakika Rutini | 5-minute routines (Routines sekmesi, Start 5 min) | v15 (üşengeçlik temalı, soru kapanışı) |
 | 4 | Sürekli dikkatin dağılması | Odak Ekranı / Kronometre | Focus: Flow (stopwatch) | v13 (kaydet çağrısıyla bitiyor) |
-| 5 | Bunaldığında ne yapacağını bilememek | Kriz Anı | Quick Reset / Hızlı Toparlanma | sırada (v11 aynı özellik, yeni açı gerekir) |
+| 5 | Bunaldığında ne yapacağını bilememek | Kriz Anı | Quick Reset / Hızlı Toparlanma | YAPILDI, v26 (yeni açı: bunalma → sakinleşme → Neuro-Resonance) |
 | 6 | Zihinsel yorgunluk | Nefes Egzersizi | Calm my mind (60 s) / Neuro-Resonance | v14 (gerçek ekran kaydı, "tam bu an için" kapanışı) |
 
 ## Her video için kurallar (brif)
