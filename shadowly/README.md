@@ -15,6 +15,7 @@ Shorts / Reels / TikTok için dikey (1080x1920) tanıtım videoları. Anlatım y
 | `03-nervous-in-meetings/shadowly-03-nervous-in-meetings.mp4` | Toplantıda neden heyecanlanıyorsun? (hata → uygulama geri bildirimi → tekrar; ücretsiz diyalog b-b1-1) | 29 sn |
 | `03-nervous-in-meetings-v2/shadowly-03-nervous-in-meetings-v2.mp4` | 03'ün güncel sürümü (puan notu kaldırıldı) | 29 sn |
 | `04-think-in-english/shadowly-04-think-in-english.mp4` | Neden İngilizce düşünemiyorsun? (kelime kelime çeviri hatası; ücretsiz alışveriş diyaloğu) | 28 sn |
+| `05-grammar-mistakes/shadowly-05-grammar-mistakes.mp4` | Gramer hatalarına mı takılıyorsun? (havalimanı; ücretsiz diyalog g-b1-2) | 34 sn |
 
 ## Yeniden üretim
 1. `node 01-say-it-out-loud/tools/capture.js` – uygulama ekranları (`app/index.html`, İngilizce arayüz)
@@ -34,13 +35,13 @@ Her videoda bir sonraki tema kullanılır (`cta/temalar.png`): `python3 cta/appl
 
 | Sıra | Tema | Slogan | Kullanıldığı video |
 |---|---|---|---|
-| 1 | night | Speak English out loud. | |
+| 1 | night | Think in English. Speak in English. | 05 |
 | 2 | zipper | Unzip your English. | 01 (v4) |
 | 3 | echo | Hear it. Say it. | 02 |
 | 4 | chat | Your turn to talk. | 03 |
 | 5 | daily | One line a day. | 04 |
 
-05. videoda sıra yeniden 1. temaya (night) döner.
+06. videoda sıradaki tema 2 (zipper).
 
 Rozetler gösterildiği için video, uygulama iki mağazada da yayındayken paylaşılır.
 
@@ -57,5 +58,5 @@ Rozetler gösterildiği için video, uygulama iki mağazada da yayındayken payl
 | Why can't you speak English? | Maybe you don't say the words out loud enough. | 02 |
 | Why are you nervous in meetings? | Maybe the sentences are new to your mouth. Repeat them until they come easily. | 03 |
 | Why can't you think in English? | Repeating full sentences can help them come faster. | 04 |
-| Always stuck on grammar mistakes? | Practice whole sentences, not only rules. | |
+| Always stuck on grammar mistakes? | Practice whole sentences, not only rules. | 05 |
 | Think you don't know enough words? | Maybe words are not the problem. Say the ones you know. | |

@@ -2,7 +2,7 @@
 window.CTA = function (tl, at, theme) {
   const root = document.querySelector("#s5");
   const T = {
-    night:  { bg: "radial-gradient(circle at 50% 40%,#1b2744,#070b14 75%)", fg: "#fff", acc: "#f28c28", slogan: "Speak English out loud." },
+    night:  { bg: "radial-gradient(circle at 50% 40%,#1b2744,#070b14 75%)", fg: "#fff", acc: "#f28c28", slogan: "Think in English.<br>Speak in English." },
     zipper: { bg: "radial-gradient(circle at 50% 38%,#fff6e4,#f6dfb8 70%,#eecb97)", fg: "#1a0f02", acc: "#e4572e", slogan: "Unzip your English." },
     echo:   { bg: "linear-gradient(165deg,#ff6a4d,#c72c48)", fg: "#fff", acc: "#ffe27a", slogan: "Hear it. Say it." },
     chat:   { bg: "linear-gradient(180deg,#0f5c4a,#06281f)", fg: "#fff", acc: "#5fe3b0", slogan: "Your turn to talk." },
@@ -37,7 +37,7 @@ window.CTA = function (tl, at, theme) {
   });
   const name = el(`position:absolute;left:0;right:0;top:760px;text-align:center;font-size:160px;font-weight:800;letter-spacing:-.04em;color:${T.fg}`, `Shadow<span style="color:${T.acc}">ly</span>`);
   const sl = el(`position:absolute;left:60px;right:60px;top:990px;text-align:center;font-size:72px;font-weight:700;color:${T.fg}`, T.slogan);
-  const row = el("position:absolute;left:0;right:0;top:1190px;display:flex;justify-content:center;align-items:center;gap:36px",
+  const row = el(`position:absolute;left:0;right:0;top:${theme === "night" ? 1250 : 1190}px;display:flex;justify-content:center;align-items:center;gap:36px`,
     '<img src="assets/cta/appstore.svg" style="height:124px"><img src="assets/cta/googleplay.png" style="height:124px">');
   tl.from(name, { y: 60, opacity: 0, duration: 0.35, ease: "power3.out" }, at);
   tl.from(sl, { y: 40, opacity: 0, duration: 0.35, ease: "power3.out" }, at + 0.2);
