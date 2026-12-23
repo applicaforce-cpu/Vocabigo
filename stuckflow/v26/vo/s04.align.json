@@ -1,99 +1,39 @@
 {
 "words": [
 {
-"text": "In",
+"text": "Wait.",
 "start": 0.0,
-"end": 0.06
+"end": 0.14
 },
 {
-"text": "StuckFlow,",
-"start": 0.06,
-"end": 0.5
+"text": "There's",
+"start": 0.64,
+"end": 0.86
 },
 {
-"text": "tap",
-"start": 0.74,
-"end": 0.88
+"text": "a",
+"start": 0.86,
+"end": 0.94
 },
 {
-"text": "Quick",
-"start": 0.88,
-"end": 1.12
-},
-{
-"text": "Reset.",
-"start": 1.12,
-"end": 1.54
-},
-{
-"text": "Say",
-"start": 1.9,
-"end": 2.14
-},
-{
-"text": "you're",
-"start": 2.14,
-"end": 2.3
-},
-{
-"text": "overwhelmed,",
-"start": 2.3,
-"end": 2.66
+"text": "way",
+"start": 0.94,
+"end": 1.16
 },
 {
 "text": "that",
-"start": 2.66,
-"end": 3.02
+"start": 1.16,
+"end": 1.34
 },
 {
-"text": "it",
-"start": 3.02,
-"end": 3.08
+"text": "fits",
+"start": 1.34,
+"end": 1.54
 },
 {
-"text": "all",
-"start": 3.08,
-"end": 3.18
-},
-{
-"text": "piled",
-"start": 3.18,
-"end": 3.56
-},
-{
-"text": "up,",
-"start": 3.56,
-"end": 3.66
-},
-{
-"text": "and",
-"start": 3.66,
-"end": 4.16
-},
-{
-"text": "you",
-"start": 4.16,
-"end": 4.26
-},
-{
-"text": "need",
-"start": 4.26,
-"end": 4.34
-},
-{
-"text": "to",
-"start": 4.34,
-"end": 4.44
-},
-{
-"text": "calm",
-"start": 4.44,
-"end": 4.62
-},
-{
-"text": "down.",
-"start": 4.62,
-"end": 4.86
+"text": "you.",
+"start": 1.54,
+"end": 1.78
 }
 ]
 }

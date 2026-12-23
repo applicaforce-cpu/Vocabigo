@@ -1,5 +1,5 @@
-// v26: Kriz anı. Today > Quick Reset > "I'm overwhelmed and can't do anything" > "Everything piled up at once" > "Calming down a bit" > Neuro-Resonance > Start now
-const REL={over:1.50,pile:2.36,calm:3.60,start:6.30,go:7.45,hold:8.25};
+// v26 sürüm 2: Today > Quick Reset (tüm seçenekler görünür) > "My head is full" > tangled > sort out my thoughts > Yes > öneri: Cognitive Filter
+const REL={head:1.94,q1:2.62,q2:3.12,q3:3.62};
 const {chromium}=require('playwright');const fs=require('fs');
 const R=process.argv[2],O='/home/user/Vocabigo/stuckflow/v26/rec/';
 (async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:780,height:1688},deviceScaleFactor:1});const p=await c.newPage();
@@ -17,9 +17,8 @@ await p.waitForTimeout(1300);
 const qr=p.locator('[data-a=kz_open]').first();console.log('qr',await bb(qr));M('qr');const T0=Date.now();const at=async k=>{const w=T0+REL[k]*1000-Date.now();if(w>0)await p.waitForTimeout(w)};
 await qr.click();
 const opt=t=>p.locator('#sheet').getByText(t,{exact:false}).first();
-for(const [k,t] of [['over','overwhelmed and can'],['pile','piled up at once'],['calm','Calming down a bit'],['start','Start now']]){await p.waitForTimeout(150);const l=opt(t);console.log(k,await bb(l));await at(k);M(k);await l.click();}
-const go=p.getByRole('button',{name:'Start',exact:true}).last();await p.waitForTimeout(400);console.log('go',await bb(go));await at('go');M('go');await go.click();
-await p.mouse.move(390,525);await at('hold');M('hold');await p.mouse.down();await p.waitForTimeout(3600);await p.screenshot({path:'r38_go.png'});M('end');await p.mouse.up();
+for(const [k,t] of [['head','My head is full'],['q1','thoughts are getting tangled'],['q2','sort out my thoughts'],['q3','Yes.']]){await p.waitForTimeout(150);const l=opt(t);console.log(k,await bb(l));await at(k);M(k);await l.click();}
+await p.waitForTimeout(3200);M('end');await p.mouse.up();
 console.log(await p.evaluate(()=>(document.querySelector('#sheet')||document.body).innerText.replace(/\n+/g,' / ').slice(0,300)));
 await cdp.send('Page.stopScreencast');await p.waitForTimeout(300);
 fs.writeFileSync(O+'frames.json',JSON.stringify({fr,mark}));console.log(fr.length,'frames',JSON.stringify(mark));

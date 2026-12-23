@@ -6,8 +6,8 @@ import json, os, re, subprocess, wave
 import numpy as np
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); os.chdir(ROOT)
-KEYS = [f"s0{i}" for i in range(1, 7)]
-GAP = {"s02": 0.5, "s03": 0.6, "s04": 0.55, "s05": 0.55, "s06": 0.6}
+KEYS = [f"s0{i}" for i in range(1, 8)]
+GAP = {"s02": 0.5, "s03": 0.6, "s04": 0.7, "s05": 0.8, "s06": 1.0, "s07": 0.8}
 SR = 44100
 rng = np.random.default_rng(11)
 
@@ -19,7 +19,7 @@ pl, t = {}, 0.3
 for k in KEYS:
     t += GAP.get(k, 0); pl[k] = round(t, 3); t += dur(k)
 vo_end = t
-END = round(vo_end + 0.3, 3)          # kapanış kartı (mağaza rozetleri) son cümleden sonra açılır
+END = round(vo_end + 1.3, 3)          # kapanış kartı (mağaza rozetleri) son cümleden sonra açılır
 BR_AT = round(END + 0.9, 3)          # marka cümlesi kapanış kartında okunur
 ROOT_DUR = round(BR_AT + dur("s99") + 1.5, 2)
 
@@ -28,12 +28,13 @@ def wt(k, w, n=0, d=0.0):
     return round(pl[k] + xs[n]["start"] + d, 3)
 
 C = dict(
-    s01=pl["s01"], wrong1=wt("s01", "wrong"), now1=wt("s01", "Now"), cant1=wt("s01", "can't"),
-    s02=pl["s02"], freeze2=wt("s02", "freeze"), lazy2=wt("s02", "laziness"), piles2=wt("s02", "piles"), step2=wt("s02", "step"), big2=wt("s02", "big"),
-    s03=pl["s03"], hard3=wt("s03", "hard"), alone3=wt("s03", "alone"),
-    s04=pl["s04"], quick4=wt("s04", "Quick"), over4=wt("s04", "overwhelmed"), piled4=wt("s04", "piled"), calm4=wt("s04", "calm"),
-    s05=pl["s05"], picks5=wt("s05", "picks"), slow5=wt("s05", "Slow"), minute5=wt("s05", "minute"),
-    s06=pl["s06"], plan6=wt("s06", "plan"), next6=wt("s06", "next"), minute6=wt("s06", "minute"), end=END,
+    s01=pl["s01"], wrong1=wt("s01", "wrong"),
+    s02=pl["s02"], frozen2=wt("s02", "frozen,"), what2=wt("s02", "what"),
+    s03=pl["s03"], gather3=wt("s03", "gather"), focus3=wt("s03", "focus?"), stop3=wt("s03", "stop"), else3=wt("s03", "something"),
+    s04=pl["s04"], wait4=wt("s04", "Wait."), fits4=wt("s04", "fits"),
+    s05=pl["s05"], quick5=wt("s05", "Quick"), going5=wt("s05", "going"), answer5=wt("s05", "answer"), quickq5=wt("s05", "quick", 1), questions5=wt("s05", "questions."),
+    s06=pl["s06"], sort6=wt("s06", "Sort"), focus6=wt("s06", "focus"), urge6=wt("s06", "urge"), slow6=wt("s06", "slow"),
+    s07=pl["s07"], end=END,
 )
 json.dump({"pl": pl, "C": C, "root": ROOT_DUR}, open("data/place.json", "w"), indent=1)
 open("data/timing.js", "w").write("window.T = " + json.dumps({"pl": pl, "C": C, "root": ROOT_DUR}) + ";\n")
@@ -84,10 +85,10 @@ for k, at in pl.items(): add(voice, rd(f"vo/{k}.wav"), at)
 add(voice, rd("vo/s99.wav"), BR_AT)
 sfx = np.zeros(N)
 # efektler az
-add(sfx, thud(), C["now1"] - 0.05, 0.28)
-add(sfx, whoosh(0.5), C["alone3"] - 0.25, 0.2)
-add(sfx, pop(), C["quick4"], 0.3)
-add(sfx, chime(587), C["slow5"], 0.26)
+add(sfx, thud(), C["wrong1"] + 0.3, 0.28)
+for k in ["gather3", "focus3", "stop3", "else3"]: add(sfx, tick(), C[k], 0.18)
+add(sfx, pop(), C["quick5"], 0.3)
+for k, f in [("sort6", 523), ("focus6", 587), ("urge6", 659), ("slow6", 784)]: add(sfx, chime(f), C[k], 0.14)
 add(sfx, whoosh(0.5), END - 0.15, 0.3)
 
 # müzik: sakin pad (Dm9 - Bbmaj7 - Gm9 - Asus4), konuşmada kısılır
@@ -108,9 +109,10 @@ _h = _re.sub(r'(id="(?:root|scene|mix|ov2)"[^>]*data-duration=")[\d.]+', lambda 
 _h = _re.sub(r'(id="root"[^>]*data-duration=")[\d.]+', lambda m: m.group(1) + _f(ROOT_DUR), _h)
 _h = _re.sub(r'(id="endcard"[^>]*data-start=")[\d.]+(" data-duration=")[\d.]+', lambda m: m.group(1) + _f(END) + m.group(2) + _f(ROOT_DUR - END), _h)
 _h = _re.sub(r'(id="capsw"[^>]*data-duration=")[\d.]+', lambda m: m.group(1) + _f(END), _h)
-# ekran kaydı (başa 3 sn sabit kare): Quick Reset dokunuşu 1.35 sn
-V = (C["s04"] - 0.3, END - 0.1)
-VID = {"vA": (V[0], V[1] - V[0], 1.35 + 3 - (C["quick4"] - V[0]))}
+# ekran kaydı (başa 3 sn sabit kare): Quick Reset dokunuşu QR sn
+QR = json.load(open("rec/frames.json"))["mark"]["qr"]
+V = (C["s05"] - 0.3, C["sort6"] - 0.15)
+VID = {"vA": (V[0], V[1] - V[0], QR + 3 - (C["quick5"] - V[0]))}
 for vid, (st, du, ms) in VID.items():
     _h = _re.sub(r'(id="%s"[^>]*data-start=")[\d.]+(" data-duration=")[\d.]+(" data-media-start=")[\d.]+' % vid, lambda m: m.group(1) + _f(st) + m.group(2) + _f(du) + m.group(3) + _f(ms), _h)
 open("index.html", "w").write(_h)

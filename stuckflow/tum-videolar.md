@@ -817,31 +817,33 @@ Türkçe karşılığı:
 - Peki hâlâ istiyorsan? O senin kararın. Artık bir tık değil, bir seçim.
 ```
 
-## v26: Beş şey aynı anda ters gitti
+## v26: Donup kaldın, sorununu seç
 
 ```
-StuckFlow için 9:16 dikey kısa video (v26), 30–35 sn.
-Başlık: Beş şey aynı anda ters gitti. Şimdi hiçbir şey yapamıyorsun.
-Problem: Kriz anı; her şey üst üste gelince donup kalmak
-Uygulama özelliği: Quick Reset > I'm overwhelmed > Everything piled up at once > Calming down a bit > Neuro-Resonance
+StuckFlow için 9:16 dikey kısa video (v26, sürüm 2), 30–35 sn.
+Başlık: Beş şey aynı anda ters gitti. Donup kaldın ve ne yapacağını bilmiyorsun.
+Problem: Kriz anı; her şey üst üste gelince ne yapacağını bilememek
+Uygulama özelliği: Quick Reset (dokuz seçenek) > sorununu seç > birkaç soru > uyan araç: Cognitive Filter / Pomodoro / Impulse Brake / Neuro-Resonance
 Ses: Google Chirp3-HD Achird, sıcak ve hafif hızlı
-Kapanış türü: Kısa çağrı (kartta "Next time it all piles up, tap Quick Reset")
+Kapanış türü: Kısa çağrı (kartta "Overwhelmed? Distracted? Impulsive? Tap Quick Reset.")
 Kapanış sloganı: StuckFlow, your ADHD life assistant.
 Kapak: son karede (v26/kapak/)
 
 İngilizce seslendirme:
-- Five things went wrong at once. Now you can't do anything at all.
-- That freeze isn't laziness. When everything piles up, even choosing a first step feels too big.
-- So in a hard moment, don't decide alone.
-- In StuckFlow, tap Quick Reset. Say you're overwhelmed, that it all piled up, and you need to calm down.
-- It picks one way for you. Slow breathing, about a minute.
-- You don't need the whole plan. Just the next minute.
+- Five things went wrong at once.
+- You're frozen, and you don't know what to do.
+- Can't gather your thoughts? Can't focus? Can't stop an urge? Or is it something else?
+- Wait. There's a way that fits you.
+- Open Quick Reset in StuckFlow. Pick what you're going through, and answer a few quick questions.
+- It picks what fits. Sort your thoughts, a focus timer, an urge brake, or slow breathing.
+- Different problem, different way out.
 
 Türkçe karşılığı:
-- Beş şey aynı anda ters gitti. Şimdi hiçbir şey yapamıyorsun.
-- O donma tembellik değil. Her şey üst üste gelince, ilk adımı seçmek bile çok büyük gelir.
-- O yüzden zor bir anda tek başına karar verme.
-- StuckFlow'da Quick Reset'e dokun. Bunaldığını, her şeyin üst üste geldiğini ve sakinleşmen gerektiğini söyle.
-- Senin için tek bir yol seçer. Yavaş nefes, yaklaşık bir dakika.
-- Bütün plana ihtiyacın yok. Sadece sonraki bir dakikaya.
+- Beş şey aynı anda ters gitti.
+- Donup kaldın ve ne yapacağını bilmiyorsun.
+- Kafanı mı toplayamıyorsun? Odaklanamıyor musun? Bir dürtüyü mü durduramıyorsun? Yoksa başka bir şey mi?
+- Dur. Sana uyan bir yol var.
+- StuckFlow'da Quick Reset'i aç. Yaşadığın şeyi seç ve birkaç kısa soruyu cevapla.
+- Sana uyanı seçer. Düşüncelerini ayıklamak, bir odak sayacı, bir dürtü freni ya da yavaş nefes.
+- Farklı sorun, farklı çıkış yolu.
 ```

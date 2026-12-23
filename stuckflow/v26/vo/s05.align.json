@@ -1,59 +1,84 @@
 {
 "words": [
 {
-"text": "It",
+"text": "Open",
 "start": 0.0,
-"end": 0.08
+"end": 0.2
 },
 {
-"text": "picks",
-"start": 0.08,
-"end": 0.24
+"text": "Quick",
+"start": 0.2,
+"end": 0.42
 },
 {
-"text": "one",
-"start": 0.24,
-"end": 0.5
+"text": "Reset",
+"start": 0.42,
+"end": 0.84
 },
 {
-"text": "way",
-"start": 0.5,
-"end": 0.66
+"text": "in",
+"start": 0.84,
+"end": 0.94
 },
 {
-"text": "for",
-"start": 0.66,
-"end": 0.82
+"text": "StuckFlow.",
+"start": 0.94,
+"end": 1.34
 },
 {
-"text": "you.",
-"start": 0.82,
-"end": 1.0
-},
-{
-"text": "Slow",
-"start": 1.54,
+"text": "Pick",
+"start": 1.64,
 "end": 1.86
 },
 {
-"text": "breathing,",
+"text": "what",
 "start": 1.86,
-"end": 2.18
+"end": 2.02
 },
 {
-"text": "about",
-"start": 2.4,
+"text": "you're",
+"start": 2.02,
+"end": 2.14
+},
+{
+"text": "going",
+"start": 2.14,
+"end": 2.3
+},
+{
+"text": "through,",
+"start": 2.3,
 "end": 2.52
 },
 {
-"text": "a",
+"text": "and",
 "start": 2.52,
-"end": 2.66
+"end": 2.82
 },
 {
-"text": "minute.",
-"start": 2.66,
-"end": 2.8
+"text": "answer",
+"start": 2.82,
+"end": 3.06
+},
+{
+"text": "a",
+"start": 3.06,
+"end": 3.2
+},
+{
+"text": "few",
+"start": 3.2,
+"end": 3.32
+},
+{
+"text": "quick",
+"start": 3.32,
+"end": 3.52
+},
+{
+"text": "questions.",
+"start": 3.52,
+"end": 3.82
 }
 ]
 }
