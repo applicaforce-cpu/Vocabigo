@@ -1,4 +1,4 @@
-# StuckFlow: tüm videolar (v01–v24), prompt formatında
+# StuckFlow: tüm videolar (v01–v25), prompt formatında
 
 Her blok tek başına bir prompt olarak kopyalanabilir (ör. ChatGPT'ye vererek benzer ama tekrarsız yeni bir video yazdırmak ya da başka dilde yeniden üretmek için).
 
@@ -786,4 +786,33 @@ Türkçe karşılığı:
 - StuckFlow'da New routine'e dokun. Üç küçük adım ekle. Create'e dokun.
 - Bir iş bittiğinde sadece sıradaki kutuyu işaretle.
 - Bir dahaki sefere arada takıldığında köprü zaten orada. Başlamak ücretsiz.
+```
+
+## v25: Gece yarısı, bir tık uzakta
+
+```
+StuckFlow için 9:16 dikey kısa video (v25), 30–35 sn.
+Başlık: Gece yarısı. Bu sabah istemediğin bir şeyi almana bir tık kaldı.
+Problem: Gece yarısı anlık satın alma dürtüsü
+Uygulama özelliği: Notes > Impulse note > Write and wait > (10 dk sonra) Do you still want it? > I'll pass
+Ses: Google Chirp3-HD Aoede, sıcak ve hafif hızlı
+Kapanış türü: Senin kararın + kartta "Free to start"
+Kapanış sloganı: StuckFlow. Wait ten. Then decide.
+Kapak: son karede (v25/kapak/)
+
+İngilizce seslendirme:
+- It's midnight. One click away from buying something you didn't want this morning.
+- Urges feel like now or never. But give one ten minutes, and it often shrinks.
+- So don't fight it. Park it.
+- In StuckFlow, open Notes, write the urge down, and tap write and wait.
+- Ten minutes later, it asks, do you still want it? Often, you'll tap, I'll pass.
+- And if you still want it? That's your call. Now it's a choice, not a click.
+
+Türkçe karşılığı:
+- Gece yarısı. Bu sabah istemediğin bir şeyi almana bir tık kaldı.
+- Dürtüler "ya şimdi ya hiç" gibi hissettirir. Ama birine on dakika ver, çoğu zaman küçülür.
+- O yüzden onunla kavga etme. Park et.
+- StuckFlow'da Notes'u aç, dürtüyü yaz ve "Write and wait"e dokun.
+- On dakika sonra soruyor: hâlâ istiyor musun? Çoğu zaman "I'll pass"e dokunacaksın.
+- Peki hâlâ istiyorsan? O senin kararın. Artık bir tık değil, bir seçim.
 ```

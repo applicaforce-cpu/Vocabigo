@@ -1,0 +1,79 @@
+{
+"words": [
+{
+"text": "Ten",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "minutes",
+"start": 0.1,
+"end": 0.28
+},
+{
+"text": "later,",
+"start": 0.28,
+"end": 0.54
+},
+{
+"text": "it",
+"start": 0.54,
+"end": 0.7
+},
+{
+"text": "asks,",
+"start": 0.7,
+"end": 0.96
+},
+{
+"text": "do",
+"start": 1.38,
+"end": 1.58
+},
+{
+"text": "you",
+"start": 1.58,
+"end": 1.66
+},
+{
+"text": "still",
+"start": 1.66,
+"end": 1.86
+},
+{
+"text": "want",
+"start": 1.86,
+"end": 2.12
+},
+{
+"text": "it?",
+"start": 2.12,
+"end": 2.26
+},
+{
+"text": "Often,",
+"start": 2.64,
+"end": 2.96
+},
+{
+"text": "you'll",
+"start": 2.96,
+"end": 3.22
+},
+{
+"text": "tap,",
+"start": 3.22,
+"end": 3.44
+},
+{
+"text": "I'll",
+"start": 3.8,
+"end": 3.94
+},
+{
+"text": "pass.",
+"start": 3.94,
+"end": 4.16
+}
+]
+}

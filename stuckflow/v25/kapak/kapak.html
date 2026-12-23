@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<style>
+@font-face { font-family: "PJS"; font-weight: 200 800; src: url(../assets/fonts/pjs-latin.woff2) format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "PJS", sans-serif; color: #ece8e1; background: radial-gradient(ellipse at 50% 25%, #1a1e27 0%, #101216 65%); overflow: hidden; position: relative; }
+.lg { position: absolute; display: flex; align-items: center; gap: 18px; font-weight: 800; letter-spacing: -0.04em; }
+.lg i { display: block; border-radius: 22%; background: url(../assets/endcard/logo.png) center/cover; box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+.lg b { color: #7f9cf5; font-weight: 800; }
+.tag { position: absolute; padding: 10px 26px; border-radius: 16px; background: rgba(127,156,245,.16); color: #7f9cf5; font-weight: 800; }
+h1 { position: absolute; font-weight: 800; line-height: .98; letter-spacing: -0.05em; }
+h1 em { font-style: normal; color: #7f9cf5; }
+.sub { position: absolute; font-weight: 700; color: #9aa0aa; letter-spacing: -0.02em; }
+.sub b { color: #ece8e1; font-weight: 800; }
+.pl { position: absolute; border-radius: 28px; background: #181b21; border: 2px solid #2a2f38; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.rw { position: absolute; border-radius: 14px; background: rgba(239,232,214,.05); display: flex; align-items: center; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.rw i { border-radius: 8px; border: 3px solid #9aa0aa; flex: none; }
+.rw.on { background: rgba(127,156,245,.14); box-shadow: 0 0 0 3px #7f9cf5; }
+.rw.dim { opacity: .35; }
+.rw u { text-decoration: none; margin-left: auto; padding: 2px 12px; border-radius: 8px; color: #101216; font-weight: 800; letter-spacing: .06em; }
+</style></head>
+<body>
+<div class="lg"><i></i><span>Stuck<b>Flow</b></span></div>
+<div class="tag">12:00 AM · Buy now?</div>
+<h1></h1>
+<div class="sub">Midnight urge? <b>Park it.</b></div>
+<div class="pl"></div>
+<script>
+const M = location.hash.slice(1), $ = s => document.querySelector(s);
+const HL = "Wait ten.<br/>Then<br/><em>decide</em>.";
+const L = {
+  v:  { W:1080,H:1920, lg:[90,290,70,52], tag:[90,410,38], h1:[90,500,140,HL], sub:[90,930,60], pl:[90,1050,900,500], f:36 },
+  ig: { W:1080,H:1440, lg:[90,70,66,48], tag:[90,180,36], h1:[90,265,124,HL], sub:[90,640,54], pl:[90,750,900,560], f:36 },
+  yt: { W:1280,H:720,  lg:[60,46,56,40], tag:[60,140,28], h1:[60,200,104,HL], sub:[60,545,44], pl:[680,150,570,420], f:22 },
+}[M];
+document.body.style.width = L.W + "px"; document.body.style.height = L.H + "px";
+const pos = (el, x, y) => { el.style.left = x + "px"; el.style.top = y + "px"; };
+let e = $(".lg"); pos(e, L.lg[0], L.lg[1]); e.style.fontSize = L.lg[3] + "px"; e.querySelector("i").style.width = e.querySelector("i").style.height = L.lg[2] + "px";
+e = $(".tag"); pos(e, L.tag[0], L.tag[1]); e.style.fontSize = L.tag[2] + "px";
+e = $("h1"); pos(e, L.h1[0], L.h1[1]); e.style.fontSize = L.h1[2] + "px"; e.innerHTML = L.h1[3];
+e = $(".sub"); pos(e, L.sub[0], L.sub[1]); e.style.fontSize = L.sub[2] + "px";
+const [px, py, pw, ph] = L.pl, pl = $(".pl"); pos(pl, px, py); pl.style.width = pw + "px"; pl.style.height = ph + "px";
+const f = L.f, sc = Math.min(pw / 300, ph / 420) * 0.8;
+pl.style.background = "transparent"; pl.style.border = "none"; pl.style.boxShadow = "none";
+pl.innerHTML = `<svg viewBox="0 0 300 420" style="position:absolute;left:${(pw-300*sc)/2}px;top:${(ph-420*sc)/2}px;width:${300*sc}px;height:${420*sc}px;overflow:visible;filter:drop-shadow(0 0 30px rgba(127,156,245,.35))"><path d="M20,10 H280 M20,410 H280 M40,10 C40,150 150,170 150,210 C150,250 40,270 40,410 M260,10 C260,150 150,170 150,210 C150,250 260,270 260,410" fill="none" stroke="#ece8e1" stroke-width="8" stroke-linecap="round"/><path d="M95,120 L205,120 C200,160 160,180 150,200 C140,180 100,160 95,120 Z" fill="#7f9cf5"/><rect x="146" y="200" width="8" height="150" rx="4" fill="#7f9cf5"/><path d="M58,395 L242,395 C232,345 180,330 150,325 C120,330 68,345 58,395 Z" fill="#7f9cf5"/></svg>`;
+</script></body></html>
