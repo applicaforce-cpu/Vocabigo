@@ -1,0 +1,44 @@
+{
+"words": [
+{
+"text": "How",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "has",
+"start": 0.1,
+"end": 0.28
+},
+{
+"text": "technology",
+"start": 0.28,
+"end": 0.92
+},
+{
+"text": "changed",
+"start": 0.92,
+"end": 1.38
+},
+{
+"text": "the",
+"start": 1.38,
+"end": 1.6
+},
+{
+"text": "way",
+"start": 1.6,
+"end": 1.74
+},
+{
+"text": "people",
+"start": 1.74,
+"end": 2.06
+},
+{
+"text": "communicate?",
+"start": 2.06,
+"end": 2.56
+}
+]
+}

@@ -1,0 +1,44 @@
+{
+"words": [
+{
+"text": "Do",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "you",
+"start": 0.1,
+"end": 0.2
+},
+{
+"text": "think",
+"start": 0.2,
+"end": 0.36
+},
+{
+"text": "that",
+"start": 0.36,
+"end": 0.54
+},
+{
+"text": "is",
+"start": 0.54,
+"end": 0.66
+},
+{
+"text": "a",
+"start": 0.66,
+"end": 0.78
+},
+{
+"text": "serious",
+"start": 0.78,
+"end": 1.12
+},
+{
+"text": "problem?",
+"start": 1.12,
+"end": 1.62
+}
+]
+}

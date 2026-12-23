@@ -1,0 +1,64 @@
+{
+"words": [
+{
+"text": "You",
+"start": 0.0,
+"end": 0.16
+},
+{
+"text": "know",
+"start": 0.16,
+"end": 0.34
+},
+{
+"text": "the",
+"start": 0.34,
+"end": 0.52
+},
+{
+"text": "answer.",
+"start": 0.52,
+"end": 0.84
+},
+{
+"text": "So",
+"start": 1.24,
+"end": 1.44
+},
+{
+"text": "why",
+"start": 1.44,
+"end": 1.72
+},
+{
+"text": "does",
+"start": 1.72,
+"end": 1.9
+},
+{
+"text": "it",
+"start": 1.9,
+"end": 2.02
+},
+{
+"text": "come",
+"start": 2.02,
+"end": 2.2
+},
+{
+"text": "out",
+"start": 2.2,
+"end": 2.42
+},
+{
+"text": "so",
+"start": 2.42,
+"end": 2.68
+},
+{
+"text": "slowly?",
+"start": 2.68,
+"end": 3.0
+}
+]
+}

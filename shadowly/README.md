@@ -18,7 +18,8 @@ Shorts / Reels / TikTok için dikey (1080x1920) tanıtım videoları. Anlatım y
 | `05-grammar-mistakes/shadowly-05-grammar-mistakes.mp4` | Gramer hatalarına mı takılıyorsun? (havalimanı; ücretsiz diyalog g-b1-2) | 34 sn |
 | `06-not-enough-words/shadowly-06-not-enough-words.mp4` | Yeterince kelime bilmediğini mi düşünüyorsun? (kafe; ücretsiz diyalog g-a2-6) | 32 sn |
 | `07-app-tour/shadowly-07-app-tour.mp4` | Çok çalıştın ama konuşamıyorsun: uygulama turu (7 adım) | 39 sn |
-| `08-ielts/shadowly-08-ielts.mp4` | IELTS için shadowing (Pro diyalog a-b1-6) | 47 sn |
+| `08-ielts/shadowly-08-ielts.mp4` | IELTS için shadowing (ilk sürüm, basit cümle) | 47 sn |
+| `08-ielts-v2/shadowly-08-ielts-v2.mp4` | IELTS Part 3, sınava uygun cümle (Pro diyalog a-c1-6) · **yayınlanacak sürüm** | 51 sn |
 
 ## Yeniden üretim
 1. `node 01-say-it-out-loud/tools/capture.js` – uygulama ekranları (`app/index.html`, İngilizce arayüz)

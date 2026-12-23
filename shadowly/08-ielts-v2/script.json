@@ -1,0 +1,210 @@
+{
+ "cta": "chat",
+ "colors": {
+  "dark": "#7a1630",
+  "light": "#fff3e6",
+  "ink": "#3d0a18",
+  "accent": "#ffd166"
+ },
+ "music": {
+  "bpm": 92,
+  "chords": [
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    262,
+    330,
+    392
+   ],
+   [
+    196,
+    247,
+    294
+   ]
+  ],
+  "arp": [
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   1
+  ]
+ },
+ "lines": {
+  "n1": [
+   "J",
+   0.95,
+   "Your IELTS speaking test starts. Your mind goes blank."
+  ],
+  "n2": [
+   "J",
+   0.95,
+   "You know the answer. So why does it come out so slowly?"
+  ],
+  "n3": [
+   "J",
+   0.95,
+   "Don't memorize long speeches. Shadow strong answers, one sentence at a time."
+  ],
+  "q": [
+   "D",
+   0.95,
+   "How has technology changed the way people communicate?"
+  ],
+  "bad": [
+   "C",
+   0.84,
+   "It make contact instant... but conversation is often shallow."
+  ],
+  "m1": [
+   "J",
+   0.95,
+   "The app shows the words you missed."
+  ],
+  "m2": [
+   "J",
+   0.95,
+   "Listen, and say it just behind the voice."
+  ],
+  "m3": [
+   "J",
+   0.95,
+   "Now try again."
+  ],
+  "model": [
+   "F",
+   0.86,
+   "It has made contact instant, but conversations are often shallower."
+  ],
+  "good": [
+   "C",
+   0.96,
+   "It has made contact instant, but conversations are often shallower."
+  ],
+  "q2": [
+   "D",
+   0.95,
+   "Do you think that is a serious problem?"
+  ],
+  "n4": [
+   "J",
+   0.95,
+   "Shadowing can help you sound more natural."
+  ],
+  "end": [
+   "J",
+   0.95,
+   "But what if the examiner asks something new? Follow for the next one."
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "exam",
+   "say": [
+    "n1"
+   ]
+  },
+  {
+   "type": "hook",
+   "tone": "light",
+   "art": "exam",
+   "say": [
+    "n2",
+    "n3"
+   ]
+  },
+  {
+   "type": "talk",
+   "title": "IELTS Speaking Part 3",
+   "say": [
+    "q",
+    "bad"
+   ],
+   "who": [
+    [
+     "EXAMINER",
+     false
+    ],
+    [
+     "YOU",
+     true
+    ]
+   ],
+   "tops": [
+    380,
+    950
+   ]
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "y": 130,
+   "sfx": "wrong",
+   "hold": 0.8
+  },
+  {
+   "type": "shadow",
+   "say": "m2",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "shadow",
+   "say": "m3",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "title": "Much better",
+   "img": "good",
+   "say": [
+    "n4"
+   ],
+   "y": 130,
+   "sfx": "right",
+   "hold": 0.4
+  },
+  {
+   "type": "talk",
+   "title": "Follow-up question",
+   "say": [
+    "q2"
+   ],
+   "who": [
+    [
+     "EXAMINER",
+     false
+    ]
+   ],
+   "tops": [
+    700
+   ]
+  },
+  {
+   "type": "hook",
+   "art": "exam",
+   "say": [
+    "end"
+   ]
+  }
+ ]
+}
