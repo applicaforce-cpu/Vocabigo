@@ -9,7 +9,7 @@
 2. "Your cart at midnight is not your real wish list." (Gece yarısı sepetin, gerçek istek listen değil.)
 3. "That urge says now or never. It's lying." (O dürtü "ya şimdi ya hiç" diyor. Yalan söylüyor.)
 
-Sürüm 3: kapanış sesine ve kartına "ADHD Life Assistant" eklendi (video 31,9 sn). Sürüm 2: slogan "Wait ten. Then decide." yerine daha genel "Pause. Then flow." oldu (kullanıcı geri bildirimi); kapak başlığı "Midnight urge? Pause." oldu. Sürüm 1 ve eski kapaklar arşivde.
+Sürüm 4: slogan yalnızca "StuckFlow, your ADHD life assistant." (konu sloganı kaldırıldı; video 30,1 sn). Sürüm 3: kapanışa "ADHD Life Assistant" eklenmişti. Sürüm 2: slogan "Wait ten. Then decide." yerine daha genel "Pause. Then flow." oldu (kullanıcı geri bildirimi); kapak başlığı "Midnight urge? Pause." oldu. Sürüm 1 ve eski kapaklar arşivde.
 
 ## 3. Saniye saniye akış (video 24,7 sn + kapanış kartı 4,9 sn + 0,5 sn kapak karesi = 30,2 sn)
 Story-loop: Risk (gece yarısı, bir tık uzakta) → Ters köşe (dürtü "ya şimdi ya hiç" gibi hissettirir ama on dakikada çoğu zaman küçülür) → Çözüm (kavga etme, park et) → Senin kararın.
@@ -21,18 +21,18 @@ Story-loop: Risk (gece yarısı, bir tık uzakta) → Ters köşe (dürtü "ya �
 | 10,6–14,7 | In StuckFlow, open Notes, write the urge down, and tap write and wait. | **Gerçek ekran kaydı:** Today → Notes → Impulse note'a "Order new headphones" yazılır → Write and wait ("Waiting: 10 min left"). Başlık: "Write it. Then wait." |
 | 15,1–19,5 | Ten minutes later, it asks, do you still want it? Often, you'll tap, I'll pass. | **Gerçek ekran kaydı:** "⏱ 10 minutes later" etiketi (zaman atlandığını açıkça gösterir) → "Do you still want it?" → I'll pass → "You passed". Başlık: "Still want it? Tap." |
 | 20,1–24,4 | And if you still want it? That's your call. Now it's a choice, not a click. | "Still want it? Your call." "I'll pass" ve "Yes, I do" düğmeleri; "A choice, not a ~~click~~." |
-| 24,7–29,6 | StuckFlow. Pause. Then flow. | v25'e özel kapanış: kum saati, üstteki kum alta akar; "Pause. Then flow.", logo ve isim, altında "ADHD LIFE ASSISTANT", App Store ve Google Play rozetleri, altında kısa çağrı "Free to start" |
+| 24,7–29,6 | StuckFlow. Pause. Then flow. | v25'e özel kapanış: kum saati, üstteki kum alta akar; "Your ADHD life assistant.", logo ve isim, App Store ve Google Play rozetleri, altında kısa çağrı "Free to start" |
 | 29,6–30,2 | (sessiz) | Kapak karesi |
 
 ## 4. Seslendirme metni
-**EN (Aoede, hız 1.18; slogan 1.25)**
+**EN (Aoede, hız 1.18)**
 > It's midnight. One click away from buying something you didn't want this morning.
 > Urges feel like now or never. But give one ten minutes, and it often shrinks.
 > So don't fight it. Park it.
 > In StuckFlow, open Notes, write the urge down, and tap write and wait.
 > Ten minutes later, it asks, do you still want it? Often, you'll tap, I'll pass.
 > And if you still want it? That's your call. Now it's a choice, not a click.
-> StuckFlow, your ADHD life assistant. Pause. Then flow.
+> StuckFlow, your ADHD life assistant.
 
 **TR**
 > Gece yarısı. Bu sabah istemediğin bir şeyi almana bir tık kaldı.
@@ -41,7 +41,7 @@ Story-loop: Risk (gece yarısı, bir tık uzakta) → Ters köşe (dürtü "ya �
 > StuckFlow'da Notes'u aç, dürtüyü yaz ve "Write and wait"e dokun.
 > On dakika sonra soruyor: hâlâ istiyor musun? Çoğu zaman "I'll pass"e dokunacaksın.
 > Peki hâlâ istiyorsan? O senin kararın. Artık bir tık değil, bir seçim.
-> StuckFlow, senin DEHB yaşam asistanın. Dur. Sonra akışına dön.
+> StuckFlow, senin DEHB yaşam asistanın.
 
 ## 5. Sahne sahne görsel ve video promptları
 1. **Gece yarısı sepeti (0–4 sn):** Titanyum grisi zemin, inci beyazı yazı, safir mavisi vurgu. Ortada zarif bir ürün kartı: çizgisel kulaklık, ad, "You didn't want these this morning." ve safir "Buy now" düğmesi; inci rengi imleç düğmeye süzülür, düğme parlar.
@@ -52,7 +52,7 @@ Story-loop: Risk (gece yarısı, bir tık uzakta) → Ters köşe (dürtü "ya �
 6. **Kapanış (24–30 sn):** İnci çizgili kum saati, safir kum yukarıdan aşağı akar; slogan, logo, rozetler, "Free to start".
 
 ## 6. Ekran yazıları
-It's midnight. · 11:58 PM / 12:00 AM · Noise-cancelling headphones · You didn't want these this morning. · Buy now · Urges feel like now or never. · NOW OR NEVER · now / 10 min · it shrinks · Don't fight it. Park it. · P · 10 MIN · Write it. Then wait. · ⏱ 10 minutes later · Still want it? Tap. · Still want it? Your call. · I'll pass / Yes, I do · A choice, not a click. · Pause. Then flow. · Free to start
+It's midnight. · 11:58 PM / 12:00 AM · Noise-cancelling headphones · You didn't want these this morning. · Buy now · Urges feel like now or never. · NOW OR NEVER · now / 10 min · it shrinks · Don't fight it. Park it. · P · 10 MIN · Write it. Then wait. · ⏱ 10 minutes later · Still want it? Tap. · Still want it? Your call. · I'll pass / Yes, I do · A choice, not a click. · Your ADHD life assistant. · Free to start
 (Altyazılar kelime kelime, büyük ve tek satır.)
 
 ## 7. Özelliğin bağlanma şekli

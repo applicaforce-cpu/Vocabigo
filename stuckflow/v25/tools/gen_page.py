@@ -93,9 +93,9 @@ h=open(out).read()
 h=_r.sub(r'      #endcard \{.*?#endcard \.d \{[^\n]*\n', '''      #endcard { background: radial-gradient(ellipse at 50% 28%, #1a1e27 0%, #101216 62%); opacity: 0; color: var(--fg); }
       #endcard .hg { position: absolute; left: 50%; top: 250px; width: 300px; height: 420px; margin-left: -150px; }
       #endcard .hg svg { width: 300px; height: 420px; overflow: visible; }
-      #endcard .tg { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-size: 104px; font-weight: 800; line-height: 1.02; letter-spacing: -0.05em; }
+      #endcard .tg { position: absolute; left: 0; right: 0; top: 720px; text-align: center; font-size: 96px; font-weight: 800; line-height: 1.02; letter-spacing: -0.05em; }
       #endcard .tg b { color: var(--a1); font-weight: 800; }
-      #endcard .hdr { position: absolute; left: 0; right: 0; top: 955px; display: flex; align-items: center; justify-content: center; gap: 22px; }
+      #endcard .hdr { position: absolute; left: 0; right: 0; top: 980px; display: flex; align-items: center; justify-content: center; gap: 22px; }
       #endcard .lg { width: 86px; height: 86px; border-radius: 22px; background: url(assets/endcard/logo.png) center/cover; box-shadow: 0 10px 28px rgba(0,0,0,.45); }
       #endcard .w { font-size: 62px; font-weight: 800; letter-spacing: -0.05em; }
       #endcard .w b { color: var(--a1); font-weight: 800; }
@@ -112,9 +112,8 @@ HG='''<svg viewBox="0 0 300 420"><path d="M20,10 H280 M20,410 H280 M40,10 C40,15
 <path id="sB" d="M58,395 L242,395 C232,330 175,300 150,290 C125,300 68,330 58,395 Z" fill="#7f9cf5"/></svg>'''
 h=_r.sub(r'(<div id="endcard"[^>]*>).*?(<div class="badges">)', lambda m: m.group(1)+f'''
         <div class="hg">{HG}</div>
-        <div class="tg">Pause.<br/><b>Then flow.</b></div>
+        <div class="tg">Your ADHD<br/><b>life assistant.</b></div>
         <div class="hdr"><div class="lg"></div><div class="w">Stuck<b>Flow</b></div></div>
-        <div class="sb">ADHD LIFE ASSISTANT</div>
         '''+m.group(2), h, count=1, flags=_r.S)
 h=h.replace('<div class="d">','<div class="fs">Free to start</div>\n        <div class="d">',1) if 'class="fs"' not in h else h
 h=_r.sub(r'      tl\.from\("#endcard \.lg".*?\n.*?\n.*?\n.*?#endcard \.f span.*?\n', '''      tl.from("#endcard .hg", { y: -30, opacity: 0, duration: 0.4, ease: "power3.out" }, C.end);
@@ -122,7 +121,7 @@ h=_r.sub(r'      tl\.from\("#endcard \.lg".*?\n.*?\n.*?\n.*?#endcard \.f span.*?
       tl.fromTo("#sB", { scaleY: 0.05 }, { scaleY: 1, transformOrigin: "50% 100%", duration: 2.6, ease: "none" }, C.end + 0.3);
       tl.fromTo("#sS", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, C.end + 0.3); tl.to("#sS", { opacity: 0, duration: 0.2 }, C.end + 2.8);
       tl.from("#endcard .tg", { y: 30, opacity: 0, duration: 0.45, ease: "power3.out" }, C.end + 0.25);
-      tl.from(["#endcard .hdr", "#endcard .sb", "#endcard .fs"], { y: 20, opacity: 0, duration: 0.4, ease: "power3.out" }, C.end + 0.6);
+      tl.from(["#endcard .hdr", "#endcard .fs"], { y: 20, opacity: 0, duration: 0.4, ease: "power3.out" }, C.end + 0.6);
 ''', h, count=1, flags=_r.S)
 T=[(658,1530),(416,623),(702,623),(343,815)]
 tps=''.join(f'        <div class="tp" id="t{i+1}" style="left:{x}px;top:{y}px"></div>\n' for i,(x,y) in enumerate(T))
@@ -141,4 +140,4 @@ h=h.replace('    </style>','''      .vid { position: absolute; left: 232px; top:
       #appt2 em { font-style: normal; color: var(--a1); }
     </style>''',1)
 open(out,'w').write(h)
-assert "Then flow" in h and 'C.end + 0.6' in h and 'class="fs"' in h and 'id="t4"' in h, 'endcard regex'
+assert "life assistant" in h and 'C.end + 0.6' in h and 'class="fs"' in h and 'id="t4"' in h, 'endcard regex'
