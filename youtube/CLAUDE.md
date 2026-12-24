@@ -19,3 +19,6 @@ Kullanıcıyla Türkçe konuş; videolar İngilizce. Düşük token önceliklidi
 images.py <slug> → pick.py <slug> "secim 1:2 ..." → tts.py → subtitles.py → render.py → check.py  (hepsi scripts/ altında, tekrar çalıştırılabilir)
 music.py ["File:...ogg"] — müzik kitaplığı. Konular: topics.md
 Test videosu: scenes.json içinde "test": true (süre sınırı 45-90 sn).
+
+## Kanal tarzı (kullanıcı brief'i)
+Sinematik belgesel; doğal İngiliz İngilizcesi (British); 10-11 dk, ~1300-1500 kelime; 30-45 sn'de bir yeni soru; gerçek / yorum / spekülasyon ayrımı; "Welcome", "In today's video" yok.
