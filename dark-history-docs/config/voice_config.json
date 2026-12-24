@@ -1,0 +1,9 @@
+{
+  "provider": "google-cloud-tts",
+  "languageCode": "en-GB",
+  "voice": null,
+  "voice_candidates": [],
+  "speakingRate": 1.0,
+  "pause_sentence_group_s": 0.5,
+  "pause_section_s": 1.0
+}

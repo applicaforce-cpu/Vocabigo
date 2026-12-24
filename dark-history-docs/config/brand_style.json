@@ -1,0 +1,11 @@
+{
+  "background": "#0B1012",
+  "background_navy": "#0F1B2E",
+  "historical": "#F4A261",
+  "alternate": "#2DD4BF",
+  "water_route": "#2DD4BF",
+  "text": "#E5E7EB",
+  "line": "#E5E7EB",
+  "video": {"width": 1920, "height": 1080, "fps": 30},
+  "audio": {"sample_rate": 48000, "lufs": -14, "lufs_tolerance": 1, "true_peak_db": -1.0}
+}
