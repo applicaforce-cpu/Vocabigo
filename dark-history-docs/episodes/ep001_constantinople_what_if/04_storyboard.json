@@ -1,0 +1,435 @@
+{
+ "status": "draft",
+ "scenes": [
+  {
+   "id": "s01_1",
+   "section": "opening",
+   "narration": "Put two maps of the eastern Mediterranean side by side. On the first sits the Istanbul we know: an imperial capital linking two seas, anchored by Ottoman domes and broad market districts.",
+   "engine": "remotion",
+   "visual": "Split screen; left map draws in (amber)",
+   "on_screen": "HISTORICAL 1557+ · ISTANBUL",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s01_2",
+   "section": "opening",
+   "narration": "On the second map, the city is still right there—same peninsula, same Golden Horn, same deep harbour. Yet the name has never changed. Constantinople remains a modest Christian enclave ringed by Ottoman borders, surviving past the spring of 1453.",
+   "engine": "remotion",
+   "visual": "Right map draws same peninsula (turquoise), Ottoman border ring",
+   "on_screen": "ALTERNATE 1453+ · CONSTANTINOPLE",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s01_3",
+   "section": "opening",
+   "narration": "That single divergence alters far more than a flag on the walls.",
+   "engine": "remotion",
+   "visual": "Both maps breathe; divergence line pulses on 1453",
+   "on_screen": "1453",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s01_4",
+   "section": "opening",
+   "narration": "Over the next ten minutes, let us trace how a surviving Byzantine capital reshapes maritime trade, Greek scholarship, Moscow’s imperial myths, and the Ottoman world itself.",
+   "engine": "remotion",
+   "visual": "Four icons appear on the spoken words",
+   "on_screen": "TRADE · BOOKS · MOSCOW · OTTOMANS",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s02_1",
+   "section": "context_siege",
+   "narration": "To see how plausible that outcome was, step briefly into April 1453. Civil wars, recurring plague, and the Crusader sack of 1204 had shrunk Constantinople far below its medieval peak. With no census surviving, historians usually estimate around fifty thousand inhabitants across working neighbourhoods, monasteries, and harbours interspersed with gardens and neglected ground.",
+   "engine": "remotion",
+   "visual": "Peninsula drawing: neighbourhoods, monasteries, harbours, garden patches",
+   "on_screen": "~50,000 (est.)",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s02_2",
+   "section": "context_siege",
+   "narration": "Outside waited the twenty-one-year-old Sultan Mehmed II. His new fortress of Rumeli Hisarı, raised on the European Bosphorus shore in 1452, already choked traffic from the Black Sea.",
+   "engine": "remotion",
+   "visual": "Bosphorus narrows; 1452 fortress marker chokes the sea lane",
+   "on_screen": "Rumeli Hisarı · 1452",
+   "asset_query": "Rumeli Hisarı",
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s02_3",
+   "section": "context_siege",
+   "narration": "Heavy artillery then opened fire against the western land walls, led by a massive bronze bombard cast by the Hungarian founder Orban.",
+   "engine": "asset",
+   "visual": "Slow push-in on a public-domain 15th-century cannon image",
+   "on_screen": "Orban",
+   "asset_query": "Dardanelles Gun bombard engraving",
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s02_4",
+   "section": "context_siege",
+   "narration": "Cumbersome to haul and slow to cool and reload, it fired sparingly, yet its heavy stone shot steadily battered the outer defences.",
+   "engine": "manim",
+   "visual": "Horizontal time bar: fire, cool, reload rhythm",
+   "on_screen": "Slow to cool and reload",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s03_1",
+   "section": "ships",
+   "narration": "Yet the Golden Horn stayed shut behind a heavy iron chain floated on wooden buoys, keeping Ottoman vessels outside while Byzantine and Italian ships sheltered within.",
+   "engine": "remotion",
+   "visual": "Golden Horn top view; locked red chain",
+   "on_screen": "Iron chain",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s03_2",
+   "section": "ships",
+   "narration": "Around the twenty-second of April 1453, Mehmed bypassed the barrier by land. Crews cleared a steep track across the hillside behind Galata, skirting the Genoese quarter, and laid greased wooden planks and rollers down towards the upper harbour. Accounts differ sharply on both the exact route and the fleet’s size; historians commonly treat several dozen lighter vessels, often cited as roughly sixty to seventy in traditional estimates, as plausible rather than certain.",
+   "engine": "remotion",
+   "visual": "Dashed night route behind Galata towards Kasımpaşa",
+   "on_screen": "~22 April 1453 · Route debated",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s03_3",
+   "section": "ships",
+   "narration": "Dragged by oxen and labourers under cover of artillery fire along the strait, those hulls appeared inside the Horn by morning, forcing Emperor Constantine XI to spread scarce defenders thinner along the sea walls.",
+   "engine": "manim",
+   "visual": "Elevation section: small galley silhouettes sliding on rollers, then defence arrows spread along sea walls",
+   "on_screen": "~60–70 traditional est.",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s04_1",
+   "section": "assault_fork",
+   "narration": "Even had that crossing failed, the siege would scarcely have ended overnight; Ottoman artillery and infantry still outnumbered the garrison along the land walls.",
+   "engine": "remotion",
+   "visual": "Land walls diagram",
+   "on_screen": null,
+   "asset_query": "Theodosian Walls engraving",
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s04_2",
+   "section": "assault_fork",
+   "narration": "Historically, the final assault on the twenty-ninth of May broke the city through combined exhaustion, sustained bombardment, breaches across the defences, and the wounding of the Genoese commander Giovanni Giustiniani, whose retreat shook morale at a decisive hour.",
+   "engine": "remotion",
+   "visual": "Four factors light up on the spoken words",
+   "on_screen": "Fatigue · Bombardment · Breaches · Giustiniani wounded",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s04_3",
+   "section": "assault_fork",
+   "narration": "For our alternate timeline, suppose that combination tilts the other way: stiffer resistance, relief fears from the West, and arguments by Grand Vizier Çandarlı Halil Pasha persuade Mehmed to lift the siege as a strategic pause rather than a permanent defeat.",
+   "engine": "remotion",
+   "visual": "Decision tree splits in two",
+   "on_screen": "29 May 1453: Breach | Alternate: Strategic Pause (Çandarlı)",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s05_1",
+   "section": "trade_oceans",
+   "narration": "Start with the question most viewers ask first: what changes along the trade routes? In this alternate timeline, Constantinople remains an independent Christian port surrounded by Ottoman customs, overland highways, and garrisons.",
+   "engine": "remotion",
+   "visual": "East Mediterranean and Black Sea map; question highlights",
+   "on_screen": "Trade routes",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s05_2",
+   "section": "trade_oceans",
+   "narration": "Which states feel the shift immediately? Venice and Genoa, the maritime republics whose Black Sea colonies and grain shipments rely on open passage through the straits, alongside the Ottoman state itself and the Mamluk Sultanate controlling Egypt’s Red Sea links.",
+   "engine": "remotion",
+   "visual": "Venice, Genoa, Ottoman roads, Mamluk Red Sea appear on cue",
+   "on_screen": "Who feels it?",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s05_3",
+   "section": "trade_oceans",
+   "narration": "To buy mercenaries, grain, and naval backing, Byzantine emperors likely extend still broader commercial privileges to Venetian and Genoese merchants, trading practical autonomy for survival. Meanwhile, Ottoman administrators cannot unify the straits under one tax regime, forcing negotiated tolls and tense truces.",
+   "engine": "remotion",
+   "visual": "Two-way negotiation and toll line across the straits",
+   "on_screen": "Tolls · Truces",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s05_4",
+   "section": "trade_oceans",
+   "narration": "What follows next? Contrary to textbook myth, Europe’s push south along Africa does not halt. Portuguese captains had already begun exploring the West African coast decades before 1453, driven by competition, gold, and direct Asian spice access. In our actual history, Bartolomeu Dias rounded the Cape of Good Hope in 1488 and Vasco da Gama reached India in 1498; those Atlantic ventures still unfold.",
+   "engine": "remotion",
+   "visual": "West African coast; 1488 and 1498 routes draw",
+   "on_screen": "Dias 1488 · da Gama 1498",
+   "asset_query": "Cantino planisphere",
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s05_5",
+   "section": "trade_oceans",
+   "narration": "What shifts is the eastern bargain: Italian leverage in the Black Sea lingers longer, raising the friction between land-based Ottoman power and maritime Europe.",
+   "engine": "remotion",
+   "visual": "Back to the straits; Black Sea lanes glow",
+   "on_screen": "The eastern bargain",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s06_1",
+   "section": "knowledge",
+   "narration": "Now follow the second shift: what changes in the world of scholarship and books? Historically, the Italian Renaissance did not begin in 1453. Greek scholars had been travelling west long before the siege.",
+   "engine": "asset",
+   "visual": "Public-domain Renaissance view, then timeline bar enters",
+   "on_screen": null,
+   "asset_query": "Florence 15th century view woodcut",
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s06_2",
+   "section": "knowledge",
+   "narration": "Manuel Chrysoloras taught Greek in Florence around 1397, and Cardinal Bessarion moved into the Latin Church orbit after the Council of Florence in the late 1430s, donating his celebrated manuscript library to Venice in 1468. So Florence, Rome, and Venice are affected alongside Constantinople, yet Italy’s universities, emerging printing houses, and wealthy patrons keep driving humanist study regardless.",
+   "engine": "remotion",
+   "visual": "Timeline with portraits",
+   "on_screen": "~1397 Chrysoloras · 1438–39 Florence · 1468 Venice",
+   "asset_query": "Bessarion portrait; Manuel Chrysoloras portrait",
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s06_3",
+   "section": "knowledge",
+   "narration": "What changes in our alternate scenario is the circulation network.",
+   "engine": "asset",
+   "visual": "Italian university and printing-house engraving",
+   "on_screen": null,
+   "asset_query": "printing press 15th century engraving",
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s06_4",
+   "section": "knowledge",
+   "narration": "Instead of monastic holdings dispersing abruptly through collapse and exile, Greek manuscripts remain anchored inside working libraries, churches, and court circles on the Bosphorus.",
+   "engine": "manim",
+   "visual": "Manuscripts scatter one way",
+   "on_screen": "Dispersal",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s06_5",
+   "section": "knowledge",
+   "narration": "The consequence is a two-centred scholarly world: students and envoys still travel across the Adriatic, copying texts and translating philosophy, but Constantinople competes with Italian cities for patronage and prestige, preserving a livelier eastern centre for classical Greek learning longer into the early modern age.",
+   "engine": "manim",
+   "visual": "Two-centre circulation network",
+   "on_screen": "Two centres",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s07_1",
+   "section": "moscow_balkans",
+   "narration": "Look north across the Black Sea, and the political ripple grows sharper. What changes here is religious legitimacy. In actual history, Muscovy’s claim to be the Third Rome developed slowly, rather than as an automatic consequence of 1453.",
+   "engine": "remotion",
+   "visual": "Map pans north across the Black Sea",
+   "on_screen": "Religious legitimacy",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s07_2",
+   "section": "moscow_balkans",
+   "narration": "Grand Prince Ivan III strengthened ties to Byzantine prestige in 1472 by marrying Zoe, later Sophia, Palaiologina, niece of Constantine XI. Decades later, in the early sixteenth century, the monk Philotheus of Pskov articulated Moscow as the enduring seat of Orthodox guardianship.",
+   "engine": "remotion",
+   "visual": "Timeline",
+   "on_screen": "1453 → 1472 Ivan III & Zoe/Sophia → early 1500s Philotheus",
+   "asset_query": "Sophia Palaiologina; Ivan III portrait",
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s07_3",
+   "section": "moscow_balkans",
+   "narration": "Which states feel the alternate timeline? Principally Muscovy, alongside Hungary, Wallachia, Moldavia, and Venice along the Balkan frontier.",
+   "engine": "remotion",
+   "visual": "Moscow, Hungary, Wallachia, Moldavia, Venice light up",
+   "on_screen": "Which states?",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s07_4",
+   "section": "moscow_balkans",
+   "narration": "With a living emperor and unbroken patriarchate still seated in Constantinople, Moscow does not lose the capacity to imagine a sacred imperial mission, yet claiming sole succession grows far more contested. Meanwhile, Balkan rulers gain a potent diplomatic emblem for rallying alliances and resisting Ottoman advance. The downstream consequence is a more crowded, cautious eastern European arena, even though symbolic defiance still cannot replenish Byzantium’s treasury or guarantee decades of safety.",
+   "engine": "remotion",
+   "visual": "Constantinople node burns steadily; alliance lines",
+   "on_screen": "Living Emperor & Patriarchate",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s08_1",
+   "section": "ottoman_without",
+   "narration": "Now turn to the state most profoundly reshaped of all: the Ottoman Empire itself. What changes first? The geography of the capital.",
+   "engine": "remotion",
+   "visual": "Ottoman map; capital question",
+   "on_screen": "The capital",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s08_2",
+   "section": "ottoman_without",
+   "narration": "Before 1453, the Ottomans already possessed a maturing urban and administrative tradition. Bursa had served as an early fourteenth-century capital, while Edirne functioned as the principal European seat of governance before the conquest.",
+   "engine": "remotion",
+   "visual": "Bursa and Edirne pins",
+   "on_screen": "Bursa · 14th c. Early Capital · Silk & Waqfs | Edirne · Pre-1453 Main Seat · Thrace",
+   "asset_query": "Bursa engraving; Edirne engraving",
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s08_3",
+   "section": "ottoman_without",
+   "narration": "If Constantinople remains outside Ottoman hands, Edirne very likely serves as the dynasty’s primary capital far longer, expanding along its river valleys with new palaces, barracks, and judicial centres, while Bursa continues thriving as a powerhouse of silk commerce, charitable endowments, and scholarship.",
+   "engine": "asset",
+   "visual": "Public-domain Edirne view, slow pan",
+   "on_screen": "Edirne",
+   "asset_query": "Adrianople engraving",
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s08_4",
+   "section": "ottoman_without",
+   "narration": "Which neighbouring regions feel that shift? The Balkans, Hungary, and Anatolia, because imperial roads, tax collection, and diplomatic embassies orient themselves around inland Thrace rather than the Bosphorus.",
+   "engine": "remotion",
+   "visual": "Roads, tax and envoy arrows converge on Edirne; Constantinople in a separate ring",
+   "on_screen": null,
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s08_5",
+   "section": "ottoman_without",
+   "narration": "Crucially, Ottoman growth does not stall. Architects, jurists, and scholars still rise within an expanding state, yet without a single harbour-capital anchoring both Europe and Asia, their monuments and institutions disperse across several cities at a different scale and political rhythm.",
+   "engine": "remotion",
+   "visual": "Monuments spread across several cities",
+   "on_screen": null,
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s09_1",
+   "section": "built_1453",
+   "narration": "Place that alternative map beside actual history, and the scale of what followed 1453 becomes clear. The conquest did not invent Ottoman civilisation; it handed an expanding empire an unmatched capital fusing deep-water harbours, overland crossroads, and Roman imperial legacy.",
+   "engine": "remotion",
+   "visual": "Two maps return briefly, historical side expands",
+   "on_screen": "What 1453 built",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s09_2",
+   "section": "built_1453",
+   "narration": "Mehmed II repopulated the city through two distinct policies: voluntary migration drawn by tax exemptions and property incentives, and compulsory resettlement, known as sürgün, relocating Muslim, Christian, and Jewish households from Anatolia and the Balkans.",
+   "engine": "remotion",
+   "visual": "Two-colour migration arrows",
+   "on_screen": "Voluntary Migration · Sürgün",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s09_3",
+   "section": "built_1453",
+   "narration": "Harbours reopened, hans multiplied, and the Grand Bazaar emerged gradually, expanding from early vaulted stone market halls, the bedestens, into covered streets linking caravan routes to sea docks.",
+   "engine": "manim",
+   "visual": "Floor plan grows from bedestens to covered bazaar",
+   "on_screen": "Grand Bazaar",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s09_4",
+   "section": "built_1453",
+   "narration": "Completed in 1470, the Fatih Complex joined a mosque with the Sahn-ı Seman colleges, a darüşşifa hospital, an imaret public kitchen, and libraries under the vakıf endowment system.",
+   "engine": "remotion",
+   "visual": "Fatih Complex layout",
+   "on_screen": "Fatih Complex 1470 · Sahn-ı Seman · Darüşşifa · Imaret · Vakıf",
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s09_5",
+   "section": "built_1453",
+   "narration": "In the early 1470s, the Timurid-trained astronomer and mathematician Ali Qushji arrived in Istanbul, teaching mathematical sciences in its leading madrasas.",
+   "engine": "asset",
+   "visual": "Portrait or manuscript page",
+   "on_screen": "Ali Qushji · early 1470s",
+   "asset_query": "Ali Qushji manuscript",
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s09_6",
+   "section": "built_1453",
+   "narration": "A century later, Mimar Sinan reshaped the skyline and water supply with aqueducts, bridges, and the Süleymaniye Complex, completed in 1557, integrating mosque, colleges, hospital, bathhouse, and public kitchen.",
+   "engine": "asset",
+   "visual": "Süleymaniye engraving, then aqueduct line draws",
+   "on_screen": "Süleymaniye · 1557",
+   "asset_query": "Suleymaniye mosque engraving",
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s09_7",
+   "section": "built_1453",
+   "narration": "Without 1453, Ottoman architects and scholars could still have built lasting work in Edirne or Bursa, yet within a very different urban and political setting.",
+   "engine": "remotion",
+   "visual": "Edirne/Bursa fade in beside an unbuilt skyline",
+   "on_screen": null,
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s10_1",
+   "section": "closing",
+   "narration": "Place those two maps side by side one final time. Neither version erases a civilisation, and neither turns on a single stray oar or broken wheel. Instead, each traces what happens when a crossroads changes hands, or keeps its old masters.",
+   "engine": "remotion",
+   "visual": "The opening two maps, identical layout",
+   "on_screen": null,
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s10_2",
+   "section": "closing",
+   "narration": "On one sheet, Istanbul grows into the monumental anchor linking Ottoman institutions, caravan commerce, and three continents. On the other, Constantinople breathes on behind ancient walls, steering merchants, scholars, and rival crowns onto quieter, more divided paths. The same peninsula rests on the same waters.",
+   "engine": "remotion",
+   "visual": "Network lines simplify on each side",
+   "on_screen": null,
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  },
+  {
+   "id": "s10_3",
+   "section": "closing",
+   "narration": "Look closely, though, and the world around it belongs to two entirely different futures.",
+   "engine": "remotion",
+   "visual": "Lines settle into one peninsula silhouette; slow zoom-out, fade to black",
+   "on_screen": null,
+   "asset_query": null,
+   "cut": "whisper: first word of narration"
+  }
+ ]
+}

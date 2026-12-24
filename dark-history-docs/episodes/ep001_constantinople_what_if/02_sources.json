@@ -1,0 +1,190 @@
+{
+ "method": "Online encyclopaedia pages read as search extracts; listed books and primary chronicles were NOT consulted.",
+ "claims": [
+  {
+   "claim": "~50,000 inhabitants (estimate)",
+   "status": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Byzantine_Empire_under_the_Palaiologos_dynasty"
+   ],
+   "note": ""
+  },
+  {
+   "claim": "Rumeli Hisarı, 1452",
+   "status": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
+   ],
+   "note": "Built 1451–52."
+  },
+  {
+   "claim": "Orban, Hungarian founder, slow bronze bombard",
+   "status": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+    "https://www.worldhistory.org/article/1180/1453-the-fall-of-constantinople/"
+   ],
+   "note": "Shot weight differs between sources; keep qualitative."
+  },
+  {
+   "claim": "Chain across the Golden Horn on floats",
+   "status": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
+   ],
+   "note": ""
+  },
+  {
+   "claim": "Ships hauled overland ~22 April",
+   "status": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+    "https://www.worldhistory.org/article/1180/1453-the-fall-of-constantinople/"
+   ],
+   "note": ""
+  },
+  {
+   "claim": "Roughly 60–70 ships",
+   "status": "disputed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
+   ],
+   "note": "An extract also gives 80. Script already hedges."
+  },
+  {
+   "claim": "29 May; Giustiniani wounded",
+   "status": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+    "https://www.worldhistory.org/article/1180/1453-the-fall-of-constantinople/"
+   ],
+   "note": ""
+  },
+  {
+   "claim": "Halil Pasha argued for lifting the siege",
+   "status": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
+   ],
+   "note": ""
+  },
+  {
+   "claim": "Chrysoloras taught in Florence c.1397",
+   "status": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Manuel_Chrysoloras"
+   ],
+   "note": ""
+  },
+  {
+   "claim": "Council of Ferrara–Florence 1438–39; Bessarion gift to Venice 1468",
+   "status": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Biblioteca_Marciana",
+    "https://en.wikipedia.org/wiki/Bessarion"
+   ],
+   "note": ""
+  },
+  {
+   "claim": "Dias 1488",
+   "status": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Age_of_Discovery"
+   ],
+   "note": ""
+  },
+  {
+   "claim": "Vasco da Gama reached India 1498",
+   "status": "not_in_extracts",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Age_of_Discovery"
+   ],
+   "note": "Well established; not quoted in the extracts read."
+  },
+  {
+   "claim": "Ivan III married Zoe/Sophia, 1472",
+   "status": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ivan_III_of_Russia",
+    "https://en.wikipedia.org/wiki/Moscow,_third_Rome"
+   ],
+   "note": ""
+  },
+  {
+   "claim": "Philotheus of Pskov, Third Rome, early 16th c.",
+   "status": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Moscow,_third_Rome"
+   ],
+   "note": "Policy influence debated (Poe)."
+  },
+  {
+   "claim": "Bursa early 14th-c. capital; Edirne main seat before 1453",
+   "status": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bursa",
+    "https://en.wikipedia.org/wiki/Siege_of_Bursa"
+   ],
+   "note": "Transfer year differs (1360s / 1369)."
+  },
+  {
+   "claim": "Forced resettlement (sürgün) of Muslims, Christians, Jews",
+   "status": "confirmed",
+   "sources": [
+    "https://istanbultarihi.ist/463-migrations-to-istanbul-from-the-conquest-to-the-republic",
+    "https://en.wikipedia.org/wiki/S%C3%BCrg%C3%BCn"
+   ],
+   "note": ""
+  },
+  {
+   "claim": "Voluntary migration drawn by tax exemptions and property incentives",
+   "status": "needs_book",
+   "sources": [
+    "https://istanbultarihi.ist/463-migrations-to-istanbul-from-the-conquest-to-the-republic"
+   ],
+   "note": "Extract links exemption to forced migrants. Check İnalcık."
+  },
+  {
+   "claim": "Grand Bazaar grew from bedestens",
+   "status": "confirmed",
+   "sources": [
+    "https://istanbultarihi.ist/561-istanbuls-bedestens"
+   ],
+   "note": "Bedesten dates differ; none stated in script."
+  },
+  {
+   "claim": "Fatih Complex and Sahn-ı Seman completed 1470",
+   "status": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fatih_Mosque,_Istanbul",
+    "https://en.wikipedia.org/wiki/Sahn-%C4%B1_Seman_Medrese"
+   ],
+   "note": ""
+  },
+  {
+   "claim": "Ali Qushji arrived in the early 1470s",
+   "status": "disputed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ali_Qushji"
+   ],
+   "note": "One extract has him writing in Constantinople in 1470."
+  },
+  {
+   "claim": "Süleymaniye completed 1557",
+   "status": "disputed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/S%C3%BCleymaniye_Mosque"
+   ],
+   "note": "Inaugurated 1557; some parts finished later."
+  },
+  {
+   "claim": "Sinan water supply works",
+   "status": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mimar_Sinan"
+   ],
+   "note": "Works 1554–1565."
+  }
+ ],
+ "assets": []
+}
