@@ -2,3 +2,9 @@ node_modules/
 .env
 __pycache__/
 *.log
+videos/*/img/
+videos/*/clips/
+videos/*/preview.html
+videos/*/audio/*.wav
+output/*/video.mp4
+.cache/

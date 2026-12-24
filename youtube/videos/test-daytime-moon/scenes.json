@@ -1,0 +1,71 @@
+{
+ "test": true,
+ "title": "Why can you see the Moon during the day?",
+ "voice": "Charon",
+ "thumbnail": {
+  "text": "MOON AT NOON?",
+  "scene": 1
+ },
+ "scenes": [
+  {
+   "id": 1,
+   "text": "Look up on a clear afternoon, and you might catch something that seems out of place.",
+   "query": "daytime moon",
+   "section": "The puzzle"
+  },
+  {
+   "id": 2,
+   "text": "The Moon, hanging in broad daylight. Isn't it supposed to belong to the night?",
+   "card": {
+    "style": "question",
+    "kicker": "The big question",
+    "text": "Why is the Moon out during the day?"
+   }
+  },
+  {
+   "id": 3,
+   "text": "Here is the first surprise. The Moon makes no light of its own.",
+   "query": "full moon surface",
+   "section": "The answer"
+  },
+  {
+   "id": 4,
+   "text": "What we call moonlight is really sunlight, bouncing off gray rock and dust.",
+   "query": "lunar surface footprint"
+  },
+  {
+   "id": 5,
+   "text": "That reflection is bright enough to stand out against the blue sky.",
+   "query": "moon blue sky"
+  },
+  {
+   "id": 6,
+   "text": "Stars are still up there at noon too, but they are too faint to compete.",
+   "query": "stars night sky"
+  },
+  {
+   "id": 7,
+   "text": "And the second surprise? The Moon is above your horizon about as much by day as by night.",
+   "query": "moon over Earth horizon"
+  },
+  {
+   "id": 8,
+   "text": "We simply notice it more when the sky turns dark around it.",
+   "query": "moon at night landscape"
+  },
+  {
+   "id": 9,
+   "text": "There is one time you will not find it: the new Moon, when its unlit side faces us.",
+   "query": "moon phases"
+  },
+  {
+   "id": 10,
+   "text": "So why does the Moon seem to change shape from week to week? That is a story for another day.",
+   "card": {
+    "style": "title",
+    "kicker": "Next time",
+    "text": "Why does the Moon change shape?"
+   }
+  }
+ ]
+}
