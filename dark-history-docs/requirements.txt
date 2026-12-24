@@ -2,3 +2,4 @@ manim>=0.22
 faster-whisper
 requests
 Pillow
+soundfile

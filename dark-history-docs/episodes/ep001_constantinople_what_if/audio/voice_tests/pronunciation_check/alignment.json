@@ -1,0 +1,1056 @@
+[
+ {
+  "id": "t01",
+  "display_text": "Mehmed II, Constantine XI and Ivan III.",
+  "tts_text": "[Mehmed](/mˈɛhmɛd/) the Second, Constantine the Eleventh and Ivan the Third.",
+  "unconverted": [],
+  "offset": 0.0,
+  "heard": {
+   "plain": [
+    {
+     "w": "Maimed",
+     "start": 0.0,
+     "end": 0.68
+    },
+    {
+     "w": "II,",
+     "start": 0.68,
+     "end": 0.9
+    },
+    {
+     "w": "Constantine",
+     "start": 1.48,
+     "end": 2.04
+    },
+    {
+     "w": "XI",
+     "start": 2.04,
+     "end": 2.62
+    },
+    {
+     "w": "and",
+     "start": 2.62,
+     "end": 2.98
+    },
+    {
+     "w": "Ivan",
+     "start": 2.98,
+     "end": 3.24
+    },
+    {
+     "w": "III.",
+     "start": 3.24,
+     "end": 4.02
+    }
+   ],
+   "fixed": [
+    {
+     "w": "Mehmed",
+     "start": 0.0,
+     "end": 0.68
+    },
+    {
+     "w": "II,",
+     "start": 0.68,
+     "end": 1.18
+    },
+    {
+     "w": "Constantine",
+     "start": 1.72,
+     "end": 2.38
+    },
+    {
+     "w": "XI",
+     "start": 2.38,
+     "end": 2.92
+    },
+    {
+     "w": "and",
+     "start": 2.92,
+     "end": 3.44
+    },
+    {
+     "w": "Ivan",
+     "start": 3.44,
+     "end": 3.74
+    },
+    {
+     "w": "III.",
+     "start": 3.74,
+     "end": 4.2
+    }
+   ]
+  }
+ },
+ {
+  "id": "t02",
+  "display_text": "Rumeli Hisarı was raised in 1452, and Grand Vizier Çandarlı Halil Pasha urged caution.",
+  "tts_text": "[Rumeli Hisarı](/ɹˌuːmɛlˈiː hˌɪsɑːɹˈə/) was raised in fourteen fifty-two, and Grand Vizier [Çandarlı](/ʧˌɑːndɑːɹlˈə/) [Halil Pasha](/hɑːlˈiːl pˈaʃə/) urged caution.",
+  "unconverted": [],
+  "offset": 5.77,
+  "heard": {
+   "plain": [
+    {
+     "w": "Rumeli",
+     "start": 0.0,
+     "end": 0.7
+    },
+    {
+     "w": "Hisari",
+     "start": 0.7,
+     "end": 1.26
+    },
+    {
+     "w": "was",
+     "start": 1.26,
+     "end": 1.72
+    },
+    {
+     "w": "raised",
+     "start": 1.72,
+     "end": 2.12
+    },
+    {
+     "w": "in",
+     "start": 2.12,
+     "end": 2.5
+    },
+    {
+     "w": "1452",
+     "start": 2.5,
+     "end": 3.6
+    },
+    {
+     "w": "and",
+     "start": 3.6,
+     "end": 4.38
+    },
+    {
+     "w": "Grand",
+     "start": 4.38,
+     "end": 4.64
+    },
+    {
+     "w": "Vizier",
+     "start": 4.64,
+     "end": 5.18
+    },
+    {
+     "w": "Sandali",
+     "start": 5.18,
+     "end": 5.8
+    },
+    {
+     "w": "Halil",
+     "start": 5.8,
+     "end": 6.24
+    },
+    {
+     "w": "Pasha",
+     "start": 6.24,
+     "end": 6.72
+    },
+    {
+     "w": "urged",
+     "start": 6.72,
+     "end": 7.46
+    },
+    {
+     "w": "caution.",
+     "start": 7.46,
+     "end": 7.94
+    }
+   ],
+   "fixed": [
+    {
+     "w": "Rumeli",
+     "start": 0.0,
+     "end": 0.72
+    },
+    {
+     "w": "Hisara",
+     "start": 0.72,
+     "end": 1.24
+    },
+    {
+     "w": "was",
+     "start": 1.24,
+     "end": 1.88
+    },
+    {
+     "w": "raised",
+     "start": 1.88,
+     "end": 2.3
+    },
+    {
+     "w": "in",
+     "start": 2.3,
+     "end": 2.78
+    },
+    {
+     "w": "1452",
+     "start": 2.78,
+     "end": 3.92
+    },
+    {
+     "w": "and",
+     "start": 3.92,
+     "end": 4.68
+    },
+    {
+     "w": "Grand",
+     "start": 4.68,
+     "end": 4.96
+    },
+    {
+     "w": "Vizier",
+     "start": 4.96,
+     "end": 5.52
+    },
+    {
+     "w": "Chandarla",
+     "start": 5.52,
+     "end": 6.28
+    },
+    {
+     "w": "Khalil",
+     "start": 6.28,
+     "end": 6.8
+    },
+    {
+     "w": "Pasha",
+     "start": 6.8,
+     "end": 7.3
+    },
+    {
+     "w": "urged",
+     "start": 7.3,
+     "end": 7.96
+    },
+    {
+     "w": "caution.",
+     "start": 7.96,
+     "end": 8.42
+    }
+   ]
+  }
+ },
+ {
+  "id": "t03",
+  "display_text": "The Genoese commander Giovanni Giustiniani was wounded in 1453.",
+  "tts_text": "The Genoese commander Giovanni [Giustiniani](/ʤˌuːstɪnjˈɑːni/) was wounded in fourteen fifty-three.",
+  "unconverted": [],
+  "offset": 15.65,
+  "heard": {
+   "plain": [
+    {
+     "w": "The",
+     "start": 0.0,
+     "end": 0.36
+    },
+    {
+     "w": "Genoese",
+     "start": 0.36,
+     "end": 1.08
+    },
+    {
+     "w": "commander",
+     "start": 1.08,
+     "end": 1.66
+    },
+    {
+     "w": "Giovanni",
+     "start": 1.66,
+     "end": 2.58
+    },
+    {
+     "w": "Giustiniani",
+     "start": 2.58,
+     "end": 3.44
+    },
+    {
+     "w": "was",
+     "start": 3.44,
+     "end": 4.06
+    },
+    {
+     "w": "wounded",
+     "start": 4.06,
+     "end": 4.46
+    },
+    {
+     "w": "in",
+     "start": 4.46,
+     "end": 4.98
+    },
+    {
+     "w": "1453.",
+     "start": 4.98,
+     "end": 6.14
+    }
+   ],
+   "fixed": [
+    {
+     "w": "The",
+     "start": 0.0,
+     "end": 0.36
+    },
+    {
+     "w": "Genoese",
+     "start": 0.36,
+     "end": 1.1
+    },
+    {
+     "w": "Commander",
+     "start": 1.1,
+     "end": 1.66
+    },
+    {
+     "w": "Giovanni",
+     "start": 1.66,
+     "end": 2.52
+    },
+    {
+     "w": "Giustiniani",
+     "start": 2.52,
+     "end": 3.38
+    },
+    {
+     "w": "was",
+     "start": 3.38,
+     "end": 4.04
+    },
+    {
+     "w": "wounded",
+     "start": 4.04,
+     "end": 4.42
+    },
+    {
+     "w": "in",
+     "start": 4.42,
+     "end": 4.94
+    },
+    {
+     "w": "1453.",
+     "start": 4.94,
+     "end": 6.14
+    }
+   ]
+  }
+ },
+ {
+  "id": "t04",
+  "display_text": "Manuel Chrysoloras taught in 1397, and Cardinal Bessarion gave his library to Venice in 1468.",
+  "tts_text": "[Manuel](/mˈanjʊəl/) [Chrysoloras](/kɹˌɪsəlˈɔːɹəs/) taught in thirteen ninety-seven, and Cardinal Bessarion gave his library to Venice in fourteen sixty-eight.",
+  "unconverted": [],
+  "offset": 23.25,
+  "heard": {
+   "plain": [
+    {
+     "w": "Manuel",
+     "start": 0.0,
+     "end": 0.66
+    },
+    {
+     "w": "Chrysaloras",
+     "start": 0.66,
+     "end": 1.44
+    },
+    {
+     "w": "taught",
+     "start": 1.44,
+     "end": 1.86
+    },
+    {
+     "w": "in",
+     "start": 1.86,
+     "end": 2.22
+    },
+    {
+     "w": "1397",
+     "start": 2.22,
+     "end": 3.42
+    },
+    {
+     "w": "and",
+     "start": 3.42,
+     "end": 4.2
+    },
+    {
+     "w": "Cardinal",
+     "start": 4.2,
+     "end": 4.7
+    },
+    {
+     "w": "Bessarion",
+     "start": 4.7,
+     "end": 5.48
+    },
+    {
+     "w": "gave",
+     "start": 5.48,
+     "end": 6.02
+    },
+    {
+     "w": "his",
+     "start": 6.02,
+     "end": 6.22
+    },
+    {
+     "w": "library",
+     "start": 6.22,
+     "end": 6.66
+    },
+    {
+     "w": "to",
+     "start": 6.66,
+     "end": 6.92
+    },
+    {
+     "w": "Venice",
+     "start": 6.92,
+     "end": 7.24
+    },
+    {
+     "w": "in",
+     "start": 7.24,
+     "end": 7.88
+    },
+    {
+     "w": "1468.",
+     "start": 7.88,
+     "end": 9.08
+    }
+   ],
+   "fixed": [
+    {
+     "w": "Manuel",
+     "start": 0.0,
+     "end": 0.66
+    },
+    {
+     "w": "Crisalloris",
+     "start": 0.66,
+     "end": 1.48
+    },
+    {
+     "w": "taught",
+     "start": 1.48,
+     "end": 1.88
+    },
+    {
+     "w": "in",
+     "start": 1.88,
+     "end": 2.24
+    },
+    {
+     "w": "1397",
+     "start": 2.24,
+     "end": 3.46
+    },
+    {
+     "w": "and",
+     "start": 3.46,
+     "end": 4.18
+    },
+    {
+     "w": "Cardinal",
+     "start": 4.18,
+     "end": 4.68
+    },
+    {
+     "w": "Bessarion",
+     "start": 4.68,
+     "end": 5.44
+    },
+    {
+     "w": "gave",
+     "start": 5.44,
+     "end": 5.96
+    },
+    {
+     "w": "his",
+     "start": 5.96,
+     "end": 6.16
+    },
+    {
+     "w": "library",
+     "start": 6.16,
+     "end": 6.6
+    },
+    {
+     "w": "to",
+     "start": 6.6,
+     "end": 6.82
+    },
+    {
+     "w": "Venice",
+     "start": 6.82,
+     "end": 7.14
+    },
+    {
+     "w": "in",
+     "start": 7.14,
+     "end": 7.78
+    },
+    {
+     "w": "1468.",
+     "start": 7.78,
+     "end": 9.04
+    }
+   ]
+  }
+ },
+ {
+  "id": "t05",
+  "display_text": "Zoe Palaiologina married in 1472, and Philotheus of Pskov wrote later.",
+  "tts_text": "Zoe Palaiologina married in fourteen seventy-two, and Philotheus of [Pskov](/pskˈɒf/) wrote later.",
+  "unconverted": [],
+  "offset": 33.73,
+  "heard": {
+   "plain": [
+    {
+     "w": "Zoe",
+     "start": 0.0,
+     "end": 0.54
+    },
+    {
+     "w": "Paleologina",
+     "start": 0.54,
+     "end": 1.48
+    },
+    {
+     "w": "married",
+     "start": 1.48,
+     "end": 2.0
+    },
+    {
+     "w": "in",
+     "start": 2.0,
+     "end": 2.24
+    },
+    {
+     "w": "1472",
+     "start": 2.24,
+     "end": 3.46
+    },
+    {
+     "w": "and",
+     "start": 3.46,
+     "end": 4.2
+    },
+    {
+     "w": "Filotheus",
+     "start": 4.2,
+     "end": 4.96
+    },
+    {
+     "w": "of",
+     "start": 4.96,
+     "end": 5.34
+    },
+    {
+     "w": "Peskov",
+     "start": 5.34,
+     "end": 5.94
+    },
+    {
+     "w": "wrote",
+     "start": 5.94,
+     "end": 6.48
+    },
+    {
+     "w": "later.",
+     "start": 6.48,
+     "end": 6.94
+    }
+   ],
+   "fixed": [
+    {
+     "w": "Zoe",
+     "start": 0.0,
+     "end": 0.54
+    },
+    {
+     "w": "Paleologina",
+     "start": 0.54,
+     "end": 1.48
+    },
+    {
+     "w": "married",
+     "start": 1.48,
+     "end": 2.0
+    },
+    {
+     "w": "in",
+     "start": 2.0,
+     "end": 2.22
+    },
+    {
+     "w": "1472,",
+     "start": 2.22,
+     "end": 3.48
+    },
+    {
+     "w": "and",
+     "start": 4.1,
+     "end": 4.18
+    },
+    {
+     "w": "Philotheus",
+     "start": 4.18,
+     "end": 4.92
+    },
+    {
+     "w": "of",
+     "start": 4.92,
+     "end": 5.14
+    },
+    {
+     "w": "Pscoff",
+     "start": 5.14,
+     "end": 5.7
+    },
+    {
+     "w": "wrote",
+     "start": 5.7,
+     "end": 6.08
+    },
+    {
+     "w": "later.",
+     "start": 6.08,
+     "end": 6.54
+    }
+   ]
+  }
+ },
+ {
+  "id": "t06",
+  "display_text": "The Sahn-ı Seman colleges, a darüşşifa, an imaret and the vakıf system.",
+  "tts_text": "The [Sahn-ı Seman](/sˈɑːnə sɛmˈɑːn/) colleges, a [darüşşifa](/dˌɑːɹʊʃʃɪfˈɑː/), an [imaret](/ɪmˌɑːɹˈɛt/) and the [vakıf](/vakˈɪf/) system.",
+  "unconverted": [],
+  "offset": 41.7,
+  "heard": {
+   "plain": [
+    {
+     "w": "The",
+     "start": 0.0,
+     "end": 0.36
+    },
+    {
+     "w": "Sanleta",
+     "start": 0.36,
+     "end": 1.0
+    },
+    {
+     "w": "131",
+     "start": 1.0,
+     "end": 1.72
+    },
+    {
+     "w": "Semen",
+     "start": 1.72,
+     "end": 2.16
+    },
+    {
+     "w": "Colleges,",
+     "start": 2.16,
+     "end": 2.98
+    },
+    {
+     "w": "a",
+     "start": 3.34,
+     "end": 3.44
+    },
+    {
+     "w": "Daru",
+     "start": 3.44,
+     "end": 3.88
+    },
+    {
+     "w": "Shifa,",
+     "start": 3.88,
+     "end": 4.3
+    },
+    {
+     "w": "an",
+     "start": 4.76,
+     "end": 4.84
+    },
+    {
+     "w": "Imaret,",
+     "start": 4.84,
+     "end": 5.28
+    },
+    {
+     "w": "and",
+     "start": 5.72,
+     "end": 5.78
+    },
+    {
+     "w": "the",
+     "start": 5.78,
+     "end": 5.88
+    },
+    {
+     "w": "Vakif",
+     "start": 5.88,
+     "end": 6.28
+    },
+    {
+     "w": "system.",
+     "start": 6.28,
+     "end": 6.68
+    }
+   ],
+   "fixed": [
+    {
+     "w": "The",
+     "start": 0.0,
+     "end": 0.38
+    },
+    {
+     "w": "Sana",
+     "start": 0.38,
+     "end": 0.64
+    },
+    {
+     "w": "Semaan",
+     "start": 0.64,
+     "end": 1.32
+    },
+    {
+     "w": "Colleges,",
+     "start": 1.32,
+     "end": 2.06
+    },
+    {
+     "w": "Adaro",
+     "start": 2.38,
+     "end": 2.8
+    },
+    {
+     "w": "Shafa",
+     "start": 2.8,
+     "end": 3.24
+    },
+    {
+     "w": "and",
+     "start": 3.24,
+     "end": 3.8
+    },
+    {
+     "w": "Imaret",
+     "start": 3.8,
+     "end": 4.24
+    },
+    {
+     "w": "and",
+     "start": 4.24,
+     "end": 4.78
+    },
+    {
+     "w": "the",
+     "start": 4.78,
+     "end": 4.88
+    },
+    {
+     "w": "Vakif",
+     "start": 4.88,
+     "end": 5.26
+    },
+    {
+     "w": "System.",
+     "start": 5.26,
+     "end": 5.66
+    }
+   ]
+  }
+ },
+ {
+  "id": "t07",
+  "display_text": "Ali Qushji arrived in the early 1470s, and Mimar Sinan built the Süleymaniye.",
+  "tts_text": "[Ali Qushji](/ˌɑːli kʊʃʧˈiː/) arrived in the early fourteen seventies, and [Mimar Sinan](/miːmˈɑː sɪnˈɑːn/) built the [Süleymaniye](/sˌuːlAmˌɑːnijˈɛ/).",
+  "unconverted": [],
+  "offset": 48.75,
+  "heard": {
+   "plain": [
+    {
+     "w": "Ali",
+     "start": 0.0,
+     "end": 0.52
+    },
+    {
+     "w": "Qusti",
+     "start": 0.52,
+     "end": 1.0
+    },
+    {
+     "w": "arrived",
+     "start": 1.0,
+     "end": 1.28
+    },
+    {
+     "w": "in",
+     "start": 1.28,
+     "end": 1.7
+    },
+    {
+     "w": "the",
+     "start": 1.7,
+     "end": 1.78
+    },
+    {
+     "w": "early",
+     "start": 1.78,
+     "end": 2.06
+    },
+    {
+     "w": "1470s",
+     "start": 2.06,
+     "end": 3.46
+    },
+    {
+     "w": "and",
+     "start": 3.46,
+     "end": 3.92
+    },
+    {
+     "w": "Mima",
+     "start": 3.92,
+     "end": 4.2
+    },
+    {
+     "w": "Sinan",
+     "start": 4.2,
+     "end": 4.68
+    },
+    {
+     "w": "built",
+     "start": 4.68,
+     "end": 5.3
+    },
+    {
+     "w": "the",
+     "start": 5.3,
+     "end": 5.54
+    },
+    {
+     "w": "Sulamani",
+     "start": 5.54,
+     "end": 6.14
+    },
+    {
+     "w": "Eye.",
+     "start": 6.14,
+     "end": 6.4
+    }
+   ],
+   "fixed": [
+    {
+     "w": "Ali",
+     "start": 0.0,
+     "end": 0.48
+    },
+    {
+     "w": "Kushchi",
+     "start": 0.48,
+     "end": 1.02
+    },
+    {
+     "w": "arrived",
+     "start": 1.02,
+     "end": 1.38
+    },
+    {
+     "w": "in",
+     "start": 1.38,
+     "end": 1.82
+    },
+    {
+     "w": "the",
+     "start": 1.82,
+     "end": 1.92
+    },
+    {
+     "w": "early",
+     "start": 1.92,
+     "end": 2.18
+    },
+    {
+     "w": "1470s,",
+     "start": 2.18,
+     "end": 3.56
+    },
+    {
+     "w": "and",
+     "start": 3.82,
+     "end": 4.06
+    },
+    {
+     "w": "Mimar",
+     "start": 4.06,
+     "end": 4.42
+    },
+    {
+     "w": "Sinan",
+     "start": 4.42,
+     "end": 4.98
+    },
+    {
+     "w": "built",
+     "start": 4.98,
+     "end": 5.54
+    },
+    {
+     "w": "the",
+     "start": 5.54,
+     "end": 5.8
+    },
+    {
+     "w": "Suleymaniye.",
+     "start": 5.8,
+     "end": 6.64
+    }
+   ]
+  }
+ },
+ {
+  "id": "t08",
+  "display_text": "Bursa, Edirne, sürgün and Bartolomeu Dias: neither route was often the only harbour.",
+  "tts_text": "Bursa, [Edirne](/ɛdˈɪəɹnɛ/), [sürgün](/suːɹɡˈuːn/) and Bartolomeu [Dias](/dˈiːəs/): neither route was often the only harbour.",
+  "unconverted": [],
+  "offset": 56.77,
+  "heard": {
+   "plain": [
+    {
+     "w": "Bursa,",
+     "start": 0.0,
+     "end": 0.8
+    },
+    {
+     "w": "Edern,",
+     "start": 1.02,
+     "end": 1.44
+    },
+    {
+     "w": "Suagun",
+     "start": 1.78,
+     "end": 2.38
+    },
+    {
+     "w": "and",
+     "start": 2.38,
+     "end": 2.6
+    },
+    {
+     "w": "Bartolomu",
+     "start": 2.6,
+     "end": 3.26
+    },
+    {
+     "w": "Dias.",
+     "start": 3.26,
+     "end": 3.72
+    },
+    {
+     "w": "Neither",
+     "start": 4.26,
+     "end": 4.54
+    },
+    {
+     "w": "route",
+     "start": 4.54,
+     "end": 4.88
+    },
+    {
+     "w": "was",
+     "start": 4.88,
+     "end": 5.1
+    },
+    {
+     "w": "often",
+     "start": 5.1,
+     "end": 5.48
+    },
+    {
+     "w": "the",
+     "start": 5.48,
+     "end": 5.66
+    },
+    {
+     "w": "only",
+     "start": 5.66,
+     "end": 6.0
+    },
+    {
+     "w": "harbour.",
+     "start": 6.0,
+     "end": 6.52
+    }
+   ],
+   "fixed": [
+    {
+     "w": "Bursa,",
+     "start": 0.0,
+     "end": 0.82
+    },
+    {
+     "w": "Edirne,",
+     "start": 1.04,
+     "end": 1.52
+    },
+    {
+     "w": "Surgun",
+     "start": 1.86,
+     "end": 2.44
+    },
+    {
+     "w": "and",
+     "start": 2.44,
+     "end": 2.7
+    },
+    {
+     "w": "Bartolomudias.",
+     "start": 2.7,
+     "end": 3.7
+    },
+    {
+     "w": "Neither",
+     "start": 4.28,
+     "end": 4.56
+    },
+    {
+     "w": "root",
+     "start": 4.56,
+     "end": 4.92
+    },
+    {
+     "w": "was",
+     "start": 4.92,
+     "end": 5.14
+    },
+    {
+     "w": "often",
+     "start": 5.14,
+     "end": 5.5
+    },
+    {
+     "w": "the",
+     "start": 5.5,
+     "end": 5.68
+    },
+    {
+     "w": "only",
+     "start": 5.68,
+     "end": 6.04
+    },
+    {
+     "w": "harbour.",
+     "start": 6.04,
+     "end": 6.56
+    }
+   ]
+  }
+ }
+]

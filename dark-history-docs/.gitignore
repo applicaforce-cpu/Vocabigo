@@ -5,3 +5,4 @@ __pycache__/
 episodes/*/audio/*.wav
 episodes/*/renders/
 .venv/
+.venv-kokoro/

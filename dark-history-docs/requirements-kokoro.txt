@@ -1,0 +1,4 @@
+kokoro==0.9.4
+torch<2.9
+soundfile
+# Python 3.12 gerekir; en_core_web_sm ayrica kurulur

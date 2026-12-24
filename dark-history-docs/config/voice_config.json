@@ -1,14 +1,180 @@
 {
-  "provider": "google-cloud-tts",
+  "provider": "kokoro-82m",
   "languageCode": "en-GB",
-  "voice": null,
+  "voice": "bm_george",
   "voice_candidates": [
-    "en-GB-Chirp3-HD-Charon",
-    "en-GB-Studio-B",
-    "en-GB-Neural2-B"
+    "bm_george",
+    "bm_daniel",
+    "bm_lewis"
   ],
   "speakingRate": 1.0,
   "pause_sentence_group_s": 0.5,
   "pause_section_s": 1.0,
-  "music": "Wikimedia Commons, CC0 or CC BY, calm, ducked"
+  "music": "Wikimedia Commons, CC0 or CC BY, calm, ducked",
+  "lang_code": "b",
+  "speed": 0.9,
+  "pronunciation_approved": false,
+  "text_normalizer": {
+    "replacements": [
+      [
+        "Mehmed II",
+        "Mehmed the Second"
+      ],
+      [
+        "Constantine XI",
+        "Constantine the Eleventh"
+      ],
+      [
+        "Ivan III",
+        "Ivan the Third"
+      ]
+    ],
+    "years": true
+  },
+  "pronunciation_map": {
+    "Rumeli Hisarı": {
+      "ipa": "ɹˌuːmɛlˈiː hˌɪsɑːɹˈə"
+    },
+    "Çandarlı": {
+      "ipa": "ʧˌɑːndɑːɹlˈə"
+    },
+    "Halil Pasha": {
+      "ipa": "hɑːlˈiːl pˈaʃə"
+    },
+    "Mehmed": {
+      "ipa": "mˈɛhmɛd"
+    },
+    "sürgün": {
+      "ipa": "suːɹɡˈuːn"
+    },
+    "Sahn-ı Seman": {
+      "ipa": "sˈɑːnə sɛmˈɑːn"
+    },
+    "darüşşifa": {
+      "ipa": "dˌɑːɹʊʃʃɪfˈɑː"
+    },
+    "imaret": {
+      "ipa": "ɪmˌɑːɹˈɛt"
+    },
+    "vakıf": {
+      "ipa": "vakˈɪf"
+    },
+    "Ali Qushji": {
+      "ipa": "ˌɑːli kʊʃʧˈiː"
+    },
+    "Mimar Sinan": {
+      "ipa": "miːmˈɑː sɪnˈɑːn"
+    },
+    "Süleymaniye": {
+      "ipa": "sˌuːlAmˌɑːnijˈɛ"
+    },
+    "Edirne": {
+      "ipa": "ɛdˈɪəɹnɛ"
+    },
+    "Giustiniani": {
+      "ipa": "ʤˌuːstɪnjˈɑːni"
+    },
+    "Manuel": {
+      "ipa": "mˈanjʊəl"
+    },
+    "Chrysoloras": {
+      "ipa": "kɹˌɪsəlˈɔːɹəs"
+    },
+    "Dias": {
+      "ipa": "dˈiːəs"
+    },
+    "Pskov": {
+      "ipa": "pskˈɒf"
+    },
+    "bedestens": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Bursa": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Galata": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Timurid": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Giovanni": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Palaiologina": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Bessarion": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Philotheus": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Bartolomeu": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Vasco": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Gama": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Orban": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Wallachia": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Moldavia": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Muscovy": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Mamluk": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Bosphorus": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Thrace": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Genoese": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    },
+    "Byzantine": {
+      "ipa": null,
+      "note": "varsayilan okunus korunuyor"
+    }
+  },
+  "test_sentences": [
+    "Mehmed II, Constantine XI and Ivan III.",
+    "Rumeli Hisarı was raised in 1452, and Grand Vizier Çandarlı Halil Pasha urged caution.",
+    "The Genoese commander Giovanni Giustiniani was wounded in 1453.",
+    "Manuel Chrysoloras taught in 1397, and Cardinal Bessarion gave his library to Venice in 1468.",
+    "Zoe Palaiologina married in 1472, and Philotheus of Pskov wrote later.",
+    "The Sahn-ı Seman colleges, a darüşşifa, an imaret and the vakıf system.",
+    "Ali Qushji arrived in the early 1470s, and Mimar Sinan built the Süleymaniye.",
+    "Bursa, Edirne, sürgün and Bartolomeu Dias: neither route was often the only harbour."
+  ]
 }

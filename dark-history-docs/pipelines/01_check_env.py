@@ -1,33 +1,43 @@
-"""Ortam kontrolu. Faturali cagri yapmaz (TTS voices.list ucretsizdir)."""
-import json, os, platform, shutil, subprocess, sys, urllib.request
-from importlib.util import find_spec
+"""Ortam taramasi (Windows/Linux). Hicbir sey kurmaz, ucretli cagri yapmaz."""
+import json, platform, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+PKGS = ["pip", "faster-whisper", "openai-whisper", "ctranslate2", "torch", "manim", "kokoro", "misaki"]
 
-def ver(*cmd):
-    exe = shutil.which(cmd[0])
+def run(*cmd):
+    exe = shutil.which(str(cmd[0]))
     if not exe:
         return "YOK"
-    r = subprocess.run([exe, *cmd[1:]], capture_output=True, text=True)
-    return (r.stdout or r.stderr).strip().splitlines()[0]
+    r = subprocess.run([exe, *cmd[1:]], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    lines = (r.stdout or r.stderr).strip().splitlines()
+    return lines[0] if lines else "?"
 
-print("Sistem:", platform.system(), "| Python", sys.version.split()[0])
-for c in (("node", "--version"), ("npm", "--version"), ("ffmpeg", "-version")):
-    print(c[0], "->", ver(*c))
-for m in ("manim", "faster_whisper", "whisper", "requests", "PIL"):
-    print(m, "->", "var" if find_spec(m) else "YOK")
-pkg = [p for p in (ROOT / "templates/remotion/node_modules/remotion", ROOT.parent / "youtube/remotion/node_modules/remotion") if p.exists()]
-print("remotion ->", f"var ({pkg[0].parents[1].relative_to(ROOT.parent)})" if pkg else "YOK")
-try:
-    req = urllib.request.Request("https://texttospeech.googleapis.com/v1/voices?languageCode=en-GB",
-                                 headers={"x-goog-api-key": os.getenv("GOOGLE_TTS_API_KEY", "dummy")})
-    voices = sorted(v["name"] for v in json.load(urllib.request.urlopen(req, timeout=30))["voices"])
-    groups = {}
-    for v in voices:
-        groups.setdefault(v.split("-")[2], []).append(v.split("-", 2)[2])
-    print("Google Cloud TTS -> erisim var,", len(voices), "en-GB ses")
-    for k, v in groups.items():
-        print("  ", k, len(v), ":", ", ".join(v[:8]))
-except Exception as e:
-    print("Google Cloud TTS -> HATA:", e)
+def packages(python):
+    code = ("import json,sys,importlib.metadata as m\n"
+            "def v(p):\n"
+            "  try: return m.version(p)\n"
+            "  except m.PackageNotFoundError: return None\n"
+            f"print(json.dumps([sys.version.split()[0],{{p:v(p) for p in {PKGS!r}}}]))")
+    r = subprocess.run([str(python), "-c", code], capture_output=True, text=True, encoding="utf-8")
+    ver, found = json.loads(r.stdout)
+    return f"Python {ver} | " + ", ".join(f"{k} {v}" for k, v in found.items() if v)
+
+print("Sistem:", platform.system(), platform.release())
+print("global:", packages(sys.executable))
+for env in (".venv", ".venv-kokoro"):
+    py = next((p for p in (ROOT / env / "Scripts/python.exe", ROOT / env / "bin/python") if p.exists()), None)
+    print(f"{env}:", packages(py) if py else "YOK")
+for tool, flag in (("ffmpeg", "-version"), ("ffprobe", "-version"), ("node", "--version"), ("npm", "--version")):
+    print(f"{tool}:", run(tool, flag))
+print("GPU:", run("nvidia-smi", "-L"))
+print("hyperframes (PATH):", shutil.which("hyperframes") or "YOK")
+print("hyperframes (npm -g):", "var" if "hyperframes@" in subprocess.run([shutil.which("npm") or "npm", "ls", "-g", "--depth=0"],
+      capture_output=True, text=True, encoding="utf-8").stdout else "YOK")
+for pj in ROOT.parent.glob("*/package.json"):
+    if "hyperframes" in pj.read_text(encoding="utf-8"):
+        print("hyperframes (proje):", pj.relative_to(ROOT.parent), "| node_modules:", (pj.parent / "node_modules/hyperframes").exists())
+for pj in ROOT.parent.glob("*/remotion/package.json"):
+    print("remotion:", pj.relative_to(ROOT.parent), "| node_modules:", (pj.parent / "node_modules/remotion").exists())
+tests = [p for p in ROOT.glob("episodes/*/audio/voice_tests/**/*") if p.suffix in (".mp3", ".wav")]
+print("voice_tests ses dosyasi:", len(tests))
