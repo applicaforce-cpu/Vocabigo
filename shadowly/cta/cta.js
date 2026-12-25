@@ -36,8 +36,8 @@ window.CTA = function (tl, at, theme, slogan) {
     pop(c, at + i * 0.04);
   });
   const name = el(`position:absolute;left:0;right:0;top:760px;text-align:center;font-size:160px;font-weight:800;letter-spacing:-.04em;color:${T.fg}`, `Shadow<span style="color:${T.acc}">ly</span>`);
-  const sl = el(`position:absolute;left:60px;right:60px;top:990px;text-align:center;font-size:72px;font-weight:700;line-height:1.3;color:${T.fg}`, slogan || T.slogan);
-  const row = el(`position:absolute;left:0;right:0;top:${(slogan || T.slogan).split("<br>").length > 2 ? 1330 : theme === "night" ? 1250 : 1190}px;display:flex;justify-content:center;align-items:center;gap:36px`,
+  const sl = el(`position:absolute;left:60px;right:60px;top:${(slogan || T.slogan).split("<br>").length > 2 ? 930 : 990}px;text-align:center;font-size:72px;font-weight:700;line-height:1.3;color:${T.fg}`, slogan || T.slogan);
+  const row = el(`position:absolute;left:0;right:0;top:${(slogan || T.slogan).split("<br>").length > 2 ? 1270 : theme === "night" ? 1250 : 1190}px;display:flex;justify-content:center;align-items:center;gap:36px`,
     '<img src="assets/cta/appstore.svg" style="height:124px"><img src="assets/cta/googleplay.png" style="height:124px">');
   tl.from(name, { y: 60, opacity: 0, duration: 0.35, ease: "power3.out" }, at);
   tl.from(sl, { y: 40, opacity: 0, duration: 0.35, ease: "power3.out" }, at + 0.2);

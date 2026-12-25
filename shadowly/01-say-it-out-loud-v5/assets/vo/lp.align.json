@@ -1,0 +1,29 @@
+{
+"words": [
+{
+"text": "Loop",
+"start": 0.0,
+"end": 0.2
+},
+{
+"text": "it",
+"start": 0.2,
+"end": 0.34
+},
+{
+"text": "until",
+"start": 0.34,
+"end": 0.56
+},
+{
+"text": "it",
+"start": 0.56,
+"end": 0.72
+},
+{
+"text": "flows.",
+"start": 0.72,
+"end": 0.94
+}
+]
+}

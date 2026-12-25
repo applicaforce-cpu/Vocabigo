@@ -35,7 +35,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#150f0a}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="33.3" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="34.29" data-width="1080" data-height="1920">
   <div id="c0" class="clip hook " data-start="0" data-duration="3.906" data-track-index="1"></div>
   <div id="c1" class="clip hook light" data-start="3.906" data-duration="2.52" data-track-index="1"></div>
   <div id="c2" class="clip hook " data-start="6.426" data-duration="2.658" data-track-index="1"></div>
@@ -45,8 +45,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#150f0a}
   <div id="c6" class="clip shadow " data-start="21.928" data-duration="3.498" data-track-index="1"></div>
   <div id="c7" class="clip screen light" data-start="25.426" data-duration="1.577" data-track-index="1"></div>
   <div id="c8" class="clip hook " data-start="27.003" data-duration="2.896" data-track-index="1"></div>
-  <div id="s5" class="clip" data-start="29.899" data-duration="3.401" data-track-index="1"></div>
-  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="33.3" data-track-index="2" data-volume="1"></audio>
+  <div id="s5" class="clip" data-start="29.899" data-duration="4.391" data-track-index="1"></div>
+  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="34.29" data-track-index="2" data-volume="1"></audio>
 </div>
 <script>
 const T = window.T, C = T.colors;
@@ -89,6 +89,11 @@ T.scenes.forEach((sc, n) => {
       tl.fromTo(row, { x: i % 2 ? 700 : -700, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: true }, a + 0.1 + i * 0.45);
       tl.to(row, { rotate: i % 2 ? 2 : -2, duration: 0.2 }, a + 0.5 + i * 0.45);
     });
+    if (sc.art === "plan") sc.items.forEach(([min, txt], i) => {
+      const row = make(el, "div", "", `<span style="display:inline-block;width:250px;background:${C.accent};border-radius:28px;text-align:center;margin-right:40px;padding:14px 0">${min} min</span>${txt}`, `position:absolute;left:90px;right:90px;top:${380 + i * 200}px;background:#fff;color:${C.ink};border-radius:40px;padding:30px;font-size:60px;font-weight:800`);
+      const at = sc.voice.at(-1).words.filter(w => w[0].startsWith("minutes"))[i];
+      tl.fromTo(row, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, at ? at[1] - 0.35 : a + 0.3 + i);
+    });
     captions(el, sc.voice);
   }
   if (sc.type === "screen") {
@@ -109,6 +114,14 @@ T.scenes.forEach((sc, n) => {
       tl.set(b, { opacity: 0 }, 0); tl.fromTo(b, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, v.at - 0.1);
     });
   }
+  if (sc.type === "echo") {
+    captions(el, sc.voice, "title");
+    make(el, "div", "block", sc.text);
+    const from = sc.voice.at(-1).words.at(-1)[2] + 0.1, d = sc.end - from;
+    make(el, "div", "tag", "YOUR TURN", "top:1110px");
+    const i = make(make(el, "div", "pbar", "", `top:1180px;background:rgba(0,0,0,.12)`), "i", "", "", `background:${C.ink}`);
+    tl.set(i, { scaleX: 1 }, 0); tl.fromTo(i, { scaleX: 1 }, { scaleX: 0, duration: d, ease: "none", immediateRender: false }, from);
+  }
   if (sc.type === "shadow") {
     if (sc.intro) captions(el, [sc.intro], "title");
     karaoke(make(el, "div", "block"), sc.m, C.accent);
@@ -121,7 +134,7 @@ T.scenes.forEach((sc, n) => {
     bar("YOU", 1270, C.accent, sc.y[0], sc.y[1]);
   }
 });
-window.CTA(tl, T.cta, T.theme);
+window.CTA(tl, T.cta, T.theme, T.slogan);
 window.__timelines = window.__timelines || {};
 window.__timelines["main"] = tl;
 </script>

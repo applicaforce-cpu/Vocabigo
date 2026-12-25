@@ -1,0 +1,208 @@
+{
+ "cta": "daily",
+ "colors": {
+  "dark": "#0d1730",
+  "light": "#f4f6fb",
+  "ink": "#0d1730",
+  "accent": "#ff9f1c"
+ },
+ "music": {
+  "bpm": 112,
+  "chords": [
+   [
+    247,
+    311,
+    370
+   ],
+   [
+    208,
+    247,
+    311
+   ],
+   [
+    185,
+    233,
+    277
+   ],
+   [
+    208,
+    262,
+    311
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   2,
+   1,
+   2
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Why can't you think in English?"
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Maybe you translate every word!"
+  ],
+  "bad": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.85,
+   "Can I... wear it... for try?",
+   "Can ay... wear it... for try?"
+  ],
+  "m1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "The app shows the words you missed."
+  ],
+  "s": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Learn it as one piece!"
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   0.92,
+   "Can I try it on?"
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   1.0,
+   "Can I try it on?",
+   "Can ay try it on?"
+  ],
+  "you": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Now you. Say it!"
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Repeat it, and it can come faster."
+  ],
+  "end": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "But what about your grammar mistakes? That is next!"
+  ],
+  "s3": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "One more time!"
+  ],
+  "sel": [
+   "en-US-Chirp3-HD-Charon",
+   1.0,
+   "Of course. The fitting room is over there."
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "plan2",
+   "items": [
+    "Your language",
+    "Translate",
+    "English"
+   ],
+   "say": [
+    "n1",
+    "n2"
+   ]
+  },
+  {
+   "type": "talk",
+   "tone": "light",
+   "title": "In a clothes shop",
+   "say": [
+    "bad"
+   ],
+   "who": [
+    [
+     "YOU",
+     true
+    ]
+   ],
+   "tops": [
+    560
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "y": 130,
+   "sfx": "wrong",
+   "hold": 0.5
+  },
+  {
+   "type": "shadow",
+   "say": "s",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "shadow",
+   "say": "s3",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "echo",
+   "tone": "light",
+   "text": "Can I try it on?",
+   "say": [
+    "you"
+   ],
+   "gap": 0.1,
+   "hold": 1.8
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "title": "Much better",
+   "img": "good",
+   "say": [
+    "n4"
+   ],
+   "y": 130,
+   "sfx": "right",
+   "hold": 0.3
+  },
+  {
+   "type": "talk",
+   "title": "It works!",
+   "say": [
+    "sel"
+   ],
+   "who": [
+    [
+     "SELLER",
+     false
+    ]
+   ],
+   "tops": [
+    620
+   ]
+  },
+  {
+   "type": "hook",
+   "art": "surprise",
+   "say": [
+    "end"
+   ]
+  }
+ ]
+}

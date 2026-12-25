@@ -1,0 +1,160 @@
+{
+ "cta": "echo",
+ "colors": {
+  "dark": "#0d1730",
+  "light": "#f4f6fb",
+  "ink": "#0d1730",
+  "accent": "#ff9f1c"
+ },
+ "music": {
+  "bpm": 100,
+  "chords": [
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    196,
+    247,
+    294
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    196,
+    247,
+    294
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   2,
+   1,
+   2
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Why can't you speak English?"
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Maybe you know the words, but you don't say them out loud!"
+  ],
+  "s1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "One. Listen."
+  ],
+  "s2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Two. Shadow it!"
+  ],
+  "s3": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Three. Now you, alone!"
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   0.98,
+   "Sorry to interrupt, but may I add something here?"
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   1.0,
+   "Sorry to interrupt, but may I add something here?",
+   "Sorry to interrupt, bat may ay add something here?"
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "In Shadowly, tap Speak along. Use headphones."
+  ],
+  "end": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "But why do you freeze in meetings? Watch the next one!"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "wave",
+   "say": [
+    "n1",
+    "n2"
+   ]
+  },
+  {
+   "type": "talk",
+   "chips": 0,
+   "say": [
+    "s1",
+    "model"
+   ],
+   "who": [
+    [
+     "",
+     false
+    ],
+    [
+     "MODEL",
+     true
+    ]
+   ],
+   "tops": [
+    420,
+    620
+   ],
+   "hold": 0.8
+  },
+  {
+   "type": "shadow",
+   "chips": 1,
+   "say": "s2",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "echo",
+   "chips": 2,
+   "tone": "light",
+   "text": "Sorry to interrupt, but may I add something here?",
+   "say": [
+    "s3"
+   ],
+   "gap": 0.1,
+   "hold": 2.0
+  },
+  {
+   "type": "screen",
+   "title": "Speak along",
+   "img": "loop",
+   "say": [
+    "n4"
+   ],
+   "y": 150,
+   "hold": 1.4
+  },
+  {
+   "type": "hook",
+   "art": "surprise",
+   "say": [
+    "end"
+   ]
+  }
+ ]
+}

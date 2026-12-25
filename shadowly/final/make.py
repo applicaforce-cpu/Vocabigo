@@ -25,3 +25,7 @@ shutil.copy("10-why-shadowing-v2/shadowly-10-why-shadowing-v2.mp4", "final/shado
 shutil.copy("11-how-to-shadow-v2/shadowly-11-how-to-shadow-v2.mp4", "final/shadowly-final-11-how-to-shadow.mp4")
 shutil.copy("12-minutes-a-day-v2/shadowly-12-minutes-a-day-v2.mp4", "final/shadowly-final-12-minutes-a-day.mp4")
 shutil.copy("13-what-first/shadowly-13-what-first.mp4", "final/shadowly-final-13-what-first.mp4")
+shutil.copy("01-say-it-out-loud-v5/shadowly-01-say-it-out-loud-v5.mp4", "final/shadowly-final-01-say-it-out-loud.mp4")   # güvenli alan + yetişkin tonu revizyonu
+shutil.copy("02-what-is-shadowing-v2/shadowly-02-what-is-shadowing-v2.mp4", "final/shadowly-final-02-what-is-shadowing.mp4")   # güvenli alan + yetişkin tonu revizyonu
+shutil.copy("03-nervous-in-meetings-v3/shadowly-03-nervous-in-meetings-v3.mp4", "final/shadowly-final-03-nervous-in-meetings.mp4")   # güvenli alan + yetişkin tonu revizyonu
+shutil.copy("04-think-in-english-v2/shadowly-04-think-in-english-v2.mp4", "final/shadowly-final-04-think-in-english.mp4")   # güvenli alan + yetişkin tonu revizyonu

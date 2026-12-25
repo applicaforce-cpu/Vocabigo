@@ -80,6 +80,21 @@ T.scenes.forEach((sc, n) => {
       tl.from(p, { y: 120, rotate: -6, opacity: 0, duration: 0.45, ease: "back.out(1.6)" }, 0.05);
       tl.fromTo(q, { opacity: 0.15 }, { opacity: 1, duration: 0.4, yoyo: true, repeat: 7 }, 0.5);
     }
+    if (sc.art === "surprise") [[150, 330, -14, 230], [690, 260, 12, 190], [400, 420, 4, 420], [120, 760, 10, 170], [760, 720, -10, 250]].forEach(([x, y, r, s], i) => {
+      const q = make(el, "div", "", "?", `position:absolute;left:${x}px;top:${y}px;font-size:${s}px;font-weight:800;line-height:1;color:${i === 2 ? C.accent : "#9fb4d8"}`);
+      tl.fromTo(q, { scale: 0, rotate: r * 4 }, { scale: 1, rotate: r, duration: 0.45, ease: "back.out(2.2)" }, a + 0.05 + i * 0.13);
+      tl.to(q, { y: -24, duration: 0.8, yoyo: true, repeat: 1, ease: "sine.inOut" }, a + 0.8 + i * 0.05);
+    });
+    if (sc.art === "wrong") sc.items.forEach((txt, i) => {
+      const row = make(el, "div", "", `<span style="color:#ff4d4d;margin-right:28px">✗</span>${txt}`, `position:absolute;left:90px;right:90px;top:${330 + i * 190}px;background:#fff;color:#10161c;border-radius:36px;padding:34px 40px;font-size:58px;font-weight:800`);
+      tl.fromTo(row, { x: i % 2 ? 700 : -700, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: true }, a + 0.1 + i * 0.45);
+      tl.to(row, { rotate: i % 2 ? 2 : -2, duration: 0.2 }, a + 0.5 + i * 0.45);
+    });
+    if (sc.art === "plan") sc.items.forEach(([min, txt], i) => {
+      const row = make(el, "div", "", `<span style="display:inline-block;width:250px;background:${C.accent};border-radius:28px;text-align:center;margin-right:40px;padding:14px 0">${min} min</span>${txt}`, `position:absolute;left:90px;right:90px;top:${380 + i * 200}px;background:#fff;color:${C.ink};border-radius:40px;padding:30px;font-size:60px;font-weight:800`);
+      const at = sc.voice.at(-1).words.filter(w => w[0].startsWith("minutes"))[i];
+      tl.fromTo(row, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, at ? at[1] - 0.35 : a + 0.3 + i);
+    });
     captions(el, sc.voice);
   }
   if (sc.type === "screen") {
@@ -100,6 +115,14 @@ T.scenes.forEach((sc, n) => {
       tl.set(b, { opacity: 0 }, 0); tl.fromTo(b, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, v.at - 0.1);
     });
   }
+  if (sc.type === "echo") {
+    captions(el, sc.voice, "title");
+    make(el, "div", "block", sc.text);
+    const from = sc.voice.at(-1).words.at(-1)[2] + 0.1, d = sc.end - from;
+    make(el, "div", "tag", "YOUR TURN", "top:1110px");
+    const i = make(make(el, "div", "pbar", "", `top:1180px;background:rgba(0,0,0,.12)`), "i", "", "", `background:${C.ink}`);
+    tl.set(i, { scaleX: 1 }, 0); tl.fromTo(i, { scaleX: 1 }, { scaleX: 0, duration: d, ease: "none", immediateRender: false }, from);
+  }
   if (sc.type === "shadow") {
     if (sc.intro) captions(el, [sc.intro], "title");
     karaoke(make(el, "div", "block"), sc.m, C.accent);
@@ -112,7 +135,7 @@ T.scenes.forEach((sc, n) => {
     bar("YOU", 1270, C.accent, sc.y[0], sc.y[1]);
   }
 });
-window.CTA(tl, T.cta, T.theme);
+window.CTA(tl, T.cta, T.theme, T.slogan);
 window.__timelines = window.__timelines || {};
 window.__timelines["main"] = tl;
 </script>

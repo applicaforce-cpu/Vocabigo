@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "But",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "what",
+"start": 0.1,
+"end": 0.24
+},
+{
+"text": "about",
+"start": 0.24,
+"end": 0.4
+},
+{
+"text": "your",
+"start": 0.4,
+"end": 0.52
+},
+{
+"text": "grammar",
+"start": 0.52,
+"end": 0.76
+},
+{
+"text": "mistakes?",
+"start": 0.76,
+"end": 1.12
+},
+{
+"text": "That",
+"start": 1.78,
+"end": 2.08
+},
+{
+"text": "is",
+"start": 2.08,
+"end": 2.22
+},
+{
+"text": "next!",
+"start": 2.22,
+"end": 2.44
+}
+]
+}

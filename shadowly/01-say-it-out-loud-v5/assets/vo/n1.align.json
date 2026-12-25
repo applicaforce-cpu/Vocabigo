@@ -1,0 +1,44 @@
+{
+"words": [
+{
+"text": "You",
+"start": 0.0,
+"end": 0.08
+},
+{
+"text": "understand",
+"start": 0.08,
+"end": 0.42
+},
+{
+"text": "English.",
+"start": 0.42,
+"end": 0.78
+},
+{
+"text": "But",
+"start": 1.16,
+"end": 1.42
+},
+{
+"text": "can",
+"start": 1.42,
+"end": 1.6
+},
+{
+"text": "you",
+"start": 1.6,
+"end": 1.72
+},
+{
+"text": "speak",
+"start": 1.72,
+"end": 1.94
+},
+{
+"text": "it?",
+"start": 1.94,
+"end": 2.14
+}
+]
+}

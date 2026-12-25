@@ -1,0 +1,175 @@
+{
+ "cta": "chat",
+ "colors": {
+  "dark": "#0d1730",
+  "light": "#f4f6fb",
+  "ink": "#0d1730",
+  "accent": "#ff9f1c"
+ },
+ "music": {
+  "bpm": 108,
+  "chords": [
+   [
+    196,
+    247,
+    294
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    165,
+    196,
+    247
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   2,
+   1,
+   2
+  ]
+ },
+ "lines": {
+  "boss": [
+   "en-US-Chirp3-HD-Charon",
+   1.0,
+   "Let's start with last week's results."
+  ],
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Why are you nervous in meetings?"
+  ],
+  "bad": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.85,
+   "We on track... but report is... bit late.",
+   "Vi on track... bat report is... bit late."
+  ],
+  "m1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "The app shows the words you missed."
+  ],
+  "s": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Listen, and say it with me!"
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   0.98,
+   "We're on track, but the report is a bit late."
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   1.0,
+   "We're on track, but the report is a bit late.",
+   "Vir on track, bat the report is a bit late."
+  ],
+  "you": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Now you. Say it!"
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "With practice, it can feel automatic."
+  ],
+  "end": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "But can you think in English under stress? Next video!"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "talk",
+   "title": "Team meeting",
+   "say": [
+    "n1",
+    "boss",
+    "bad"
+   ],
+   "who": [
+    [
+     "",
+     false
+    ],
+    [
+     "BOSS",
+     false
+    ],
+    [
+     "YOU",
+     true
+    ]
+   ],
+   "tops": [
+    400,
+    700,
+    990
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "y": 150,
+   "zoom": 250,
+   "callout": "Missed: We're \u00b7 the \u00b7 a",
+   "sfx": "wrong",
+   "hold": 0.8
+  },
+  {
+   "type": "shadow",
+   "say": "s",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "echo",
+   "tone": "light",
+   "text": "We're on track, but the report is a bit late.",
+   "say": [
+    "you"
+   ],
+   "gap": 0.1,
+   "hold": 1.8
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "title": "Much better",
+   "img": "good",
+   "say": [
+    "n4"
+   ],
+   "y": 150,
+   "sfx": "right"
+  },
+  {
+   "type": "hook",
+   "art": "surprise",
+   "say": [
+    "end"
+   ]
+  }
+ ]
+}

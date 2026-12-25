@@ -42,7 +42,10 @@ for sc in S["scenes"]:
     sc = dict(sc); sc["start"] = 0 if not scenes else round(t, 3); t += 0.12
     if sc["type"] == "shadow":
         sc["intro"] = say(sc["say"], 0.2) if sc.get("say") else None
-        at = say(sc["model"], 0, 0.95); voices.append((sc["you"], round(at["at"] + 0.5, 3), 0.55))
+        at = say(sc["model"], 0, 0.95); voices.append((sc["you"], round(at["at"] + 0.5, 3), sc.get("youGain", 0.42)))
+        def env(k, n=44):   # gerçek sesin dalga biçimi
+            a = np.abs(read(k)); v = np.array([x.max() if len(x) else 0 for x in np.array_split(a, n)]); return [round(float(x), 2) for x in v / (v.max() or 1)]
+        sc["env"], sc["envy"] = env(sc["model"]), env(sc["you"])
         sc["m"] = at; sc["y"] = [round(at["at"] + 0.5, 3), round(dur(sc["you"]), 3)]; t = at["at"] + 0.5 + dur(sc["you"]) + 0.3
     else:
         sc["voice"] = [say(k, sc.get("gap", 0.25)) for k in sc["say"]]

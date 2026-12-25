@@ -1,0 +1,192 @@
+{
+ "cta": "zipper",
+ "colors": {
+  "dark": "#0d1730",
+  "light": "#f4f6fb",
+  "ink": "#0d1730",
+  "accent": "#ff9f1c"
+ },
+ "music": {
+  "bpm": 104,
+  "chords": [
+   [
+    262,
+    330,
+    392
+   ],
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    196,
+    247,
+    294
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   2,
+   1,
+   2
+  ]
+ },
+ "lines": {
+  "w": [
+   "en-US-Chirp3-HD-Charon",
+   1.0,
+   "Hello. Are you ready to order?"
+  ],
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "You understand English. But can you speak it?"
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Try shadowing!"
+  ],
+  "s1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "First, listen."
+  ],
+  "s2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Now say it right behind the voice!"
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   0.98,
+   "Yes, I'd like a chicken salad, please."
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   1.0,
+   "Yes, I'd like a chicken salad, please.",
+   "Yes, ayd like a chicken salad, please."
+  ],
+  "you": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Your turn. Say it!"
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Practice a little every day!"
+  ],
+  "end": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "But what is shadowing? That is next!"
+  ],
+  "s3": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Again! Copy the rhythm!"
+  ],
+  "lp": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Loop it until it flows."
+  ]
+ },
+ "scenes": [
+  {
+   "type": "talk",
+   "say": [
+    "w",
+    "n1"
+   ],
+   "who": [
+    [
+     "WAITER",
+     false
+    ],
+    [
+     "YOUR HEAD",
+     true
+    ]
+   ],
+   "tops": [
+    380,
+    800
+   ]
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "title": "A real conversation",
+   "img": "listen",
+   "say": [
+    "n2",
+    "s1"
+   ],
+   "y": 0
+  },
+  {
+   "type": "shadow",
+   "say": "s2",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "shadow",
+   "say": "s3",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "echo",
+   "tone": "light",
+   "text": "Yes, I'd like a chicken salad, please.",
+   "say": [
+    "you"
+   ],
+   "gap": 0.1,
+   "hold": 1.8
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "title": "Loop",
+   "img": "loop",
+   "say": [
+    "lp"
+   ],
+   "y": 150,
+   "hold": 0.3
+  },
+  {
+   "type": "screen",
+   "title": "You said it!",
+   "img": "good",
+   "say": [
+    "n4"
+   ],
+   "y": 130,
+   "sfx": "right",
+   "hold": 0.4
+  },
+  {
+   "type": "hook",
+   "art": "surprise",
+   "say": [
+    "end"
+   ]
+  }
+ ]
+}
