@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "The",
+"start": 0.0,
+"end": 0.06
+},
+{
+"text": "problem",
+"start": 0.06,
+"end": 0.3
+},
+{
+"text": "wasn't",
+"start": 0.3,
+"end": 0.58
+},
+{
+"text": "my",
+"start": 0.58,
+"end": 0.76
+},
+{
+"text": "idea.",
+"start": 0.76,
+"end": 1.12
+},
+{
+"text": "It",
+"start": 1.5,
+"end": 1.56
+},
+{
+"text": "was",
+"start": 1.56,
+"end": 1.72
+},
+{
+"text": "my",
+"start": 1.72,
+"end": 1.94
+},
+{
+"text": "first",
+"start": 1.94,
+"end": 2.22
+},
+{
+"text": "words.",
+"start": 2.22,
+"end": 2.58
+}
+]
+}

@@ -29,3 +29,9 @@ shutil.copy("01-say-it-out-loud-v5/shadowly-01-say-it-out-loud-v5.mp4", "final/s
 shutil.copy("02-what-is-shadowing-v2/shadowly-02-what-is-shadowing-v2.mp4", "final/shadowly-final-02-what-is-shadowing.mp4")   # güvenli alan + yetişkin tonu revizyonu
 shutil.copy("03-nervous-in-meetings-v3/shadowly-03-nervous-in-meetings-v3.mp4", "final/shadowly-final-03-nervous-in-meetings.mp4")   # güvenli alan + yetişkin tonu revizyonu
 shutil.copy("04-think-in-english-v2/shadowly-04-think-in-english-v2.mp4", "final/shadowly-final-04-think-in-english.mp4")   # güvenli alan + yetişkin tonu revizyonu
+shutil.copy("14-textbook-english/shadowly-14-textbook-english.mp4", "final/shadowly-final-14-textbook-english.mp4")
+shutil.copy("15-froze-in-meeting/shadowly-15-froze-in-meeting.mp4", "final/shadowly-final-15-froze-in-meeting.mp4")
+shutil.copy("17-running-late/shadowly-17-running-late.mp4", "final/shadowly-final-17-running-late.mp4")
+shutil.copy("18-lost-mid-chat/shadowly-18-lost-mid-chat.mp4", "final/shadowly-final-18-lost-mid-chat.mp4")
+shutil.copy("19-drill-01/shadowly-19-drill-01.mp4", "final/shadowly-final-19-drill-01.mp4")
+shutil.copy("20-drill-02/shadowly-20-drill-02.mp4", "final/shadowly-final-20-drill-02.mp4")

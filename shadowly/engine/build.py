@@ -49,6 +49,8 @@ for sc in S["scenes"]:
         sc["m"] = at; sc["y"] = [round(at["at"] + 0.5, 3), round(dur(sc["you"]), 3)]; t = at["at"] + 0.5 + dur(sc["you"]) + 0.3
     else:
         sc["voice"] = [say(k, sc.get("gap", 0.25)) for k in sc["say"]]
+        if sc["type"] == "drill":
+            a = np.abs(read(sc["say"][-1])); v = np.array([x.max() if len(x) else 0 for x in np.array_split(a, 44)]); sc["env"] = [round(float(x), 2) for x in v / (v.max() or 1)]
     t += sc.get("hold", 0); sc["end"] = round(t, 3); scenes.append(sc)
 cta_at = round(t, 3)
 if S.get("cta"): t += 0.15; say("cta", 0.3)
@@ -68,6 +70,12 @@ for sc in scenes:
     if sc.get("sfx") == "wrong": add(sfx, tone(220, 0.3, 0.1), sc["start"] + 0.15, 0.35)
     if sc.get("sfx") == "right":
         for i, f in enumerate((660, 880, 1320)): add(sfx, tone(f, 0.3, 0.1), sc["start"] + 0.1 + i * 0.09, 0.25)
+for sc in scenes:                                     # ritim tiki (geri sayım) ve onay sesi
+    if sc["type"] == "echo":
+        x = sc["voice"][-1]["words"][-1][2] + 0.15
+        while x < sc["end"] - 0.3: add(sfx, tone(1500, 0.05, 0.012), x, 0.35); x += 0.5
+    if sc.get("chime"):
+        for i, f in enumerate((880, 1320)): add(sfx, tone(f, 0.35, 0.12), sc["end"] - 0.42 + i * 0.09, 0.28)
 M = S["music"]; BEAT = 60 / M["bpm"]                                  # özgün sentez müzik (telifsiz)
 for bar in range(int(DUR / (4 * BEAT)) + 1):
     ch = M["chords"][bar % len(M["chords"])]

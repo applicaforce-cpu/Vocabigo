@@ -1,0 +1,193 @@
+{
+ "cta": "night",
+ "ctavoice": "s-daily",
+ "slogan": "Practice daily.<br>Speak fluently.",
+ "colors": {
+  "dark": "#0d1730",
+  "light": "#f7f1e6",
+  "ink": "#0d1730",
+  "accent": "#ff9f1c"
+ },
+ "music": {
+  "bpm": 108,
+  "chords": [
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    196,
+    247,
+    294
+   ],
+   [
+    165,
+    196,
+    247
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   2,
+   1,
+   2
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Running late? Don't just say: sorry, late."
+  ],
+  "bad": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.85,
+   "Sorry... I am... late because... traffic."
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Try this one rescue line."
+  ],
+  "a": [
+   "en-US-Chirp3-HD-Kore",
+   0.95,
+   "I understand your frustration,"
+  ],
+  "b": [
+   "en-US-Chirp3-HD-Kore",
+   0.95,
+   "and I apologize for the delay."
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   1.0,
+   "I understand your frustration, and I apologize for the delay."
+  ],
+  "sh": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Shadow it!"
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.85,
+   "I understand your frustration, and I apologize for the delay.",
+   "Ay understand your frustration, and ay apologize for the delay."
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Without reading!"
+  ],
+  "n5": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Save this line!"
+  ],
+  "cta1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Want to see your mistakes? Try Shadowly."
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "badge",
+   "items": [
+    "LATE!"
+   ],
+   "say": [
+    "n1"
+   ]
+  },
+  {
+   "type": "talk",
+   "tone": "light",
+   "title": "The old reflex",
+   "say": [
+    "bad",
+    "n2"
+   ],
+   "who": [
+    [
+     "ME",
+     true
+    ],
+    [
+     "",
+     false
+    ]
+   ],
+   "tops": [
+    430,
+    880
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Split it",
+   "img": "loop",
+   "say": [
+    "a",
+    "b"
+   ],
+   "y": 200,
+   "step": "1/4"
+  },
+  {
+   "type": "drill",
+   "title": "2/4 \u00b7 Feel the rhythm",
+   "say": [
+    "model"
+   ]
+  },
+  {
+   "type": "shadow",
+   "say": "sh",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "echo",
+   "say": [
+    "n4"
+   ],
+   "text": "I understand your frustration, and I apologize for the delay.",
+   "gap": 0.1,
+   "hold": 2.0,
+   "chime": true,
+   "blur": true,
+   "tone": "light"
+  },
+  {
+   "type": "hook",
+   "art": "badge",
+   "items": [
+    "SAVE IT"
+   ],
+   "say": [
+    "n5"
+   ]
+  },
+  {
+   "type": "hook",
+   "art": "wave",
+   "say": [
+    "cta1"
+   ],
+   "gap": 0.15
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "cta": "night",
+ "ctavoice": "s-confidence",
+ "slogan": "Speak with confidence.",
+ "colors": {
+  "dark": "#0d1730",
+  "light": "#f7f1e6",
+  "ink": "#0d1730",
+  "accent": "#ff9f1c"
+ },
+ "music": {
+  "bpm": 96,
+  "chords": [
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    196,
+    247,
+    294
+   ],
+   [
+    165,
+    196,
+    247
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   2,
+   1,
+   2
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Everyone went quiet. Then they looked at me."
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "My manager asked: any thoughts? I had a good idea. I froze."
+  ],
+  "um": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.85,
+   "Um... yes... I think... maybe..."
+  ],
+  "n3": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Someone else spoke first."
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "The problem wasn't my idea. It was my first words."
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   1.0,
+   "Sorry to interrupt, but may I add something here?"
+  ],
+  "sh": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Shadow it!"
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.85,
+   "Sorry to interrupt, but may I add something here?",
+   "Sorry to interrupt, bat may ay add something here?"
+  ],
+  "n5": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Buy yourself time."
+  ],
+  "cta1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "This video can't hear you. Shadowly shows the words you missed."
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "mic",
+   "say": [
+    "n1"
+   ],
+   "hold": 0.3
+  },
+  {
+   "type": "talk",
+   "title": "Team meeting",
+   "say": [
+    "n2",
+    "um"
+   ],
+   "who": [
+    [
+     "",
+     false
+    ],
+    [
+     "ME",
+     true
+    ]
+   ],
+   "tops": [
+    370,
+    820
+   ]
+  },
+  {
+   "type": "hook",
+   "art": "badge",
+   "items": [
+    "4.0 s"
+   ],
+   "say": [
+    "n3"
+   ],
+   "hold": 0.2
+  },
+  {
+   "type": "screen",
+   "title": "First words",
+   "img": "loop",
+   "say": [
+    "n4"
+   ],
+   "y": 200
+  },
+  {
+   "type": "shadow",
+   "say": "sh",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "echo",
+   "say": [
+    "n5"
+   ],
+   "text": "Sorry to interrupt, but may I add something here?",
+   "gap": 0.1,
+   "hold": 2.0,
+   "chime": true,
+   "tone": "light"
+  },
+  {
+   "type": "hook",
+   "art": "wave",
+   "say": [
+    "cta1"
+   ],
+   "gap": 0.15
+  }
+ ]
+}

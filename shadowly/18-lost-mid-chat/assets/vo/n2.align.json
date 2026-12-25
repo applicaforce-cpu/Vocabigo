@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "They",
+"start": 0.0,
+"end": 0.06
+},
+{
+"text": "speak",
+"start": 0.06,
+"end": 0.24
+},
+{
+"text": "fast.",
+"start": 0.24,
+"end": 0.6
+},
+{
+"text": "You",
+"start": 1.16,
+"end": 1.26
+},
+{
+"text": "smile",
+"start": 1.26,
+"end": 1.48
+},
+{
+"text": "and",
+"start": 1.48,
+"end": 1.66
+},
+{
+"text": "nod.",
+"start": 1.66,
+"end": 1.92
+},
+{
+"text": "Bad",
+"start": 2.16,
+"end": 2.32
+},
+{
+"text": "move!",
+"start": 2.32,
+"end": 2.6
+}
+]
+}

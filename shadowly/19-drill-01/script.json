@@ -1,0 +1,164 @@
+{
+ "cta": "night",
+ "ctavoice": "s-fluency",
+ "slogan": "More practice.<br>More fluency.",
+ "colors": {
+  "dark": "#0d1730",
+  "light": "#f7f1e6",
+  "ink": "#0d1730",
+  "accent": "#ff9f1c"
+ },
+ "music": {
+  "bpm": 92,
+  "chords": [
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    196,
+    247,
+    294
+   ],
+   [
+    165,
+    196,
+    247
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   2,
+   1,
+   2
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Thirty second speaking drill. Shadow it. Speak right behind me!"
+  ],
+  "l": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Listen."
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   1.0,
+   "Can you send it by Friday?"
+  ],
+  "slow": [
+   "en-US-Chirp3-HD-Kore",
+   0.82,
+   "Can you send it by Friday?"
+  ],
+  "sh": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Shadow it!"
+  ],
+  "f": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "One more time, faster."
+  ],
+  "f2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Again! Copy the rhythm."
+  ],
+  "solo": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Your turn. Solo!"
+  ],
+  "cta1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "This video can't hear you. Shadowly shows the words you missed."
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "badge",
+   "items": [
+    "DRILL #01"
+   ],
+   "say": [
+    "n1"
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "1 \u00b7 Listen",
+   "img": "loop",
+   "say": [
+    "l",
+    "model"
+   ],
+   "y": 200
+  },
+  {
+   "type": "drill",
+   "title": "2 \u00b7 Shadow it \u2014 slow",
+   "say": [
+    "sh",
+    "slow"
+   ],
+   "hold": 1.6,
+   "chime": true
+  },
+  {
+   "type": "drill",
+   "title": "3 \u00b7 Shadow it \u2014 natural",
+   "say": [
+    "f",
+    "model"
+   ],
+   "hold": 1.6,
+   "chime": true
+  },
+  {
+   "type": "drill",
+   "title": "4 \u00b7 One more",
+   "say": [
+    "f2",
+    "model"
+   ],
+   "hold": 1.4,
+   "chime": true
+  },
+  {
+   "type": "echo",
+   "say": [
+    "solo"
+   ],
+   "text": "Can you send it by Friday?",
+   "gap": 0.1,
+   "hold": 3.0,
+   "chime": true,
+   "tone": "light"
+  },
+  {
+   "type": "hook",
+   "art": "wave",
+   "say": [
+    "cta1"
+   ],
+   "gap": 0.15
+  }
+ ]
+}

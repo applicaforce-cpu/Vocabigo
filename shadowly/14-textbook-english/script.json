@@ -1,0 +1,178 @@
+{
+ "cta": "night",
+ "ctavoice": "s-naturally",
+ "slogan": "Speak naturally.",
+ "colors": {
+  "dark": "#0d1730",
+  "light": "#f7f1e6",
+  "ink": "#0d1730",
+  "accent": "#ff9f1c"
+ },
+ "music": {
+  "bpm": 104,
+  "chords": [
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    196,
+    247,
+    294
+   ],
+   [
+    165,
+    196,
+    247
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   2,
+   1,
+   2
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Your grammar is right. You still sound like a textbook."
+  ],
+  "tb": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.85,
+   "I am fine, thank you. And you?"
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Correct English. People rarely talk like that."
+  ],
+  "n3": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Hear the rhythm!"
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   1.0,
+   "Sorry, did you say fifteen or fifty?"
+  ],
+  "m1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "See what you missed."
+  ],
+  "sh": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Shadow it!"
+  ],
+  "sh2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Shadow it. Speak right behind me."
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.85,
+   "Sorry, did you say fifteen or fifty?",
+   "Sorry, did you say fifteen or fifty?"
+  ],
+  "cta1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "This video can't hear you. Shadowly shows the words you missed."
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "strike",
+   "items": [
+    "TEXTBOOK",
+    "NATURAL"
+   ],
+   "say": [
+    "n1"
+   ]
+  },
+  {
+   "type": "hook",
+   "tone": "light",
+   "art": "pairs",
+   "items": [
+    [
+     "I am fine, thank you.",
+     "Can't complain."
+    ],
+    [
+     "I don't understand.",
+     "Sorry, did you say fifteen or fifty?"
+    ]
+   ],
+   "say": [
+    "tb",
+    "n2"
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "A natural line",
+   "img": "loop",
+   "say": [
+    "n3",
+    "model"
+   ],
+   "y": 200
+  },
+  {
+   "type": "screen",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "y": 140,
+   "sfx": "wrong",
+   "zoom": 260,
+   "hold": 0.3
+  },
+  {
+   "type": "shadow",
+   "say": "sh",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "echo",
+   "say": [
+    "sh2"
+   ],
+   "text": "Sorry, did you say fifteen or fifty?",
+   "gap": 0.1,
+   "hold": 2.2,
+   "chime": true,
+   "tone": "light"
+  },
+  {
+   "type": "hook",
+   "art": "wave",
+   "say": [
+    "cta1"
+   ],
+   "gap": 0.15
+  }
+ ]
+}

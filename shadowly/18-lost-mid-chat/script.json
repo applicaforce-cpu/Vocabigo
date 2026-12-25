@@ -1,0 +1,192 @@
+{
+ "cta": "night",
+ "ctavoice": "s-without",
+ "slogan": "Speak without thinking.",
+ "colors": {
+  "dark": "#0d1730",
+  "light": "#f7f1e6",
+  "ink": "#0d1730",
+  "accent": "#ff9f1c"
+ },
+ "music": {
+  "bpm": 100,
+  "chords": [
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    196,
+    247,
+    294
+   ],
+   [
+    165,
+    196,
+    247
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   2,
+   1,
+   2
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Starting a chat is easy. Getting lost halfway is hard."
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "They speak fast. You smile and nod. Bad move!"
+  ],
+  "ok": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.85,
+   "Yes... yes... okay..."
+  ],
+  "n3": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Use one repair line instead."
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   0.95,
+   "Let me make sure I understand your question correctly."
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Or say: you lost me at the last part."
+  ],
+  "m1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "See what you missed."
+  ],
+  "sh": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Shadow it!"
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.85,
+   "Let me make sure I understand your question correctly.",
+   "Let mi make sure ay understand your question correctly."
+  ],
+  "n5": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Repair fast!"
+  ],
+  "cta1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "This video can't hear you. Shadowly shows the words you missed."
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "broken",
+   "say": [
+    "n1"
+   ]
+  },
+  {
+   "type": "talk",
+   "tone": "light",
+   "title": "Too fast!",
+   "say": [
+    "n2",
+    "ok"
+   ],
+   "who": [
+    [
+     "",
+     false
+    ],
+    [
+     "ME",
+     true
+    ]
+   ],
+   "tops": [
+    430,
+    880
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Repair line",
+   "img": "loop",
+   "say": [
+    "n3",
+    "model"
+   ],
+   "y": 200
+  },
+  {
+   "type": "hook",
+   "art": "badge",
+   "items": [
+    "Plan B"
+   ],
+   "say": [
+    "n4"
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "y": 140,
+   "sfx": "wrong",
+   "zoom": 260
+  },
+  {
+   "type": "shadow",
+   "say": "sh",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "echo",
+   "say": [
+    "n5"
+   ],
+   "text": "Let me make sure I understand your question correctly.",
+   "gap": 0.1,
+   "hold": 2.0,
+   "chime": true,
+   "tone": "light"
+  },
+  {
+   "type": "hook",
+   "art": "wave",
+   "say": [
+    "cta1"
+   ],
+   "gap": 0.15
+  }
+ ]
+}

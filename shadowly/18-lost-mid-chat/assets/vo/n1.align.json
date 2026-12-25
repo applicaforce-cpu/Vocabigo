@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "Starting",
+"start": 0.0,
+"end": 0.2
+},
+{
+"text": "a",
+"start": 0.2,
+"end": 0.34
+},
+{
+"text": "chat",
+"start": 0.34,
+"end": 0.5
+},
+{
+"text": "is",
+"start": 0.5,
+"end": 0.66
+},
+{
+"text": "easy.",
+"start": 0.66,
+"end": 0.9
+},
+{
+"text": "Getting",
+"start": 1.46,
+"end": 1.62
+},
+{
+"text": "lost",
+"start": 1.62,
+"end": 1.9
+},
+{
+"text": "halfway",
+"start": 1.9,
+"end": 2.22
+},
+{
+"text": "is",
+"start": 2.22,
+"end": 2.5
+},
+{
+"text": "hard.",
+"start": 2.5,
+"end": 2.74
+}
+]
+}

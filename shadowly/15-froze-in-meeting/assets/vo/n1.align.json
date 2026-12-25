@@ -1,0 +1,44 @@
+{
+"words": [
+{
+"text": "Everyone",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "went",
+"start": 0.24,
+"end": 0.44
+},
+{
+"text": "quiet.",
+"start": 0.44,
+"end": 0.82
+},
+{
+"text": "Then",
+"start": 1.16,
+"end": 1.42
+},
+{
+"text": "they",
+"start": 1.42,
+"end": 1.54
+},
+{
+"text": "looked",
+"start": 1.54,
+"end": 1.74
+},
+{
+"text": "at",
+"start": 1.74,
+"end": 1.86
+},
+{
+"text": "me.",
+"start": 1.86,
+"end": 2.02
+}
+]
+}

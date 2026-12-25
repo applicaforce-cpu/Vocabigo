@@ -1,0 +1,180 @@
+{
+ "cta": "night",
+ "ctavoice": "s-without",
+ "slogan": "Speak without thinking.",
+ "colors": {
+  "dark": "#0d1730",
+  "light": "#f7f1e6",
+  "ink": "#0d1730",
+  "accent": "#ff9f1c"
+ },
+ "music": {
+  "bpm": 112,
+  "chords": [
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    196,
+    247,
+    294
+   ],
+   [
+    165,
+    196,
+    247
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   2,
+   1,
+   2
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Real shadowing drill. Two short lines. Shadow it!"
+  ],
+  "a": [
+   "en-US-Chirp3-HD-Charon",
+   1.0,
+   "Are you free for lunch today?"
+  ],
+  "b": [
+   "en-US-Chirp3-HD-Kore",
+   1.0,
+   "Yes, I have a meeting until noon."
+  ],
+  "nx": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Next line!"
+  ],
+  "sh": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Shadow it!"
+  ],
+  "both": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Faster!"
+  ],
+  "a2": [
+   "en-US-Chirp3-HD-Charon",
+   1.1,
+   "Are you free for lunch today?"
+  ],
+  "b2": [
+   "en-US-Chirp3-HD-Kore",
+   1.1,
+   "Yes, I have a meeting until noon."
+  ],
+  "cta1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "This video can't hear you. Shadowly shows the words you missed."
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "badge",
+   "items": [
+    "DRILL #02"
+   ],
+   "say": [
+    "n1"
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Listen",
+   "img": "listen",
+   "say": [
+    "a",
+    "b"
+   ],
+   "y": 0
+  },
+  {
+   "type": "drill",
+   "title": "Line 1 \u00b7 Listen",
+   "wave": "A",
+   "say": [
+    "a"
+   ]
+  },
+  {
+   "type": "echo",
+   "say": [
+    "sh"
+   ],
+   "text": "Are you free for lunch today?",
+   "gap": 0.1,
+   "hold": 2.5,
+   "chime": true
+  },
+  {
+   "type": "drill",
+   "title": "Line 2 \u00b7 Listen",
+   "wave": "B",
+   "say": [
+    "nx",
+    "b"
+   ]
+  },
+  {
+   "type": "echo",
+   "say": [
+    "sh"
+   ],
+   "text": "Yes, I have a meeting until noon.",
+   "gap": 0.1,
+   "hold": 3.0,
+   "chime": true
+  },
+  {
+   "type": "drill",
+   "title": "Faster",
+   "wave": "A",
+   "say": [
+    "both",
+    "a2"
+   ],
+   "chime": true
+  },
+  {
+   "type": "drill",
+   "title": "Faster",
+   "wave": "B",
+   "say": [
+    "b2"
+   ],
+   "hold": 0.8,
+   "chime": true
+  },
+  {
+   "type": "hook",
+   "art": "wave",
+   "say": [
+    "cta1"
+   ],
+   "gap": 0.15
+  }
+ ]
+}
