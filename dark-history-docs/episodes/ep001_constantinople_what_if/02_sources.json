@@ -195,5 +195,17 @@
    "license": "Public domain",
    "link": "https://commons.wikimedia.org/wiki/File:Great_Turkish_Bombard_at_Fort_Nelson.JPG"
   }
- ]
+ ],
+ "generated_images": {
+  "origin": "AI generated, supplied by the user",
+  "tool": "BILINMIYOR - kullanici bildirecek",
+  "commercial_use": "teyit edilecek",
+  "youtube_disclosure": "altered or synthetic content isaretlenecek",
+  "files": [
+   "assets/ai/g01_cannon.jpg",
+   "assets/ai/g02_tent.jpg",
+   "assets/ai/g03_city_dusk.jpg",
+   "assets/ai/g04_scriptorium.jpg"
+  ]
+ }
 }
