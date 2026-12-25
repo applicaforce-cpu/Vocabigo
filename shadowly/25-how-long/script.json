@@ -118,7 +118,7 @@
    "items": [
     [
      "10",
-     "min a day"
+     "minutes a day"
     ],
     [
      "30",
@@ -128,7 +128,8 @@
    "say": [
     "n3"
    ],
-   "hold": 0.4
+   "hold": 0.4,
+   "unit": ""
   },
   {
    "type": "talk",

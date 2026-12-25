@@ -60,8 +60,8 @@
   "bad": [
    "tr-TR-Chirp3-HD-Zephyr",
    0.95,
-   "How... was... you weekend?",
-   "Hav... voz... yu vikend?"
+   "How... is... you weekend?",
+   "Hav... iz... you... vikend?"
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
@@ -132,7 +132,8 @@
    "say": [
     "n3"
    ],
-   "hold": 0.4
+   "hold": 0.4,
+   "unit": ""
   },
   {
    "type": "talk",
