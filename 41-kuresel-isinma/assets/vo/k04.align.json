@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "Dünya",
+"start": 0.0,
+"end": 0.32
+},
+{
+"text": "ısınınca",
+"start": 0.32,
+"end": 0.78
+},
+{
+"text": "yağmur",
+"start": 0.78,
+"end": 1.12
+},
+{
+"text": "azalıyor.",
+"start": 1.12,
+"end": 1.6
+},
+{
+"text": "Uzun",
+"start": 2.04,
+"end": 2.34
+},
+{
+"text": "süren",
+"start": 2.34,
+"end": 2.56
+},
+{
+"text": "susuzluk",
+"start": 2.56,
+"end": 3.24
+},
+{
+"text": "drought,",
+"start": 3.292,
+"end": 3.849
+},
+{
+"text": "yani",
+"start": 3.879,
+"end": 4.039
+},
+{
+"text": "kuraklık.",
+"start": 4.039,
+"end": 4.519
+}
+]
+}
