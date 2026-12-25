@@ -1,0 +1,204 @@
+{
+ "cta": "zipper",
+ "ctavoice": "zipper",
+ "slogan": "Speak without thinking.",
+ "colors": {
+  "dark": "#0d1730",
+  "light": "#f7f1e6",
+  "ink": "#0d1730",
+  "accent": "#ff9f1c"
+ },
+ "music": {
+  "bpm": 102,
+  "chords": [
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    196,
+    247,
+    294
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    165,
+    196,
+    247
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   2,
+   1,
+   2
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Think you don't know enough words?"
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "You know these words. Words are not the problem!"
+  ],
+  "bad": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.85,
+   "Here... I pay... card?",
+   "Hiyr... ay pey... kard?"
+  ],
+  "n3": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Hear them together."
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   0.95,
+   "For here. Can I pay by card?"
+  ],
+  "m1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "The app shows the words you missed."
+  ],
+  "m2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Put the words together. Shadow it!"
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.95,
+   "For here. Can I pay by card?",
+   "For hiyr. Ken ay pey bay kard?"
+  ],
+  "solo": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Your turn. Say it!"
+  ],
+  "q": [
+   "en-US-Chirp3-HD-Charon",
+   1.0,
+   "Is that for here or to go?"
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "So how does the app do all this? See it next!"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "badge",
+   "items": [
+    "MORE WORDS?"
+   ],
+   "say": [
+    "n1"
+   ]
+  },
+  {
+   "type": "talk",
+   "title": "At the caf\u00e9",
+   "say": [
+    "q"
+   ],
+   "who": [
+    [
+     "BARISTA",
+     false
+    ]
+   ],
+   "tops": [
+    620
+   ]
+  },
+  {
+   "type": "talk",
+   "tone": "light",
+   "title": "You answer",
+   "say": [
+    "bad",
+    "n2"
+   ],
+   "who": [
+    [
+     "ME",
+     true
+    ],
+    [
+     "",
+     false
+    ]
+   ],
+   "tops": [
+    430,
+    880
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Listen",
+   "img": "loop",
+   "say": [
+    "n3",
+    "model"
+   ],
+   "y": 200
+  },
+  {
+   "type": "screen",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "sfx": "wrong",
+   "zoom": 260,
+   "y": 140,
+   "hold": 0.3
+  },
+  {
+   "type": "shadow",
+   "say": "m2",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "echo",
+   "say": [
+    "solo"
+   ],
+   "text": "For here. Can I pay by card?",
+   "gap": 0.1,
+   "hold": 2.2,
+   "chime": true,
+   "tone": "light"
+  },
+  {
+   "type": "hook",
+   "art": "wave",
+   "say": [
+    "n4"
+   ],
+   "gap": 0.15
+  }
+ ],
+ "bg": "cafe"
+}

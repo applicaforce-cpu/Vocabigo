@@ -96,6 +96,12 @@ clips = "".join(f'<div id="c{i}" class="clip {sc["type"]} {sc.get("tone", "")}" 
 h = open(f"{HERE}/template.html").read()
 if not S.get("cta"):
     h = h.replace('<div id="s5" class="clip" data-start="{{CTA}}" data-duration="{{CTA_D}}" data-track-index="1"></div>', "").replace("window.CTA(tl, T.cta, T.theme, T.slogan);", "")
+if S.get("bg"):   # videoya özel sahne: hafif kaydırmalı görsel + okunurluk için renk perdesi
+    shutil.copy(f"{HERE}/bg/{S['bg']}.jpg", f"{ROOT}/assets/bg.jpg")
+    h = h.replace('  {{CLIPS}}', '  <img id="bg" src="assets/bg.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:1920px">\n  {{CLIPS}}')
+    h = h.replace("</style>", ".clip:not(#s5){background:linear-gradient(rgba(8,12,30,.38),rgba(8,12,30,.62))}\n.clip.light:not(#s5){background:rgba(248,243,233,.62)}\n.title,.tag{text-shadow:0 3px 14px rgba(0,0,0,.45)}\n.clip.light .title,.clip.light .tag{text-shadow:none}\n</style>")
+    z = 1 if sum(map(ord, S["bg"])) % 2 else -1
+    h = h.replace("window.__timelines = ", f'tl.fromTo("#bg", {{ scale: 1.02, x: {-18 * z} }}, {{ scale: 1.12, x: {18 * z}, duration: T.duration, ease: "none" }}, 0);\nwindow.__timelines = ')
 for k, v in {"DUR": DUR, "CTA": cta_at, "CTA_D": round(DUR - cta_at, 3), "CLIPS": clips, "BG": S["colors"]["dark"], **{c.upper(): v for c, v in S["colors"].items()}}.items():
     h = h.replace("{{" + k + "}}", str(v))
 open(f"{ROOT}/index.html", "w").write(h)

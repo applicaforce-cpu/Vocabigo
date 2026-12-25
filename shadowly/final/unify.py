@@ -8,7 +8,7 @@ WRONG = "Stop studying<br>the wrong way.<br>Try shadowing."
 V = {
  "01-say-it-out-loud": ("01-say-it-out-loud-v5", "zipper", W1), "02-what-is-shadowing": ("02-what-is-shadowing-v2", "echo", T2),
  "03-nervous-in-meetings": ("03-nervous-in-meetings-v3", "chat", MF), "04-think-in-english": ("04-think-in-english-v2", "daily", PD),
- "05-grammar-mistakes": (None, "night", SF), "06-not-enough-words": (None, "zipper", W1),
+ "05-grammar-mistakes": ("05-grammar-mistakes-v2", "night", SF), "06-not-enough-words": ("06-not-enough-words-v2", "zipper", W1),
  "07-app-tour": ("07-app-tour-v3", "echo", T2), "08-ielts": ("08-ielts-v3", "chat", MF), "09-ielts-surprise": ("09-ielts-surprise-v2", "daily", PD),
  "10-why-shadowing": ("10-why-shadowing-v2", "night", WRONG), "11-how-to-shadow": ("11-how-to-shadow-v2", "night", SF),
  "12-minutes-a-day": ("12-minutes-a-day-v2", "echo", T2), "13-what-first": ("13-what-first", "night", SF),

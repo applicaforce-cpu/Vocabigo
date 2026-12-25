@@ -1,0 +1,204 @@
+{
+ "cta": "night",
+ "ctavoice": "night",
+ "slogan": "Speak fluently.",
+ "colors": {
+  "dark": "#0d1730",
+  "light": "#f7f1e6",
+  "ink": "#0d1730",
+  "accent": "#ff9f1c"
+ },
+ "music": {
+  "bpm": 102,
+  "chords": [
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    196,
+    247,
+    294
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    165,
+    196,
+    247
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   2,
+   1,
+   2
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Always stuck on grammar mistakes?"
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Rules are hard to use while you talk."
+  ],
+  "bad": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.85,
+   "Excuse me, my suitcase... not arrived.",
+   "Ekskyuz mi, may sutkeys... nat arayvd."
+  ],
+  "n3": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Hear the whole sentence."
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   0.95,
+   "Excuse me, my suitcase didn't arrive."
+  ],
+  "m1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "The app shows the words you missed."
+  ],
+  "m2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Don't study the rule. Shadow it!"
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.95,
+   "Excuse me, my suitcase didn't arrive.",
+   "Ekskyuz mi, may sutkeys didint arayv."
+  ],
+  "solo": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Your turn. Say it!"
+  ],
+  "r": [
+   "en-US-Chirp3-HD-Charon",
+   1.0,
+   "Can you describe it for me?"
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "But what if you don't know enough words? Watch the next one!"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "badge",
+   "items": [
+    "GRAMMAR?"
+   ],
+   "say": [
+    "n1"
+   ]
+  },
+  {
+   "type": "talk",
+   "tone": "light",
+   "title": "At the airport",
+   "say": [
+    "bad",
+    "n2"
+   ],
+   "who": [
+    [
+     "ME",
+     true
+    ],
+    [
+     "",
+     false
+    ]
+   ],
+   "tops": [
+    430,
+    880
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Listen",
+   "img": "loop",
+   "say": [
+    "n3",
+    "model"
+   ],
+   "y": 200
+  },
+  {
+   "type": "screen",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "sfx": "wrong",
+   "zoom": 260,
+   "y": 140,
+   "hold": 0.3
+  },
+  {
+   "type": "shadow",
+   "say": "m2",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "echo",
+   "say": [
+    "solo"
+   ],
+   "text": "Excuse me, my suitcase didn't arrive.",
+   "gap": 0.1,
+   "hold": 2.2,
+   "chime": true,
+   "tone": "light"
+  },
+  {
+   "type": "talk",
+   "title": "It works!",
+   "say": [
+    "r"
+   ],
+   "who": [
+    [
+     "STAFF",
+     false
+    ]
+   ],
+   "tops": [
+    620
+   ]
+  },
+  {
+   "type": "hook",
+   "art": "wave",
+   "say": [
+    "n4"
+   ],
+   "gap": 0.15
+  }
+ ],
+ "bg": "airport"
+}
