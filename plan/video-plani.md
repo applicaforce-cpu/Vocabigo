@@ -87,6 +87,8 @@ Her video tek bir konunun (ekonomi, küresel ısınma…) 4 kelimesini küçük 
 | 1 | Ekonomi | inflation, recession, deficit, surplus | yapıldı (40-ekonomi-kelimeleri) |
 | 2 | Küresel ısınma | emission, greenhouse, drought, renewable | yapıldı (41-kuresel-isinma) |
 | 3 | Sağlık | symptom, diagnose, chronic, contagious | yapıldı (42-saglik-kelimeleri) |
-| 4 | (sıradaki konu: eğitim, teknoloji vb.) | | bekliyor |
+| 4 | Bilim | hypothesis, phenomenon, evidence, conduct | yapıldı (43-bilim-kelimeleri) |
+| 5 | (sıradaki konu: eğitim, teknoloji vb.) | | bekliyor |
 emission, greenhouse, drought, renewable (41 - Küresel ısınma kelimeleri, Konuya özel seri 2)
 symptom, diagnose, chronic, contagious (42 - Sağlık kelimeleri, Konuya özel seri 3)
+hypothesis, phenomenon, evidence, conduct (43 - Bilim kelimeleri, Konuya özel seri 4)
