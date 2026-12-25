@@ -36,11 +36,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0d1730}
 .clip.light:not(#s5){background:rgba(248,243,233,.62)}
 .title,.tag{text-shadow:0 3px 14px rgba(0,0,0,.45)}
 .clip.light .title,.clip.light .tag{text-shadow:none}
-</style>
+#c1.clip{background:rgba(8,12,30,.15)!important;color:#fff}#c1 .pbar{background:rgba(255,255,255,.25)!important}#c1 .pbar i{background:#ffd479!important}#c3.clip{background:rgba(8,12,30,.15)!important;color:#fff}#c3 .pbar{background:rgba(255,255,255,.25)!important}#c3 .pbar i{background:#ffd479!important}#c4.clip{background:rgba(8,12,30,.15)!important;color:#fff}#c4 .pbar{background:rgba(255,255,255,.25)!important}#c4 .pbar i{background:#ffd479!important}#c5.clip{background:rgba(8,12,30,.15)!important;color:#fff}#c5 .pbar{background:rgba(255,255,255,.25)!important}#c5 .pbar i{background:#ffd479!important}</style>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="33.98" data-width="1080" data-height="1920">
   <img id="bg" src="assets/bg.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:1920px">
+  <img id="wave" src="assets/wave.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0">
   <div id="c0" class="clip hook " data-start="0" data-duration="3.015" data-track-index="1"></div>
   <div id="c1" class="clip talk light" data-start="3.015" data-duration="5.791" data-track-index="1"></div>
   <div id="c2" class="clip screen " data-start="8.806" data-duration="4.055" data-track-index="1"></div>
@@ -198,6 +199,10 @@ T.scenes.forEach((sc, n) => {
   }
 });
 window.CTA(tl, T.cta, T.theme, T.slogan);
+tl.set("#wave", { opacity: 1 }, 3.015); tl.set("#wave", { opacity: 0 }, 8.806);
+tl.set("#wave", { opacity: 1 }, 12.861); tl.set("#wave", { opacity: 0 }, 16.722);
+tl.set("#wave", { opacity: 1 }, 16.722); tl.set("#wave", { opacity: 0 }, 22.964);
+tl.set("#wave", { opacity: 1 }, 22.964); tl.set("#wave", { opacity: 0 }, 25.863);
 tl.fromTo("#bg", { scale: 1.02, x: 18 }, { scale: 1.12, x: -18, duration: T.duration, ease: "none" }, 0);
 window.__timelines = window.__timelines || {};
 window.__timelines["main"] = tl;
