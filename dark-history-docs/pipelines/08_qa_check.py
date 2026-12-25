@@ -6,6 +6,10 @@ from textlib import EP, config, normalize
 
 cfg = config()
 d = Path(sys.argv[1]).resolve()
+if d.suffix == ".mp4":
+    from video_qa import check
+    check(d)
+    sys.exit()
 data = json.loads((d / "alignment.json").read_text(encoding="utf-8"))
 rare = {w.lower() for k in cfg["pronunciation_map"] for w in k.split()}
 HOMOGRAPHS = "lead live living read close wind minute project record tear bow present second learned dynasty route routes neither patronage often harbour".split()

@@ -1,7 +1,7 @@
 {
   "provider": "kokoro-82m",
   "languageCode": "en-GB",
-  "voice": "bm_george",
+  "voice": "bm_lewis",
   "voice_candidates": [
     "bm_george",
     "bm_daniel",
@@ -12,7 +12,7 @@
   "pause_section_s": 1.0,
   "music": "Wikimedia Commons, CC0 or CC BY, calm, ducked",
   "lang_code": "b",
-  "speed": 0.9,
+  "speed": 1.02,
   "pronunciation_approved": false,
   "text_normalizer": {
     "replacements": [
@@ -176,5 +176,10 @@
     "The Sahn-ı Seman colleges, a darüşşifa, an imaret and the vakıf system.",
     "Ali Qushji arrived in the early 1470s, and Mimar Sinan built the Süleymaniye.",
     "Bursa, Edirne, sürgün and Bartolomeu Dias: neither route was often the only harbour."
+  ],
+  "pause_sentence_s": 0.25,
+  "mini_pilot_sections": [
+    1,
+    2
   ]
 }

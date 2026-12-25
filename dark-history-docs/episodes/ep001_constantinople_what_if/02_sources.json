@@ -186,5 +186,14 @@
    "note": "Works 1554–1565."
   }
  ],
- "assets": []
+ "assets": [
+  {
+   "id": "cannon",
+   "file": "assets/cannon.jpg",
+   "title": "Great Turkish Bombard at Fort Nelson.JPG",
+   "owner": "Gaius Cornelius",
+   "license": "Public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:Great_Turkish_Bombard_at_Fort_Nelson.JPG"
+  }
+ ]
 }

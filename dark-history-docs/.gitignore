@@ -6,3 +6,4 @@ episodes/*/audio/*.wav
 episodes/*/renders/
 .venv/
 .venv-kokoro/
+templates/remotion/node_modules/

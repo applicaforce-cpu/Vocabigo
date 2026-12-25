@@ -2,7 +2,7 @@
   02_tts.py check-test   riskli cumleler icin plain/fixed A/B (tam bolum uretmez)
   02_tts.py phonemes     sozlukteki kelimelerin varsayilan ve gecersiz kilinmis fonemleri
   02_tts.py episode      tum bolum (yalnizca config'te pronunciation_approved=true iken)"""
-import json, shutil, subprocess, sys
+import json, re, shutil, subprocess, sys
 import numpy as np
 import soundfile as sf
 from textlib import EP, apply_map, config, leftovers, normalize, sentences, tts_text
@@ -43,6 +43,31 @@ def phonemes():
     for word, rule in cfg["pronunciation_map"].items():
         print(f"{word} | {ph(word)} | {ph(apply_map(word, cfg))}")
 
+def narrate(sections, out):
+    """Sahne plani (04_storyboard.json) sirasiyla tek anlatim dosyasi; duraklamalar ayardan."""
+    out.mkdir(parents=True, exist_ok=True)
+    board = json.loads((EP / "04_storyboard.json").read_text(encoding="utf-8"))["scenes"]
+    names = list(dict.fromkeys(s["section"] for s in board))
+    pipe, chunks, manifest, last = pipeline(), [], [], None
+    silence = lambda s: np.zeros(int(SR * s), dtype=np.float32)
+    for scene in (s for s in board if names.index(s["section"]) + 1 in sections):
+        if last is not None:
+            chunks.append(silence(cfg["pause_section_s"] if scene["section"] != last else cfg["pause_sentence_group_s"]))
+        for k, display in enumerate(re.split(r"(?<=[.?!])\s+", scene["narration"])):
+            a = speak(pipe, tts_text(display, cfg))
+            loud = np.where(np.abs(a) > 0.01)[0]
+            if k:
+                chunks.append(silence(cfg["pause_sentence_s"]))
+            chunks.append(a[max(loud[0] - 600, 0):loud[-1] + 1800])
+        manifest.append({"id": scene["id"], "display_text": scene["narration"], "tts_text": tts_text(scene["narration"], cfg)})
+        last = scene["section"]
+        print(scene["id"], "ok")
+    sf.write(out / "narration.wav", np.concatenate(chunks + [silence(1.5)]), SR)
+    (out / "narration_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+
+def mini():
+    narrate(cfg["mini_pilot_sections"], EP / "audio/mini_pilot")
+
 def episode():
     if not cfg.get("pronunciation_approved"):
         sys.exit("Onay yok: once kisa testi dinleyip onaylayin (pronunciation_approved).")
@@ -55,4 +80,4 @@ def episode():
         manifest.append(item)
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
 
-{"check-test": check_test, "phonemes": phonemes, "episode": episode}[sys.argv[1]]()
+{"check-test": check_test, "phonemes": phonemes, "episode": episode, "mini": mini}[sys.argv[1]]()

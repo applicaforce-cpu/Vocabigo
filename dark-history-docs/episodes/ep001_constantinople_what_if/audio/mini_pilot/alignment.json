@@ -1,0 +1,1452 @@
+{
+ "match": 0.97,
+ "duration": 105.906,
+ "scenes": [
+  {
+   "id": "s01_1",
+   "start": 0.0,
+   "end": 12.52
+  },
+  {
+   "id": "s01_2",
+   "start": 12.52,
+   "end": 29.72
+  },
+  {
+   "id": "s01_3",
+   "start": 29.72,
+   "end": 34.34
+  },
+  {
+   "id": "s01_4",
+   "start": 34.34,
+   "end": 45.98
+  },
+  {
+   "id": "s02_1",
+   "start": 45.98,
+   "end": 72.6
+  },
+  {
+   "id": "s02_2",
+   "start": 72.6,
+   "end": 86.52
+  },
+  {
+   "id": "s02_3",
+   "start": 86.52,
+   "end": 95.94
+  },
+  {
+   "id": "s02_4",
+   "start": 95.94,
+   "end": 105.906
+  }
+ ],
+ "words": [
+  {
+   "w": "Put",
+   "scene": "s01_1",
+   "start": 0.0,
+   "end": 0.12
+  },
+  {
+   "w": "two",
+   "scene": "s01_1",
+   "start": 0.12,
+   "end": 0.38
+  },
+  {
+   "w": "maps",
+   "scene": "s01_1",
+   "start": 0.38,
+   "end": 0.74
+  },
+  {
+   "w": "of",
+   "scene": "s01_1",
+   "start": 0.74,
+   "end": 1.04
+  },
+  {
+   "w": "the",
+   "scene": "s01_1",
+   "start": 1.04,
+   "end": 1.14
+  },
+  {
+   "w": "eastern",
+   "scene": "s01_1",
+   "start": 1.14,
+   "end": 1.44
+  },
+  {
+   "w": "Mediterranean",
+   "scene": "s01_1",
+   "start": 1.44,
+   "end": 1.98
+  },
+  {
+   "w": "side",
+   "scene": "s01_1",
+   "start": 1.98,
+   "end": 2.64
+  },
+  {
+   "w": "by",
+   "scene": "s01_1",
+   "start": 2.64,
+   "end": 2.86
+  },
+  {
+   "w": "side.",
+   "scene": "s01_1",
+   "start": 2.86,
+   "end": 3.32
+  },
+  {
+   "w": "On",
+   "scene": "s01_1",
+   "start": 3.62,
+   "end": 3.76
+  },
+  {
+   "w": "the",
+   "scene": "s01_1",
+   "start": 3.76,
+   "end": 3.88
+  },
+  {
+   "w": "first",
+   "scene": "s01_1",
+   "start": 3.88,
+   "end": 4.18
+  },
+  {
+   "w": "sits",
+   "scene": "s01_1",
+   "start": 4.18,
+   "end": 4.5
+  },
+  {
+   "w": "the",
+   "scene": "s01_1",
+   "start": 4.5,
+   "end": 4.74
+  },
+  {
+   "w": "Istanbul",
+   "scene": "s01_1",
+   "start": 4.74,
+   "end": 5.16
+  },
+  {
+   "w": "we",
+   "scene": "s01_1",
+   "start": 5.16,
+   "end": 5.5
+  },
+  {
+   "w": "know:",
+   "scene": "s01_1",
+   "start": 5.5,
+   "end": 5.7
+  },
+  {
+   "w": "an",
+   "scene": "s01_1",
+   "start": 6.2,
+   "end": 6.36
+  },
+  {
+   "w": "imperial",
+   "scene": "s01_1",
+   "start": 6.36,
+   "end": 6.78
+  },
+  {
+   "w": "capital",
+   "scene": "s01_1",
+   "start": 6.78,
+   "end": 7.32
+  },
+  {
+   "w": "linking",
+   "scene": "s01_1",
+   "start": 7.32,
+   "end": 7.66
+  },
+  {
+   "w": "two",
+   "scene": "s01_1",
+   "start": 7.66,
+   "end": 8.08
+  },
+  {
+   "w": "seas,",
+   "scene": "s01_1",
+   "start": 8.08,
+   "end": 8.54
+  },
+  {
+   "w": "anchored",
+   "scene": "s01_1",
+   "start": 8.86,
+   "end": 9.36
+  },
+  {
+   "w": "by",
+   "scene": "s01_1",
+   "start": 9.36,
+   "end": 9.54
+  },
+  {
+   "w": "Ottoman",
+   "scene": "s01_1",
+   "start": 9.54,
+   "end": 9.9
+  },
+  {
+   "w": "domes",
+   "scene": "s01_1",
+   "start": 9.9,
+   "end": 10.52
+  },
+  {
+   "w": "and",
+   "scene": "s01_1",
+   "start": 10.52,
+   "end": 10.7
+  },
+  {
+   "w": "broad",
+   "scene": "s01_1",
+   "start": 10.7,
+   "end": 10.98
+  },
+  {
+   "w": "market",
+   "scene": "s01_1",
+   "start": 10.98,
+   "end": 11.42
+  },
+  {
+   "w": "districts.",
+   "scene": "s01_1",
+   "start": 11.42,
+   "end": 11.8
+  },
+  {
+   "w": "On",
+   "scene": "s01_2",
+   "start": 12.52,
+   "end": 12.66
+  },
+  {
+   "w": "the",
+   "scene": "s01_2",
+   "start": 12.66,
+   "end": 12.76
+  },
+  {
+   "w": "second",
+   "scene": "s01_2",
+   "start": 12.76,
+   "end": 13.02
+  },
+  {
+   "w": "map,",
+   "scene": "s01_2",
+   "start": 13.02,
+   "end": 13.34
+  },
+  {
+   "w": "the",
+   "scene": "s01_2",
+   "start": 13.58,
+   "end": 13.62
+  },
+  {
+   "w": "city",
+   "scene": "s01_2",
+   "start": 13.62,
+   "end": 13.82
+  },
+  {
+   "w": "is",
+   "scene": "s01_2",
+   "start": 13.82,
+   "end": 14.0
+  },
+  {
+   "w": "still",
+   "scene": "s01_2",
+   "start": 14.0,
+   "end": 14.22
+  },
+  {
+   "w": "right",
+   "scene": "s01_2",
+   "start": 14.22,
+   "end": 14.48
+  },
+  {
+   "w": "there—same",
+   "scene": "s01_2",
+   "start": 14.48,
+   "end": 15.56
+  },
+  {
+   "w": "peninsula,",
+   "scene": "s01_2",
+   "start": 15.56,
+   "end": 16.06
+  },
+  {
+   "w": "same",
+   "scene": "s01_2",
+   "start": 16.56,
+   "end": 16.74
+  },
+  {
+   "w": "Golden",
+   "scene": "s01_2",
+   "start": 16.74,
+   "end": 17.16
+  },
+  {
+   "w": "Horn,",
+   "scene": "s01_2",
+   "start": 17.16,
+   "end": 17.58
+  },
+  {
+   "w": "same",
+   "scene": "s01_2",
+   "start": 17.96,
+   "end": 18.16
+  },
+  {
+   "w": "deep",
+   "scene": "s01_2",
+   "start": 18.16,
+   "end": 18.52
+  },
+  {
+   "w": "harbour.",
+   "scene": "s01_2",
+   "start": 18.52,
+   "end": 19.3
+  },
+  {
+   "w": "Yet",
+   "scene": "s01_2",
+   "start": 19.3,
+   "end": 19.42
+  },
+  {
+   "w": "the",
+   "scene": "s01_2",
+   "start": 19.42,
+   "end": 19.56
+  },
+  {
+   "w": "name",
+   "scene": "s01_2",
+   "start": 19.56,
+   "end": 19.88
+  },
+  {
+   "w": "has",
+   "scene": "s01_2",
+   "start": 19.88,
+   "end": 20.12
+  },
+  {
+   "w": "never",
+   "scene": "s01_2",
+   "start": 20.12,
+   "end": 20.42
+  },
+  {
+   "w": "changed.",
+   "scene": "s01_2",
+   "start": 20.42,
+   "end": 20.94
+  },
+  {
+   "w": "Constantinople",
+   "scene": "s01_2",
+   "start": 21.52,
+   "end": 22.18
+  },
+  {
+   "w": "remains",
+   "scene": "s01_2",
+   "start": 22.18,
+   "end": 22.72
+  },
+  {
+   "w": "a",
+   "scene": "s01_2",
+   "start": 22.72,
+   "end": 22.94
+  },
+  {
+   "w": "modest",
+   "scene": "s01_2",
+   "start": 22.94,
+   "end": 23.22
+  },
+  {
+   "w": "Christian",
+   "scene": "s01_2",
+   "start": 23.22,
+   "end": 23.72
+  },
+  {
+   "w": "enclave",
+   "scene": "s01_2",
+   "start": 23.72,
+   "end": 24.26
+  },
+  {
+   "w": "ringed",
+   "scene": "s01_2",
+   "start": 24.26,
+   "end": 24.9
+  },
+  {
+   "w": "by",
+   "scene": "s01_2",
+   "start": 24.9,
+   "end": 25.04
+  },
+  {
+   "w": "Ottoman",
+   "scene": "s01_2",
+   "start": 25.04,
+   "end": 25.44
+  },
+  {
+   "w": "borders,",
+   "scene": "s01_2",
+   "start": 25.44,
+   "end": 25.94
+  },
+  {
+   "w": "surviving",
+   "scene": "s01_2",
+   "start": 26.46,
+   "end": 26.84
+  },
+  {
+   "w": "past",
+   "scene": "s01_2",
+   "start": 26.84,
+   "end": 27.28
+  },
+  {
+   "w": "the",
+   "scene": "s01_2",
+   "start": 27.28,
+   "end": 27.62
+  },
+  {
+   "w": "spring",
+   "scene": "s01_2",
+   "start": 27.62,
+   "end": 27.92
+  },
+  {
+   "w": "of",
+   "scene": "s01_2",
+   "start": 27.92,
+   "end": 28.14
+  },
+  {
+   "w": "1453.",
+   "scene": "s01_2",
+   "start": 28.14,
+   "end": 29.1
+  },
+  {
+   "w": "That",
+   "scene": "s01_3",
+   "start": 29.72,
+   "end": 29.98
+  },
+  {
+   "w": "single",
+   "scene": "s01_3",
+   "start": 29.98,
+   "end": 30.32
+  },
+  {
+   "w": "divergence",
+   "scene": "s01_3",
+   "start": 30.32,
+   "end": 30.9
+  },
+  {
+   "w": "alters",
+   "scene": "s01_3",
+   "start": 30.9,
+   "end": 31.7
+  },
+  {
+   "w": "far",
+   "scene": "s01_3",
+   "start": 31.7,
+   "end": 32.08
+  },
+  {
+   "w": "more",
+   "scene": "s01_3",
+   "start": 32.08,
+   "end": 32.34
+  },
+  {
+   "w": "than",
+   "scene": "s01_3",
+   "start": 32.34,
+   "end": 32.5
+  },
+  {
+   "w": "a",
+   "scene": "s01_3",
+   "start": 32.5,
+   "end": 32.62
+  },
+  {
+   "w": "flag",
+   "scene": "s01_3",
+   "start": 32.62,
+   "end": 32.92
+  },
+  {
+   "w": "on",
+   "scene": "s01_3",
+   "start": 32.92,
+   "end": 33.26
+  },
+  {
+   "w": "the",
+   "scene": "s01_3",
+   "start": 33.26,
+   "end": 33.36
+  },
+  {
+   "w": "walls.",
+   "scene": "s01_3",
+   "start": 33.36,
+   "end": 33.66
+  },
+  {
+   "w": "Over",
+   "scene": "s01_4",
+   "start": 34.34,
+   "end": 34.58
+  },
+  {
+   "w": "the",
+   "scene": "s01_4",
+   "start": 34.58,
+   "end": 34.7
+  },
+  {
+   "w": "next",
+   "scene": "s01_4",
+   "start": 34.7,
+   "end": 34.9
+  },
+  {
+   "w": "ten",
+   "scene": "s01_4",
+   "start": 34.9,
+   "end": 35.22
+  },
+  {
+   "w": "minutes,",
+   "scene": "s01_4",
+   "start": 35.22,
+   "end": 35.48
+  },
+  {
+   "w": "let",
+   "scene": "s01_4",
+   "start": 35.48,
+   "end": 36.0
+  },
+  {
+   "w": "us",
+   "scene": "s01_4",
+   "start": 36.0,
+   "end": 36.2
+  },
+  {
+   "w": "trace",
+   "scene": "s01_4",
+   "start": 36.2,
+   "end": 36.52
+  },
+  {
+   "w": "how",
+   "scene": "s01_4",
+   "start": 36.52,
+   "end": 36.74
+  },
+  {
+   "w": "a",
+   "scene": "s01_4",
+   "start": 36.74,
+   "end": 36.84
+  },
+  {
+   "w": "surviving",
+   "scene": "s01_4",
+   "start": 36.84,
+   "end": 37.24
+  },
+  {
+   "w": "Byzantine",
+   "scene": "s01_4",
+   "start": 37.24,
+   "end": 37.84
+  },
+  {
+   "w": "capital",
+   "scene": "s01_4",
+   "start": 37.84,
+   "end": 38.36
+  },
+  {
+   "w": "reshapes",
+   "scene": "s01_4",
+   "start": 38.36,
+   "end": 39.26
+  },
+  {
+   "w": "maritime",
+   "scene": "s01_4",
+   "start": 39.26,
+   "end": 39.6
+  },
+  {
+   "w": "trade,",
+   "scene": "s01_4",
+   "start": 39.6,
+   "end": 40.14
+  },
+  {
+   "w": "Greek",
+   "scene": "s01_4",
+   "start": 40.58,
+   "end": 40.82
+  },
+  {
+   "w": "scholarship,",
+   "scene": "s01_4",
+   "start": 40.82,
+   "end": 41.32
+  },
+  {
+   "w": "Moscow’s",
+   "scene": "s01_4",
+   "start": 41.88,
+   "end": 42.44
+  },
+  {
+   "w": "imperial",
+   "scene": "s01_4",
+   "start": 42.44,
+   "end": 42.88
+  },
+  {
+   "w": "myths,",
+   "scene": "s01_4",
+   "start": 42.88,
+   "end": 43.34
+  },
+  {
+   "w": "and",
+   "scene": "s01_4",
+   "start": 43.72,
+   "end": 43.84
+  },
+  {
+   "w": "the",
+   "scene": "s01_4",
+   "start": 43.84,
+   "end": 43.94
+  },
+  {
+   "w": "Ottoman",
+   "scene": "s01_4",
+   "start": 43.94,
+   "end": 44.26
+  },
+  {
+   "w": "world",
+   "scene": "s01_4",
+   "start": 44.26,
+   "end": 44.7
+  },
+  {
+   "w": "itself.",
+   "scene": "s01_4",
+   "start": 44.7,
+   "end": 45.16
+  },
+  {
+   "w": "To",
+   "scene": "s02_1",
+   "start": 45.98,
+   "end": 46.36
+  },
+  {
+   "w": "see",
+   "scene": "s02_1",
+   "start": 46.36,
+   "end": 46.48
+  },
+  {
+   "w": "how",
+   "scene": "s02_1",
+   "start": 46.48,
+   "end": 46.66
+  },
+  {
+   "w": "plausible",
+   "scene": "s02_1",
+   "start": 46.66,
+   "end": 47.1
+  },
+  {
+   "w": "that",
+   "scene": "s02_1",
+   "start": 47.1,
+   "end": 47.42
+  },
+  {
+   "w": "outcome",
+   "scene": "s02_1",
+   "start": 47.42,
+   "end": 47.86
+  },
+  {
+   "w": "was,",
+   "scene": "s02_1",
+   "start": 47.86,
+   "end": 48.22
+  },
+  {
+   "w": "step",
+   "scene": "s02_1",
+   "start": 48.66,
+   "end": 48.94
+  },
+  {
+   "w": "briefly",
+   "scene": "s02_1",
+   "start": 48.94,
+   "end": 49.44
+  },
+  {
+   "w": "into",
+   "scene": "s02_1",
+   "start": 49.44,
+   "end": 49.92
+  },
+  {
+   "w": "April",
+   "scene": "s02_1",
+   "start": 49.92,
+   "end": 50.32
+  },
+  {
+   "w": "1453.",
+   "scene": "s02_1",
+   "start": 50.32,
+   "end": 51.52
+  },
+  {
+   "w": "Civil",
+   "scene": "s02_1",
+   "start": 51.96,
+   "end": 52.16
+  },
+  {
+   "w": "wars,",
+   "scene": "s02_1",
+   "start": 52.16,
+   "end": 52.58
+  },
+  {
+   "w": "recurring",
+   "scene": "s02_1",
+   "start": 52.58,
+   "end": 53.24
+  },
+  {
+   "w": "plague,",
+   "scene": "s02_1",
+   "start": 53.24,
+   "end": 53.58
+  },
+  {
+   "w": "and",
+   "scene": "s02_1",
+   "start": 54.12,
+   "end": 54.24
+  },
+  {
+   "w": "the",
+   "scene": "s02_1",
+   "start": 54.24,
+   "end": 54.36
+  },
+  {
+   "w": "Crusader",
+   "scene": "s02_1",
+   "start": 54.36,
+   "end": 54.82
+  },
+  {
+   "w": "sack",
+   "scene": "s02_1",
+   "start": 54.82,
+   "end": 55.12
+  },
+  {
+   "w": "of",
+   "scene": "s02_1",
+   "start": 55.12,
+   "end": 55.32
+  },
+  {
+   "w": "1204",
+   "scene": "s02_1",
+   "start": 55.32,
+   "end": 56.08
+  },
+  {
+   "w": "had",
+   "scene": "s02_1",
+   "start": 56.08,
+   "end": 56.62
+  },
+  {
+   "w": "shrunk",
+   "scene": "s02_1",
+   "start": 56.62,
+   "end": 56.98
+  },
+  {
+   "w": "Constantinople",
+   "scene": "s02_1",
+   "start": 56.98,
+   "end": 57.92
+  },
+  {
+   "w": "far",
+   "scene": "s02_1",
+   "start": 57.92,
+   "end": 58.36
+  },
+  {
+   "w": "below",
+   "scene": "s02_1",
+   "start": 58.36,
+   "end": 58.66
+  },
+  {
+   "w": "its",
+   "scene": "s02_1",
+   "start": 58.66,
+   "end": 58.98
+  },
+  {
+   "w": "medieval",
+   "scene": "s02_1",
+   "start": 58.98,
+   "end": 59.4
+  },
+  {
+   "w": "peak.",
+   "scene": "s02_1",
+   "start": 59.4,
+   "end": 59.92
+  },
+  {
+   "w": "With",
+   "scene": "s02_1",
+   "start": 60.24,
+   "end": 60.42
+  },
+  {
+   "w": "no",
+   "scene": "s02_1",
+   "start": 60.42,
+   "end": 60.64
+  },
+  {
+   "w": "census",
+   "scene": "s02_1",
+   "start": 60.64,
+   "end": 61.14
+  },
+  {
+   "w": "surviving,",
+   "scene": "s02_1",
+   "start": 61.14,
+   "end": 61.62
+  },
+  {
+   "w": "historians",
+   "scene": "s02_1",
+   "start": 62.14,
+   "end": 62.74
+  },
+  {
+   "w": "usually",
+   "scene": "s02_1",
+   "start": 62.74,
+   "end": 63.12
+  },
+  {
+   "w": "estimate",
+   "scene": "s02_1",
+   "start": 63.12,
+   "end": 63.72
+  },
+  {
+   "w": "around",
+   "scene": "s02_1",
+   "start": 63.72,
+   "end": 64.08
+  },
+  {
+   "w": "fifty",
+   "scene": "s02_1",
+   "start": 64.08,
+   "end": 64.5
+  },
+  {
+   "w": "thousand",
+   "scene": "s02_1",
+   "start": 64.5,
+   "end": 64.92
+  },
+  {
+   "w": "inhabitants",
+   "scene": "s02_1",
+   "start": 64.92,
+   "end": 65.42
+  },
+  {
+   "w": "across",
+   "scene": "s02_1",
+   "start": 65.42,
+   "end": 65.94
+  },
+  {
+   "w": "working",
+   "scene": "s02_1",
+   "start": 65.94,
+   "end": 66.48
+  },
+  {
+   "w": "neighbourhoods,",
+   "scene": "s02_1",
+   "start": 66.48,
+   "end": 67.24
+  },
+  {
+   "w": "monasteries,",
+   "scene": "s02_1",
+   "start": 67.5,
+   "end": 68.16
+  },
+  {
+   "w": "and",
+   "scene": "s02_1",
+   "start": 68.16,
+   "end": 68.34
+  },
+  {
+   "w": "harbours",
+   "scene": "s02_1",
+   "start": 68.34,
+   "end": 68.8
+  },
+  {
+   "w": "interspersed",
+   "scene": "s02_1",
+   "start": 68.8,
+   "end": 69.94
+  },
+  {
+   "w": "with",
+   "scene": "s02_1",
+   "start": 69.94,
+   "end": 70.06
+  },
+  {
+   "w": "gardens",
+   "scene": "s02_1",
+   "start": 70.06,
+   "end": 70.48
+  },
+  {
+   "w": "and",
+   "scene": "s02_1",
+   "start": 70.48,
+   "end": 71.02
+  },
+  {
+   "w": "neglected",
+   "scene": "s02_1",
+   "start": 71.02,
+   "end": 71.48
+  },
+  {
+   "w": "ground.",
+   "scene": "s02_1",
+   "start": 71.48,
+   "end": 71.9
+  },
+  {
+   "w": "Outside",
+   "scene": "s02_2",
+   "start": 72.6,
+   "end": 73.0
+  },
+  {
+   "w": "waited",
+   "scene": "s02_2",
+   "start": 73.0,
+   "end": 73.54
+  },
+  {
+   "w": "the",
+   "scene": "s02_2",
+   "start": 73.54,
+   "end": 73.9
+  },
+  {
+   "w": "twenty-one-year-old",
+   "scene": "s02_2",
+   "start": 73.9,
+   "end": 74.9
+  },
+  {
+   "w": "Sultan",
+   "scene": "s02_2",
+   "start": 74.9,
+   "end": 75.4
+  },
+  {
+   "w": "Mehmed",
+   "scene": "s02_2",
+   "start": 75.4,
+   "end": 76.2
+  },
+  {
+   "w": "II.",
+   "scene": "s02_2",
+   "start": 76.2,
+   "end": 76.66
+  },
+  {
+   "w": "His",
+   "scene": "s02_2",
+   "start": 77.2,
+   "end": 77.34
+  },
+  {
+   "w": "new",
+   "scene": "s02_2",
+   "start": 77.34,
+   "end": 77.58
+  },
+  {
+   "w": "fortress",
+   "scene": "s02_2",
+   "start": 77.58,
+   "end": 77.98
+  },
+  {
+   "w": "of",
+   "scene": "s02_2",
+   "start": 77.98,
+   "end": 78.26
+  },
+  {
+   "w": "Rumeli",
+   "scene": "s02_2",
+   "start": 78.26,
+   "end": 78.68
+  },
+  {
+   "w": "Hisarı,",
+   "scene": "s02_2",
+   "start": 78.68,
+   "end": 79.7
+  },
+  {
+   "w": "raised",
+   "scene": "s02_2",
+   "start": 79.7,
+   "end": 80.16
+  },
+  {
+   "w": "on",
+   "scene": "s02_2",
+   "start": 80.16,
+   "end": 80.4
+  },
+  {
+   "w": "the",
+   "scene": "s02_2",
+   "start": 80.4,
+   "end": 80.5
+  },
+  {
+   "w": "European",
+   "scene": "s02_2",
+   "start": 80.5,
+   "end": 81.0
+  },
+  {
+   "w": "Bosphorus",
+   "scene": "s02_2",
+   "start": 81.0,
+   "end": 81.58
+  },
+  {
+   "w": "shore",
+   "scene": "s02_2",
+   "start": 81.58,
+   "end": 81.92
+  },
+  {
+   "w": "in",
+   "scene": "s02_2",
+   "start": 81.92,
+   "end": 82.4
+  },
+  {
+   "w": "1452,",
+   "scene": "s02_2",
+   "start": 82.4,
+   "end": 83.26
+  },
+  {
+   "w": "already",
+   "scene": "s02_2",
+   "start": 83.86,
+   "end": 84.1
+  },
+  {
+   "w": "choked",
+   "scene": "s02_2",
+   "start": 84.1,
+   "end": 84.56
+  },
+  {
+   "w": "traffic",
+   "scene": "s02_2",
+   "start": 84.56,
+   "end": 84.98
+  },
+  {
+   "w": "from",
+   "scene": "s02_2",
+   "start": 84.98,
+   "end": 85.26
+  },
+  {
+   "w": "the",
+   "scene": "s02_2",
+   "start": 85.26,
+   "end": 85.4
+  },
+  {
+   "w": "Black",
+   "scene": "s02_2",
+   "start": 85.4,
+   "end": 85.6
+  },
+  {
+   "w": "Sea.",
+   "scene": "s02_2",
+   "start": 85.6,
+   "end": 85.9
+  },
+  {
+   "w": "Heavy",
+   "scene": "s02_3",
+   "start": 86.52,
+   "end": 86.74
+  },
+  {
+   "w": "artillery",
+   "scene": "s02_3",
+   "start": 86.74,
+   "end": 87.26
+  },
+  {
+   "w": "then",
+   "scene": "s02_3",
+   "start": 87.26,
+   "end": 87.9
+  },
+  {
+   "w": "opened",
+   "scene": "s02_3",
+   "start": 87.9,
+   "end": 88.22
+  },
+  {
+   "w": "fire",
+   "scene": "s02_3",
+   "start": 88.22,
+   "end": 88.66
+  },
+  {
+   "w": "against",
+   "scene": "s02_3",
+   "start": 88.66,
+   "end": 89.0
+  },
+  {
+   "w": "the",
+   "scene": "s02_3",
+   "start": 89.0,
+   "end": 89.28
+  },
+  {
+   "w": "western",
+   "scene": "s02_3",
+   "start": 89.28,
+   "end": 89.56
+  },
+  {
+   "w": "land",
+   "scene": "s02_3",
+   "start": 89.56,
+   "end": 89.88
+  },
+  {
+   "w": "walls,",
+   "scene": "s02_3",
+   "start": 89.88,
+   "end": 90.34
+  },
+  {
+   "w": "led",
+   "scene": "s02_3",
+   "start": 90.88,
+   "end": 91.04
+  },
+  {
+   "w": "by",
+   "scene": "s02_3",
+   "start": 91.04,
+   "end": 91.28
+  },
+  {
+   "w": "a",
+   "scene": "s02_3",
+   "start": 91.28,
+   "end": 91.38
+  },
+  {
+   "w": "massive",
+   "scene": "s02_3",
+   "start": 91.38,
+   "end": 91.72
+  },
+  {
+   "w": "bronze",
+   "scene": "s02_3",
+   "start": 91.72,
+   "end": 92.24
+  },
+  {
+   "w": "bombard",
+   "scene": "s02_3",
+   "start": 92.24,
+   "end": 92.64
+  },
+  {
+   "w": "cast",
+   "scene": "s02_3",
+   "start": 92.64,
+   "end": 93.14
+  },
+  {
+   "w": "by",
+   "scene": "s02_3",
+   "start": 93.14,
+   "end": 93.74
+  },
+  {
+   "w": "the",
+   "scene": "s02_3",
+   "start": 93.74,
+   "end": 93.86
+  },
+  {
+   "w": "Hungarian",
+   "scene": "s02_3",
+   "start": 93.86,
+   "end": 94.38
+  },
+  {
+   "w": "founder",
+   "scene": "s02_3",
+   "start": 94.38,
+   "end": 94.86
+  },
+  {
+   "w": "Orban.",
+   "scene": "s02_3",
+   "start": 94.86,
+   "end": 95.36
+  },
+  {
+   "w": "Cumbersome",
+   "scene": "s02_4",
+   "start": 95.94,
+   "end": 96.46
+  },
+  {
+   "w": "to",
+   "scene": "s02_4",
+   "start": 96.46,
+   "end": 96.6
+  },
+  {
+   "w": "haul",
+   "scene": "s02_4",
+   "start": 96.6,
+   "end": 96.9
+  },
+  {
+   "w": "and",
+   "scene": "s02_4",
+   "start": 96.9,
+   "end": 97.08
+  },
+  {
+   "w": "slow",
+   "scene": "s02_4",
+   "start": 97.08,
+   "end": 97.36
+  },
+  {
+   "w": "to",
+   "scene": "s02_4",
+   "start": 97.36,
+   "end": 97.64
+  },
+  {
+   "w": "cool",
+   "scene": "s02_4",
+   "start": 97.64,
+   "end": 97.96
+  },
+  {
+   "w": "and",
+   "scene": "s02_4",
+   "start": 97.96,
+   "end": 98.18
+  },
+  {
+   "w": "reload,",
+   "scene": "s02_4",
+   "start": 98.18,
+   "end": 98.54
+  },
+  {
+   "w": "it",
+   "scene": "s02_4",
+   "start": 99.14,
+   "end": 99.2
+  },
+  {
+   "w": "fired",
+   "scene": "s02_4",
+   "start": 99.2,
+   "end": 99.56
+  },
+  {
+   "w": "sparingly,",
+   "scene": "s02_4",
+   "start": 99.56,
+   "end": 100.36
+  },
+  {
+   "w": "yet",
+   "scene": "s02_4",
+   "start": 100.78,
+   "end": 100.9
+  },
+  {
+   "w": "its",
+   "scene": "s02_4",
+   "start": 100.9,
+   "end": 101.06
+  },
+  {
+   "w": "heavy",
+   "scene": "s02_4",
+   "start": 101.06,
+   "end": 101.3
+  },
+  {
+   "w": "stone",
+   "scene": "s02_4",
+   "start": 101.3,
+   "end": 101.7
+  },
+  {
+   "w": "shot",
+   "scene": "s02_4",
+   "start": 101.7,
+   "end": 102.14
+  },
+  {
+   "w": "steadily",
+   "scene": "s02_4",
+   "start": 102.14,
+   "end": 102.84
+  },
+  {
+   "w": "battered",
+   "scene": "s02_4",
+   "start": 102.84,
+   "end": 103.32
+  },
+  {
+   "w": "the",
+   "scene": "s02_4",
+   "start": 103.32,
+   "end": 103.44
+  },
+  {
+   "w": "outer",
+   "scene": "s02_4",
+   "start": 103.44,
+   "end": 103.64
+  },
+  {
+   "w": "defences.",
+   "scene": "s02_4",
+   "start": 103.64,
+   "end": 104.24
+  }
+ ]
+}
