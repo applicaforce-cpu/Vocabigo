@@ -37,3 +37,4 @@ shutil.copy("19-drill-01/shadowly-19-drill-01.mp4", "final/shadowly-final-19-dri
 shutil.copy("20-drill-02/shadowly-20-drill-02.mp4", "final/shadowly-final-20-drill-02.mp4")
 exec(open("final/unify.py").read())
 shutil.copy("21-too-slow/shadowly-21-too-slow.mp4", "final/shadowly-final-21-too-slow.mp4")
+shutil.copy("22-small-words/shadowly-22-small-words.mp4", "final/shadowly-final-22-small-words.mp4")

@@ -158,4 +158,11 @@ Kanca: You know every word. So why are you so slow?
 İçerik: Acele etme, hız kopyalamaktan gelir. Önce 0.8x dinle, sonra doğal hızda gölgele: "There's a nice café around the corner."
 Son kanca: But do you swallow the small words? That is next!
 Slogan: Speak fluently.
+
+VIDEO 22
+Başlık: Stop eating the small words
+Kanca: Stop! You are eating the small words!
+İçerik: "at, in, the" atlanıyor. Hata: "I come home... six... evening." Doğrusu: "I come home at six in the evening." Dinle, gölgele, tek başına söyle.
+Son kanca: But can you hear them in fast English? That is next!
+Slogan: More practice. More fluency.
 ````

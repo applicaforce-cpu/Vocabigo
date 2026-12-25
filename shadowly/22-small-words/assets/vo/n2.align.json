@@ -1,0 +1,39 @@
+{
+"words": [
+{
+"text": "At.",
+"start": 0.0,
+"end": 0.22
+},
+{
+"text": "In.",
+"start": 0.54,
+"end": 0.98
+},
+{
+"text": "The.",
+"start": 1.4,
+"end": 1.68
+},
+{
+"text": "Tiny",
+"start": 2.16,
+"end": 2.78
+},
+{
+"text": "words,",
+"start": 2.78,
+"end": 3.06
+},
+{
+"text": "big",
+"start": 3.52,
+"end": 3.68
+},
+{
+"text": "difference!",
+"start": 3.68,
+"end": 3.98
+}
+]
+}

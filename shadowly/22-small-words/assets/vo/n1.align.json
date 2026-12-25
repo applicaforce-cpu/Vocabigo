@@ -1,0 +1,39 @@
+{
+"words": [
+{
+"text": "Stop!",
+"start": 0.0,
+"end": 0.26
+},
+{
+"text": "You",
+"start": 0.84,
+"end": 0.98
+},
+{
+"text": "are",
+"start": 0.98,
+"end": 1.06
+},
+{
+"text": "eating",
+"start": 1.06,
+"end": 1.22
+},
+{
+"text": "the",
+"start": 1.22,
+"end": 1.38
+},
+{
+"text": "small",
+"start": 1.38,
+"end": 1.56
+},
+{
+"text": "words!",
+"start": 1.56,
+"end": 1.84
+}
+]
+}

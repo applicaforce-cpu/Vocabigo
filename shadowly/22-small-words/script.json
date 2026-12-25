@@ -1,0 +1,204 @@
+{
+ "cta": "chat",
+ "ctavoice": "chat",
+ "slogan": "More practice.<br>More fluency.",
+ "colors": {
+  "dark": "#0d1730",
+  "light": "#f7f1e6",
+  "ink": "#0d1730",
+  "accent": "#ff9f1c"
+ },
+ "music": {
+  "bpm": 104,
+  "chords": [
+   [
+    262,
+    330,
+    392
+   ],
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    196,
+    247,
+    294
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Stop! You are eating the small words!"
+  ],
+  "bad": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.82,
+   "I come home... six... evening.",
+   "Ay kam hom... siks... ivning."
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "At. In. The. Tiny words, big difference!"
+  ],
+  "n3": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Hear how they connect."
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   0.88,
+   "I come home at six in the evening."
+  ],
+  "m1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Missed words? You see them."
+  ],
+  "sh": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Shadow it!"
+  ],
+  "fast": [
+   "en-US-Chirp3-HD-Kore",
+   1.0,
+   "I come home at six in the evening."
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.95,
+   "I come home at six in the evening.",
+   "Ay kam hom et siks in di ivning."
+  ],
+  "solo": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Your turn. Say every word!"
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "But can you hear them in fast English? That is next!"
+  ],
+  "cta1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "This video can't hear you. Shadowly shows the words you missed."
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "badge",
+   "items": [
+    "at \u00b7 in \u00b7 the"
+   ],
+   "say": [
+    "n1"
+   ]
+  },
+  {
+   "type": "talk",
+   "tone": "light",
+   "title": "Daily routine",
+   "say": [
+    "bad",
+    "n2"
+   ],
+   "who": [
+    [
+     "ME",
+     true
+    ],
+    [
+     "",
+     false
+    ]
+   ],
+   "tops": [
+    430,
+    880
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Listen",
+   "img": "loop",
+   "say": [
+    "n3",
+    "model"
+   ],
+   "y": 200
+  },
+  {
+   "type": "screen",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "sfx": "wrong",
+   "zoom": 260,
+   "y": 140,
+   "hold": 0.3
+  },
+  {
+   "type": "drill",
+   "title": "Shadow it",
+   "say": [
+    "sh",
+    "fast"
+   ],
+   "hold": 1.2,
+   "chime": true
+  },
+  {
+   "type": "echo",
+   "say": [
+    "solo"
+   ],
+   "text": "I come home at six in the evening.",
+   "gap": 0.1,
+   "hold": 2.2,
+   "chime": true,
+   "tone": "light"
+  },
+  {
+   "type": "hook",
+   "art": "wave",
+   "say": [
+    "n4"
+   ],
+   "gap": 0.15
+  },
+  {
+   "type": "hook",
+   "art": "wave",
+   "say": [
+    "cta1"
+   ],
+   "gap": 0.15
+  }
+ ]
+}
