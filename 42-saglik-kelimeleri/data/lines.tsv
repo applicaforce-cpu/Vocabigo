@@ -1,0 +1,7 @@
+k01	Sınavda sağlık parçası çıkınca kelimeleri tanıyorsun ama anlamını hatırlayamıyorsun. Çünkü hepsi aynı muayenenin parçası.
+k02	Hasta doktora hissettiklerini anlatıyor. Bu işarete {{symptom}} diyoruz, yani belirti.
+k03	Doktor belirtilere bakıp hastalığı buluyor. Bu {{diagnose}}, yani teşhis koymak.
+k04	Hastalık uzun süre geçmiyorsa {{chronic}}, yani kronik.
+k05	Kişiden kişiye geçiyorsa {{contagious}}, yani bulaşıcı.
+k06	Sınavda sağlık parçasında hangi kelimede takılıyorsun, yoruma yaz.
+k07	Kaydetmeyi unutma ve Vokabigo'yu indir.

@@ -1,0 +1,39 @@
+{
+"words": [
+{
+"text": "Hastalık",
+"start": 0.0,
+"end": 0.38
+},
+{
+"text": "uzun",
+"start": 0.38,
+"end": 0.58
+},
+{
+"text": "süre",
+"start": 0.58,
+"end": 0.78
+},
+{
+"text": "geçmiyorsa",
+"start": 0.78,
+"end": 1.22
+},
+{
+"text": "chronic,",
+"start": 1.46,
+"end": 1.854
+},
+{
+"text": "yani",
+"start": 1.884,
+"end": 2.144
+},
+{
+"text": "kronik.",
+"start": 2.264,
+"end": 2.604
+}
+]
+}

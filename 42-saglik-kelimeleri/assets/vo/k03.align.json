@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "Doktor",
+"start": 0.0,
+"end": 0.36
+},
+{
+"text": "belirtilere",
+"start": 0.36,
+"end": 0.84
+},
+{
+"text": "bakıp",
+"start": 0.84,
+"end": 1.1
+},
+{
+"text": "hastalığı",
+"start": 1.1,
+"end": 1.52
+},
+{
+"text": "buluyor.",
+"start": 1.52,
+"end": 1.84
+},
+{
+"text": "Bu",
+"start": 2.42,
+"end": 2.84
+},
+{
+"text": "diagnose,",
+"start": 2.992,
+"end": 3.781
+},
+{
+"text": "yani",
+"start": 3.811,
+"end": 4.011
+},
+{
+"text": "teşhis",
+"start": 4.011,
+"end": 4.431
+},
+{
+"text": "koymak.",
+"start": 4.431,
+"end": 4.711
+}
+]
+}
