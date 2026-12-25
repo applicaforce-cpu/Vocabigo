@@ -1,0 +1,204 @@
+{
+ "cta": "echo",
+ "ctavoice": "night",
+ "slogan": "Speak fluently.",
+ "colors": {
+  "dark": "#0d1730",
+  "light": "#f7f1e6",
+  "ink": "#0d1730",
+  "accent": "#ff9f1c"
+ },
+ "music": {
+  "bpm": 100,
+  "chords": [
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    196,
+    247,
+    294
+   ],
+   [
+    165,
+    196,
+    247
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   2,
+   1,
+   2
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "You know every word. So why are you so slow?"
+  ],
+  "bad": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.8,
+   "There is... nice... cafe... around... corner.",
+   "Zer iz... nays... kafe... araund... korner."
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Don't rush! Speed comes from copying."
+  ],
+  "n3": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Step one. Hear it slow."
+  ],
+  "slow": [
+   "en-US-Chirp3-HD-Kore",
+   0.8,
+   "There's a nice caf\u00e9 around the corner."
+  ],
+  "m1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "See what you missed."
+  ],
+  "sh": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Now shadow it!"
+  ],
+  "fast": [
+   "en-US-Chirp3-HD-Kore",
+   1.02,
+   "There's a nice caf\u00e9 around the corner."
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.95,
+   "There's a nice caf\u00e9 around the corner.",
+   "Zerz a nays kafe araund d\u0131 korner."
+  ],
+  "solo": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Your turn. Say it smoothly!"
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "But do you swallow the small words? That is next!"
+  ],
+  "cta1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "This video can't hear you. Shadowly shows the words you missed."
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "badge",
+   "items": [
+    "TOO SLOW?"
+   ],
+   "say": [
+    "n1"
+   ]
+  },
+  {
+   "type": "talk",
+   "tone": "light",
+   "title": "Where is the caf\u00e9?",
+   "say": [
+    "bad",
+    "n2"
+   ],
+   "who": [
+    [
+     "ME",
+     true
+    ],
+    [
+     "",
+     false
+    ]
+   ],
+   "tops": [
+    430,
+    880
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Slow first",
+   "img": "loop",
+   "say": [
+    "n3",
+    "slow"
+   ],
+   "y": 200
+  },
+  {
+   "type": "screen",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "sfx": "wrong",
+   "zoom": 260,
+   "y": 140,
+   "hold": 0.3
+  },
+  {
+   "type": "drill",
+   "title": "Now natural speed",
+   "say": [
+    "sh",
+    "fast"
+   ],
+   "hold": 1.0,
+   "chime": true
+  },
+  {
+   "type": "echo",
+   "say": [
+    "solo"
+   ],
+   "text": "There's a nice caf\u00e9 around the corner.",
+   "gap": 0.1,
+   "hold": 2.0,
+   "chime": true,
+   "tone": "light"
+  },
+  {
+   "type": "hook",
+   "art": "wave",
+   "say": [
+    "n4"
+   ],
+   "gap": 0.15
+  },
+  {
+   "type": "hook",
+   "art": "wave",
+   "say": [
+    "cta1"
+   ],
+   "gap": 0.15
+  }
+ ]
+}

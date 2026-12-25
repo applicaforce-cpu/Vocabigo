@@ -14,7 +14,7 @@ const tidy=()=>p.evaluate(()=>{document.querySelectorAll('div,p,span').forEach(d
 await p.getByRole('button',{name:'Library',exact:true}).click();await p.waitForTimeout(500);await p.getByPlaceholder(/Search/).fill(C.title);await p.waitForTimeout(600);await p.getByText(C.title,{exact:true}).first().click();await p.waitForTimeout(700);
 await click('Start listening');await p.screenshot({path:out('listen')});await click('Practice line by line');await click('Allow and start');
 for(let i=0;i<8&&(await p.evaluate(()=>__u.at(-1).text))!==C.line;i++){await p.getByText('Next ›').click();await p.waitForTimeout(700)}
-await p.getByRole('button',{name:'Loop',exact:true}).click();await p.waitForTimeout(600);await p.screenshot({path:out('loop')});await p.getByRole('button',{name:'Loop on'}).click();await p.waitForTimeout(600);
+await p.getByRole('button',{name:'Loop',exact:true}).click();await p.waitForTimeout(600);if(C.slow){await click('0.8x')}await p.screenshot({path:out('loop')});await p.getByRole('button',{name:'Loop on'}).click();await p.waitForTimeout(600);
 const attempt=async(said,name)=>{await p.evaluate(()=>__u.at(-1).onend());await p.waitForTimeout(500);
  await p.evaluate(t=>{const r=[{transcript:t,confidence:0.92}];r.isFinal=true;__rec.onresult({resultIndex:0,results:[r]})},said);
  await p.waitForSelector('button.w',{timeout:25000});await p.getByText('Auto-advance').click().catch(()=>{});await p.waitForTimeout(400);await tidy();await p.screenshot({path:out(name)});

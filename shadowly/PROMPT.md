@@ -151,4 +151,11 @@ Başlık: Shadowing drill #02: lunch plans
 Kanca: Real shadowing drill. Two short lines.
 İçerik: "Are you free for lunch today?" - "Yes, I have a meeting until noon."
 Slogan: Speak without thinking.
+
+VIDEO 21
+Başlık: Why are you so slow in English?
+Kanca: You know every word. So why are you so slow?
+İçerik: Acele etme, hız kopyalamaktan gelir. Önce 0.8x dinle, sonra doğal hızda gölgele: "There's a nice café around the corner."
+Son kanca: But do you swallow the small words? That is next!
+Slogan: Speak fluently.
 ````

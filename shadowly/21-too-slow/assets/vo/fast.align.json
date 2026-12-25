@@ -1,0 +1,39 @@
+{
+"words": [
+{
+"text": "There's",
+"start": 0.0,
+"end": 0.2
+},
+{
+"text": "a",
+"start": 0.2,
+"end": 0.24
+},
+{
+"text": "nice",
+"start": 0.24,
+"end": 0.42
+},
+{
+"text": "café",
+"start": 0.42,
+"end": 0.78
+},
+{
+"text": "around",
+"start": 0.78,
+"end": 1.14
+},
+{
+"text": "the",
+"start": 1.14,
+"end": 1.28
+},
+{
+"text": "corner.",
+"start": 1.28,
+"end": 1.48
+}
+]
+}

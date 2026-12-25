@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "You",
+"start": 0.0,
+"end": 0.08
+},
+{
+"text": "know",
+"start": 0.08,
+"end": 0.18
+},
+{
+"text": "every",
+"start": 0.18,
+"end": 0.38
+},
+{
+"text": "word.",
+"start": 0.38,
+"end": 0.68
+},
+{
+"text": "So",
+"start": 1.16,
+"end": 1.52
+},
+{
+"text": "why",
+"start": 1.52,
+"end": 1.72
+},
+{
+"text": "are",
+"start": 1.72,
+"end": 1.84
+},
+{
+"text": "you",
+"start": 1.84,
+"end": 1.94
+},
+{
+"text": "so",
+"start": 1.94,
+"end": 2.1
+},
+{
+"text": "slow?",
+"start": 2.1,
+"end": 2.34
+}
+]
+}

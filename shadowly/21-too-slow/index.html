@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="data/timing.js"></script>
+<script src="assets/cta/cta.js"></script>
+<style>
+@font-face{font-family:"PJS";font-weight:200 800;src:url(assets/fonts/pjs-latin.woff2) format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0d1730}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"PJS",sans-serif;background:#0d1730;color:#fff}
+.clip{position:absolute;inset:0;background:#0d1730}
+.clip.light{background:#f7f1e6;color:#0d1730}
+.cap{position:absolute;left:80px;right:120px;top:1130px;text-align:center;font-size:66px;font-weight:800;line-height:1.22}
+.hook .cap{top:930px;font-size:80px}
+.cap span,.bubble span,.title span{display:inline-block;margin:0 8px;padding:0 8px;border-radius:14px}
+.title{position:absolute;left:60px;right:60px;top:170px;text-align:center;font-size:66px;font-weight:800}
+.title small{display:inline-block;margin-right:18px;background:#ff9f1c;color:#0d1730;border-radius:40px;padding:2px 26px;font-size:46px;vertical-align:8px}
+.phone{position:absolute;left:220px;top:280px;width:640px;height:820px;border-radius:52px;overflow:hidden;background:#070b14;border:10px solid #000;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.phone img{position:absolute;left:0;top:0;width:620px}
+.bubble{position:absolute;left:90px;right:130px;border-radius:50px;padding:42px 36px;text-align:center;font-weight:800;font-size:68px;line-height:1.25;background:#fff;color:#0d1730}
+.bubble small{display:block;font-size:34px;opacity:.6;margin-bottom:10px}
+.bubble.me{background:#ff9f1c}
+.block{position:absolute;left:90px;right:90px;top:480px;background:#fff;color:#0d1730;border-radius:50px;padding:50px 30px;text-align:center;font-size:72px;font-weight:800;line-height:1.3}
+.block span{display:inline-block;margin:0 10px}
+.tag{position:absolute;left:0;right:0;text-align:center;font-size:44px;font-weight:800}
+.pbar{position:absolute;left:150px;width:780px;height:30px;border-radius:15px;background:rgba(255,255,255,.25);overflow:hidden}
+.pbar i{position:absolute;inset:0;transform-origin:left}
+.book{position:absolute;height:92px;border-radius:14px;left:0}
+.paper{position:absolute;width:640px;left:220px;top:330px;height:620px;border-radius:26px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.paper h3{font-size:54px;text-align:center;color:#0d1730;margin:44px 0 30px}
+.paper i{display:block;height:20px;border-radius:10px;background:#d7dbe6;margin:30px 60px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="33.89" data-width="1080" data-height="1920">
+  <div id="c0" class="clip hook " data-start="0" data-duration="3.098" data-track-index="1"></div>
+  <div id="c1" class="clip talk light" data-start="3.098" data-duration="7.091" data-track-index="1"></div>
+  <div id="c2" class="clip screen " data-start="10.189" data-duration="4.384" data-track-index="1"></div>
+  <div id="c3" class="clip screen " data-start="14.573" data-duration="1.399" data-track-index="1"></div>
+  <div id="c4" class="clip drill " data-start="15.972" data-duration="4.252" data-track-index="1"></div>
+  <div id="c5" class="clip echo light" data-start="20.224" data-duration="3.833" data-track-index="1"></div>
+  <div id="c6" class="clip hook " data-start="24.057" data-duration="2.977" data-track-index="1"></div>
+  <div id="c7" class="clip hook " data-start="27.034" data-duration="3.454" data-track-index="1"></div>
+  <div id="s5" class="clip" data-start="30.488" data-duration="3.402" data-track-index="1"></div>
+  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="33.89" data-track-index="2" data-volume="1"></audio>
+</div>
+<script>
+const T = window.T, C = T.colors;
+const tl = gsap.timeline({ paused: true });
+const make = (parent, tag, cls, html, css) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; if (css) e.style.cssText = css; parent.appendChild(e); return e; };
+function karaoke(box, v, bg, fg) {
+  v.words.forEach(([w, a]) => {
+    const s = make(box, "span", "", w);
+    tl.fromTo(s, { opacity: 0.18 }, { opacity: 1, duration: 0.12 }, a);
+    if (bg) tl.to(s, { backgroundColor: bg, color: fg || C.ink, duration: 0.05 }, a);
+  });
+}
+function captions(el, list, cls = "cap") {   // aynı yerde sırayla görünen altyazılar
+  list.forEach((v, i) => {
+    const d = make(el, "div", cls); karaoke(d, v, cls === "cap" && el.dataset.accent || C.accent);
+    if (i) { tl.set(d, { opacity: 0 }, 0); tl.set(d, { opacity: 1 }, v.at - 0.05); }
+    if (i < list.length - 1) tl.set(d, { opacity: 0 }, list[i + 1].at - 0.05);
+  });
+}
+T.scenes.forEach((sc, n) => {
+  const el = document.querySelector("#c" + n), a = sc.start;
+  if (sc.type === "hook") {
+    if (sc.art === "books") ["#ef6b6b", "#ffb347", "#5fd0a5", "#6aa8ff", "#c58cf2", "#ffd84d"].forEach((c, i) => {
+      const b = make(el, "div", "book", "", `background:${c};width:${620 - (i % 3) * 70}px;left:${230 + (i % 2) * 40}px;top:${860 - i * 104}px`);
+      tl.from(b, { y: -500, opacity: 0, duration: 0.4, ease: "bounce.out" }, 0.1 + i * 0.22);
+    });
+    if (sc.art === "exam") {
+      const p = make(el, "div", "paper", "<h3>SPEAKING TEST</h3><i></i><i></i><i></i><i></i><i></i>");
+      const q = make(el, "div", "", "...", `position:absolute;left:0;right:0;top:720px;text-align:center;font-size:190px;font-weight:800;color:${C.ink}`);
+      tl.from(p, { y: 120, rotate: -6, opacity: 0, duration: 0.45, ease: "back.out(1.6)" }, 0.05);
+      tl.fromTo(q, { opacity: 0.15 }, { opacity: 1, duration: 0.4, yoyo: true, repeat: 7 }, 0.5);
+    }
+    if (sc.art === "surprise") [[150, 330, -14, 230], [690, 260, 12, 190], [400, 420, 4, 420], [120, 760, 10, 170], [760, 720, -10, 250]].forEach(([x, y, r, s], i) => {
+      const q = make(el, "div", "", "?", `position:absolute;left:${x}px;top:${y}px;font-size:${s}px;font-weight:800;line-height:1;color:${i === 2 ? C.accent : "#9fb4d8"}`);
+      tl.fromTo(q, { scale: 0, rotate: r * 4 }, { scale: 1, rotate: r, duration: 0.45, ease: "back.out(2.2)" }, a + 0.05 + i * 0.13);
+      tl.to(q, { y: -24, duration: 0.8, yoyo: true, repeat: 1, ease: "sine.inOut" }, a + 0.8 + i * 0.05);
+    });
+    if (sc.art === "wrong") sc.items.forEach((txt, i) => {
+      const row = make(el, "div", "", `<span style="color:#ff4d4d;margin-right:28px">✗</span>${txt}`, `position:absolute;left:90px;right:90px;top:${330 + i * 190}px;background:#fff;color:#10161c;border-radius:36px;padding:34px 40px;font-size:58px;font-weight:800`);
+      tl.fromTo(row, { x: i % 2 ? 700 : -700, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: true }, a + 0.1 + i * 0.45);
+      tl.to(row, { rotate: i % 2 ? 2 : -2, duration: 0.2 }, a + 0.5 + i * 0.45);
+    });
+    if (sc.art === "plan") sc.items.forEach(([min, txt], i) => {
+      const row = make(el, "div", "", `<span style="display:inline-block;width:250px;background:${C.accent};border-radius:28px;text-align:center;margin-right:40px;padding:14px 0">${min} min</span>${txt}`, `position:absolute;left:90px;right:90px;top:${380 + i * 200}px;background:#fff;color:${C.ink};border-radius:40px;padding:30px;font-size:60px;font-weight:800`);
+      const at = sc.voice.at(-1).words.filter(w => w[0].startsWith("minutes"))[i];
+      tl.fromTo(row, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, at ? at[1] - 0.35 : a + 0.3 + i);
+    });
+    if (sc.art === "plan2") sc.items.forEach((x, i) => {
+      const box = make(el, "div", "", x, `position:absolute;left:200px;right:200px;top:${250 + i * 220}px;text-align:center;padding:34px;border-radius:30px;font-size:56px;font-weight:800;border:6px solid ${C.accent};color:${i === 2 ? C.ink : "#fff"};background:${i === 2 ? C.accent : "transparent"}`);
+      tl.fromTo(box, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, a + 0.05 + i * 0.5);
+      if (i) tl.from(make(el, "div", "", "↓", `position:absolute;left:0;right:0;top:${150 + i * 220}px;text-align:center;font-size:70px;color:${C.accent}`), { opacity: 0, duration: 0.2 }, a + i * 0.5);
+    });
+    const big = (html, top, size, css = "") => make(el, "div", "", html, `position:absolute;left:60px;right:60px;top:${top}px;text-align:center;font-size:${size}px;font-weight:800;line-height:1.15;${css}`);
+    if (sc.art === "strike") {
+      const x = big(sc.items[0], 420, 130, "opacity:.55"); const line = make(x, "div", "", "", "position:absolute;left:12%;right:12%;top:52%;height:16px;background:#ff5a4d;border-radius:8px;transform-origin:left");
+      tl.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 0.35 }, a + 0.7);
+      tl.fromTo(big(sc.items[1], 620, 150, `color:${C.accent}`), { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, a + 1.2);
+    }
+    if (sc.art === "badge") {
+      const x = big(`<span style="display:inline-block;background:${C.accent};color:${C.ink};border-radius:50px;padding:36px 64px">${sc.items[0]}</span>`, 430, 130);
+      tl.fromTo(x, { scale: 0.4, rotate: -8, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.4, ease: "back.out(2.2)" }, a + 0.05);
+    }
+    if (sc.art === "pairs") sc.items.forEach(([old, neu], i) => {
+      const box = make(el, "div", "", `<div style="text-decoration:line-through;opacity:.5">${old}</div><div style="margin-top:14px">${neu}</div>`, `position:absolute;left:80px;right:80px;top:${270 + i * 310}px;background:#fff;color:${C.ink};border-radius:44px;padding:40px;font-size:56px;font-weight:800;text-align:center;box-shadow:0 12px 30px rgba(13,23,48,.12)`);
+      tl.fromTo(box, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.3 }, a + 0.1 + i * 1.6);
+    });
+    if (sc.art === "mic" || sc.art === "broken") {
+      for (let i = 0; i < 28; i++) {
+        if (sc.art === "broken" && i > 12 && i < 17) continue;
+        const b = make(el, "i", "", "", `position:absolute;left:${110 + i * 31}px;top:${sc.art === "mic" ? 640 : 420}px;width:18px;height:220px;border-radius:9px;background:${C.accent}`);
+        tl.fromTo(b, { scaleY: 0.1 }, { scaleY: 0.3 + ((i * 37) % 11) / 13, duration: 0.2, yoyo: true, repeat: 5, ease: "sine.inOut" }, a + (i % 7) * 0.02);
+        tl.to(b, { scaleY: 0.08, backgroundColor: "#54607d", duration: 0.15 }, a + 1.5 + (sc.art === "broken" && i > 16 ? 0 : 0.35));
+      }
+      if (sc.art === "mic") [300, 210].forEach((r, k) => { const c = make(el, "div", "", "", `position:absolute;left:${540 - r / 2}px;top:${430 - r / 2}px;width:${r}px;height:${r}px;border-radius:50%;border:14px solid ${C.accent}`); tl.fromTo(c, { scale: 0.7, opacity: 0.2 }, { scale: 1, opacity: k ? 1 : 0.4, duration: 0.5, yoyo: true, repeat: 2 }, a); });
+      if (sc.art === "broken") big("✕", 450, 170, "color:#ff5a4d");
+    }
+    if (sc.art === "wave") for (let i = 0; i < 28; i++) {
+      const b = make(el, "i", "", "", `position:absolute;left:${110 + i * 31}px;top:420px;width:18px;height:360px;border-radius:9px;background:${i % 4 === 1 ? "#7fa8ff" : C.accent}`);
+      tl.fromTo(b, { scaleY: 0.08 }, { scaleY: 0.25 + ((i * 37) % 11) / 14, duration: 0.22 + (i % 5) * 0.04, yoyo: true, repeat: 9, ease: "sine.inOut" }, a + (i % 7) * 0.03);
+    }
+    captions(el, sc.voice);
+  }
+  if (sc.type === "screen") {
+    make(el, "div", "title", (sc.step ? `<small>${sc.step}</small>` : "") + sc.title);
+    const ph = make(el, "div", "phone"); const im = make(ph, "img"); im.src = `assets/s/${sc.img}.png`; im.alt = "";
+    tl.set(im, { y: -(sc.y || 0) }, 0);
+    if (sc.pan) tl.to(im, { y: -sc.pan, duration: sc.end - a - 0.6, ease: "sine.inOut" }, a + 0.3);
+    tl.from(ph, { x: 120, opacity: 0, duration: 0.3, ease: "power3.out" }, a);
+    if (sc.sfx === "wrong") tl.fromTo(ph, { rotate: -2 }, { rotate: 0, duration: 0.6, ease: "elastic.out(1,0.3)", immediateRender: false }, a + 0.35);
+    captions(el, sc.voice);
+  }
+  if (sc.type === "talk") {
+    if (sc.title) make(el, "div", "title", sc.title, "top:250px");
+    sc.voice.forEach((v, i) => {
+      const [who, me] = sc.who[i];
+      const b = make(el, "div", "bubble" + (me ? " me" : ""), who ? `<small>${who}</small>` : "", `top:${sc.tops[i]}px`);
+      karaoke(make(b, "div"), v);
+      tl.set(b, { opacity: 0 }, 0); tl.fromTo(b, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, v.at - 0.1);
+    });
+  }
+  if (sc.type === "echo") {
+    captions(el, sc.voice, "title");
+    if (sc.chips !== undefined) el.querySelectorAll(".title").forEach(x => x.style.top = "290px");
+    const from = sc.voice.at(-1).words.at(-1)[2] + 0.1, d = sc.end - from;
+    const blk = make(el, "div", "block", "", sc.blur ? "filter:blur(14px)" : ""), ws = sc.text.split(" ");
+    ws.forEach((x, i) => { const sp = make(blk, "span", "", x); tl.to(sp, { backgroundColor: C.accent, color: C.ink, duration: 0.05 }, from + (d - 0.4) * i / ws.length); });
+    make(el, "div", "tag", "YOUR TURN", "top:1110px");
+    const i = make(make(el, "div", "pbar", "", `top:1180px;background:rgba(0,0,0,.12)`), "i", "", "", `background:${C.ink}`);
+    tl.set(i, { scaleX: 1 }, 0); tl.fromTo(i, { scaleX: 1 }, { scaleX: 0, duration: d, ease: "none", immediateRender: false }, from);
+  }
+  if (sc.type === "drill") {
+    make(el, "div", "title", sc.title, "top:200px;font-size:60px");
+    karaoke(make(el, "div", "block", "", "top:460px"), sc.voice.at(-1), C.accent);
+    make(el, "div", "tag", sc.wave || "MODEL", "top:990px");
+    const box = make(el, "div", "", "", "position:absolute;left:120px;width:840px;top:1060px;height:130px;display:flex;align-items:center;justify-content:space-between");
+    const w = sc.voice.at(-1).words, s = w[0][1], d = w.at(-1)[2] - s;
+    sc.env.forEach((v, i) => { const b = make(box, "i", "", "", `width:11px;border-radius:6px;background:${C.accent};height:${12 + v * 115}px`); tl.set(b, { opacity: 0.25 }, 0); tl.to(b, { opacity: 1, duration: 0.05 }, s + d * i / sc.env.length); });
+  }
+  if (sc.type === "shadow") {
+    if (sc.intro) { captions(el, [sc.intro], "title"); if (sc.chips !== undefined) el.querySelector(".title").style.top = "290px"; }
+    karaoke(make(el, "div", "block"), sc.m, C.accent);
+    const wave = (label, top, color, env, start, d) => {
+      make(el, "div", "tag", label, `top:${top}px`);
+      const box = make(el, "div", "", "", `position:absolute;left:120px;width:840px;top:${top + 70}px;height:110px;display:flex;align-items:center;justify-content:space-between`);
+      env.forEach((v, i) => {
+        const b = make(box, "i", "", "", `width:11px;border-radius:6px;background:${color};height:${12 + v * 98}px`);
+        tl.set(b, { opacity: 0.25 }, 0); tl.to(b, { opacity: 1, duration: 0.05 }, start + d * i / env.length);
+      });
+    };
+    wave("MODEL", 890, "#7fa8ff", sc.env, sc.m.words[0][1], sc.m.words.at(-1)[2] - sc.m.words[0][1]);
+    wave("YOU", 1100, C.accent, sc.envy, sc.y[0], sc.y[1]);
+  }
+});
+T.scenes.forEach((sc, n) => {
+  const el = document.querySelector("#c" + n);
+  if (sc.chips !== undefined) {
+    const row = make(el, "div", "", "", "position:absolute;left:60px;right:60px;top:170px;display:flex;gap:18px");
+    ["1 Listen", "2 Shadow", "3 Solo"].forEach((x, i) => make(row, "div", "", x, `flex:1;text-align:center;border-radius:50px;padding:20px 0;font-size:44px;font-weight:800;border:4px solid ${C.accent};` + (i === sc.chips ? `background:${C.accent};color:${C.ink}` : "")));
+  }
+  if (sc.zoom) tl.to(el.querySelector(".phone img"), { scale: 1.16, transformOrigin: `12% ${sc.zoom}px`, duration: 0.5, ease: "power2.inOut" }, sc.start + 0.7);
+  if (sc.callout) {
+    const c = make(el, "div", "", sc.callout, `position:absolute;left:90px;right:90px;top:990px;text-align:center;background:${C.accent};color:${C.ink};border-radius:40px;padding:22px;font-size:52px;font-weight:800;box-shadow:0 14px 40px rgba(0,0,0,.45)`);
+    tl.set(c, { opacity: 0 }, 0); tl.fromTo(c, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, sc.start + 1.0);
+  }
+});
+window.CTA(tl, T.cta, T.theme, T.slogan);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

@@ -6,7 +6,7 @@ Shorts / Reels / TikTok için dikey (1080x1920) tanıtım videoları. Video dili
 `shadowly-videos.zip` **hiçbir koşulda silinmez**. İçinde her videonun yalnız en güncel hali bulunur: `./zip.sh`
 
 ## Yayın dosyaları
-`final/shadowly-final-NN-*.mp4` (01–15, 17–20). 16 (5 deneme) üretilmedi: gerçek oturum kaydı gerekiyor.
+`final/shadowly-final-NN-*.mp4` (01–15, 17–21). 16 (5 deneme) üretilmedi: gerçek oturum kaydı gerekiyor.
 Diğer video klasörleri arşivdir. Başlık, kanca ve sloganlar: `PROMPT.md`.
 
 ## Üretim
