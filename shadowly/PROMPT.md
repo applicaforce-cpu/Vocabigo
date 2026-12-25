@@ -14,7 +14,7 @@ KURALLAR
 - Fiyat / abonelikten bahsetme. Kesin sonuç vaadi ve uydurma rakam yok. Puanı "telaffuz puanı" diye sunma.
 - Uygulama ekranları gerçek olsun, uydurma arayüz çizme.
 - Kapanış: Shadowly + slogan + App Store ve Google Play rozetleri.
-- Ana slogan: "Speak fluently." Dönüşümlü diğerleri: "Speak without thinking." / "Talk like a native." /
+- Ana slogan: "Speak fluently." Dönüşümlü diğerleri: "Speak without thinking." / "Speak naturally." /
   "More practice. More fluency." / "Practice daily. Speak fluently." / "Stop studying the wrong way. Try shadowing."
 
 VİDEOLAR
@@ -31,7 +31,7 @@ Başlık: What is shadowing?
 Kanca: Why can't you speak English?
 İçerik: Maybe you know the words, but you don't say them out loud enough. Follow the voice like an echo. First listen, then speak right behind: "Sorry to interrupt, but may I add something here?" - "Of course, please go ahead."
 Son kanca: But why do you freeze in meetings? Follow to find out.
-Slogan: Talk like a native.
+Slogan: Speak naturally.
 
 VIDEO 03
 Başlık: Nervous in English meetings?
@@ -66,7 +66,7 @@ Başlık: Studied for years, still freeze?
 Kanca: You studied a lot of English. You still freeze.
 İçerik: So what is missing? Not more rules: your mouth needs practice. Uygulama turu: seviye seç, dinle, satır satır tekrarla, hatanı gör, yeniden dene, rol yap.
 Son kanca: But can you do this in a speaking exam? Watch the next one.
-Slogan: Talk like a native.
+Slogan: Speak naturally.
 
 VIDEO 08
 Başlık: IELTS speaking: mind goes blank?

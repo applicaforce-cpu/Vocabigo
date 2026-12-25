@@ -88,7 +88,7 @@ Kanca kartları: `python3 engine/build.py loop-cards`, render `cards.mp4`, `pyth
 
 Yayınlanacak olanlar yalnız bunlar; yukarıdaki dosyalar arşivdir. Kural: **en fazla 35 sn** (30–35).
 Slogan her videoda yeni üretilmez; sade havuzdan döner (cta/cta.js):
-night "Speak fluently." · zipper "Speak without thinking." · echo "Talk like a native." ·
+night "Speak fluently." · zipper "Speak without thinking." · echo "Speak naturally." ·
 chat "More practice. More fluency." · daily "Practice daily. Speak fluently."
 Kuruluş: `python3 final/make.py`. 08'de "Do you think…" ek sorusu kaldırıldı.
 

@@ -18,9 +18,10 @@ for (name, src, keep, theme), c in zip(plan(), cards):
     f += "".join(f"[v{n}][a{n}]" for n in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[v][a]"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-i", "loop-cards/cards.mp4", "-i", cta, "-filter_complex", f, "-map", "[v]", "-map", "[a]",
                     "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"final/shadowly-final-{name}.mp4"], check=True)
-shutil.copy("07-app-tour-v2/shadowly-07-app-tour-v2.mp4", "final/shadowly-final-07-app-tour.mp4")
+shutil.copy("07-app-tour-v3/shadowly-07-app-tour-v3.mp4", "final/shadowly-final-07-app-tour.mp4")
 shutil.copy("08-ielts-v3/shadowly-08-ielts-v3.mp4", "final/shadowly-final-08-ielts.mp4")
-shutil.copy("09-ielts-surprise/shadowly-09-ielts-surprise.mp4", "final/shadowly-final-09-ielts-surprise.mp4")
-shutil.copy("10-why-shadowing/shadowly-10-why-shadowing.mp4", "final/shadowly-final-10-why-shadowing.mp4")
+shutil.copy("09-ielts-surprise-v2/shadowly-09-ielts-surprise-v2.mp4", "final/shadowly-final-09-ielts-surprise.mp4")
+shutil.copy("10-why-shadowing-v2/shadowly-10-why-shadowing-v2.mp4", "final/shadowly-final-10-why-shadowing.mp4")
 shutil.copy("11-how-to-shadow-v2/shadowly-11-how-to-shadow-v2.mp4", "final/shadowly-final-11-how-to-shadow.mp4")
-shutil.copy("12-minutes-a-day/shadowly-12-minutes-a-day.mp4", "final/shadowly-final-12-minutes-a-day.mp4")
+shutil.copy("12-minutes-a-day-v2/shadowly-12-minutes-a-day-v2.mp4", "final/shadowly-final-12-minutes-a-day.mp4")
+shutil.copy("13-what-first/shadowly-13-what-first.mp4", "final/shadowly-final-13-what-first.mp4")

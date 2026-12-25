@@ -1,3 +1,3 @@
 #!/bin/sh
-# Bütün Shadowly videolarının güncel halini zip'e ekler/günceller. Zip silinmez.
-cd "$(dirname "$0")" && zip -j -u shadowly-videos.zip */shadowly-*.mp4
+# Zip'lerde her videonun yalnız EN GÜNCEL hali bulunur (final/). Zip dosyası silinmez, içeriği eşitlenir (-FS).
+cd "$(dirname "$0")" && zip -j -q -FS shadowly-videos.zip final/shadowly-final-*.mp4 && zip -j -q -FS shadowly-yayin.zip final/shadowly-final-*.mp4

@@ -105,6 +105,14 @@ T.scenes.forEach((sc, n) => {
       tl.set(b, { opacity: 0 }, 0); tl.fromTo(b, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, v.at - 0.1);
     });
   }
+  if (sc.type === "echo") {
+    captions(el, sc.voice, "title");
+    make(el, "div", "block", sc.text);
+    const from = sc.voice.at(-1).words.at(-1)[2] + 0.1, d = sc.end - from;
+    make(el, "div", "tag", "YOUR TURN", "top:1110px");
+    const i = make(make(el, "div", "pbar", "", `top:1180px;background:rgba(0,0,0,.12)`), "i", "", "", `background:${C.ink}`);
+    tl.set(i, { scaleX: 1 }, 0); tl.fromTo(i, { scaleX: 1 }, { scaleX: 0, duration: d, ease: "none", immediateRender: false }, from);
+  }
   if (sc.type === "shadow") {
     if (sc.intro) captions(el, [sc.intro], "title");
     karaoke(make(el, "div", "block"), sc.m, C.accent);

@@ -1,0 +1,203 @@
+{
+ "cta": "night",
+ "colors": {
+  "dark": "#10202b",
+  "light": "#effaff",
+  "ink": "#10202b",
+  "accent": "#5ce1e6"
+ },
+ "music": {
+  "bpm": 118,
+  "chords": [
+   [
+    196,
+    247,
+    294
+   ],
+   [
+    220,
+    277,
+    330
+   ],
+   [
+    247,
+    311,
+    370
+   ],
+   [
+    165,
+    208,
+    247
+   ]
+  ],
+  "arp": [
+   0,
+   2,
+   1,
+   0,
+   2,
+   1,
+   2,
+   1
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Don't start with movies!"
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "So what should you shadow first?"
+  ],
+  "n3": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Short lines you will really say!"
+  ],
+  "lv": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Pick your level."
+  ],
+  "bad": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.95,
+   "Nice meet you... I... Sam.",
+   "Nays mit yu... ay... Sem."
+  ],
+  "m1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Missed a word? You see it."
+  ],
+  "s": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Shadow it!"
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   1.0,
+   "Nice to meet you too. I'm Sam."
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   1.05,
+   "Nice to meet you too. I'm Sam.",
+   "Nays tu mit yu tu. Aym Sem."
+  ],
+  "you": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Now you. Say it!"
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "That's it!"
+  ],
+  "end": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "But what if you speak too slowly? Watch the next one!"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "wrong",
+   "items": [
+    "Fast movie scenes",
+    "Long news reports",
+    "Words you never say"
+   ],
+   "say": [
+    "n1"
+   ],
+   "hold": 0.3
+  },
+  {
+   "type": "hook",
+   "tone": "light",
+   "art": "surprise",
+   "say": [
+    "n2"
+   ]
+  },
+  {
+   "type": "screen",
+   "step": "1",
+   "title": "Your level",
+   "img": "level",
+   "say": [
+    "n3",
+    "lv"
+   ],
+   "y": 40
+  },
+  {
+   "type": "talk",
+   "tone": "light",
+   "title": "Meeting someone",
+   "say": [
+    "bad"
+   ],
+   "who": [
+    [
+     "YOU",
+     true
+    ]
+   ],
+   "tops": [
+    650
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "y": 130,
+   "sfx": "wrong"
+  },
+  {
+   "type": "shadow",
+   "say": "s",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "echo",
+   "tone": "light",
+   "text": "Nice to meet you too. I'm Sam.",
+   "say": [
+    "you"
+   ],
+   "gap": 0.1,
+   "hold": 2.0
+  },
+  {
+   "type": "screen",
+   "title": "Much better",
+   "img": "good",
+   "say": [
+    "n4"
+   ],
+   "y": 130,
+   "sfx": "right",
+   "hold": 0.4
+  },
+  {
+   "type": "hook",
+   "art": "books",
+   "say": [
+    "end"
+   ]
+  }
+ ]
+}

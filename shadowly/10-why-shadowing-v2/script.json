@@ -1,0 +1,193 @@
+{
+ "cta": "night",
+ "colors": {
+  "dark": "#150f0a",
+  "light": "#fff1e8",
+  "ink": "#1d0f05",
+  "accent": "#ffb01f"
+ },
+ "music": {
+  "bpm": 116,
+  "chords": [
+   [
+    165,
+    196,
+    247
+   ],
+   [
+    196,
+    247,
+    294
+   ],
+   [
+    147,
+    175,
+    220
+   ],
+   [
+    220,
+    262,
+    330
+   ]
+  ],
+  "arp": [
+   0,
+   2,
+   1,
+   2,
+   0,
+   2,
+   1,
+   2
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.08,
+   "You studied English again and again. And you still can't speak!"
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.08,
+   "Why? Because you studied the wrong way!"
+  ],
+  "n3": [
+   "en-US-Chirp3-HD-Orus",
+   1.08,
+   "Stop studying the wrong way. Try shadowing!"
+  ],
+  "bad": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.85,
+   "Um... I... go swim... two time week.",
+   "Um... ay... go... svim. Tu... taym... vik."
+  ],
+  "m1": [
+   "en-US-Chirp3-HD-Orus",
+   1.08,
+   "See what you missed."
+  ],
+  "m2": [
+   "en-US-Chirp3-HD-Orus",
+   1.08,
+   "Listen, and speak right behind the voice!"
+  ],
+  "m3": [
+   "en-US-Chirp3-HD-Orus",
+   1.08,
+   "Again!"
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   0.95,
+   "I go swimming twice a week."
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   1.0,
+   "I go swimming twice a week.",
+   "Ay go svimming tvays e vik."
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.08,
+   "Now it flows!"
+  ],
+  "end": [
+   "en-US-Chirp3-HD-Orus",
+   1.08,
+   "But how do you shadow the right way? Watch the next one!"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "books",
+   "say": [
+    "n1"
+   ]
+  },
+  {
+   "type": "hook",
+   "tone": "light",
+   "art": "wrong",
+   "items": [
+    "Memorizing word lists",
+    "Only reading grammar",
+    "Watching in silence"
+   ],
+   "say": [
+    "n2"
+   ]
+  },
+  {
+   "type": "hook",
+   "art": "books",
+   "say": [
+    "n3"
+   ]
+  },
+  {
+   "type": "talk",
+   "tone": "light",
+   "title": "Your turn",
+   "say": [
+    "bad"
+   ],
+   "who": [
+    [
+     "YOU",
+     true
+    ]
+   ],
+   "tops": [
+    650
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "y": 130,
+   "sfx": "wrong",
+   "hold": 0.4
+  },
+  {
+   "type": "shadow",
+   "say": "m2",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "shadow",
+   "say": "m3",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "title": "Much better",
+   "img": "good",
+   "say": [
+    "n4"
+   ],
+   "y": 130,
+   "sfx": "right",
+   "hold": 0.4
+  },
+  {
+   "type": "hook",
+   "art": "books",
+   "say": [
+    "end"
+   ]
+  }
+ ],
+ "ctavoice": "wrongway",
+ "slogan": "Stop studying<br>the wrong way.<br>Try shadowing."
+}

@@ -1,10 +1,10 @@
 /* Shadowly kapanış kartları: 5 tema, videolar arasında sırayla döner. window.CTA(tl, başlangıç, tema) */
-window.CTA = function (tl, at, theme) {
+window.CTA = function (tl, at, theme, slogan) {
   const root = document.querySelector("#s5");
   const T = {
     night:  { bg: "radial-gradient(circle at 50% 40%,#1b2744,#070b14 75%)", fg: "#fff", acc: "#f28c28", slogan: "Speak fluently." },
     zipper: { bg: "radial-gradient(circle at 50% 38%,#fff6e4,#f6dfb8 70%,#eecb97)", fg: "#1a0f02", acc: "#e4572e", slogan: "Speak without thinking." },
-    echo:   { bg: "linear-gradient(165deg,#ff6a4d,#c72c48)", fg: "#fff", acc: "#ffe27a", slogan: "Talk like a native." },
+    echo:   { bg: "linear-gradient(165deg,#ff6a4d,#c72c48)", fg: "#fff", acc: "#ffe27a", slogan: "Speak naturally." },
     chat:   { bg: "linear-gradient(180deg,#0f5c4a,#06281f)", fg: "#fff", acc: "#5fe3b0", slogan: "More practice.<br>More fluency." },
     daily:  { bg: "linear-gradient(180deg,#3b1d6e,#150a2e)", fg: "#fff", acc: "#ffd23f", slogan: "Practice daily.<br>Speak fluently." },
   }[theme];
@@ -36,8 +36,8 @@ window.CTA = function (tl, at, theme) {
     pop(c, at + i * 0.04);
   });
   const name = el(`position:absolute;left:0;right:0;top:760px;text-align:center;font-size:160px;font-weight:800;letter-spacing:-.04em;color:${T.fg}`, `Shadow<span style="color:${T.acc}">ly</span>`);
-  const sl = el(`position:absolute;left:60px;right:60px;top:990px;text-align:center;font-size:72px;font-weight:700;color:${T.fg}`, T.slogan);
-  const row = el(`position:absolute;left:0;right:0;top:${theme === "night" ? 1250 : 1190}px;display:flex;justify-content:center;align-items:center;gap:36px`,
+  const sl = el(`position:absolute;left:60px;right:60px;top:990px;text-align:center;font-size:72px;font-weight:700;line-height:1.3;color:${T.fg}`, slogan || T.slogan);
+  const row = el(`position:absolute;left:0;right:0;top:${(slogan || T.slogan).split("<br>").length > 2 ? 1330 : theme === "night" ? 1250 : 1190}px;display:flex;justify-content:center;align-items:center;gap:36px`,
     '<img src="assets/cta/appstore.svg" style="height:124px"><img src="assets/cta/googleplay.png" style="height:124px">');
   tl.from(name, { y: 60, opacity: 0, duration: 0.35, ease: "power3.out" }, at);
   tl.from(sl, { y: 40, opacity: 0, duration: 0.35, ease: "power3.out" }, at + 0.2);

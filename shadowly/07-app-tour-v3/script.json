@@ -1,0 +1,232 @@
+{
+ "cta": "echo",
+ "colors": {
+  "dark": "#1e1b4b",
+  "light": "#eef0ff",
+  "ink": "#1e1b4b",
+  "accent": "#c6f24e"
+ },
+ "music": {
+  "bpm": 100,
+  "chords": [
+   [
+    262,
+    330,
+    392
+   ],
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    196,
+    247,
+    294
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   2,
+   1,
+   2
+  ]
+ },
+ "lines": {
+  "n1": [
+   "J",
+   0.95,
+   "You studied a lot of English. You still freeze."
+  ],
+  "n2": [
+   "J",
+   0.95,
+   "So what is missing?"
+  ],
+  "n3": [
+   "J",
+   0.95,
+   "Not more rules. Your mouth needs practice."
+  ],
+  "f1": [
+   "J",
+   0.98,
+   "Meet Shadowly. Pick your level."
+  ],
+  "f2": [
+   "J",
+   0.98,
+   "Listen to real life talks."
+  ],
+  "f3": [
+   "J",
+   0.98,
+   "Repeat line by line, or loop it."
+  ],
+  "bad": [
+   "C",
+   0.85,
+   "I want... chicken salad."
+  ],
+  "f4": [
+   "J",
+   0.98,
+   "Say it, and see the words you missed."
+  ],
+  "f5": [
+   "J",
+   0.98,
+   "Missed lines come back for review."
+  ],
+  "f6": [
+   "J",
+   0.98,
+   "Try again, and fix it."
+  ],
+  "good": [
+   "C",
+   0.95,
+   "Yes, I'd like a chicken salad, please."
+  ],
+  "f7": [
+   "J",
+   0.98,
+   "Then play a role yourself."
+  ],
+  "w": [
+   "D",
+   0.95,
+   "Hello. Are you ready to order?"
+  ],
+  "end": [
+   "J",
+   0.95,
+   "But can you do this in a speaking exam? Watch the next one."
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "books",
+   "say": [
+    "n1",
+    "n2"
+   ]
+  },
+  {
+   "type": "hook",
+   "tone": "light",
+   "art": "books",
+   "say": [
+    "n3"
+   ]
+  },
+  {
+   "type": "screen",
+   "step": "1",
+   "title": "Your level",
+   "img": "level",
+   "say": [
+    "f1"
+   ],
+   "y": 40
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "step": "2",
+   "title": "Listen",
+   "img": "listen",
+   "say": [
+    "f2"
+   ],
+   "y": 0
+  },
+  {
+   "type": "screen",
+   "step": "3",
+   "title": "Shadow",
+   "img": "loop",
+   "say": [
+    "f3"
+   ],
+   "y": 210
+  },
+  {
+   "type": "talk",
+   "tone": "light",
+   "title": "Your turn",
+   "say": [
+    "w",
+    "bad"
+   ],
+   "who": [
+    [
+     "WAITER",
+     false
+    ],
+    [
+     "YOU",
+     true
+    ]
+   ],
+   "tops": [
+    470,
+    830
+   ]
+  },
+  {
+   "type": "screen",
+   "step": "4",
+   "title": "See mistakes",
+   "img": "bad",
+   "say": [
+    "f4"
+   ],
+   "y": 120,
+   "sfx": "wrong",
+   "hold": 0.2
+  },
+  {
+   "type": "screen",
+   "step": "5",
+   "title": "Try again",
+   "img": "good",
+   "say": [
+    "f6"
+   ],
+   "y": 170,
+   "sfx": "right",
+   "hold": 0.3
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "step": "6",
+   "title": "Role-play",
+   "img": "role",
+   "say": [
+    "f7"
+   ],
+   "y": 0,
+   "hold": 0.3
+  },
+  {
+   "type": "hook",
+   "art": "exam",
+   "say": [
+    "end"
+   ]
+  }
+ ],
+ "ctavoice": "echo-j"
+}

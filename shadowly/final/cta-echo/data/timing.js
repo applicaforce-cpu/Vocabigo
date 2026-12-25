@@ -1,1 +1,1 @@
-window.T={"duration": 3.55, "cta": 0.15, "theme": "echo", "scenes": [], "colors": {"dark": "#070b14", "light": "#fff", "ink": "#10161c", "accent": "#ffd23f"}};
+window.T={"duration": 3.55, "cta": 0.15, "theme": "echo", "slogan": null, "scenes": [], "colors": {"dark": "#070b14", "light": "#fff", "ink": "#10161c", "accent": "#ffd23f"}};

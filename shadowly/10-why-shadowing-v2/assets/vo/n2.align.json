@@ -1,0 +1,39 @@
+{
+"words": [
+{
+"text": "Why?",
+"start": 0.0,
+"end": 0.28
+},
+{
+"text": "Because",
+"start": 0.54,
+"end": 0.82
+},
+{
+"text": "you",
+"start": 0.82,
+"end": 1.0
+},
+{
+"text": "studied",
+"start": 1.0,
+"end": 1.3
+},
+{
+"text": "the",
+"start": 1.3,
+"end": 1.5
+},
+{
+"text": "wrong",
+"start": 1.5,
+"end": 1.72
+},
+{
+"text": "way!",
+"start": 1.72,
+"end": 2.0
+}
+]
+}

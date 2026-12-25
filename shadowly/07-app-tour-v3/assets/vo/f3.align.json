@@ -1,0 +1,39 @@
+{
+"words": [
+{
+"text": "Repeat",
+"start": 0.0,
+"end": 0.3
+},
+{
+"text": "line",
+"start": 0.3,
+"end": 0.62
+},
+{
+"text": "by",
+"start": 0.62,
+"end": 0.86
+},
+{
+"text": "line,",
+"start": 0.86,
+"end": 1.24
+},
+{
+"text": "or",
+"start": 1.52,
+"end": 1.6
+},
+{
+"text": "loop",
+"start": 1.6,
+"end": 1.82
+},
+{
+"text": "it.",
+"start": 1.82,
+"end": 1.96
+}
+]
+}

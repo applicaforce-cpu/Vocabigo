@@ -1,0 +1,39 @@
+{
+"words": [
+{
+"text": "Start",
+"start": 0.0,
+"end": 0.2
+},
+{
+"text": "with",
+"start": 0.2,
+"end": 0.38
+},
+{
+"text": "just",
+"start": 0.38,
+"end": 0.54
+},
+{
+"text": "ten.",
+"start": 0.54,
+"end": 0.8
+},
+{
+"text": "Every",
+"start": 1.18,
+"end": 1.48
+},
+{
+"text": "single",
+"start": 1.48,
+"end": 1.76
+},
+{
+"text": "day!",
+"start": 1.76,
+"end": 2.06
+}
+]
+}

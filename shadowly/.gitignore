@@ -1,2 +1,5 @@
 .hyperframes/
 renders/
+.*hf-transaction*
+work-*/
+*.hf-transaction*

@@ -4,7 +4,7 @@ window.CTA = function (tl, at, theme, slogan) {
   const T = {
     night:  { bg: "radial-gradient(circle at 50% 40%,#1b2744,#070b14 75%)", fg: "#fff", acc: "#f28c28", slogan: "Speak fluently." },
     zipper: { bg: "radial-gradient(circle at 50% 38%,#fff6e4,#f6dfb8 70%,#eecb97)", fg: "#1a0f02", acc: "#e4572e", slogan: "Speak without thinking." },
-    echo:   { bg: "linear-gradient(165deg,#ff6a4d,#c72c48)", fg: "#fff", acc: "#ffe27a", slogan: "Talk like a native." },
+    echo:   { bg: "linear-gradient(165deg,#ff6a4d,#c72c48)", fg: "#fff", acc: "#ffe27a", slogan: "Speak naturally." },
     chat:   { bg: "linear-gradient(180deg,#0f5c4a,#06281f)", fg: "#fff", acc: "#5fe3b0", slogan: "More practice.<br>More fluency." },
     daily:  { bg: "linear-gradient(180deg,#3b1d6e,#150a2e)", fg: "#fff", acc: "#ffd23f", slogan: "Practice daily.<br>Speak fluently." },
   }[theme];

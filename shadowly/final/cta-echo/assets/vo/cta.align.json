@@ -6,24 +6,14 @@
 "end": 0.66
 },
 {
-"text": "Talk",
-"start": 0.66,
-"end": 1.14
+"text": "Speak",
+"start": 0.9,
+"end": 1.24
 },
 {
-"text": "like",
-"start": 1.14,
-"end": 1.44
-},
-{
-"text": "a",
-"start": 1.44,
-"end": 1.54
-},
-{
-"text": "native.",
-"start": 1.54,
-"end": 1.74
+"text": "naturally.",
+"start": 1.24,
+"end": 1.7
 }
 ]
 }

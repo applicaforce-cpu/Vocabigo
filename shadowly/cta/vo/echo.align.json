@@ -3,27 +3,17 @@
 {
 "text": "Shadowly.",
 "start": 0.0,
-"end": 0.5
+"end": 0.52
 },
 {
-"text": "Talk",
-"start": 1.0,
-"end": 1.28
+"text": "Speak",
+"start": 0.7,
+"end": 1.22
 },
 {
-"text": "like",
-"start": 1.28,
-"end": 1.5
-},
-{
-"text": "a",
-"start": 1.5,
-"end": 1.62
-},
-{
-"text": "native.",
-"start": 1.62,
-"end": 1.78
+"text": "naturally.",
+"start": 1.22,
+"end": 1.6
 }
 ]
 }

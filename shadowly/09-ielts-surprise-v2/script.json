@@ -1,0 +1,191 @@
+{
+ "cta": "daily",
+ "colors": {
+  "dark": "#0f1a2b",
+  "light": "#eafff5",
+  "ink": "#0b2b22",
+  "accent": "#ff8fc0"
+ },
+ "music": {
+  "bpm": 108,
+  "chords": [
+   [
+    196,
+    247,
+    294
+   ],
+   [
+    247,
+    294,
+    370
+   ],
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    262,
+    330,
+    392
+   ]
+  ],
+  "arp": [
+   2,
+   0,
+   1,
+   2,
+   0,
+   1,
+   2,
+   1
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.08,
+   "The examiner asks a question you never practiced!"
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.08,
+   "What do you say first?"
+  ],
+  "n3": [
+   "en-US-Chirp3-HD-Orus",
+   1.08,
+   "Don't wait for a perfect idea. Start with a strong phrase!"
+  ],
+  "q": [
+   "en-US-Chirp3-HD-Charon",
+   1.0,
+   "How might education look in fifty years?"
+  ],
+  "bad": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.9,
+   "Um... it will be... more personal.",
+   "Um... it vil bi... mor p\u00f6rsonal."
+  ],
+  "m1": [
+   "en-US-Chirp3-HD-Orus",
+   1.08,
+   "See what you missed."
+  ],
+  "m2": [
+   "en-US-Chirp3-HD-Orus",
+   1.08,
+   "Now shadow it!"
+  ],
+  "m3": [
+   "en-US-Chirp3-HD-Orus",
+   1.08,
+   "One more time!"
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   0.95,
+   "I suspect it will be far more personalized."
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   1.0,
+   "I suspect it will be far more personalized.",
+   "Ay saspekt it vil bi far mor p\u00f6rsonalayzd."
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.08,
+   "Much better!"
+  ],
+  "end": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "But are you studying the wrong way? Watch the next one!"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "surprise",
+   "say": [
+    "n1"
+   ]
+  },
+  {
+   "type": "hook",
+   "tone": "light",
+   "art": "surprise",
+   "say": [
+    "n2",
+    "n3"
+   ]
+  },
+  {
+   "type": "talk",
+   "title": "IELTS Speaking Part 3",
+   "say": [
+    "q",
+    "bad"
+   ],
+   "who": [
+    [
+     "EXAMINER",
+     false
+    ],
+    [
+     "YOU",
+     true
+    ]
+   ],
+   "tops": [
+    420,
+    900
+   ]
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "y": 130,
+   "sfx": "wrong",
+   "hold": 0.5
+  },
+  {
+   "type": "shadow",
+   "say": "m2",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "shadow",
+   "say": "m3",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "title": "Much better",
+   "img": "good",
+   "say": [
+    "n4"
+   ],
+   "y": 130,
+   "sfx": "right",
+   "hold": 0.5
+  },
+  {
+   "type": "hook",
+   "art": "surprise",
+   "say": [
+    "end"
+   ]
+  }
+ ]
+}

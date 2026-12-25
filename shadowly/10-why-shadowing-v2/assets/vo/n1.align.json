@@ -1,0 +1,59 @@
+{
+"words": [
+{
+"text": "You",
+"start": 0.0,
+"end": 0.08
+},
+{
+"text": "studied",
+"start": 0.08,
+"end": 0.34
+},
+{
+"text": "English",
+"start": 0.34,
+"end": 0.74
+},
+{
+"text": "again",
+"start": 0.74,
+"end": 1.18
+},
+{
+"text": "and",
+"start": 1.18,
+"end": 1.38
+},
+{
+"text": "again.",
+"start": 1.38,
+"end": 1.72
+},
+{
+"text": "And",
+"start": 2.16,
+"end": 2.32
+},
+{
+"text": "you",
+"start": 2.32,
+"end": 2.42
+},
+{
+"text": "still",
+"start": 2.42,
+"end": 2.6
+},
+{
+"text": "can't",
+"start": 2.6,
+"end": 2.9
+},
+{
+"text": "speak!",
+"start": 2.9,
+"end": 3.14
+}
+]
+}
