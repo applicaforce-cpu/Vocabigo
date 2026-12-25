@@ -42,6 +42,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:{{BG}}}
 <script>
 const T = window.T, C = T.colors;
 const tl = gsap.timeline({ paused: true });
+const fit = (box, text) => { if (text.length > 45) box.style.fontSize = "60px"; };
 const make = (parent, tag, cls, html, css) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; if (css) e.style.cssText = css; parent.appendChild(e); return e; };
 function karaoke(box, v, bg, fg) {
   v.words.forEach(([w, a]) => {
@@ -150,7 +151,7 @@ T.scenes.forEach((sc, n) => {
   }
   if (sc.type === "drill") {
     make(el, "div", "title", sc.title, "top:200px;font-size:60px");
-    karaoke(make(el, "div", "block", "", "top:460px"), sc.voice.at(-1), C.accent);
+    const db = make(el, "div", "block", "", "top:460px"); karaoke(db, sc.voice.at(-1), C.accent); fit(db, db.textContent + " ".repeat(sc.voice.at(-1).words.length));
     make(el, "div", "tag", sc.wave || "MODEL", "top:990px");
     const box = make(el, "div", "", "", "position:absolute;left:120px;width:840px;top:1060px;height:130px;display:flex;align-items:center;justify-content:space-between");
     const w = sc.voice.at(-1).words, s = w[0][1], d = w.at(-1)[2] - s;
@@ -158,7 +159,7 @@ T.scenes.forEach((sc, n) => {
   }
   if (sc.type === "shadow") {
     if (sc.intro) { captions(el, [sc.intro], "title"); if (sc.chips !== undefined) el.querySelector(".title").style.top = "290px"; }
-    karaoke(make(el, "div", "block"), sc.m, C.accent);
+    const sb = make(el, "div", "block"); karaoke(sb, sc.m, C.accent); fit(sb, sb.textContent + " ".repeat(sc.m.words.length));
     const wave = (label, top, color, env, start, d) => {
       make(el, "div", "tag", label, `top:${top}px`);
       const box = make(el, "div", "", "", `position:absolute;left:120px;width:840px;top:${top + 70}px;height:110px;display:flex;align-items:center;justify-content:space-between`);

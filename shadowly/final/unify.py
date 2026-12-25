@@ -37,5 +37,5 @@ for name, (src, theme, slogan) in V.items():
     tmp = out + ".tmp.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-i", card, "-filter_complex",
                     f"[1:v]trim=start=0.15,setpts=PTS-STARTPTS+{at}/TB[c];[0:v][c]overlay=enable='gte(t,{at})':eof_action=repeat[v]",
-                    "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", tmp], check=True)
+                    "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-crf", "24", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", tmp], check=True)
     os.replace(tmp, out); print(name, theme, round(at, 2), round(dur(out), 1))
