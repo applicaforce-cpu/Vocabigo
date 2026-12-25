@@ -127,7 +127,8 @@
    "text": "Are you free for lunch today?",
    "gap": 0.1,
    "hold": 2.5,
-   "chime": true
+   "chime": true,
+   "tone": "light"
   },
   {
    "type": "drill",
@@ -146,7 +147,8 @@
    "text": "Yes, I have a meeting until noon.",
    "gap": 0.1,
    "hold": 3.0,
-   "chime": true
+   "chime": true,
+   "tone": "light"
   },
   {
    "type": "drill",

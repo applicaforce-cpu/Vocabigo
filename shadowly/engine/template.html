@@ -151,8 +151,8 @@ T.scenes.forEach((sc, n) => {
   if (sc.type === "drill") {
     make(el, "div", "title", sc.title, "top:200px;font-size:60px");
     karaoke(make(el, "div", "block", "", "top:460px"), sc.voice.at(-1), C.accent);
-    make(el, "div", "tag", sc.wave || "MODEL", "top:930px");
-    const box = make(el, "div", "", "", "position:absolute;left:120px;width:840px;top:1010px;height:130px;display:flex;align-items:center;justify-content:space-between");
+    make(el, "div", "tag", sc.wave || "MODEL", "top:990px");
+    const box = make(el, "div", "", "", "position:absolute;left:120px;width:840px;top:1060px;height:130px;display:flex;align-items:center;justify-content:space-between");
     const w = sc.voice.at(-1).words, s = w[0][1], d = w.at(-1)[2] - s;
     sc.env.forEach((v, i) => { const b = make(box, "i", "", "", `width:11px;border-radius:6px;background:${C.accent};height:${12 + v * 115}px`); tl.set(b, { opacity: 0.25 }, 0); tl.to(b, { opacity: 1, duration: 0.05 }, s + d * i / sc.env.length); });
   }

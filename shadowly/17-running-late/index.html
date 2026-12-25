@@ -35,17 +35,17 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0d1730}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="33.93" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="33.98" data-width="1080" data-height="1920">
   <div id="c0" class="clip hook " data-start="0" data-duration="3.015" data-track-index="1"></div>
-  <div id="c1" class="clip talk light" data-start="3.015" data-duration="5.746" data-track-index="1"></div>
-  <div id="c2" class="clip screen " data-start="8.761" data-duration="4.055" data-track-index="1"></div>
-  <div id="c3" class="clip drill " data-start="12.816" data-duration="3.861" data-track-index="1"></div>
-  <div id="c4" class="clip shadow " data-start="16.677" data-duration="6.242" data-track-index="1"></div>
-  <div id="c5" class="clip echo light" data-start="22.919" data-duration="2.899" data-track-index="1"></div>
-  <div id="c6" class="clip hook " data-start="25.818" data-duration="1.204" data-track-index="1"></div>
-  <div id="c7" class="clip hook " data-start="27.022" data-duration="2.98" data-track-index="1"></div>
-  <div id="s5" class="clip" data-start="30.002" data-duration="3.928" data-track-index="1"></div>
-  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="33.93" data-track-index="2" data-volume="1"></audio>
+  <div id="c1" class="clip talk light" data-start="3.015" data-duration="5.791" data-track-index="1"></div>
+  <div id="c2" class="clip screen " data-start="8.806" data-duration="4.055" data-track-index="1"></div>
+  <div id="c3" class="clip drill " data-start="12.861" data-duration="3.861" data-track-index="1"></div>
+  <div id="c4" class="clip shadow " data-start="16.722" data-duration="6.242" data-track-index="1"></div>
+  <div id="c5" class="clip echo light" data-start="22.964" data-duration="2.899" data-track-index="1"></div>
+  <div id="c6" class="clip hook " data-start="25.863" data-duration="1.204" data-track-index="1"></div>
+  <div id="c7" class="clip hook " data-start="27.067" data-duration="2.98" data-track-index="1"></div>
+  <div id="s5" class="clip" data-start="30.047" data-duration="3.933" data-track-index="1"></div>
+  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="33.98" data-track-index="2" data-volume="1"></audio>
 </div>
 <script>
 const T = window.T, C = T.colors;
@@ -159,8 +159,8 @@ T.scenes.forEach((sc, n) => {
   if (sc.type === "drill") {
     make(el, "div", "title", sc.title, "top:200px;font-size:60px");
     karaoke(make(el, "div", "block", "", "top:460px"), sc.voice.at(-1), C.accent);
-    make(el, "div", "tag", sc.wave || "MODEL", "top:930px");
-    const box = make(el, "div", "", "", "position:absolute;left:120px;width:840px;top:1010px;height:130px;display:flex;align-items:center;justify-content:space-between");
+    make(el, "div", "tag", sc.wave || "MODEL", "top:990px");
+    const box = make(el, "div", "", "", "position:absolute;left:120px;width:840px;top:1060px;height:130px;display:flex;align-items:center;justify-content:space-between");
     const w = sc.voice.at(-1).words, s = w[0][1], d = w.at(-1)[2] - s;
     sc.env.forEach((v, i) => { const b = make(box, "i", "", "", `width:11px;border-radius:6px;background:${C.accent};height:${12 + v * 115}px`); tl.set(b, { opacity: 0.25 }, 0); tl.to(b, { opacity: 1, duration: 0.05 }, s + d * i / sc.env.length); });
   }

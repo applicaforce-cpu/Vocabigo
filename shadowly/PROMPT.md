@@ -6,16 +6,22 @@ Aşağıdaki kutunun tamamını kopyalayıp kullan. Başlıklar paylaşım için
 ROL: "Shadowly" adlı İngilizce shadowing uygulaması için Shorts / Reels / TikTok videosu üret.
 
 KURALLAR
-- Dikey 9:16 (1080x1920), 30-35 saniye.
+- Dikey 9:16 (1080x1920), 30-34 saniye.
+- Altyazı ve kritik UI ekranın üst %70'inde kalır.
+- Ölü sessizlik yok: geri sayımda ritim tiki + karaoke. Komut "Shadow it!". Körlemesine "Great!" deme.
+- Akış (saniye): 0-3 kanca, 3-9 sorun/hata, 9-18 gerçek uygulama ekranı, 18-25 gölgele + sıra sende, 25-30 yeniden kanca veya CTA, son 4 sn kapanış.
 - Video dili yalnız basit İngilizce (A2). Altyazı sözcük sözcük yanar.
 - Yapı: Risk (kanca) -> büyük soru -> ters köşe -> yeniden kanca (sonraki videoya bağlan).
 - Anlatıcı enerjik ve otoriter. Acemi konuşan AYRI bir ses: aksanlı, takılarak, gerçekten acemi.
 - Kişi hata yapar -> uygulama kaçan sözcükleri işaretler -> gölgeler -> doğru söyler. (Video 01-02 hariç)
 - Fiyat / abonelikten bahsetme. Kesin sonuç vaadi ve uydurma rakam yok. Puanı "telaffuz puanı" diye sunma.
 - Uygulama ekranları gerçek olsun, uydurma arayüz çizme.
-- Kapanış: Shadowly + slogan + App Store ve Google Play rozetleri.
+- Kapanış: lacivert zemin + turuncu vurgu, 5 motif dönüşümlü (dalga, fermuar, SAY IT, balonlar, günler) + slogan + App Store ve Google Play rozetleri.
+- 14 ve sonrası CTA: "This video can't hear you. Shadowly shows the words you missed."
+- Açıklamaya soru ekle: "Which word do you always skip?"
+- Profilde sabitle: 13, 04, 11, 06.
 - Ana slogan: "Speak fluently." Dönüşümlü diğerleri: "Speak without thinking." / "Speak naturally." /
-  "More practice. More fluency." / "Practice daily. Speak fluently." / "Stop studying the wrong way. Try shadowing."
+  "Speak with confidence." / "More practice. More fluency." / "Practice daily. Speak fluently." / "Stop studying the wrong way. Try shadowing."
 
 VİDEOLAR
 
@@ -79,7 +85,7 @@ VIDEO 09
 Başlık: The IELTS question you didn't practice
 Kanca: The examiner asks a question you never practiced!
 İçerik: What do you say first? Start with a strong phrase. Soru: "How might education look in fifty years?" Hata: "Um... it will be... more personal." Doğrusu: "I suspect it will be far more personalized." Açıklamaya: Not affiliated with IELTS.
-Son kanca: What if they want an example? Follow.
+Son kanca: But are you studying the wrong way?
 Slogan: Practice daily. Speak fluently.
 
 VIDEO 10
@@ -87,7 +93,7 @@ Başlık: You studied the wrong way
 Kanca: You studied English again and again. And you still can't speak!
 İçerik: Why? Because you studied the wrong way: ezber kelime listesi, yalnız gramer okuma, sessizce izleme. Stop studying the wrong way. Try shadowing! Hata: "Um... I... go swim... two time week." Doğrusu: "I go swimming twice a week."
 Son kanca: But how do you shadow the right way? Watch the next one!
-Slogan: Speak fluently.
+Slogan: Stop studying the wrong way. Try shadowing.
 
 VIDEO 11
 Başlık: You're shadowing wrong
@@ -101,12 +107,48 @@ Başlık: How many minutes a day?
 Kanca: Stop studying for hours, just once a week!
 İçerik: So how many minutes a day? Start with just ten: 2 min listen, 5 min shadow, 3 min role-play. Hata: "I have breakfast... and go... job." Doğrusu: "I have breakfast and go to work." Small steps, every day!
 Son kanca: But what should you shadow first? Watch the next one!
-Slogan: Speak fluently.
+Slogan: Speak naturally.
 
-VIDEO 13 (sıradaki, henüz üretilmedi)
+VIDEO 13
 Başlık: What should you shadow first?
 Kanca: Don't start with movies!
 İçerik: So what comes first? Short, everyday lines at your level that you will really say. Seviyeni seç, günlük bir konu aç, bir cümleyi döngüye al.
 Son kanca: But what if you speak too slowly? Watch the next one.
 Slogan: Speak fluently.
+
+VIDEO 14
+Başlık: Stop saying "I am fine, thank you"
+Kanca: Your grammar is right. You still sound like a textbook.
+İçerik: Ders kitabı cümleleri yerine doğal cümle: "Sorry, did you say fifteen or fifty?"
+Slogan: Speak naturally.
+
+VIDEO 15
+Başlık: Everyone went quiet. I froze.
+Kanca: Everyone went quiet. Then they looked at me.
+İçerik: Fikir vardı, ilk cümle yoktu: "Sorry to interrupt, but may I add something here?"
+Slogan: Speak with confidence.
+
+VIDEO 17
+Başlık: Running late? Say this smoothly
+Kanca: Running late? Don't just say: sorry, late.
+İçerik: 4 adım: böl, ritim, gölgele, okumadan söyle: "I understand your frustration, and I apologize for the delay."
+Slogan: Practice daily. Speak fluently.
+
+VIDEO 18
+Başlık: Lost mid-conversation? Say this
+Kanca: Starting a chat is easy. Getting lost halfway is hard.
+İçerik: Onarım cümlesi: "Let me make sure I understand your question correctly."
+Slogan: Speak without thinking.
+
+VIDEO 19
+Başlık: 30-second shadowing drill #01
+Kanca: Thirty second speaking drill.
+İçerik: Tek cümle, yavaş -> doğal -> tek başına: "Can you send it by Friday?"
+Slogan: More practice. More fluency.
+
+VIDEO 20
+Başlık: Shadowing drill #02: lunch plans
+Kanca: Real shadowing drill. Two short lines.
+İçerik: "Are you free for lunch today?" - "Yes, I have a meeting until noon."
+Slogan: Speak without thinking.
 ````
