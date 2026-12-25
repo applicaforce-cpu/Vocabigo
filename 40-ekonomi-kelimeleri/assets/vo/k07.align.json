@@ -1,64 +1,24 @@
 {
 "words": [
 {
-"text": "Kaydetmeyi",
+"text": "Kaydet",
 "start": 0.0,
-"end": 0.56
-},
-{
-"text": "unutma.",
-"start": 0.56,
-"end": 0.98
-},
-{
-"text": "Vokabigo'yu",
-"start": 1.62,
-"end": 2.38
-},
-{
-"text": "indir,",
-"start": 2.38,
-"end": 2.78
-},
-{
-"text": "kelimeleri",
-"start": 2.94,
-"end": 3.42
-},
-{
-"text": "en",
-"start": 3.42,
-"end": 3.66
-},
-{
-"text": "kolay",
-"start": 3.66,
-"end": 3.92
+"end": 0.34
 },
 {
 "text": "ve",
-"start": 3.92,
-"end": 4.16
+"start": 0.34,
+"end": 0.54
 },
 {
-"text": "en",
-"start": 4.16,
-"end": 4.38
+"text": "Vokabigo'yu",
+"start": 0.54,
+"end": 1.2
 },
 {
-"text": "hızlı",
-"start": 4.38,
-"end": 4.7
-},
-{
-"text": "yoldan",
-"start": 4.7,
-"end": 5.06
-},
-{
-"text": "öğren.",
-"start": 5.06,
-"end": 5.26
+"text": "indir.",
+"start": 1.2,
+"end": 1.54
 }
 ]
 }

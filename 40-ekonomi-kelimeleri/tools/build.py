@@ -6,7 +6,7 @@ import json, os, re, subprocess, sys, wave
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); os.chdir(ROOT)
 KEYS = ["k01", "k02", "k03", "k04", "k05", "k06", "k07"]
-GAP = {"k02": 0.4, "k03": 0.4, "k04": 0.4, "k05": 0.35, "k06": 0.45, "k07": 0.2}
+GAP = {"k02": 0.25, "k03": 0.25, "k04": 0.25, "k05": 0.2, "k06": 0.3, "k07": 0.15}
 FPS = 30
 
 def trl(s): return re.sub(r"[^\wçğıöşü]", "", s.replace("İ", "i").replace("I", "ı").lower())
@@ -38,7 +38,7 @@ S["W"] = [
     {"draw": A("k05", "Gelir", 0, -0.05), "fly": A("k05", "surplus", 0, -0.35), "m": A("k05", "fazla", 0, -0.05), "ex": A("k05", "fazla", 0, 0.25)},
 ]
 S["recap"] = round(pl["k06"] - 0.1, 3); S["comment"] = A("k06", "hangi", 0, -0.1); S["yorum"] = A("k06", "yoruma", 0, -0.1)
-S["save"] = A("k07", "Kaydetmeyi", 0, -0.1); S["brand"] = A("k07", "Vokabigo'yu", 0, -0.1)
+S["save"] = A("k07", "Kaydet", 0, -0.1); S["brand"] = A("k07", "Vokabigo'yu", 0, -0.1)
 
 # dudak senkronu
 nf = int(root * FPS) + 2; lv = np.zeros(nf, dtype=int)

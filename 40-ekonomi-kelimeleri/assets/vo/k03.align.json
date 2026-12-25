@@ -8,42 +8,42 @@
 {
 "text": "ekonomi",
 "start": 0.18,
-"end": 0.76
+"end": 0.62
 },
 {
 "text": "yavaşlıyor,",
-"start": 0.76,
-"end": 1.14
+"start": 0.62,
+"end": 1.02
 },
 {
 "text": "şirketler",
-"start": 1.24,
-"end": 1.7
+"start": 1.14,
+"end": 1.54
 },
 {
 "text": "küçülüyor.",
-"start": 1.7,
-"end": 2.22
+"start": 1.54,
+"end": 1.98
 },
 {
 "text": "Bu",
-"start": 2.54,
-"end": 2.78
+"start": 2.28,
+"end": 2.5
 },
 {
 "text": "recession,",
-"start": 2.78,
-"end": 3.16
+"start": 2.5,
+"end": 2.84
 },
 {
 "text": "yani",
-"start": 3.16,
-"end": 3.52
+"start": 2.84,
+"end": 3.16
 },
 {
 "text": "durgunluk.",
-"start": 3.52,
-"end": 4.1
+"start": 3.16,
+"end": 3.68
 }
 ]
 }

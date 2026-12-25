@@ -3,72 +3,72 @@
 {
 "text": "Sınavda",
 "start": 0.0,
-"end": 0.48
+"end": 0.34
 },
 {
 "text": "ekonomi",
-"start": 0.48,
-"end": 0.96
+"start": 0.34,
+"end": 0.72
 },
 {
 "text": "parçası",
-"start": 0.96,
-"end": 1.4
+"start": 0.72,
+"end": 1.14
 },
 {
 "text": "çıkınca",
-"start": 1.4,
-"end": 1.9
+"start": 1.14,
+"end": 1.52
 },
 {
 "text": "kelimeleri",
-"start": 1.9,
-"end": 2.46
+"start": 1.52,
+"end": 1.94
 },
 {
 "text": "tanıyorsun",
-"start": 2.46,
-"end": 2.98
+"start": 1.94,
+"end": 2.32
 },
 {
 "text": "ama",
-"start": 2.98,
-"end": 3.36
+"start": 2.32,
+"end": 2.54
 },
 {
 "text": "anlamını",
-"start": 3.36,
-"end": 3.82
+"start": 2.54,
+"end": 3.04
 },
 {
 "text": "hatırlayamıyorsun.",
-"start": 3.82,
-"end": 4.62
+"start": 3.04,
+"end": 3.68
 },
 {
 "text": "Çünkü",
-"start": 4.62,
-"end": 5.2
+"start": 3.68,
+"end": 3.94
 },
 {
 "text": "hepsi",
-"start": 5.2,
-"end": 5.76
+"start": 3.94,
+"end": 4.38
 },
 {
 "text": "aynı",
-"start": 5.76,
-"end": 5.96
+"start": 4.38,
+"end": 4.6
 },
 {
 "text": "hikâyenin",
-"start": 5.96,
-"end": 6.48
+"start": 4.6,
+"end": 5.06
 },
 {
 "text": "parçası.",
-"start": 6.48,
-"end": 7.0
+"start": 5.06,
+"end": 5.54
 }
 ]
 }

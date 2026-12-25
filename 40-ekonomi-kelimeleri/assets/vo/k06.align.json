@@ -3,42 +3,42 @@
 {
 "text": "Sınavda",
 "start": 0.0,
-"end": 0.44
+"end": 0.42
 },
 {
 "text": "ekonomi",
-"start": 0.44,
-"end": 0.92
+"start": 0.42,
+"end": 0.84
 },
 {
 "text": "parçasında",
-"start": 0.92,
-"end": 1.48
+"start": 0.84,
+"end": 1.42
 },
 {
 "text": "hangi",
-"start": 1.48,
-"end": 1.9
+"start": 1.42,
+"end": 1.86
 },
 {
 "text": "kelimede",
-"start": 1.9,
-"end": 2.22
+"start": 1.86,
+"end": 2.18
 },
 {
 "text": "takılıyorsun,",
-"start": 2.22,
-"end": 2.86
+"start": 2.18,
+"end": 2.76
 },
 {
 "text": "yoruma",
-"start": 3.1,
-"end": 3.48
+"start": 2.76,
+"end": 3.26
 },
 {
 "text": "yaz.",
-"start": 3.48,
-"end": 3.64
+"start": 3.26,
+"end": 3.44
 }
 ]
 }
