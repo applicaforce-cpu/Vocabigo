@@ -3,37 +3,37 @@
 {
 "text": "Sonra",
 "start": 0.0,
-"end": 0.26
+"end": 0.28
 },
 {
 "text": "deneyi",
-"start": 0.26,
+"start": 0.28,
 "end": 0.82
 },
 {
 "text": "yürütür.",
 "start": 0.82,
-"end": 1.26
+"end": 1.28
 },
 {
 "text": "Fiili",
-"start": 1.76,
-"end": 2.36
+"start": 3.02,
+"end": 3.56
 },
 {
 "text": "conduct,",
-"start": 2.601,
-"end": 3.311
+"start": 3.778,
+"end": 4.263
 },
 {
 "text": "yani",
-"start": 3.431,
-"end": 3.611
+"start": 4.383,
+"end": 4.603
 },
 {
 "text": "yürütmek.",
-"start": 3.611,
-"end": 4.151
+"start": 4.603,
+"end": 5.123
 }
 ]
 }

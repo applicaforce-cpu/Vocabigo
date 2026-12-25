@@ -3,22 +3,22 @@
 {
 "text": "Kaydet",
 "start": 0.0,
-"end": 0.4
+"end": 0.36
 },
 {
 "text": "ve",
-"start": 0.4,
-"end": 0.62
+"start": 0.36,
+"end": 0.54
 },
 {
 "text": "Vokabigo'yu",
-"start": 0.62,
-"end": 1.4
+"start": 0.54,
+"end": 1.28
 },
 {
 "text": "indir.",
-"start": 1.4,
-"end": 1.8
+"start": 1.28,
+"end": 1.68
 }
 ]
 }

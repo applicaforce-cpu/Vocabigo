@@ -92,3 +92,7 @@ Her video tek bir konunun (ekonomi, küresel ısınma…) 4 kelimesini küçük 
 emission, greenhouse, drought, renewable (41 - Küresel ısınma kelimeleri, Konuya özel seri 2)
 symptom, diagnose, chronic, contagious (42 - Sağlık kelimeleri, Konuya özel seri 3)
 hypothesis, phenomenon, evidence, conduct (43 - Bilim kelimeleri, Konuya özel seri 4)
+
+## Ses kuralı (kullanıcı geri bildirimi, 25 Ara)
+- "ama/fakat" ile bağlanan karşıt cümleleri İKİ cümleye böl ("…tanıyorsun. Ama anlamını hatırlayamıyorsun."): tek cümlede TTS son kelimeyi "devam edecek" gibi okuyor. Kullanıcı bu okunuşu seçti.
+- Cümle ortasına `[pause short]` koyma/`TTS_PAUSE` kullanma (cümle sonu hissini bozuyor olabilir); parçalar arası boşluk `TTS_GAP=0.12`, hız 1.04.
