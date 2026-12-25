@@ -60,8 +60,8 @@
   "bad": [
    "tr-TR-Chirp3-HD-Zephyr",
    0.95,
-   "I am learning English... since two year.",
-   "Ay em l\u00f6rning ingli\u015f... sins tu yir."
+   "I am working in customer service... since five year.",
+   "Ay em v\u00f6rking in kast\u0131m\u0131r s\u00f6rvis... sins fayv yir."
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
@@ -76,13 +76,13 @@
   "model": [
    "en-US-Chirp3-HD-Kore",
    1.0,
-   "I've been learning English for two years."
+   "I've worked in customer service for five years."
   ],
   "good": [
    "tr-TR-Chirp3-HD-Zephyr",
    1.05,
-   "I've been learning English for two years.",
-   "Ayv bin l\u00f6rning ingli\u015f for tu yirs."
+   "I've worked in customer service for five years.",
+   "Ayv v\u00f6rkt in kast\u0131m\u0131r s\u00f6rvis for fayv yirs."
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",

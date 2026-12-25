@@ -60,8 +60,8 @@
   "bad": [
    "tr-TR-Chirp3-HD-Zephyr",
    0.95,
-   "I am agree... with you.",
-   "Ay em egri... vit yu."
+   "I am agree. I start... cycling... work.",
+   "Ay em egri. Ay start... saykling... v\u00f6rk."
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
@@ -76,13 +76,13 @@
   "model": [
    "en-US-Chirp3-HD-Kore",
    1.0,
-   "I agree with you."
+   "I agree. I've started cycling to work."
   ],
   "good": [
    "tr-TR-Chirp3-HD-Zephyr",
    1.05,
-   "I agree with you.",
-   "Ay egri vit yu."
+   "I agree. I've started cycling to work.",
+   "Ay egri. Ayv start\u0131d saykling tu v\u00f6rk."
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",

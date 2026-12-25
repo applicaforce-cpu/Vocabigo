@@ -60,8 +60,8 @@
   "bad": [
    "tr-TR-Chirp3-HD-Zephyr",
    0.95,
-   "How... is... you day?",
-   "Hav... iz... yu dey?"
+   "How... was... you weekend?",
+   "Hav... voz... yu vikend?"
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
@@ -76,13 +76,13 @@
   "model": [
    "en-US-Chirp3-HD-Kore",
    1.0,
-   "How was your day?"
+   "How was your weekend?"
   ],
   "good": [
    "tr-TR-Chirp3-HD-Zephyr",
    1.05,
-   "How was your day?",
-   "Hav voz yor dey?"
+   "How was your weekend?",
+   "Hav voz yor vikend?"
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",
