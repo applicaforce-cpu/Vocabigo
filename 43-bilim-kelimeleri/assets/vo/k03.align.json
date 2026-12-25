@@ -3,57 +3,57 @@
 {
 "text": "Bilim",
 "start": 0.0,
-"end": 0.24
+"end": 0.22
 },
 {
 "text": "insanı",
-"start": 0.24,
-"end": 0.56
+"start": 0.22,
+"end": 0.58
 },
 {
 "text": "bunu",
-"start": 0.56,
-"end": 0.64
+"start": 0.58,
+"end": 0.7
 },
 {
 "text": "açıklayan",
-"start": 0.64,
-"end": 1.1
+"start": 0.7,
+"end": 1.26
 },
 {
 "text": "bir",
-"start": 1.1,
-"end": 1.2
+"start": 1.26,
+"end": 1.4
 },
 {
 "text": "tahmin",
-"start": 1.2,
-"end": 1.52
+"start": 1.4,
+"end": 1.84
 },
 {
 "text": "kurar.",
-"start": 1.52,
-"end": 1.82
+"start": 1.84,
+"end": 2.22
 },
 {
 "text": "Bu",
-"start": 1.82,
-"end": 2.552
+"start": 2.22,
+"end": 3.035
 },
 {
 "text": "hypothesis,",
-"start": 2.582,
-"end": 3.283
+"start": 3.155,
+"end": 4.215
 },
 {
 "text": "yani",
-"start": 3.313,
-"end": 3.553
+"start": 4.335,
+"end": 4.595
 },
 {
 "text": "hipotez.",
-"start": 3.553,
-"end": 3.913
+"start": 4.595,
+"end": 5.055
 }
 ]
 }

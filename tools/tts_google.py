@@ -32,7 +32,11 @@ def synth(text, path, voice=voice, rate=rate, gain_db=0.0, pitch=1.0):
     if "Chirp3" in voice:  # Chirp3-HD SSML desteklemez: etiketleri at, düz metin gönder (hız speakingRate ile)
         plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text)).strip()
         plain = re.sub(r"\s+([,.:;!?])", r"\1", plain)
-        body = {"input": {"text": plain}, "voice": {"languageCode": voice[:5], "name": voice},
+        inp = {"text": plain}
+        if os.environ.get("TTS_PAUSE"):  # Chirp3 markup: cümle sonlarına doğal nefes boşluğu ([pause short] / [pause])
+            pk = os.environ.get("TTS_PAUSE_TAG", "[pause short]")
+            inp = {"markup": re.sub(r"([.?])\s+(?=\S)", lambda m: m.group(1) + " " + pk + " ", plain)}
+        body = {"input": inp, "voice": {"languageCode": voice[:5], "name": voice},
                 "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": SR, "speakingRate": rate}}
     else:
         body = {"input": {"ssml": text} if text.startswith("<speak") else {"text": text}, "voice": {"languageCode": voice[:5], "name": voice},

@@ -3,72 +3,72 @@
 {
 "text": "Sınavda",
 "start": 0.0,
-"end": 0.36
+"end": 0.42
 },
 {
 "text": "bilim",
-"start": 0.36,
-"end": 0.56
+"start": 0.42,
+"end": 0.76
 },
 {
 "text": "parçası",
-"start": 0.56,
-"end": 0.94
+"start": 0.76,
+"end": 1.12
 },
 {
 "text": "çıkınca",
-"start": 0.94,
-"end": 1.34
+"start": 1.12,
+"end": 1.6
 },
 {
 "text": "kelimeleri",
-"start": 1.34,
-"end": 1.8
+"start": 1.6,
+"end": 2.08
 },
 {
 "text": "tanıyorsun",
-"start": 1.8,
-"end": 2.16
+"start": 2.08,
+"end": 2.5
 },
 {
 "text": "ama",
-"start": 2.16,
-"end": 2.32
+"start": 2.5,
+"end": 2.78
 },
 {
 "text": "anlamını",
-"start": 2.32,
-"end": 2.68
+"start": 2.78,
+"end": 3.18
 },
 {
 "text": "hatırlayamıyorsun.",
-"start": 2.68,
-"end": 3.22
+"start": 3.18,
+"end": 3.96
 },
 {
 "text": "Çünkü",
-"start": 3.22,
-"end": 3.4
+"start": 3.96,
+"end": 4.68
 },
 {
 "text": "hepsi",
-"start": 3.4,
-"end": 3.68
+"start": 4.68,
+"end": 5.24
 },
 {
 "text": "aynı",
-"start": 3.68,
-"end": 3.84
+"start": 5.24,
+"end": 5.42
 },
 {
 "text": "deneyin",
-"start": 3.84,
-"end": 4.16
+"start": 5.42,
+"end": 5.86
 },
 {
 "text": "parçası.",
-"start": 4.16,
-"end": 4.52
+"start": 5.86,
+"end": 6.32
 }
 ]
 }

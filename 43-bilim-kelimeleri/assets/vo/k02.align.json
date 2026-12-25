@@ -3,62 +3,62 @@
 {
 "text": "Önce",
 "start": 0.0,
-"end": 0.26
+"end": 0.3
 },
 {
 "text": "doğada",
-"start": 0.26,
-"end": 0.62
+"start": 0.3,
+"end": 0.7
 },
 {
 "text": "tuhaf",
-"start": 0.62,
-"end": 0.92
-},
-{
-"text": "bir",
-"start": 0.92,
+"start": 0.7,
 "end": 1.04
 },
 {
-"text": "şey",
+"text": "bir",
 "start": 1.04,
-"end": 1.18
+"end": 1.16
+},
+{
+"text": "şey",
+"start": 1.16,
+"end": 1.32
 },
 {
 "text": "fark",
-"start": 1.18,
-"end": 1.38
+"start": 1.32,
+"end": 1.52
 },
 {
 "text": "edilir.",
-"start": 1.38,
-"end": 1.92
+"start": 1.52,
+"end": 2.06
 },
 {
 "text": "Buna",
-"start": 2.28,
-"end": 2.88
+"start": 2.36,
+"end": 2.7
 },
 {
 "text": "phenomenon",
-"start": 3.064,
-"end": 3.723
+"start": 3.116,
+"end": 3.809
 },
 {
 "text": "diyoruz,",
-"start": 3.753,
-"end": 4.033
+"start": 3.929,
+"end": 4.369
 },
 {
 "text": "yani",
-"start": 4.373,
-"end": 4.573
+"start": 4.489,
+"end": 4.669
 },
 {
 "text": "olgu.",
-"start": 4.573,
-"end": 5.033
+"start": 4.669,
+"end": 5.149
 }
 ]
 }

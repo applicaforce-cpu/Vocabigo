@@ -3,42 +3,42 @@
 {
 "text": "Sınavda",
 "start": 0.0,
-"end": 0.46
+"end": 0.4
 },
 {
 "text": "bilim",
-"start": 0.46,
-"end": 0.74
+"start": 0.4,
+"end": 0.66
 },
 {
 "text": "parçasında",
-"start": 0.74,
-"end": 1.36
+"start": 0.66,
+"end": 1.2
 },
 {
 "text": "hangi",
-"start": 1.36,
-"end": 1.9
+"start": 1.2,
+"end": 1.62
 },
 {
 "text": "kelimede",
-"start": 1.9,
-"end": 2.24
+"start": 1.62,
+"end": 2.0
 },
 {
 "text": "takılıyorsun,",
-"start": 2.24,
-"end": 2.8
+"start": 2.0,
+"end": 2.62
 },
 {
 "text": "yoruma",
-"start": 2.8,
-"end": 3.32
+"start": 3.04,
+"end": 3.5
 },
 {
 "text": "yaz.",
-"start": 3.32,
-"end": 3.52
+"start": 3.5,
+"end": 3.68
 }
 ]
 }

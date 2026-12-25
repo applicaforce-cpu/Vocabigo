@@ -3,42 +3,42 @@
 {
 "text": "Elde",
 "start": 0.0,
-"end": 0.26
+"end": 0.28
 },
 {
 "text": "ettiği",
-"start": 0.26,
-"end": 0.52
+"start": 0.28,
+"end": 0.58
 },
 {
 "text": "sonuç",
-"start": 0.52,
-"end": 0.84
+"start": 0.58,
+"end": 0.94
 },
 {
 "text": "ise",
-"start": 0.84,
-"end": 1.0
+"start": 0.94,
+"end": 1.12
 },
 {
 "text": "evidence,",
-"start": 1.251,
-"end": 2.372
+"start": 1.436,
+"end": 2.081
 },
 {
 "text": "yani",
-"start": 2.402,
-"end": 2.542
+"start": 2.201,
+"end": 2.421
 },
 {
 "text": "kanıt,",
-"start": 2.542,
-"end": 2.942
+"start": 2.421,
+"end": 2.861
 },
 {
 "text": "bulgu.",
-"start": 2.942,
-"end": 3.502
+"start": 2.861,
+"end": 3.321
 }
 ]
 }
