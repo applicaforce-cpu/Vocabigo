@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "Some",
+"start": 0.0,
+"end": 0.2
+},
+{
+"text": "people",
+"start": 0.2,
+"end": 0.44
+},
+{
+"text": "speak",
+"start": 0.44,
+"end": 0.82
+},
+{
+"text": "five",
+"start": 0.82,
+"end": 1.1
+},
+{
+"text": "languages.",
+"start": 1.1,
+"end": 1.56
+},
+{
+"text": "What",
+"start": 2.1,
+"end": 2.26
+},
+{
+"text": "is",
+"start": 2.26,
+"end": 2.38
+},
+{
+"text": "their",
+"start": 2.38,
+"end": 2.52
+},
+{
+"text": "secret?",
+"start": 2.52,
+"end": 2.8
+}
+]
+}

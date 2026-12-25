@@ -1,0 +1,44 @@
+{
+"words": [
+{
+"text": "Listen.",
+"start": 0.0,
+"end": 0.22
+},
+{
+"text": "Copy",
+"start": 0.62,
+"end": 0.84
+},
+{
+"text": "one",
+"start": 0.84,
+"end": 1.12
+},
+{
+"text": "short",
+"start": 1.12,
+"end": 1.36
+},
+{
+"text": "line.",
+"start": 1.36,
+"end": 1.7
+},
+{
+"text": "Again",
+"start": 2.12,
+"end": 2.44
+},
+{
+"text": "and",
+"start": 2.44,
+"end": 2.58
+},
+{
+"text": "again!",
+"start": 2.58,
+"end": 2.8
+}
+]
+}
