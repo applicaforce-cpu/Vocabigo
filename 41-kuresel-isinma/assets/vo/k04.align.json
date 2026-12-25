@@ -3,52 +3,52 @@
 {
 "text": "Dünya",
 "start": 0.0,
-"end": 0.32
+"end": 0.38
 },
 {
 "text": "ısınınca",
-"start": 0.32,
-"end": 0.78
+"start": 0.38,
+"end": 0.92
 },
 {
 "text": "yağmur",
-"start": 0.78,
-"end": 1.12
+"start": 0.92,
+"end": 1.3
 },
 {
 "text": "azalıyor.",
-"start": 1.12,
-"end": 1.6
+"start": 1.3,
+"end": 1.82
 },
 {
 "text": "Uzun",
-"start": 2.04,
-"end": 2.34
-},
-{
-"text": "süren",
-"start": 2.34,
+"start": 2.14,
 "end": 2.56
 },
 {
-"text": "susuzluk",
+"text": "süren",
 "start": 2.56,
-"end": 3.24
+"end": 2.86
+},
+{
+"text": "susuzluk",
+"start": 2.86,
+"end": 3.48
 },
 {
 "text": "drought,",
-"start": 3.292,
-"end": 3.849
+"start": 3.532,
+"end": 4.166
 },
 {
 "text": "yani",
-"start": 3.879,
-"end": 4.039
+"start": 4.196,
+"end": 4.396
 },
 {
 "text": "kuraklık.",
-"start": 4.039,
-"end": 4.519
+"start": 4.396,
+"end": 4.916
 }
 ]
 }

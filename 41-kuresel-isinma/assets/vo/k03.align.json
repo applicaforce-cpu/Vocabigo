@@ -8,67 +8,67 @@
 {
 "text": "gazlar",
 "start": 0.1,
-"end": 0.44
+"end": 0.58
 },
 {
 "text": "ısıyı",
-"start": 0.44,
-"end": 0.72
+"start": 0.58,
+"end": 1.08
 },
 {
 "text": "hapsediyor,",
-"start": 0.72,
-"end": 1.22
+"start": 1.08,
+"end": 1.64
 },
 {
 "text": "tıpkı",
-"start": 1.38,
-"end": 1.62
-},
-{
-"text": "bir",
-"start": 1.62,
-"end": 1.72
-},
-{
-"text": "seranın",
-"start": 1.72,
+"start": 1.64,
 "end": 2.1
 },
 {
-"text": "içi",
+"text": "bir",
 "start": 2.1,
-"end": 2.4
+"end": 2.2
 },
 {
-"text": "gibi.",
-"start": 2.4,
+"text": "seranın",
+"start": 2.2,
 "end": 2.56
 },
 {
-"text": "Bu",
+"text": "içi",
 "start": 2.56,
-"end": 3.18
+"end": 2.86
+},
+{
+"text": "gibi.",
+"start": 2.86,
+"end": 3.0
+},
+{
+"text": "Bu",
+"start": 3.0,
+"end": 3.946
 },
 {
 "text": "greenhouse,",
-"start": 3.23,
-"end": 3.994
+"start": 3.976,
+"end": 4.842
 },
 {
 "text": "yani",
-"start": 4.024,
-"end": 4.244
+"start": 4.872,
+"end": 5.112
 },
 {
 "text": "sera",
-"start": 4.244,
-"end": 4.664
+"start": 5.112,
+"end": 5.552
 },
 {
 "text": "etkisi.",
-"start": 4.664,
-"end": 5.084
+"start": 5.552,
+"end": 6.072
 }
 ]
 }
