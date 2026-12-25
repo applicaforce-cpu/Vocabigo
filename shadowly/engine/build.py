@@ -97,9 +97,18 @@ h = open(f"{HERE}/template.html").read()
 if not S.get("cta"):
     h = h.replace('<div id="s5" class="clip" data-start="{{CTA}}" data-duration="{{CTA_D}}" data-track-index="1"></div>', "").replace("window.CTA(tl, T.cta, T.theme, T.slogan);", "")
 if S.get("bg"):   # videoya özel sahne: hafif kaydırmalı görsel + okunurluk için renk perdesi
-    shutil.copy(f"{HERE}/bg/{S['bg']}.jpg", f"{ROOT}/assets/bg.jpg")
+    shutil.copy(next(f for f in (f"{HERE}/bgphoto/{S['bg']}.jpg", f"{HERE}/bg/{S['bg']}.jpg") if os.path.exists(f)), f"{ROOT}/assets/bg.jpg")
     h = h.replace('  {{CLIPS}}', '  <img id="bg" src="assets/bg.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:1920px">\n  {{CLIPS}}')
     h = h.replace("</style>", ".clip:not(#s5){background:linear-gradient(rgba(8,12,30,.38),rgba(8,12,30,.62))}\n.clip.light:not(#s5){background:rgba(248,243,233,.62)}\n.title,.tag{text-shadow:0 3px 14px rgba(0,0,0,.45)}\n.clip.light .title,.clip.light .tag{text-shadow:none}\n</style>")
+    # konuşma sahneleri: kullanıcının dalga görselleri (videoya göre altın / mercan)
+    talk = [c for c in scenes if c["type"] in ("talk", "shadow", "echo", "drill")]
+    if talk:
+        wave = ("gold", "coral")[int(os.path.basename(os.path.normpath(ROOT))[:2]) % 2]
+        shutil.copy(f"{HERE}/wave/{wave}.jpg", f"{ROOT}/assets/wave.jpg")
+        h = h.replace('  {{CLIPS}}', '  <img id="wave" src="assets/wave.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0">\n  {{CLIPS}}')
+        h = h.replace("</style>", "".join(f"#c{scenes.index(c)}.clip{{background:rgba(8,12,30,.15)!important;color:#fff}}#c{scenes.index(c)} .pbar{{background:rgba(255,255,255,.25)!important}}#c{scenes.index(c)} .pbar i{{background:#ffd479!important}}" for c in talk) + "</style>", 1)
+        for c in talk:
+            h = h.replace("window.__timelines = ", f'tl.set("#wave", {{ opacity: 1 }}, {c["start"]}); tl.set("#wave", {{ opacity: 0 }}, {c["end"]});\nwindow.__timelines = ')
     z = 1 if sum(map(ord, S["bg"])) % 2 else -1
     h = h.replace("window.__timelines = ", f'tl.fromTo("#bg", {{ scale: 1.02, x: {-18 * z} }}, {{ scale: 1.12, x: {18 * z}, duration: T.duration, ease: "none" }}, 0);\nwindow.__timelines = ')
 for k, v in {"DUR": DUR, "CTA": cta_at, "CTA_D": round(DUR - cta_at, 3), "CLIPS": clips, "BG": S["colors"]["dark"], **{c.upper(): v for c, v in S["colors"].items()}}.items():
