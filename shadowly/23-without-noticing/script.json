@@ -1,0 +1,192 @@
+{
+ "cta": "zipper",
+ "colors": {
+  "dark": "#1a1240",
+  "light": "#fff8d9",
+  "ink": "#1a1240",
+  "accent": "#ffd23f"
+ },
+ "music": {
+  "bpm": 112,
+  "chords": [
+   [
+    262,
+    330,
+    392
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    196,
+    247,
+    294
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   2,
+   1,
+   0,
+   1
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "You can get fluent without even noticing!"
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "How? Not with more grammar."
+  ],
+  "n3": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Listen. Copy one short line. Again and again!"
+  ],
+  "bad": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.95,
+   "How... is... you day?",
+   "Hav... iz... yu dey?"
+  ],
+  "m1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "See your mistake."
+  ],
+  "s": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Shadow it!"
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   1.0,
+   "How was your day?"
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   1.05,
+   "How was your day?",
+   "Hav voz yor dey?"
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "One day, it just comes out!"
+  ],
+  "end": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "But what do people with many languages do? Watch the next one!"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "books",
+   "say": [
+    "n1"
+   ],
+   "gap": 0.15
+  },
+  {
+   "type": "hook",
+   "tone": "light",
+   "art": "surprise",
+   "say": [
+    "n2"
+   ]
+  },
+  {
+   "type": "hook",
+   "art": "plan",
+   "items": [
+    [
+     "1",
+     "Listen"
+    ],
+    [
+     "2",
+     "Copy"
+    ],
+    [
+     "3",
+     "Repeat"
+    ]
+   ],
+   "say": [
+    "n3"
+   ],
+   "hold": 0.4
+  },
+  {
+   "type": "talk",
+   "tone": "light",
+   "title": "Your turn",
+   "say": [
+    "bad"
+   ],
+   "who": [
+    [
+     "YOU",
+     true
+    ]
+   ],
+   "tops": [
+    650
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "y": 130,
+   "sfx": "wrong",
+   "hold": 0.5
+  },
+  {
+   "type": "shadow",
+   "say": "s",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "title": "Much better",
+   "img": "good",
+   "say": [
+    "n4"
+   ],
+   "y": 130,
+   "sfx": "right",
+   "hold": 0.5
+  },
+  {
+   "type": "hook",
+   "art": "books",
+   "say": [
+    "end"
+   ]
+  }
+ ],
+ "bg": "23-bg"
+}

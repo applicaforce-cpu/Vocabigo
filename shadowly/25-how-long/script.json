@@ -1,0 +1,188 @@
+{
+ "cta": "night",
+ "colors": {
+  "dark": "#1a1240",
+  "light": "#fff8d9",
+  "ink": "#1a1240",
+  "accent": "#ffd23f"
+ },
+ "music": {
+  "bpm": 112,
+  "chords": [
+   [
+    262,
+    330,
+    392
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    196,
+    247,
+    294
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   2,
+   1,
+   0,
+   1
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "How long until you speak fast, fluent English?"
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Honest answer: there is no magic date!"
+  ],
+  "n3": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Try ten minutes a day, for thirty days."
+  ],
+  "bad": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.95,
+   "I am learning English... since two year.",
+   "Ay em l\u00f6rning ingli\u015f... sins tu yir."
+  ],
+  "m1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "The app shows the mistake."
+  ],
+  "s": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Shadow it!"
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   1.0,
+   "I've been learning English for two years."
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   1.05,
+   "I've been learning English for two years.",
+   "Ayv bin l\u00f6rning ingli\u015f for tu yirs."
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Then compare your voice. Hear the change!"
+  ],
+  "end": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Start today. Your first line is waiting!"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "books",
+   "say": [
+    "n1"
+   ],
+   "gap": 0.15
+  },
+  {
+   "type": "hook",
+   "tone": "light",
+   "art": "surprise",
+   "say": [
+    "n2"
+   ]
+  },
+  {
+   "type": "hook",
+   "art": "plan",
+   "items": [
+    [
+     "10",
+     "min a day"
+    ],
+    [
+     "30",
+     "days"
+    ]
+   ],
+   "say": [
+    "n3"
+   ],
+   "hold": 0.4
+  },
+  {
+   "type": "talk",
+   "tone": "light",
+   "title": "Your turn",
+   "say": [
+    "bad"
+   ],
+   "who": [
+    [
+     "YOU",
+     true
+    ]
+   ],
+   "tops": [
+    650
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "y": 130,
+   "sfx": "wrong",
+   "hold": 0.5
+  },
+  {
+   "type": "shadow",
+   "say": "s",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "title": "Much better",
+   "img": "good",
+   "say": [
+    "n4"
+   ],
+   "y": 130,
+   "sfx": "right",
+   "hold": 0.5
+  },
+  {
+   "type": "hook",
+   "art": "books",
+   "say": [
+    "end"
+   ]
+  }
+ ],
+ "bg": "25-bg"
+}

@@ -1,0 +1,192 @@
+{
+ "cta": "chat",
+ "colors": {
+  "dark": "#1a1240",
+  "light": "#fff8d9",
+  "ink": "#1a1240",
+  "accent": "#ffd23f"
+ },
+ "music": {
+  "bpm": 112,
+  "chords": [
+   [
+    262,
+    330,
+    392
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    196,
+    247,
+    294
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   2,
+   1,
+   0,
+   1
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Some people speak five languages. What is their secret?"
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Magic talent? Not always!"
+  ],
+  "n3": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Many of them copy the sounds, out loud, every day!"
+  ],
+  "bad": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.95,
+   "I am agree... with you.",
+   "Ay em egri... vit yu."
+  ],
+  "m1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Oops. The app shows it."
+  ],
+  "s": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Shadow it!"
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   1.0,
+   "I agree with you."
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   1.05,
+   "I agree with you.",
+   "Ay egri vit yu."
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Copy it until it is yours!"
+  ],
+  "end": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "So how long until you speak fast? Watch the next one!"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "books",
+   "say": [
+    "n1"
+   ],
+   "gap": 0.15
+  },
+  {
+   "type": "hook",
+   "tone": "light",
+   "art": "surprise",
+   "say": [
+    "n2"
+   ]
+  },
+  {
+   "type": "hook",
+   "art": "plan",
+   "items": [
+    [
+     "1",
+     "Hear it"
+    ],
+    [
+     "2",
+     "Copy it"
+    ],
+    [
+     "3",
+     "Every day"
+    ]
+   ],
+   "say": [
+    "n3"
+   ],
+   "hold": 0.4
+  },
+  {
+   "type": "talk",
+   "tone": "light",
+   "title": "Your turn",
+   "say": [
+    "bad"
+   ],
+   "who": [
+    [
+     "YOU",
+     true
+    ]
+   ],
+   "tops": [
+    650
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "y": 130,
+   "sfx": "wrong",
+   "hold": 0.5
+  },
+  {
+   "type": "shadow",
+   "say": "s",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "title": "Much better",
+   "img": "good",
+   "say": [
+    "n4"
+   ],
+   "y": 130,
+   "sfx": "right",
+   "hold": 0.5
+  },
+  {
+   "type": "hook",
+   "art": "books",
+   "say": [
+    "end"
+   ]
+  }
+ ],
+ "bg": "24-bg"
+}
