@@ -1,0 +1,44 @@
+{
+"words": [
+{
+"text": "Practice",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "again",
+"start": 0.24,
+"end": 0.6
+},
+{
+"text": "and",
+"start": 0.6,
+"end": 0.92
+},
+{
+"text": "again.",
+"start": 0.92,
+"end": 1.2
+},
+{
+"text": "You",
+"start": 1.64,
+"end": 1.8
+},
+{
+"text": "will",
+"start": 1.8,
+"end": 1.88
+},
+{
+"text": "surprise",
+"start": 1.88,
+"end": 2.12
+},
+{
+"text": "yourself!",
+"start": 2.12,
+"end": 2.48
+}
+]
+}
