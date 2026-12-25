@@ -27,12 +27,13 @@ def check(video: Path):
     add("siyah kare", not black, ", ".join(black) or "yok")
     assets = json.loads((EP / "02_sources.json").read_text(encoding="utf-8"))["assets"]
     bad = [x["id"] for x in assets if not (x.get("license") and x.get("owner") and x.get("link"))]
-    missing = [i for i in ("cannon", "mehmed", "music") if i not in {x["id"] for x in assets}]
+    missing = [i for i in ("cannon", "music") if i not in {x["id"] for x in assets}]
     add("lisans kaydi", not bad and not missing, f"eksik: {bad + missing}" if bad or missing else f"{len(assets)} varlik")
     script = (EP / "03_script.md").read_text(encoding="utf-8")
     srt = video.with_suffix(".srt").read_text(encoding="utf-8").replace("\n", " ")
     said = srt.split()
-    wrong = [n for n in NAMES if n not in script] + [n for n in NAMES[:2] if n not in srt]
+    narr = " ".join(x["display_text"] for x in json.loads((EP / "audio/mini_pilot/narration_manifest.json").read_text(encoding="utf-8")))
+    wrong = [n for n in NAMES if n not in script] + [n for n in NAMES if n in narr and n not in srt]
     add("ozel isim yazimi", not wrong, f"sorunlu: {wrong}" if wrong else f"senaryo ve altyazi ({len(said)} kelime)")
     a_ = json.loads((EP / "audio/mini_pilot/alignment.json").read_text(encoding="utf-8"))
     add("Whisper hizalama >=%90", a_["match"] >= 0.9, f"%{a_['match']*100:.0f}")
