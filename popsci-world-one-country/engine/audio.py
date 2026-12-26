@@ -1,6 +1,6 @@
 """Original, fully synthesised sound design + offline narration (Kokoro-82M, Apache-2.0).
 
-  python -m engine.audio config/poc.json
+  python -m engine.audio projects/<slug>/poc.json
 """
 import json, sys, urllib.request
 from pathlib import Path
@@ -123,25 +123,38 @@ def main(path):
     N = int(total * SR)
     bed = np.zeros((N, 2))
     fx = np.zeros((N, 2))
-    place(bed, pad([36.7, 73.4, 110, 146.8], 10.5, rng, 2.5, 2.0, 520), 0.0, 0.34)   # D drone: space
-    place(bed, pad([58.3, 116.5, 146.8, 174.6, 220], 6.0, rng, 1.5, 1.5, 1100), 8.8, 0.34)
-    place(bed, pad([43.65, 87.3, 174.6, 220, 261.6, 349.2], total - 13.3, rng, 0.6, 2.2, 1900), 13.3, 0.42)
     air = filt(rng.standard_normal((N, 2)), [120, 700], "bandpass")
     place(bed, air * env(N, 2, 2)[:, None], 0.0, 0.025)
-    for at, g in ((1.0, 0.45), (6.2, 0.30), (8.65, 0.75), (10.4, 0.55), (13.45, 0.9)):
-        place(fx, boom(rng), at, g)
-    place(fx, riser(rng, 2.2, 150, 3000), 6.45, 0.16)
-    place(fx, shimmer(rng), 8.8, 0.9)                                                 # borders breaking
-    place(fx, riser(rng, 2.0, 200, 7000), 11.45, 0.42)                                # dive
-    for i, at in enumerate(np.arange(10.25, 12.4, 0.21)):                             # routes firing
-        t = tl(0.18)
-        place(fx, np.sin(2 * np.pi * (660 + 55 * i) * t) * np.exp(-t * 30), at, 0.07, (-1) ** i * 0.6)
-    city = filt(rng.standard_normal((int((total - 13.4) * SR), 2)), [180, 1400], "bandpass")
-    place(bed, city * env(len(city), 0.5, 1.0)[:, None], 13.4, 0.06)
-    for at, pan in ((14.6, -0.8), (16.4, 0.8), (17.8, -0.5)):                          # fly-bys
-        t = tl(1.3)
-        sw = filt(rng.standard_normal(len(t)), [300, 2200], "bandpass") * np.sin(np.pi * t / 1.3) ** 4
-        place(fx, sw, at, 0.22, pan)
+    for c in cfg["audio"]:                        # every cue comes from the project file
+        kind, at, gain = c["fx"], c["at"], c.get("gain", 0.3)
+        d = c.get("dur", 2.0)
+        if kind == "pad":
+            place(bed, pad(c["freqs"], min(d, total - at), rng, c.get("attack", 2.0), c.get("release", 2.0),
+                           c.get("bright", 900)), at, gain)
+        elif kind == "boom":
+            place(fx, boom(rng), at, gain)
+        elif kind == "riser":
+            place(fx, riser(rng, d, c.get("lo", 200), c.get("hi", 6000)), at, gain)
+        elif kind == "shimmer":
+            place(fx, shimmer(rng), at, gain)
+        elif kind == "pings":
+            for i in range(c.get("count", 10)):
+                t = tl(0.18)
+                place(fx, np.sin(2 * np.pi * (660 + 55 * i) * t) * np.exp(-t * 30), at + i * 0.21, gain, (-1) ** i * 0.6)
+        elif kind == "ambience":
+            x = filt(rng.standard_normal((int(min(d, total - at) * SR), 2)), [180, 1400], "bandpass")
+            place(bed, x * env(len(x), 0.5, 1.0)[:, None], at, gain)
+        elif kind == "whoosh":
+            t = tl(1.3)
+            sw = filt(rng.standard_normal(len(t)), [300, 2200], "bandpass") * np.sin(np.pi * t / 1.3) ** 4
+            place(fx, sw, at, gain, c.get("pan", 0.0))
+        elif kind == "train":                      # soft rail rhythm
+            t = tl(d)
+            beat = (np.exp(-((t * 5.2) % 1.0) * 22) + 0.7 * np.exp(-((t * 5.2 + 0.72) % 1.0) * 22))
+            x = filt(rng.standard_normal(len(t)), [90, 900], "bandpass") * beat * np.sin(np.pi * t / d) ** 2
+            place(fx, x, at, gain, c.get("pan", 0.0))
+        else:
+            sys.exit(f"unknown audio cue '{kind}'")
     music = reverb(bed + fx, rng)
     voice, spans = narration(cfg, total)
     duck = np.ones(N)
@@ -152,8 +165,9 @@ def main(path):
     mix = music * duck[:, None] * 0.75 + reverb(voice, rng, 1.4, 0.10)
     mix *= env(N, 0.3, 0.9)[:, None]
     mix = np.tanh(mix / max(np.abs(mix).max(), 1e-9) * 1.3) * 0.85
-    (ROOT / "output").mkdir(exist_ok=True)
-    sf.write(ROOT / "output" / "poc_audio.wav", mix, SR, subtype="PCM_24")
+    cache = Path(path).resolve().parent / "cache"
+    cache.mkdir(exist_ok=True)
+    sf.write(cache / f"{Path(path).stem}-audio.wav", mix, SR, subtype="PCM_24")
     print("audio written")
 
 

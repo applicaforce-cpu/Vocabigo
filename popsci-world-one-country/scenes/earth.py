@@ -170,14 +170,16 @@ def xyz(lon, lat):
     return np.stack([np.cos(lat) * np.sin(lon), np.sin(lat), np.cos(lat) * np.cos(lon)], -1).astype("f4")
 
 
-class EarthScene:
+class Scene:
     def __init__(self, r):
         self.r = r
         ctx = r.ctx
         self.planet = r.program(FULLSCREEN_VS, PLANET_FS)
-        self.night = r.image_texture(ROOT / "assets/earth/earth-night.jpg")
-        self.marble = r.image_texture(ROOT / "assets/earth/earth-blue-marble.jpg")
-        self.water = r.image_texture(ROOT / "assets/earth/earth-water.png")
+        hi = ROOT / "assets/earth/hires"
+        pick = lambda big, small: hi / big if (hi / big).exists() else ROOT / "assets/earth" / small
+        self.night = r.image_texture(pick("BlackMarble_2016_3km.jpg", "earth-night.jpg"))
+        self.marble = r.image_texture(pick("day_16k.jpg", "earth-blue-marble.jpg"))
+        self.water = r.image_texture(pick("water_16k.png", "earth-water.png"))
         self.line = r.program(LINE_VS, LINE_FS)
         self.point = r.program(POINT_VS, POINT_FS)
         corner = ctx.buffer(np.array([0, -1, 1, -1, 0, 1, 1, 1], "f4").tobytes())
@@ -330,5 +332,4 @@ class EarthScene:
                 put(self.point, mode=0.0, amount=1.3 * fade_near, color=(0.45, 0.7, 1.0))
                 self.pulse_vao.render(moderngl.POINTS, vertices=len(rows))
 
-        flash = ease(t, 13.0, 13.45) * 0.28
-        return flash
+        return 0.0

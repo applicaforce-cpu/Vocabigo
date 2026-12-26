@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Tek komut: ses + görüntü. Gerekenler: Python 3.10+, ffmpeg (Linux'ta ayrıca libegl1, libegl-mesa0)
+# Kullanım: ./make.sh [proje.json]   (Gerekenler: Python 3.10+, ffmpeg; Linux'ta libegl1 libegl-mesa0)
 set -e
 cd "$(dirname "$0")"
+CFG="${1:-projects/world-one-country/poc.json}"
 pip install -q -r requirements.txt
-python -m engine.audio config/poc.json
-python -m engine.render config/poc.json
+python -m tools.fetch_assets
+python -m engine.audio "$CFG"
+python -m engine.render "$CFG"

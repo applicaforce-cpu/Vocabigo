@@ -1,5 +1,4 @@
 models/
-output/cache/
-output/*.wav
-output/*.log
+assets/earth/hires/
+projects/*/cache/
 __pycache__/

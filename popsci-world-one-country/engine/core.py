@@ -86,6 +86,7 @@ class Renderer:
         self.ctx.vertex_array(prog, [(self.quad, "2f", "in_pos")]).render(moderngl.TRIANGLE_STRIP)
 
     def image_texture(self, path, mips=True):
+        Image.MAX_IMAGE_PIXELS = None          # trusted NASA sources are very large
         im = Image.open(path).convert("RGB")
         t = self.ctx.texture(im.size, 3, im.tobytes())
         if mips:
