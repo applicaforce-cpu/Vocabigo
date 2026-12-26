@@ -215,13 +215,27 @@
    "assets/ai/g20_florence.jpg",
    "assets/ai/g21_venice_books.jpg",
    "assets/ai/g22_moscow_wedding.jpg",
-   "assets/ai/g23_pskov_monk.jpg"
+   "assets/ai/g23_pskov_monk.jpg",
+   "assets/ai/g24_balkan_council.jpg",
+   "assets/ai/g25_bursa.jpg",
+   "assets/ai/g27_edirne_court.jpg",
+   "assets/ai/g28_new_capital.jpg",
+   "assets/ai/g29_settlers.jpg",
+   "assets/ai/g30_bazaar.jpg",
+   "assets/ai/g31_fatih.jpg",
+   "assets/ai/g32_qushji.jpg",
+   "assets/ai/g33_suleymaniye.jpg",
+   "assets/ai/g36_parchment.jpg"
   ],
   "needs_fix": {
    "g18_caravel": "dumen carki (cag disi)",
    "g21_venice_books": "sokak lambalari, cop kutusu, motorlu tekneler",
    "g11_overland": "aydinlatilmis kule (montajda karartilacak)",
-   "g06_byzantine_enclave": "ufukta modern kule (montajda silinecek)"
+   "g06_byzantine_enclave": "ufukta modern kule (montajda silinecek)",
+   "g28_new_capital": "modern binalar, vapur, anten: yeniden uretilecek",
+   "g25_bursa": "yamacta modern apartmanlar ve direk",
+   "g33_suleymaniye": "elektrik diregi, modern tekneler",
+   "g31_fatih": "sokak lambalari (kirpilacak)"
   }
  }
 }
