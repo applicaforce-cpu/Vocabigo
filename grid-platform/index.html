@@ -461,7 +461,7 @@ const FLAGS=[
  ['United Kingdom',(c,r)=>ukf(c,r,FW,FH)],
  ['Canada',(()=>{ const leaf=bmp(['...R...','..RRR..','R.RRR.R','RRRRRRR','.RRRRR.','..RRR..','...R...','...R...'],'R'); return (c,r)=>{ if(c<5||c>16) return 'R'; return leaf(c,r,8,3)||'W'; }; })()],
  ['Brazil',(c,r)=>circ(c,r,10.5,6.5,3.2)?'U':(Math.abs(c-10.5)/10+Math.abs(r-6.5)/6<=1?'Y':'G')],
- ['Turkey',(c,r)=>{ if((c===13&&r>=5&&r<=8)||(r===6&&c>=12&&c<=15)||(r===7&&c>=12&&c<=15)) return '%'; if(circ(c,r,8,6.5,4.2)&&!circ(c,r,9.5,6.5,3.4)) return '%'; return 'R'; }],
+ ['Turkey',(c,r)=>{ if((c===13&&r>=5&&r<=8)||(r===6&&c>=12&&c<=15)||(r===7&&c>=12&&c<=15)) return 'W'; if(circ(c,r,8,6.5,4.2)&&!circ(c,r,9.5,6.5,3.4)) return 'W'; return 'R'; }],
  ['India',(c,r)=>{ const d=Math.hypot(c-10.5,r-6.5); if(d>=1.6&&d<=2.7&&r>=4&&r<=9) return 'U'; return hz('A','W','G')(c,r); }],
  ['Spain',(c,r)=>r<4||r>=10?'R':'Y'],
  ['Indonesia',hz('R','W')],
@@ -476,18 +476,18 @@ const EMB={
  'Canada':(c,r,ch)=>ch==='R'&&c>=5&&c<=16, 'Brazil':(c,r,ch)=>ch==='U'||ch==='Y', 'India':(c,r,ch)=>ch==='U',
  'Argentina':(c,r,ch)=>ch==='Y', 'Mexico':(c,r,ch)=>ch==='A', 'Singapore':(c,r,ch)=>ch==='W'&&r<7,
  'Australia':(c,r,ch)=>ch==='W'&&(c>=9||r>=7), 'United Kingdom':(c,r,ch)=>ch==='R',
- 'Sweden':(c,r,ch)=>ch==='Y', 'Norway':(c,r,ch)=>ch==='W'||ch==='U', 'Denmark':(c,r,ch)=>ch==='W', 'Finland':(c,r,ch)=>ch==='U'
+ 'Turkey':(c,r,ch)=>ch==='W', 'Sweden':(c,r,ch)=>ch==='Y', 'Norway':(c,r,ch)=>ch==='W'||ch==='U', 'Denmark':(c,r,ch)=>ch==='W', 'Finland':(c,r,ch)=>ch==='U'
 };
 function flagLevel(k){
   const D=diffOf(100); D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
   const fl=FLAGS[k], rng=mulberry(k*977+41), g=[], fh=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); fh.push(new Array(LNX).fill(0)); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
   const emb=EMB[fl[0]]||((c,r)=>Math.hypot(c-10.5,r-6.5)<=3.5), isEmb={};
-  for(let r=0;r<FH;r++) for(let c=0;c<FW;c++){ const ch=fl[1](c,r)||'W'; g[5+r][1+c]=ch; if(ch!=='%'&&emb(c,r,ch)){ isEmb[r+','+c]=1; fh[5+r][1+c]=5; } }   // ana şekil: çok sert, bayrak renginde
-  const hard=Math.min(0.5,0.2+k*0.01);   // 2 vuruşluk tuğla oranı
-  for(let r=0;r<FH;r++) for(let c=0;c<FW;c++){ const ch=g[5+r][1+c]; if(ch!=='%'&&!isEmb[r+','+c]&&(rng()<hard||(r%3===0&&rng()<0.2))) g[5+r][1+c]=ch.toLowerCase(); }
-  for(let c=0;c<FW;c++){ const ch=g[5+FH-1][1+c]; g[5+FH][1+c]=ch==='%'?'W':ch.toUpperCase(); fh[5+FH][1+c]=4; }   // alt çıta: bayrağın alt rengi, sert
+  for(let r=0;r<FH;r++) for(let c=0;c<FW;c++){ const ch=fl[1](c,r)||'W'; g[5+r][1+c]=ch; if(ch!=='%'&&emb(c,r,ch)){ isEmb[r+','+c]=1; fh[5+r][1+c]=3; } }   // ana şekil: çok sert, bayrak renginde
+  const hard=Math.min(0.3,0.12+k*0.006);   // 2 vuruşluk tuğla oranı
+  for(let r=0;r<FH;r++) for(let c=0;c<FW;c++){ const ch=g[5+r][1+c]; if(ch!=='%'&&!isEmb[r+','+c]&&(rng()<hard||(r%3===0&&rng()<0.1))) g[5+r][1+c]=ch.toLowerCase(); }
+  for(let c=0;c<FW;c++){ const ch=g[5+FH-1][1+c]; g[5+FH][1+c]=ch==='%'?'W':ch.toUpperCase(); fh[5+FH][1+c]=3; }   // alt çıta: bayrağın alt rengi, sert
   const put=(ch,n,hv)=>{ for(let m=0,t=0;m<n&&t<300;t++){ const c=Math.floor(rng()*FW), r=Math.floor(rng()*FH), cur=g[5+r][1+c]; if(cur!=='%'&&cur!=='X'&&cur!=='3'&&!isEmb[r+','+c]){ if(hv){ g[5+r][1+c]=cur.toUpperCase(); fh[5+r][1+c]=hv; } else g[5+r][1+c]=ch; m++; } } };
-  put(null,8,4); put('X',4); put('3',2);                          // içeride de sert tuğlalar (bayrak renginde)
+  put(null,6,3); put('X',4); put('3',2);                          // içeride de sert tuğlalar (bayrak renginde)
   return { name:fl[0], world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], fh, rows:g.map(r=>r.join('')) };
 }
 function getLevel(i){ return LV_CACHE[i]||(LV_CACHE[i]=genLevel(i)); }
