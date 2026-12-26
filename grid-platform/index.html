@@ -122,10 +122,43 @@ function diffOf(i){
     rules: reward?[]:pickRules(i), wind: 0 };
 }
 /* Kanal bölümü: yoğun tuğla kütlesi içinde oyulmuş T biçimli koridorlar + iç içe metal çerçeve */
-const MAZE_AT=[100,101,102,103,104,105,106,107]; // gizli 101. bölüm
+const MAZE_AT=[100,101,102,103,104,105,106,107,108]; // gizli 101. bölüm
 function sprinkleX(g,n,seed){
   const rng=mulberry(seed), cells=[]; for(let y=1;y<LNY;y++) for(let x=1;x<LNX-1;x++) if(g[y][x]==='2'||g[y][x]==='1') cells.push([x,y]);
   for(let k=0;k<n&&cells.length;k++){ const j=Math.floor(rng()*cells.length), [x,y]=cells.splice(j,1)[0]; g[y][x]='X'; }
+}
+/* 109. bölüm: ABD haritası (piksel şekil, açık alan, kenar tuğlaları daha sert) */
+function usaLevel(i){
+  const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
+  const rng=mulberry(i*7919+313), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
+  const M=[
+    ".##################.#.",
+    "######################",
+    "######################",
+    "######################",
+    ".#####################",
+    ".####################.",
+    "..###################.",
+    "..###################.",
+    "...##################.",
+    "....#################.",
+    "....########.###.####.",
+    ".....#########..####..",
+    ".......####..........#",
+    ".........##.........##"];
+  const sol=(x,y)=>y>=0&&y<M.length&&x>=0&&x<22&&M[y][x]==='#';
+  let n3=0;
+  for(let r=0;r<M.length;r++) for(let c=0;c<22;c++) if(sol(c,r)){
+    const edge=!sol(c-1,r)||!sol(c+1,r)||!sol(c,r-1)||!sol(c,r+1), q=rng();
+    let ch=edge?(q<0.25+0.3*t?'2':'1'):(q<0.1+0.2*t?'2':'1');
+    if(q>0.985&&n3<3){ ch='3'; n3++; } else if(q>0.97) ch='B';
+    g[4+r][1+c]=ch;
+  }
+  // eyalet sınırları: birkaç sert çizgi (metal)
+  for(let r=2;r<=7;r++) if(sol(8,r)) g[4+r][9]='M';
+  for(let c=11;c<=15;c++) if(sol(c,5)) g[9][1+c]='M';
+  sprinkleX(g,6,i*31+29);
+  return { name:'USA', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
 }
 /* 108. bölüm: yıldız patlaması (merkezden 8 kol + sekizgen halka), tek giriş altta */
 function starLevel(i){
@@ -308,6 +341,7 @@ function mazeLevel(i){
   if(i===105) return spiralLevel(i);
   if(i===106) return roomsLevel(i);
   if(i===107) return starLevel(i);
+  if(i===108) return usaLevel(i);
   const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
   const rng=mulberry(i*7919+77), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
   const p2=0.14+0.25*t, p3=0.02+0.03*t, pB=0.012; let n3=0;
