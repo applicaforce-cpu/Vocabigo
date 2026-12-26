@@ -1,4 +1,4 @@
-# StuckFlow: tüm videolar (v01–v26), prompt formatında
+# StuckFlow: tüm videolar (v01–v27), prompt formatında
 
 Her blok tek başına bir prompt olarak kopyalanabilir (ör. ChatGPT'ye vererek benzer ama tekrarsız yeni bir video yazdırmak ya da başka dilde yeniden üretmek için).
 
@@ -846,4 +846,35 @@ Türkçe karşılığı:
 - StuckFlow'da Quick Reset'i aç. Yaşadığın şeyi seç ve birkaç kısa soruyu cevapla.
 - Sana uyanı seçer. Düşüncelerini ayıklamak, bir odak sayacı, bir dürtü freni ya da yavaş nefes.
 - Farklı sorun, farklı çıkış yolu.
+```
+
+## v27: Bir zor saat bütün günün değil
+
+```
+StuckFlow için 9:16 dikey kısa video (v27), 30–35 sn.
+Başlık: Saat 9'da durdurulamaz hissediyordun. Öğlen tek bir yorum bütün gününü mahvetti.
+Problem: Duygu dalgalanması (büyük duygular, hızlı iniş çıkışlar)
+Uygulama özelliği: Notes > How are you today? > Hard > Save > Recent entries; Today > Quick Reset ve Calm my mind
+Ses: Google Chirp3-HD Aoede, sıcak ve hafif hızlı
+Kapanış türü: Yumuşak köprü
+Kapanış sloganı: StuckFlow, your ADHD life assistant.
+Kapak: son karede (v27/kapak/)
+
+İngilizce seslendirme:
+- At nine, you felt unstoppable. By noon, one comment ruined your whole day.
+- Big feelings, fast swings. It's not drama. The volume just runs high.
+- You can't always turn it down. But you can name it.
+- In StuckFlow, open Notes. Tap how you feel today, and save it.
+- A few days later, you see the waves, not just today's storm.
+- And when it's too much right now, Quick Reset and a one minute calm are one tap away.
+- One hard hour isn't your whole day.
+
+Türkçe karşılığı:
+- Saat 9'da durdurulamaz hissediyordun. Öğlen tek bir yorum bütün gününü mahvetti.
+- Büyük duygular, hızlı iniş çıkışlar. Bu drama değil. Ses sadece yüksek açık.
+- Onu her zaman kısamazsın. Ama adını koyabilirsin.
+- StuckFlow'da Notes'u aç. Bugün nasıl hissettiğine dokun ve kaydet.
+- Birkaç gün sonra sadece bugünkü fırtınayı değil, dalgaları görürsün.
+- Ve şu an fazla geldiğinde, Quick Reset ve bir dakikalık sakinleşme bir dokunuş uzağında.
+- Bir zor saat, bütün günün değildir.
 ```

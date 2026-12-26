@@ -1,0 +1,64 @@
+{
+"words": [
+{
+"text": "Big",
+"start": 0.0,
+"end": 0.12
+},
+{
+"text": "feelings,",
+"start": 0.12,
+"end": 0.52
+},
+{
+"text": "fast",
+"start": 0.84,
+"end": 1.1
+},
+{
+"text": "swings.",
+"start": 1.1,
+"end": 1.4
+},
+{
+"text": "It's",
+"start": 2.1,
+"end": 2.24
+},
+{
+"text": "not",
+"start": 2.24,
+"end": 2.38
+},
+{
+"text": "drama.",
+"start": 2.38,
+"end": 2.64
+},
+{
+"text": "The",
+"start": 3.06,
+"end": 3.18
+},
+{
+"text": "volume",
+"start": 3.18,
+"end": 3.54
+},
+{
+"text": "just",
+"start": 3.54,
+"end": 3.76
+},
+{
+"text": "runs",
+"start": 3.76,
+"end": 3.98
+},
+{
+"text": "high.",
+"start": 3.98,
+"end": 4.26
+}
+]
+}
