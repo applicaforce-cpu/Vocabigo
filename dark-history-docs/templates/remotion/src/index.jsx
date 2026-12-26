@@ -1,163 +1,152 @@
 import React from "react";
-import {AbsoluteFill, Composition, Easing, Img, OffthreadVideo, Sequence, interpolate, registerRoot, staticFile, useCurrentFrame} from "remotion";
-import {geoMercator, geoPath} from "d3-geo";
-import {feature} from "topojson-client";
-import world from "world-atlas/land-50m.json";
+import {AbsoluteFill, Composition, Easing, Img, OffthreadVideo, Sequence, interpolate, random, registerRoot, staticFile, useCurrentFrame} from "remotion";
 import brand from "../../../config/brand_style.json";
 
-const FPS = 30, C = brand, FONT = "'DejaVu Sans', Arial, sans-serif";
-const land = feature(world, world.objects.land);
+const FPS = 30, C = brand, FONT = "'DejaVu Serif', Georgia, serif", SANS = "'DejaVu Sans', Arial, sans-serif", XF = 14;
 const clamp = {extrapolateLeft: "clamp", extrapolateRight: "clamp"};
 const ramp = (f, at, len = 20) => interpolate(f, [at, at + len], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
 
-// Sahne icindeki kelimenin kare numarasi (kesmeler ve vurgular Whisper zamanina bagli)
+// Kelimenin mutlak kare numarasi (kesmeler ve yazilar Whisper zamanina bagli)
 const cue = (p, scene, word, fallback = 0) => {
   const s = p.scenes.find((x) => x.id === scene);
   const w = p.words.find((x) => x.scene === scene && x.w.toLowerCase().startsWith(word.toLowerCase()));
-  return w ? Math.round((w.start - s.start) * FPS) : fallback;
+  return Math.round((w ? w.start : s.start + fallback) * FPS);
 };
 
-const Tag = ({x, y, color, children, o = 1, size = 34, anchor = "start"}) => (
-  <text x={x} y={y} fill={color} opacity={o} fontSize={size} fontFamily={FONT} fontWeight={700} letterSpacing={2} textAnchor={anchor}
-    style={{paintOrder: "stroke"}} stroke={C.background} strokeWidth={8}>{children}</text>
-);
-
-// Dogu Akdeniz; taranan alan yaklasik Osmanli yayilimi
-const OTT_1557 = [[18, 46.5], [22, 48.5], [27, 47], [34, 46], [41, 43], [44, 39], [48, 31], [39, 22], [33, 24], [25, 30], [20, 31], [22, 36], [20, 40], [16, 45]];
-const OTT_1453 = [[21, 43.8], [28.5, 45], [29, 41.6], [34, 42], [36, 40], [33, 37], [28, 36.7], [26.5, 40.3], [23.5, 39.5], [20.5, 41]];
-const EastMed = ({width, extent, accent, draw, label, cityName, cityO, enclave}) => {
-  const proj = geoMercator().center([29, 39]).scale(1500).translate([width / 2, 560]);
-  const path = geoPath(proj);
-  const d = path(land);
-  const [cx, cy] = proj([28.98, 41.01]);
-  const poly = "M" + extent.map((c) => proj(c).join(",")).join("L") + "Z";
-  const id = "clip" + label.length;
+// Yavas kamera: z0->z1 yakinlasma, x/y yuzde kayma
+const Shot = ({img, dur, z = [1.05, 1.14], x = [0, 0], y = [0, 0], origin = "50% 50%"}) => {
+  const f = useCurrentFrame(), k = interpolate(f, [0, dur], [0, 1], clamp);
+  const l = (a) => a[0] + (a[1] - a[0]) * k;
   return (
-    <svg width={width} height={1080} style={{background: C.background_navy}}>
-      <clipPath id={id}><path d={d} /></clipPath>
-      <path d={d} fill="#17232b" stroke={C.line} strokeOpacity={0.55} strokeWidth={1.4} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} />
-      <g clipPath={`url(#${id})`}><path d={poly} fill={C.historical} opacity={0.3 * draw} /></g>
-      {enclave ? <circle cx={cx} cy={cy} r={34} fill="none" stroke={C.alternate} strokeWidth={5} opacity={cityO} /> : null}
-      <circle cx={cx} cy={cy} r={12} fill={accent} opacity={cityO} />
-      <Tag x={cx} y={cy - 52} color={accent} o={cityO} anchor="middle" size={42}>{cityName}</Tag>
-      <Tag x={50} y={90} color={accent} o={draw} size={38}>{label}</Tag>
-      <Tag x={50} y={1040} color={C.text} o={0.5 * draw} size={20}>Schematic · approximate extent</Tag>
-    </svg>
-  );
-};
-
-const Opening = ({p, id}) => {
-  const f = useCurrentFrame();
-  const n = Number(id.slice(-1));
-  const left = n === 1 ? ramp(f, 0, 60) : 1;
-  const right = n === 1 ? 0 : n === 2 ? ramp(f, 0, 50) : 1;
-  const zoom = 1 + 0.03 * ramp(f, 0, 300);
-  const icons = [["TRADE", "trade"], ["BOOKS", "scholarship"], ["MOSCOW", "Moscow"], ["OTTOMANS", "Ottoman"]];
-  return (
-    <AbsoluteFill style={{background: C.background}}>
-      <div style={{display: "flex", transform: `scale(${zoom})`}}>
-        <EastMed width={957} label="HISTORICAL  1557+" extent={OTT_1557} accent={C.historical} draw={left} cityName="ISTANBUL"
-          cityO={n === 1 ? ramp(f, cue(p, id, "Istanbul", 60)) : 1} />
-        <div style={{width: 6, background: C.line, opacity: n === 3 ? 0.5 + 0.5 * Math.sin(f / 5) : 0.6}} />
-        <div style={{opacity: right}}>
-          <EastMed width={957} label="ALTERNATE  1453+" extent={OTT_1453} accent={C.alternate} draw={right} cityName="CONSTANTINOPLE"
-            cityO={n === 2 ? ramp(f, cue(p, id, "Constantinople", 60)) : right} enclave />
-        </div>
-      </div>
-      {n === 3 ? <svg width={1920} height={1080} style={{position: "absolute"}}><Tag x={960} y={180} color={C.text} size={110} anchor="middle" o={ramp(f, cue(p, id, "single", 0))}>1453</Tag></svg> : null}
-      {n === 4 ? (
-        <AbsoluteFill style={{flexDirection: "row", justifyContent: "center", alignItems: "flex-end", gap: 36, paddingBottom: 110}}>
-          {icons.map(([t, w], i) => { const o = ramp(f, cue(p, id, w, 30 + i * 30), 10); return (
-            <div key={t} style={{opacity: o, transform: `translateY(${(1 - o) * 40}px)`, width: 340, padding: "34px 0", textAlign: "center", background: C.background, border: `3px solid ${C.alternate}`, borderRadius: 14, color: C.text, font: `700 40px ${FONT}`, letterSpacing: 4}}>{t}</div>); })}
-        </AbsoluteFill>
-      ) : null}
+    <AbsoluteFill style={{overflow: "hidden"}}>
+      <Img src={staticFile(img + ".jpg")} style={{width: "100%", height: "100%", objectFit: "cover", transformOrigin: origin,
+        transform: `translate(${l(x)}%, ${l(y)}%) scale(${l(z)})`, filter: "contrast(1.05) saturate(.93)"}} />
     </AbsoluteFill>
   );
 };
 
-// Sehir yarimadasi (sematik)
-const PEN = "M520,300 C700,250 980,270 1180,360 C1330,420 1500,470 1540,540 C1500,640 1340,720 1160,760 C930,820 700,850 560,800 C500,640 490,450 520,300 Z";
-const Peninsula = ({p, id}) => {
+const Fog = ({o = 0.16}) => {
   const f = useCurrentFrame();
-  const spots = [[700, 420], [860, 380], [1080, 450], [760, 620], [960, 690], [1240, 540], [1110, 650], [890, 520]];
-  const gardens = [[640, 700, 90], [1010, 560, 70], [700, 520, 60]];
-  const at = (w, d) => ramp(f, cue(p, id, w, d));
   return (
-    <AbsoluteFill style={{background: C.background}}>
-      <svg width={1920} height={1080}>
-        <g transform={`translate(960 540) scale(${1 + 0.05 * ramp(f, 0, 600)}) translate(-960 -540)`}>
-          <path d={PEN} fill="#17232b" stroke={C.line} strokeWidth={4} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ramp(f, 0, 70)} />
-          <path d="M520,300 C490,450 500,640 560,800" fill="none" stroke={C.historical} strokeWidth={14} opacity={ramp(f, 60)} />
-          {gardens.map(([x, y, r], i) => <ellipse key={i} cx={x} cy={y} rx={r * 1.4} ry={r * 0.7} fill="#3f6b4a" opacity={0.55 * at("gardens", 200 + i * 8)} />)}
-          {spots.map(([x, y], i) => <g key={i} opacity={at(i % 2 ? "monasteries" : "neighbourhoods", 120 + i * 10)}>{[0, 1, 2, 3, 4].map((k) => <rect key={k} x={x + (k % 3) * 24} y={y + Math.floor(k / 3) * 24} width={16} height={16} fill={C.text} opacity={0.75} />)}</g>)}
-          <Tag x={1000} y={240} color={C.alternate} o={at("harbours", 160)} anchor="middle">GOLDEN HORN</Tag>
-          <Tag x={430} y={560} color={C.historical} o={ramp(f, 70)} anchor="end">LAND WALLS</Tag>
-        </g>
-        <Tag x={120} y={130} color={C.historical} size={56} o={ramp(f, 10)}>CONSTANTINOPLE · APRIL 1453</Tag>
-        <Tag x={1800} y={960} color={C.text} size={90} anchor="end" o={at("fifty", 150)}>~50,000 (est.)</Tag>
-        <Tag x={120} y={1020} color={C.text} size={22} o={0.5}>Schematic map</Tag>
-      </svg>
+    <AbsoluteFill style={{opacity: o, mixBlendMode: "screen"}}>
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} style={{position: "absolute", left: ((random("x" + i) * 2200 + f * (0.9 + i * 0.35)) % 3200) - 900, top: 560 + random("y" + i) * 340,
+          width: 1100, height: 360, background: "radial-gradient(closest-side, rgba(190,205,215,.75), rgba(190,205,215,0))"}} />
+      ))}
     </AbsoluteFill>
   );
 };
 
-// Bogaz (sematik) + Mehmed portresi
-const Bosphorus = ({p, id}) => {
+const Embers = ({n = 60}) => {
   const f = useCurrentFrame();
-  const fort = ramp(f, cue(p, id, "Rumeli", 90)), choke = ramp(f, cue(p, id, "choked", 180), 30), face = ramp(f, cue(p, id, "Mehmed", 30));
   return (
-    <AbsoluteFill style={{background: "#0d2a33"}}>
-      <svg width={1920} height={1080}>
-        <path d="M0,0 L1010,0 C960,170 1080,300 990,450 C930,570 1000,690 880,780 C780,850 560,830 0,860 Z" fill="#17232b" stroke={C.line} strokeWidth={3} />
-        <path d="M1220,0 L1920,0 L1920,1080 L900,1080 C960,960 1100,900 1120,760 C1200,650 1100,560 1150,440 C1250,310 1150,180 1220,0 Z" fill="#17232b" stroke={C.line} strokeWidth={3} />
-        <path d="M1115,0 C1060,180 1170,300 1070,450 C1010,570 1090,690 990,800 C930,880 780,960 700,1080" fill="none" stroke={C.alternate} strokeWidth={10} strokeDasharray="26 22" strokeDashoffset={-f * 2 * (1 - choke)} />
-        <Tag x={1330} y={130} color={C.alternate}>BLACK SEA ↑</Tag>
-        <Tag x={620} y={180} color={C.text} o={0.7}>EUROPE</Tag>
-        <Tag x={1450} y={700} color={C.text} o={0.7}>ASIA</Tag>
-        <circle cx={300} cy={780} r={16} fill={C.alternate} /><Tag x={330} y={770} color={C.alternate}>CONSTANTINOPLE</Tag>
-        <g opacity={fort}>
-          <path d="M990,430 v-60 h20 v18 h16 v-18 h20 v18 h16 v-18 h20 v60 z" fill={C.historical} />
-          <Tag x={960} y={420} color={C.historical} anchor="end" size={46}>Rumeli Hisarı · 1452</Tag>
-        </g>
-        <line x1={1030} y1={440} x2={1030 + 110 * choke} y2={440} stroke={C.historical} strokeWidth={12} />
-        <Tag x={120} y={1020} color={C.text} size={22} o={0.5}>Schematic map</Tag>
-      </svg>
-      <div style={{position: "absolute", left: 80, top: 80, width: 340, opacity: face}}>
-        <Img src={staticFile(p.images.mehmed || p.images.cannon)} style={{width: 340, height: 430, objectFit: "cover", border: `4px solid ${C.historical}`, display: p.images.mehmed ? "block" : "none"}} />
-        <div style={{color: C.text, font: `700 30px ${FONT}`, marginTop: 14}}>Mehmed II, aged 21 in 1453</div>
-        {p.images.mehmed ? <div style={{color: C.text, opacity: 0.6, font: `22px ${FONT}`}}>Later portrait (1480)</div> : null}
+    <AbsoluteFill style={{mixBlendMode: "screen"}}>
+      {Array.from({length: n}, (_, i) => {
+        const life = 70 + random("l" + i) * 90, t = ((f + random("s" + i) * life) % life) / life, s = 2 + random("r" + i) * 5;
+        return <div key={i} style={{position: "absolute", left: random("ex" + i) * 1920 + Math.sin(t * 7 + i) * 40 + t * 120, top: 1100 - t * (500 + random("h" + i) * 500),
+          width: s, height: s, borderRadius: s, background: "#ffb060", boxShadow: "0 0 12px 4px rgba(255,140,40,.6)", opacity: Math.sin(Math.PI * t) * 0.85}} />;
+      })}
+    </AbsoluteFill>
+  );
+};
+
+const Look = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 52%, rgba(4,8,10,.72) 100%)"}} />
+      <Img src={staticFile("grain.png")} style={{position: "absolute", left: -random("gx" + f) * 100, top: -random("gy" + f) * 60, width: 2040, height: 1200, opacity: 0.09, mixBlendMode: "overlay"}} />
+    </AbsoluteFill>
+  );
+};
+
+const Caption = ({at, color = C.text, size = 54, children, sub, pos = {left: 110, bottom: 110}}) => {
+  const o = ramp(useCurrentFrame(), at, 18);
+  return (
+    <div style={{position: "absolute", ...pos, opacity: o, transform: `translateY(${(1 - o) * 22}px)`, textShadow: "0 2px 18px rgba(0,0,0,.95), 0 0 4px rgba(0,0,0,.9)"}}>
+      <div style={{width: 90, height: 4, background: color, marginBottom: 18}} />
+      <div style={{color, font: `700 ${size}px ${FONT}`, letterSpacing: 3}}>{children}</div>
+      {sub ? <div style={{color: C.text, font: `30px ${SANS}`, marginTop: 10, opacity: 0.9}}>{sub}</div> : null}
+    </div>
+  );
+};
+
+// Acilis: iki gelecek yan yana
+const Split = ({p, dur, t0}) => {
+  const f = useCurrentFrame();
+  const right = cue(p, "s01_2", "On", 0) - t0, one = cue(p, "s01_3", "That", 0) - t0;
+  const open = ramp(f, right - 8, 28);
+  const lw = 1920 - 960 * open;
+  const half = (img, k) => (
+    <div style={{width: 1920, height: 1080, position: "absolute", left: k}}>
+      <Shot img={img} dur={dur} z={[1.06, 1.16]} />
+    </div>
+  );
+  return (
+    <AbsoluteFill style={{background: C.background}}>
+      <div style={{position: "absolute", left: 0, top: 0, width: lw, height: 1080, overflow: "hidden"}}>{half("g33_suleymaniye", -(1920 - lw) * 0.25)}</div>
+      <div style={{position: "absolute", left: lw, top: 0, width: 1920 - lw, height: 1080, overflow: "hidden"}}>{half("g06_byzantine_enclave", -480)}</div>
+      <div style={{position: "absolute", left: lw - 3, top: 0, width: 6, height: 1080, background: C.text, opacity: open * (0.55 + 0.45 * (f > one ? Math.abs(Math.sin((f - one) / 9)) : 0))}} />
+      <Caption at={cue(p, "s01_1", "Istanbul", 3) - t0} color={C.historical} size={60} sub="HISTORICAL">ISTANBUL</Caption>
+      <Caption at={cue(p, "s01_2", "Constantinople", 6) - t0} color={C.alternate} size={60} sub="ALTERNATE" pos={{right: 70, bottom: 110}}>CONSTANTINOPLE</Caption>
+      <div style={{position: "absolute", left: 960 - 190, width: 380, top: 60, textAlign: "center", opacity: ramp(f, cue(p, "s01_3", "single", 0) - t0),
+        color: C.text, font: `700 110px ${FONT}`, textShadow: "0 0 30px #000, 0 0 10px #000"}}>1453</div>
+    </AbsoluteFill>
+  );
+};
+
+const Crossroads = ({p, dur, t0}) => {
+  const f = useCurrentFrame();
+  const words = [["TRADE", "trade"], ["BOOKS", "scholarship"], ["MOSCOW", "Moscow"], ["OTTOMANS", "Ottoman"]];
+  return (
+    <AbsoluteFill>
+      <Shot img="g07_crossroads" dur={dur} z={[1.14, 1.02]} />
+      <AbsoluteFill style={{background: "linear-gradient(rgba(0,0,0,0) 65%, rgba(5,9,11,.85))"}} />
+      <div style={{position: "absolute", bottom: 70, width: "100%", display: "flex", justifyContent: "center", gap: 90}}>
+        {words.map(([t, w], i) => { const o = ramp(f, cue(p, "s01_4", w, 2 + i) - t0, 12); return (
+          <div key={t} style={{opacity: o, transform: `translateY(${(1 - o) * 24}px)`, color: C.text, font: `700 46px ${FONT}`, letterSpacing: 6, borderBottom: `3px solid ${C.alternate}`, paddingBottom: 12, textShadow: "0 0 14px #000"}}>{t}</div>); })}
       </div>
     </AbsoluteFill>
   );
 };
 
-const Cannon = ({p, id}) => {
-  const f = useCurrentFrame();
+const Doc = (p) => {
+  const S = (id) => Math.round(p.scenes.find((s) => s.id === id).start * FPS);
+  const end = Math.round(p.duration * FPS);
+  // [baslangic karesi, icerik(dur, t0)]
+  const shots = [
+    [0, (d, t0) => <Split p={p} dur={d} t0={t0} />],
+    [S("s01_4"), (d, t0) => <Crossroads p={p} dur={d} t0={t0} />],
+    [S("s02_1"), (d, t0) => <><Shot img="g03_city_dusk" dur={d} z={[1.02, 1.12]} x={[1.5, -1.5]} /><Fog /><Caption at={cue(p, "s02_1", "April", 2) - t0} color={C.historical}>CONSTANTINOPLE · APRIL 1453</Caption></>],
+    [cue(p, "s02_1", "With", 12), (d, t0) => <><Shot img="g08_decayed_city" dur={d} z={[1.18, 1.04]} x={[-2, 1]} /><Caption at={cue(p, "s02_1", "fifty", 16) - t0} size={76} sub="Modern estimate · no census survives">~50,000</Caption></>],
+    [S("s02_2"), (d, t0) => <><Shot img="g02_tent" dur={d} z={[1.06, 1.2]} origin="50% 30%" /><Caption at={cue(p, "s02_2", "Sultan", 2) - t0} color={C.historical} sub="21 years old in 1453">SULTAN MEHMED II</Caption></>],
+    [cue(p, "s02_2", "His", 5), (d, t0) => <><Shot img="g09_rumeli" dur={d} z={[1.04, 1.16]} x={[2, -2]} /><Fog o={0.12} /><Caption at={cue(p, "s02_2", "Rumeli", 7) - t0} color={C.historical} sub="European shore of the Bosphorus · 1452">RUMELİ HİSARI</Caption></>],
+    [S("s02_3"), (d, t0) => <><Shot img="g01_cannon" dur={d} z={[1.04, 1.24]} origin="48% 45%" /><Embers /><Caption at={cue(p, "s02_3", "Orban", 5) - t0} color={C.historical} sub="Bronze bombard · illustrative reconstruction">ORBAN</Caption></>],
+    [S("s02_4"), (d, t0) => <><Shot img="g13_land_walls" dur={d} z={[1.02, 1.16]} x={[1, -2]} /><Fog o={0.12} /><Embers n={25} />
+      <AbsoluteFill style={{background: "linear-gradient(rgba(5,9,11,0) 40%, rgba(5,9,11,.8))"}} />
+      <AbsoluteFill style={{transform: "translateY(300px) scale(.7)", mixBlendMode: "screen"}}><OffthreadVideo src={staticFile("timebar.mp4")} muted style={{filter: "contrast(1.25) brightness(.96)"}} /></AbsoluteFill></>],
+  ];
   return (
-    <AbsoluteFill style={{background: C.background, overflow: "hidden"}}>
-      <Img src={staticFile(p.images.cannon)} style={{width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.02 + 0.14 * ramp(f, 0, 300)})`, filter: "sepia(.25) contrast(1.08) brightness(.82)"}} />
-      <svg width={1920} height={1080} style={{position: "absolute"}}>
-        <Tag x={120} y={900} color={C.historical} size={80} o={ramp(f, cue(p, id, "Orban", 60))}>ORBAN'S BOMBARD</Tag>
-        <Tag x={120} y={970} color={C.text} size={30}>Shown: the Dardanelles Gun (1464), a later Ottoman bombard</Tag>
-      </svg>
+    <AbsoluteFill style={{background: C.background}}>
+      {shots.map(([from, render], i) => {
+        const next = i + 1 < shots.length ? shots[i + 1][0] : end;
+        const dur = next - from + (i + 1 < shots.length ? XF : 0);
+        return (
+          <Sequence key={i} from={from} durationInFrames={dur}>
+            <Fade first={i === 0}>{render(dur, from)}</Fade>
+          </Sequence>
+        );
+      })}
+      <Look />
     </AbsoluteFill>
   );
 };
 
-const Doc = (p) => (
-  <AbsoluteFill style={{background: C.background}}>
-    {p.scenes.map((s) => {
-      const from = Math.round(s.start * FPS), dur = Math.round(s.end * FPS) - from;
-      const V = s.id.startsWith("s01") ? <Opening p={p} id={s.id} /> : s.id === "s02_1" ? <Peninsula p={p} id={s.id} />
-        : s.id === "s02_2" ? <Bosphorus p={p} id={s.id} /> : s.id === "s02_3" ? <Cannon p={p} id={s.id} />
-        : <OffthreadVideo src={staticFile("timebar.mp4")} muted />;
-      return <Sequence key={s.id} from={from} durationInFrames={dur}>{V}</Sequence>;
-    })}
-  </AbsoluteFill>
-);
+// Capraz gecis
+const Fade = ({first, children}) => <AbsoluteFill style={{opacity: ramp(useCurrentFrame(), 0, first ? 30 : XF)}}>{children}</AbsoluteFill>;
 
 registerRoot(() => (
   <Composition id="Doc" component={Doc} fps={FPS} width={1920} height={1080} durationInFrames={300}
-    defaultProps={{scenes: [], words: [], images: {}, duration: 10}}
+    defaultProps={{scenes: [], words: [], duration: 10}}
     calculateMetadata={({props}) => ({durationInFrames: Math.round(props.duration * FPS)})} />
 ));

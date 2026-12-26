@@ -22,7 +22,7 @@ target = f"I={A['lufs']}:TP={A['true_peak_db'] - 0.6}:LRA=11"
 m = json.loads(re.findall(r"\{[^{}]+\}", run("-i", mix, "-af", f"loudnorm={target}:print_format=json", "-f", "null", "-"))[-1])
 norm = (f"loudnorm={target}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
         f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
-run("-i", ren / "mini_video.mp4", "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", norm, "-c:a", "aac", "-b:a", "192k",
+run("-i", ren / "mini_video.mp4", "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "23", "-preset", "medium", "-pix_fmt", "yuv420p", "-af", norm, "-c:a", "aac", "-b:a", "192k",
     "-ar", "48000", "-movflags", "+faststart", "-shortest", ren / "mini_pilot.mp4")
 shutil.copy(EP / "audio/mini_pilot/narration.srt", ren / "mini_pilot.srt")
 print("tamam", ren / "mini_pilot.mp4")
