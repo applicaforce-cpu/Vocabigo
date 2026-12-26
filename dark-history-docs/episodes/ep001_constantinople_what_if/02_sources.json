@@ -198,14 +198,30 @@
  ],
  "generated_images": {
   "origin": "AI generated, supplied by the user",
-  "tool": "BILINMIYOR - kullanici bildirecek",
+  "tool": "Google Gemini uygulamasi (kullanicinin beyani)",
   "commercial_use": "teyit edilecek",
   "youtube_disclosure": "altered or synthetic content isaretlenecek",
   "files": [
    "assets/ai/g01_cannon.jpg",
    "assets/ai/g02_tent.jpg",
    "assets/ai/g03_city_dusk.jpg",
-   "assets/ai/g04_scriptorium.jpg"
-  ]
+   "assets/ai/g04_scriptorium.jpg",
+   "assets/ai/g06_byzantine_enclave.jpg",
+   "assets/ai/g11_overland.jpg",
+   "assets/ai/g16_italian_harbour.jpg",
+   "assets/ai/g17_customs.jpg",
+   "assets/ai/g18_caravel.jpg",
+   "assets/ai/g19_black_sea.jpg",
+   "assets/ai/g20_florence.jpg",
+   "assets/ai/g21_venice_books.jpg",
+   "assets/ai/g22_moscow_wedding.jpg",
+   "assets/ai/g23_pskov_monk.jpg"
+  ],
+  "needs_fix": {
+   "g18_caravel": "dumen carki (cag disi)",
+   "g21_venice_books": "sokak lambalari, cop kutusu, motorlu tekneler",
+   "g11_overland": "aydinlatilmis kule (montajda karartilacak)",
+   "g06_byzantine_enclave": "ufukta modern kule (montajda silinecek)"
+  }
  }
 }
