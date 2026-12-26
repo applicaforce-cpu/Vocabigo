@@ -127,38 +127,17 @@ function sprinkleX(g,n,seed){
   const rng=mulberry(seed), cells=[]; for(let y=1;y<LNY;y++) for(let x=1;x<LNX-1;x++) if(g[y][x]==='2'||g[y][x]==='1') cells.push([x,y]);
   for(let k=0;k<n&&cells.length;k++){ const j=Math.floor(rng()*cells.length), [x,y]=cells.splice(j,1)[0]; g[y][x]='X'; }
 }
-/* 109. bölüm: ABD haritası (piksel şekil, açık alan, kenar tuğlaları daha sert) */
+/* 109. bölüm: ABD bayrağı (13 çizgi, mavi alan, yıldızlar; sabit renkli tuğlalar) */
 function usaLevel(i){
-  const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
-  const rng=mulberry(i*7919+313), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
-  const M=[
-    ".##################.#.",
-    "######################",
-    "######################",
-    "######################",
-    ".#####################",
-    ".####################.",
-    "..###################.",
-    "..###################.",
-    "...##################.",
-    "....#################.",
-    "....########.###.####.",
-    ".....#########..####..",
-    ".......####..........#",
-    ".........##.........##"];
-  const sol=(x,y)=>y>=0&&y<M.length&&x>=0&&x<22&&M[y][x]==='#';
-  let n3=0;
-  for(let r=0;r<M.length;r++) for(let c=0;c<22;c++) if(sol(c,r)){
-    const edge=!sol(c-1,r)||!sol(c+1,r)||!sol(c,r-1)||!sol(c,r+1), q=rng();
-    let ch=edge?(q<0.25+0.3*t?'2':'1'):(q<0.1+0.2*t?'2':'1');
-    if(q>0.985&&n3<3){ ch='3'; n3++; } else if(q>0.97) ch='B';
-    g[4+r][1+c]=ch;
+  const D=diffOf(i); D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
+  const g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
+  for(let r=0;r<13;r++) for(let c=0;c<22;c++){
+    let ch=r%2===0?'R':'W';
+    if(r<7&&c<9) ch=((r%2===0&&c%2===1&&c<8)||(r%2===1&&c%2===0&&c>0&&c<8))?'W':'U';
+    g[5+r][1+c]=ch;
   }
-  // eyalet sınırları: birkaç sert çizgi (metal)
-  for(let r=2;r<=7;r++) if(sol(8,r)) g[4+r][9]='M';
-  for(let c=11;c<=15;c++) if(sol(c,5)) g[9][1+c]='M';
-  sprinkleX(g,6,i*31+29);
-  return { name:'USA', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
+  [[13,5],[19,7],[15,9],[11,11],[20,13],[3,12]].forEach(([c,r])=>{ if(g[5+r-1]&&g[5+r-1][c]) g[5+r-1][c]='X'; });
+  return { name:'USA Flag', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
 }
 /* 108. bölüm: yıldız patlaması (merkezden 8 kol + sekizgen halka), tek giriş altta */
 function starLevel(i){
@@ -546,7 +525,7 @@ const canPlay=i=>!lockReason(i);
 let levelIdx=Math.min(TOTAL-1,parseInt(store('get')||'0',10)||0); while(levelIdx>0&&!canPlay(levelIdx)) levelIdx--;
 let hintDone=(function(){ try{ return !!localStorage.getItem('bz_hint'); }catch(e){ return false; } })();
 let grid,hp,og,flash,left,spare,idleT=0,state='play',stateT=0,cell=10,parts=[];
-let pipe={x:20,v:0,sq:0}, orbs=[], caps=[], texts=[], bolts=[], movers=[], bm=[], xm=[];
+let pipe={x:20,v:0,sq:0}, orbs=[], caps=[], texts=[], bolts=[], movers=[], bm=[], xm=[], fc=[];
 let aimA=0, aimTouch=false, capsMade=0, fireMade=0;
 let laserT=0, laserCd=0, fireT=0, descT=0, gameT=0, flashA=0;
 let comboPop=0, comboShow=0, score=0, combo=0, trauma=0, shakeLast=performance.now(), freezeUntil=0, paused=false, slowT=0, wideT=0;
@@ -562,17 +541,18 @@ function setHud(){
 }
 function loadLevel(i){ pkEl.style.display='none'; lvEl.style.display='none'; setEl.style.display='none';
   levelIdx=i; CUR=getLevel(i).D; RULES=new Set(CUR.rules); store('set',i);
-  grid=[]; hp=[]; og=[]; bm=[]; xm=[]; flash=[]; left=0; idleT=0; bolts=[]; laserT=0; laserCd=0; fireT=0; descT=0; gameT=0; flashA=0;
+  grid=[]; hp=[]; og=[]; bm=[]; xm=[]; fc=[]; flash=[]; left=0; idleT=0; bolts=[]; laserT=0; laserCd=0; fireT=0; descT=0; gameT=0; flashA=0;
   movers=(getLevel(i).movers||[]).map(m=>Object.assign({x:m.x0,vx:0},m)); if(firstRun){ firstRun=false; lastHue=345; TH=makeTheme(345); brickStyle=0; } else { TH=randomTheme(); do{ brickStyle=(Math.random()*4)|0; }while(brickStyle===lastStyle); }
   lastStyle=brickStyle; SPR={};
   const rs=document.documentElement.style; rs.setProperty('--acc',TH.acc); rs.setProperty('--acc2',TH.acc2); rs.setProperty('--bgc',TH.bg2);
   getLevel(i).rows.forEach((row,y)=>{
-    grid[y]=[]; hp[y]=[]; og[y]=[]; bm[y]=[]; xm[y]=[]; flash[y]=[];
+    grid[y]=[]; hp[y]=[]; og[y]=[]; bm[y]=[]; xm[y]=[]; fc[y]=[]; flash[y]=[];
     for(let x=0;x<NX;x++){
-      const c=row[x]||'.'; flash[y][x]=0; hp[y][x]=0; og[y][x]=0; bm[y][x]=false; xm[y][x]=false;
+      const c=row[x]||'.'; flash[y][x]=0; hp[y][x]=0; og[y][x]=0; bm[y][x]=false; xm[y][x]=false; fc[y][x]=null;
       if(c==='#') grid[y][x]=1;
       else if(c==='M'||c==='N'){ const h=c==='M'?4:6; grid[y][x]=2; hp[y][x]=h; og[y][x]=h; left++; }
       else if(c==='X'){ grid[y][x]=2; hp[y][x]=2; og[y][x]=2; xm[y][x]=true; left++; }
+      else if(c==='R'||c==='W'||c==='U'){ grid[y][x]=2; hp[y][x]=1; og[y][x]=1; fc[y][x]=c==='R'?'#E0243C':c==='W'?'#F4F6FF':'#2447D6'; left++; }
       else if(c==='B'){ grid[y][x]=2; hp[y][x]=1; og[y][x]=1; bm[y][x]=true; left++; }
       else if(c==='o') grid[y][x]=5;
       else if(c==='/') grid[y][x]=3;
@@ -715,7 +695,7 @@ function damage(cx,cy,force){
     const isX=xm[cy][cx]; grid[cy][cx]=0; bm[cy][cx]=false; xm[cy][cx]=false; left--; combo++;
     if(isX) tripleBalls(cx+0.5,cy+0.5);
     const gain=orig*10*Math.max(1,Math.floor(combo/3)+1); score+=gain;
-    burst(cx+0.5,cy+0.5,hard?18:8,isBomb?'#FFB300':brickColor(cy,orig));
+    burst(cx+0.5,cy+0.5,hard?18:8,isBomb?'#FFB300':(fc[cy][cx]||brickColor(cy,orig)));
     if(combo>=5&&combo%5===0){ comboPop=1; flashA=Math.max(flashA,0.2); addTrauma(0.25); burst(cx+0.5,cy+0.5,26,TH.acc2); sfx.combo(); vibrate(30); }
     if(hard){ if(spare<MAX_SPARE){ spare++; texts.push({x:cx+0.5,y:cy-1,t:1,s:'+1 ●'}); } else { score+=500; texts.push({x:cx+0.5,y:cy-1,t:1,s:'MAX +500'}); } sfx.bonus(); addTrauma(0.35); freezeUntil=performance.now()+55; vibrate(25); }
     else if(!isBomb){ sfx.break(combo); addTrauma(0.1); }
@@ -791,8 +771,8 @@ function descend(){
   for(let y=NY-3;y>=1;y--) for(let x=1;x<NX-1;x++){
     if(grid[y][x]!==2) continue;
     const tg=grid[y+1][x]; if(tg!==0&&tg!==3&&tg!==4) continue;
-    grid[y+1][x]=2; hp[y+1][x]=hp[y][x]; og[y+1][x]=og[y][x]; bm[y+1][x]=bm[y][x]; xm[y+1][x]=xm[y][x]; flash[y+1][x]=flash[y][x];
-    grid[y][x]=0; hp[y][x]=0; og[y][x]=0; bm[y][x]=false; xm[y][x]=false;
+    grid[y+1][x]=2; hp[y+1][x]=hp[y][x]; og[y+1][x]=og[y][x]; bm[y+1][x]=bm[y][x]; xm[y+1][x]=xm[y][x]; fc[y+1][x]=fc[y][x]; flash[y+1][x]=flash[y][x];
+    grid[y][x]=0; hp[y][x]=0; og[y][x]=0; bm[y][x]=false; xm[y][x]=false; fc[y][x]=null;
   }
   sfx.tick(); addTrauma(0.14);
   for(let y=PIPE.top-2;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ state='over'; fails[levelIdx]=(fails[levelIdx]||0)+1; showMsg('The bricks reached the pipe!<br><small>Score: '+score+'</small>','Try again','retry'); sfx.lose(); return; }
@@ -939,7 +919,7 @@ function draw(now){
       ctx.drawImage(metalSprite(),x*cell,y*cell);
     }
     else{
-      const f=flash[y][x]>0, o=og[y][x], neon=o>=2, col=f?'#FFFFFF':brickColor(y,o);
+      const f=flash[y][x]>0, o=og[y][x], neon=o>=2, col=f?'#FFFFFF':(fc[y][x]||brickColor(y,o));
       if(neon) ctx.globalAlpha=0.78+0.22*Math.sin(now/230+x*0.7+y*0.45);
       const isX=xm[y][x]; const isB=bm[y][x]; const spr=isX?sprite('#C2185B',true):isB?sprite('#2b2b33',true):sprite(col,neon), off=(neon||isB||isX)?pad:0;
       ctx.drawImage(spr,x*cell-off,y*cell-off); ctx.globalAlpha=1;
