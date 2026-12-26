@@ -31,7 +31,7 @@ def check(video: Path):
     missing = [i for i in ("cannon", "music") if i not in {x["id"] for x in assets}]
     add("lisans kaydi", not bad and not missing, f"eksik: {bad + missing}" if bad or missing else f"{len(assets)} varlik")
     script = (EP / "03_script.md").read_text(encoding="utf-8")
-    srt = video.with_suffix(".srt").read_text(encoding="utf-8").replace("\n", " ")
+    srt = " ".join(l for l in video.with_suffix(".srt").read_text(encoding="utf-8").split("\n") if l and not l.isdigit() and "-->" not in l)
     said = srt.split()
     narr = " ".join(x["display_text"] for x in json.loads((EP / f"audio/{TAG}/narration_manifest.json").read_text(encoding="utf-8")))
     wrong = [n for n in NAMES if n not in script] + [n for n in NAMES if n in narr and n not in srt]
