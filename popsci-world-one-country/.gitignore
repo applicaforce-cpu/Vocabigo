@@ -1,0 +1,5 @@
+models/
+output/cache/
+output/*.wav
+output/*.log
+__pycache__/
