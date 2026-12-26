@@ -461,7 +461,7 @@ const FLAGS=[
  ['United Kingdom',(c,r)=>ukf(c,r,FW,FH)],
  ['Canada',(()=>{ const leaf=bmp(['...R...','..RRR..','R.RRR.R','RRRRRRR','.RRRRR.','..RRR..','...R...','...R...'],'R'); return (c,r)=>{ if(c<5||c>16) return 'R'; return leaf(c,r,8,3)||'W'; }; })()],
  ['Brazil',(c,r)=>circ(c,r,10.5,6.5,3.2)?'U':(Math.abs(c-10.5)/10+Math.abs(r-6.5)/6<=1?'Y':'G')],
- ['Turkey',(c,r)=>{ if((c===13&&r>=5&&r<=8)||(r===6&&c>=12&&c<=15)||(r===7&&c>=12&&c<=15)) return 'W'; if(circ(c,r,8,6.5,4.2)&&!circ(c,r,9.5,6.5,3.4)) return 'W'; return 'R'; }],
+ ['Turkey',(c,r)=>{ if((c===13&&r>=5&&r<=8)||(r===6&&c>=12&&c<=15)||(r===7&&c>=12&&c<=15)) return '%'; if(circ(c,r,8,6.5,4.2)&&!circ(c,r,9.5,6.5,3.4)) return '%'; return 'R'; }],
  ['India',(c,r)=>{ const d=Math.hypot(c-10.5,r-6.5); if(d>=1.6&&d<=2.7&&r>=4&&r<=9) return 'U'; return hz('A','W','G')(c,r); }],
  ['Spain',(c,r)=>r<4||r>=10?'R':'Y'],
  ['Indonesia',hz('R','W')],
@@ -475,11 +475,12 @@ function flagLevel(k){
   const D=diffOf(100); D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
   const fl=FLAGS[k], rng=mulberry(k*977+41), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
   for(let r=0;r<FH;r++) for(let c=0;c<FW;c++) g[5+r][1+c]=fl[1](c,r)||'W';
-  const hard=Math.min(0.7,0.4+k*0.012);   // sert (2 vuruş) tuğla oranı
-  for(let r=0;r<FH;r++) for(let c=0;c<FW;c++){ const ch=g[5+r][1+c]; if(rng()<hard||(r%3===0&&rng()<0.3)) g[5+r][1+c]=ch.toLowerCase(); }
+  const hard=Math.min(0.5,0.2+k*0.01);   // sert (2 vuruş) tuğla oranı
+  const free=(c,r)=>g[5+r][1+c]!=='%';
+  for(let r=0;r<FH;r++) for(let c=0;c<FW;c++){ const ch=g[5+r][1+c]; if(free(c,r)&&(rng()<hard||(r%3===0&&rng()<0.2))) g[5+r][1+c]=ch.toLowerCase(); }
   for(let c=0;c<FW;c++) g[5+FH][1+c]='M';                      // altta sert metal çıta
-  for(let n=0;n<4;n++){ const c=Math.floor(rng()*FW), r=Math.floor(rng()*FH); g[5+r][1+c]='X'; }
-  for(let n=0;n<2;n++){ const c=Math.floor(rng()*FW), r=Math.floor(rng()*FH); g[5+r][1+c]='3'; }
+  const put=(ch,n)=>{ for(let m=0,t=0;m<n&&t<200;t++){ const c=Math.floor(rng()*FW), r=Math.floor(rng()*FH); if(free(c,r)&&g[5+r][1+c]!=='M'){ g[5+r][1+c]=ch; m++; } } };
+  put('M',8); put('X',4); put('3',2);                          // içeride de sert (metal) tuğlalar
   return { name:fl[0], world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
 }
 function getLevel(i){ return LV_CACHE[i]||(LV_CACHE[i]=genLevel(i)); }
@@ -595,6 +596,7 @@ function loadLevel(i){ pkEl.style.display='none'; lvEl.style.display='none'; set
       else if(c==='X'){ grid[y][x]=2; hp[y][x]=2; og[y][x]=2; xm[y][x]=true; left++; }
       else if(FLAGC[c]||(c>='a'&&c<='z'&&FLAGC[c.toUpperCase()])){ const hd=c>='a'; grid[y][x]=2; hp[y][x]=hd?2:1; og[y][x]=hd?2:1; fc[y][x]=FLAGC[c.toUpperCase()]; left++; }
       else if(c==='B'){ grid[y][x]=2; hp[y][x]=1; og[y][x]=1; bm[y][x]=true; left++; }
+      else if(c==='%'){ grid[y][x]=1; fc[y][x]=FLAGC.W; }
       else if(c==='o') grid[y][x]=5;
       else if(c==='/') grid[y][x]=3;
       else if(c==='\\') grid[y][x]=4;
@@ -961,7 +963,7 @@ function draw(now){
     }
     else if(v===1){
       if(x===0||x===NX-1||y===0) continue;
-      ctx.drawImage(metalSprite(),x*cell,y*cell);
+      if(fc[y][x]) ctx.drawImage(sprite(fc[y][x],false),x*cell,y*cell); else ctx.drawImage(metalSprite(),x*cell,y*cell);
     }
     else{
       const f=flash[y][x]>0, o=og[y][x], neon=o>=2, col=f?'#FFFFFF':(fc[y][x]||brickColor(y,o));
