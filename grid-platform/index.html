@@ -122,22 +122,10 @@ function diffOf(i){
     rules: reward?[]:pickRules(i), wind: 0 };
 }
 /* Kanal bölümü: yoğun tuğla kütlesi içinde oyulmuş T biçimli koridorlar + iç içe metal çerçeve */
-const MAZE_AT=[100,101,102,103,104,105,106,107,108]; // gizli 101. bölüm
+const MAZE_AT=[100,101,102,103,104,105,106,107]; // gizli 101. bölüm
 function sprinkleX(g,n,seed){
   const rng=mulberry(seed), cells=[]; for(let y=1;y<LNY;y++) for(let x=1;x<LNX-1;x++) if(g[y][x]==='2'||g[y][x]==='1') cells.push([x,y]);
   for(let k=0;k<n&&cells.length;k++){ const j=Math.floor(rng()*cells.length), [x,y]=cells.splice(j,1)[0]; g[y][x]='X'; }
-}
-/* 109. bölüm: ABD bayrağı (13 çizgi, mavi alan, yıldızlar; sabit renkli tuğlalar) */
-function usaLevel(i){
-  const D=diffOf(i); D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
-  const g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
-  for(let r=0;r<13;r++) for(let c=0;c<22;c++){
-    let ch=r%2===0?'R':'W';
-    if(r<7&&c<9) ch=((r%2===0&&c%2===1&&c<8)||(r%2===1&&c%2===0&&c>0&&c<8))?'W':'U';
-    g[5+r][1+c]=ch;
-  }
-  [[13,5],[19,7],[15,9],[11,11],[20,13],[3,12]].forEach(([c,r])=>{ if(g[5+r-1]&&g[5+r-1][c]) g[5+r-1][c]='X'; });
-  return { name:'USA Flag', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
 }
 /* 108. bölüm: yıldız patlaması (merkezden 8 kol + sekizgen halka), tek giriş altta */
 function starLevel(i){
@@ -320,7 +308,6 @@ function mazeLevel(i){
   if(i===105) return spiralLevel(i);
   if(i===106) return roomsLevel(i);
   if(i===107) return starLevel(i);
-  if(i===108) return usaLevel(i);
   const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
   const rng=mulberry(i*7919+77), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
   const p2=0.14+0.25*t, p3=0.02+0.03*t, pB=0.012; let n3=0;
@@ -352,6 +339,7 @@ function mazeLevel(i){
   return { name:'Channels', world:Math.min(9,Math.floor(i/10)), boss:false, D, balls:D.balls, movers:[], hole:{x:12,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
 }
 function genLevel(i){
+  if(i>=FLAG_BASE) return flagLevel(i-FLAG_BASE);
   if(MAZE_AT.indexOf(i)>=0) return mazeLevel(i);
   const D=diffOf(i), t=D.t, boss=D.boss; if(D.rules.includes('wind')) D.wind=((i%2?1:-1)*(5+7*t));
   for(let attempt=0;attempt<12;attempt++){
@@ -441,6 +429,61 @@ const ART=[
 ['Snake',['..########','.##....#.#','.##.......','..######..','.......##.','.##....##.','..######..']]];
 const LETTERS=[["Letter A", [".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"], 3, 2], ["Letter B", ["####.", "#...#", "#...#", "####.", "#...#", "#...#", "####."], 3, 2], ["Letter C", [".####", "#....", "#....", "#....", "#....", "#....", ".####"], 3, 2], ["Letter D", ["####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."], 3, 2], ["Letter E", ["#####", "#....", "#....", "####.", "#....", "#....", "#####"], 3, 2], ["Letter F", ["#####", "#....", "#....", "####.", "#....", "#....", "#...."], 3, 2], ["Letter G", [".####", "#....", "#....", "#..##", "#...#", "#...#", ".###."], 3, 2], ["Letter H", ["#...#", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"], 3, 2], ["Letter I", ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "#####"], 3, 2], ["Letter J", ["..###", "...#.", "...#.", "...#.", "...#.", "#..#.", ".##.."], 3, 2], ["Letter K", ["#...#", "#..#.", "#.#..", "##...", "#.#..", "#..#.", "#...#"], 3, 2], ["Letter L", ["#....", "#....", "#....", "#....", "#....", "#....", "#####"], 3, 2], ["Letter M", ["#...#", "##.##", "#.#.#", "#.#.#", "#...#", "#...#", "#...#"], 3, 2], ["Letter N", ["#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#", "#...#"], 3, 2], ["Letter O", [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], 3, 2], ["Letter P", ["####.", "#...#", "#...#", "####.", "#....", "#....", "#...."], 3, 2], ["Letter Q", [".###.", "#...#", "#...#", "#...#", "#.#.#", "#..#.", ".##.#"], 3, 2], ["Letter R", ["####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#"], 3, 2], ["Letter S", [".####", "#....", "#....", ".###.", "....#", "....#", "####."], 3, 2], ["Number 27", [".##..####", "#..#....#", "...#....#", "..#....#.", ".#....#..", "#.....#..", "####..#.."], 2, 2], ["Letter U", ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], 3, 2], ["Letter V", ["#...#", "#...#", "#...#", "#...#", "#...#", ".#.#.", "..#.."], 3, 2], ["Letter W", ["#...#", "#...#", "#...#", "#.#.#", "#.#.#", "##.##", "#...#"], 3, 2], ["Letter X", ["#...#", "#...#", ".#.#.", "..#..", ".#.#.", "#...#", "#...#"], 3, 2], ["Letter Y", ["#...#", "#...#", ".#.#.", "..#..", "..#..", "..#..", "..#.."], 3, 2], ["Letter Z", ["#####", "....#", "...#.", "..#..", ".#...", "#....", "#####"], 3, 2], ["Letter Ç", [".####", "#....", "#....", "#....", "#....", ".####", "..#.."], 3, 2], ["Letter Ğ", [".#.#.", ".####", "#....", "#....", "#..##", "#...#", "#...#", ".###."], 3, 2], ["Letter İ", ["..#..", "#####", "..#..", "..#..", "..#..", "..#..", "..#..", "#####"], 3, 2], ["Letter Ö", [".#.#.", ".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], 3, 2], ["Letter Ş", [".####", "#....", "#....", ".###.", "....#", "....#", "####.", ".#..."], 3, 2], ["Letter Ü", [".#.#.", "#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], 3, 2]];
 const LV_CACHE={};
+
+/* ---------------- Bayraklar (herkese açık bonus mod; sabit renkli tuğlalar) ---------------- */
+const FLAG_BASE=1000, FW=22, FH=14;
+const FLAGC={R:'#E0243C',W:'#F4F6FF',U:'#2447D6',G:'#1FA84A',Y:'#FFD21F',K:'#222230',A:'#FF8A1F',S:'#5BB8F5'};
+const bmp=(rows,ch)=>(c,r,x0,y0)=>{ const row=rows[r-y0]; return row&&row[c-x0]&&row[c-x0]!=='.'?row[c-x0]:null; };
+const circ=(c,r,cx,cy,rad)=>(c-cx)*(c-cx)+(r-cy)*(r-cy)<=rad*rad;
+const hz=(...cs)=>(c,r)=>cs[Math.min(cs.length-1,Math.floor(r*cs.length/FH))];
+const vt=(...cs)=>(c,r)=>cs[Math.min(cs.length-1,Math.floor(c*cs.length/FW))];
+const nordic=(bg,cr,inn)=>(c,r)=>{ const v=c>=5&&c<=8, h=r>=5&&r<=8; if(inn&&((c>=6&&c<=7)||(r>=6&&r<=7))&&(v||h)) return inn; return (v||h)?cr:bg; };
+const ukf=(c,r,W,H)=>{ const x=c*21/(W-1), y=r*13/(H-1);
+  if((x>=9.5&&x<=11.5)||(y>=6&&y<=7)) return 'R'; if((x>=8.5&&x<=12.5)||(y>=5&&y<=8)) return 'W';
+  const d1=Math.abs(y-x*13/21), d2=Math.abs(y-(13-x*13/21)); if(Math.min(d1,d2)<1.1) return 'W'; return 'U'; };
+const star5=bmp(['..Y..','YYYYY','.YYY.','YY.YY'],'Y');
+const FLAGS=[
+ ['USA',(c,r)=>{ if(r<7&&c<9) return ((r%2===0&&c%2===1&&c<8)||(r%2===1&&c%2===0&&c>0&&c<8))?'W':'U'; return Math.floor(r*13/FH)%2===0?'R':'W'; }],
+ ['Germany',hz('K','R','Y')],
+ ['France',vt('U','W','R')],
+ ['Italy',vt('G','W','R')],
+ ['Netherlands',hz('R','W','U')],
+ ['Belgium',vt('K','Y','R')],
+ ['Ireland',vt('G','W','A')],
+ ['Poland',hz('W','R')],
+ ['Austria',hz('R','W','R')],
+ ['Sweden',nordic('U','Y')],
+ ['Norway',nordic('R','W','U')],
+ ['Denmark',nordic('R','W')],
+ ['Finland',nordic('W','U')],
+ ['Switzerland',(c,r)=>((c>=9&&c<=12&&r>=3&&r<=10)||(r>=5&&r<=8&&c>=6&&c<=15))?'W':'R'],
+ ['Japan',(c,r)=>circ(c,r,10.5,6.5,4.2)?'R':'W'],
+ ['United Kingdom',(c,r)=>ukf(c,r,FW,FH)],
+ ['Canada',(()=>{ const leaf=bmp(['...R...','..RRR..','R.RRR.R','RRRRRRR','.RRRRR.','..RRR..','...R...','...R...'],'R'); return (c,r)=>{ if(c<5||c>16) return 'R'; return leaf(c,r,8,3)||'W'; }; })()],
+ ['China',(c,r)=>star5(c,r,2,2)||((c===7&&r===1)||(c===8&&r===3)||(c===8&&r===5)||(c===7&&r===7)?'Y':'R')],
+ ['Russia',hz('W','U','R')],
+ ['Brazil',(c,r)=>circ(c,r,10.5,6.5,3.2)?'U':(Math.abs(c-10.5)/10+Math.abs(r-6.5)/6<=1?'Y':'G')],
+ ['Turkey',(c,r)=>{ if((c===13&&r>=5&&r<=8)||(r===6&&c>=12&&c<=15)||(r===7&&c>=12&&c<=15)) return 'W'; if(circ(c,r,8,6.5,4.2)&&!circ(c,r,9.5,6.5,3.4)) return 'W'; return 'R'; }],
+ ['India',(c,r)=>{ const d=Math.hypot(c-10.5,r-6.5); if(d>=1.6&&d<=2.7&&r>=4&&r<=9) return 'U'; return hz('A','W','G')(c,r); }],
+ ['Spain',(c,r)=>r<4||r>=10?'R':'Y'],
+ ['Indonesia',hz('R','W')],
+ ['Mexico',(c,r)=>circ(c,r,10.5,6.5,2.2)?'A':vt('G','W','R')(c,r)],
+ ['Singapore',(c,r)=>{ if(circ(c,r,4,3,2.4)&&!circ(c,r,5.2,3,2.1)) return 'W'; if(r===3&&c>=7&&c<=9||(r===2&&c===8)||(r===4&&c===8)) return 'W'; return r<7?'R':'W'; }],
+ ['Argentina',(c,r)=>((c===10||c===11)&&r>=5&&r<=8||(r===6||r===7)&&c>=9&&c<=12)?'Y':hz('S','W','S')(c,r)],
+ ['Australia',(c,r)=>{ if(r<7&&c<9) return ukf(Math.round(c*21/8),Math.round(r*13/6),FW,FH); const st=bmp(['..W..','WWWWW','.WWW.','WW.WW'],'W'); const q=st(c,r,3,8)||((c===15&&r===3)||(c===18&&r===5)||(c===14&&r===7)||(c===19&&r===8)||(c===16&&r===10)?'W':null); return q||'U'; }],
+ ['Luxembourg',hz('R','W','S')],
+];
+function flagLevel(k){
+  const D=diffOf(100); D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
+  const fl=FLAGS[k], rng=mulberry(k*977+41), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
+  for(let r=0;r<FH;r++) for(let c=0;c<FW;c++) g[5+r][1+c]=fl[1](c,r)||'W';
+  const hard=Math.min(0.7,0.4+k*0.012);   // sert (2 vuruş) tuğla oranı
+  for(let r=0;r<FH;r++) for(let c=0;c<FW;c++){ const ch=g[5+r][1+c]; if(rng()<hard||(r%3===0&&rng()<0.3)) g[5+r][1+c]=ch.toLowerCase(); }
+  for(let c=0;c<FW;c++) g[5+FH][1+c]='M';                      // altta sert metal çıta
+  for(let n=0;n<4;n++){ const c=Math.floor(rng()*FW), r=Math.floor(rng()*FH); g[5+r][1+c]='X'; }
+  for(let n=0;n<2;n++){ const c=Math.floor(rng()*FW), r=Math.floor(rng()*FH); g[5+r][1+c]='3'; }
+  return { name:fl[0], world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
+}
 function getLevel(i){ return LV_CACHE[i]||(LV_CACHE[i]=genLevel(i)); }
 
 
@@ -520,7 +563,7 @@ function starsOf(k){ return stars[k]||(lb[k]?1:0); }
 function totalStars(){ let t=0; const m=maxClear(); for(let k=0;k<=m;k++) t+=starsOf(k); return t; }
 const worldNeed=w=>w*STAR_PER_WORLD;
 let dev=false; try{ dev=localStorage.getItem('bz_dev')==='1'; }catch(e){}
-function lockReason(i){ if(i>=TOTAL) return dev?'':'Locked'; const m=maxClear(); if(i<=m) return ''; if(i>m+1) return 'Finish the previous level first'; if(i%10===0&&i>0&&totalStars()<worldNeed(i/10)) return 'World '+(i/10+1)+' needs '+worldNeed(i/10)+' ★ (you have '+totalStars()+'). Replay earlier levels to collect stars'; return ''; }
+function lockReason(i){ if(i>=FLAG_BASE) return ''; if(i>=TOTAL) return dev?'':'Locked'; const m=maxClear(); if(i<=m) return ''; if(i>m+1) return 'Finish the previous level first'; if(i%10===0&&i>0&&totalStars()<worldNeed(i/10)) return 'World '+(i/10+1)+' needs '+worldNeed(i/10)+' ★ (you have '+totalStars()+'). Replay earlier levels to collect stars'; return ''; }
 const canPlay=i=>!lockReason(i);
 let levelIdx=Math.min(TOTAL-1,parseInt(store('get')||'0',10)||0); while(levelIdx>0&&!canPlay(levelIdx)) levelIdx--;
 let hintDone=(function(){ try{ return !!localStorage.getItem('bz_hint'); }catch(e){ return false; } })();
@@ -552,7 +595,7 @@ function loadLevel(i){ pkEl.style.display='none'; lvEl.style.display='none'; set
       if(c==='#') grid[y][x]=1;
       else if(c==='M'||c==='N'){ const h=c==='M'?4:6; grid[y][x]=2; hp[y][x]=h; og[y][x]=h; left++; }
       else if(c==='X'){ grid[y][x]=2; hp[y][x]=2; og[y][x]=2; xm[y][x]=true; left++; }
-      else if(c==='R'||c==='W'||c==='U'){ grid[y][x]=2; hp[y][x]=1; og[y][x]=1; fc[y][x]=c==='R'?'#E0243C':c==='W'?'#F4F6FF':'#2447D6'; left++; }
+      else if(FLAGC[c]||(c>='a'&&c<='z'&&FLAGC[c.toUpperCase()])){ const hd=c>='a'; grid[y][x]=2; hp[y][x]=hd?2:1; og[y][x]=hd?2:1; fc[y][x]=FLAGC[c.toUpperCase()]; left++; }
       else if(c==='B'){ grid[y][x]=2; hp[y][x]=1; og[y][x]=1; bm[y][x]=true; left++; }
       else if(c==='o') grid[y][x]=5;
       else if(c==='/') grid[y][x]=3;
@@ -562,7 +605,7 @@ function loadLevel(i){ pkEl.style.display='none'; lvEl.style.display='none'; set
     }
   });
   spare=getLevel(i).balls-1+(hasPk('life')?1:0); parts=[]; pkArm=true;
-  document.getElementById('lvl').innerHTML=`Level ${i+1}<br><b>${getLevel(i).name} ▾</b>`;
+  document.getElementById('lvl').innerHTML=`${i>=FLAG_BASE?'Flag '+(i-FLAG_BASE+1):'Level '+(i+1)}<br><b>${getLevel(i).name} ▾</b>`;
   best=lb[i]||0; CUR=Object.assign({},getLevel(i).D); { const f=Math.min(fails[i]||0,4); if(f>=2){ CUR.cap=Math.min(0.6,CUR.cap+0.06*f); if(CUR.desc>0) CUR.desc*=1+0.1*f; CUR.speed*=1-0.02*f; } } CUR.pw+=hasPk('wide')?1:0; if(hasPk('cool')) CUR.maxHeat*=0.88; PIPE.base=CUR.pw; lostN=0; PIPE.w=PIPE.base; slowT=0; wideT=0; caps=[]; texts=[]; RULES=new Set(CUR.rules); HOLE=RULES.has('hole')?getLevel(i).hole:null; STRIPS=RULES.has('strip')?getLevel(i).strips:[]; lavas=[]; lavaT=4; regrows=[]; shrinkT=0; iceV=0; { const nm=[...RULES].map(k=>RULE_LABEL[k][0]+' '+RULE_LABEL[k][1]).join(' + '); if(nm) texts.push({x:NX/2,y:NY*0.34,t:2.6,s:nm}); } score=0; combo=0; trauma=0; paused=false;
   aimA=0; capsMade=0; fireMade=0; pipe.x=(NX-PIPE.w)/2; pipe.v=0; pipe.sq=0; resetBall(); setHud(); hideMsg(); state='play';
 }
@@ -644,6 +687,10 @@ function buildLevels(){
     for(const si of MAZE_AT){ const b=document.createElement('button'); b.style.setProperty('--c','#ffd54f'); b.className=(levelIdx===si?'cur ':'')+'boss'+(stars[si]?' done':'');
       b.innerHTML='<b>'+(si+1)+'</b><small>'+(stars[si]?'★'.repeat(stars[si])+'☆'.repeat(3-stars[si]):'—')+'</small>';
       b.addEventListener('click',()=>{ audio(); lvEl.style.display='none'; loadLevel(si); }); gr.appendChild(b); } }
+  { const h=document.createElement('div'); h.className='wh'; h.textContent='Flags'; gr.appendChild(h);
+    FLAGS.forEach((f,k)=>{ const si=FLAG_BASE+k; const b=document.createElement('button'); b.style.setProperty('--c','#4dd0e1'); b.className=(levelIdx===si?'cur ':'')+(stars[si]?'done':'');
+      b.innerHTML='<b style="font-size:11px">'+f[0].slice(0,7)+'</b><small>'+(stars[si]?'★'.repeat(stars[si])+'☆'.repeat(3-stars[si]):'—')+'</small>';
+      b.addEventListener('click',()=>{ audio(); lvEl.style.display='none'; loadLevel(si); }); gr.appendChild(b); }); }
   if(curBtn) setTimeout(()=>curBtn.scrollIntoView({block:'center'}),0);
 }
 document.getElementById('lvl').addEventListener('click',()=>{ audio(); buildLevels(); lvEl.style.display='flex'; if(state==='play'&&!paused) setPaused(true); });
@@ -1007,6 +1054,7 @@ function frame(now){
       stateT+=DT;
       if(stateT>0.8){ state='done';
         if(levelIdx<TOTAL-1){ if((levelIdx+1)%5===0&&levelIdx>pkOffered&&perks.length+PERKS.length>0){ pkOffered=levelIdx; savePerks(); showPerks(levelIdx+1); } else showMsg('Level complete!','Next level','next'); }
+        else if(levelIdx>=FLAG_BASE){ if(levelIdx-FLAG_BASE<FLAGS.length-1) showMsg('Flag complete!','Next flag','next'); else showMsg('All flags complete!','Play again','retry'); }
         else if(levelIdx>=TOTAL){ showMsg('Secret level complete!','Play again','retry'); }
         else{ showMsg('Congratulations!<br>You finished every level','Play again','restart'); store('set',0); }
       }
