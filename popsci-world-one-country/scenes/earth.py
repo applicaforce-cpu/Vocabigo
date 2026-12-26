@@ -330,5 +330,5 @@ class EarthScene:
                 put(self.point, mode=0.0, amount=1.3 * fade_near, color=(0.45, 0.7, 1.0))
                 self.pulse_vao.render(moderngl.POINTS, vertices=len(rows))
 
-        flash = ease(t, 12.95, 13.45) * 0.55
+        flash = ease(t, 13.0, 13.45) * 0.28
         return flash

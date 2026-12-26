@@ -27,7 +27,7 @@ def frame(cfg, r, scene_objs, text, sc, n):
     if "fade_out" in sc:
         fade *= 1 - ease(t, sc["end"] - sc["fade_out"], sc["end"] - 0.05)
     if sc["id"] == "city":                      # arrive out of the white-out
-        flash = 0.55 * (1 - ease(t, sc["start"], sc["start"] + 0.8))
+        flash = 0.28 * (1 - ease(t, sc["start"], sc["start"] + 0.8))
     cut = cfg["scenes"][1]["start"]
     rush = ease(t, cut - 1.25, cut - 0.05) if t < cut else 1 - ease(t, cut, cut + 0.9)
     img = r.post(t, fade, flash, rush)

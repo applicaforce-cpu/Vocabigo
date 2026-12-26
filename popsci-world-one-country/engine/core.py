@@ -196,7 +196,7 @@ class Text:
         xa, xb = max(0, x0 - pad), min(W, x0 + w + pad)
         yy = (np.arange(ya, yb) - (y0 + h / 2)) / (h / 2 + pad)
         xx = (np.arange(xa, xb) - (x0 + w / 2)) / (w / 2 + pad)
-        d = np.clip(1 - (yy[:, None] ** 2 + xx[None, :] ** 2), 0, 1) * 0.42 * alpha
+        d = np.clip(1 - (yy[:, None] ** 2 + xx[None, :] ** 2), 0, 1) * (0.42 if size >= 30 else 0.0) * alpha
         band = frame[ya:yb, xa:xb]
         band[:] = (band * (1 - d[..., None])).astype(np.uint8)
         roi = frame[y0 + sy:y0 + ey, x0 + sx:x0 + ex].astype(np.float32) * (1 - (sh[sy:ey, sx:ex] * m * 0.6))[..., None]
