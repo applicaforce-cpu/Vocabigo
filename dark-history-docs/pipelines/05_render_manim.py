@@ -1,8 +1,8 @@
 """Manim sahneleri; sure alignment.json'dan gelir."""
 import json, os, shutil, subprocess, sys
-from textlib import EP, ROOT
+from textlib import EP, ROOT, TAG
 
-a = json.loads((EP / "audio/mini_pilot/alignment.json").read_text(encoding="utf-8"))
+a = json.loads((EP / f"audio/{TAG}/alignment.json").read_text(encoding="utf-8"))
 s = next(x for x in a["scenes"] if x["id"] == "s02_4")
 out = EP / "renders/public"; out.mkdir(parents=True, exist_ok=True)
 media = EP / "renders/manim"

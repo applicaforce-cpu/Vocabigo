@@ -68,6 +68,9 @@ def narrate(sections, out):
 def mini():
     narrate(cfg["mini_pilot_sections"], EP / "audio/mini_pilot")
 
+def full():
+    narrate(range(1, 100), EP / "audio/full")
+
 def episode():
     if not cfg.get("pronunciation_approved"):
         sys.exit("Onay yok: once kisa testi dinleyip onaylayin (pronunciation_approved).")
@@ -80,4 +83,4 @@ def episode():
         manifest.append(item)
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
 
-{"check-test": check_test, "phonemes": phonemes, "episode": episode, "mini": mini}[sys.argv[1]]()
+{"check-test": check_test, "phonemes": phonemes, "episode": episode, "mini": mini, "full": full}[sys.argv[1]]()

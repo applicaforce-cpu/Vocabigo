@@ -9,18 +9,18 @@ const ramp = (f, at, len = 20) => interpolate(f, [at, at + len], [0, 1], {...cla
 // Kelimenin mutlak kare numarasi (kesmeler ve yazilar Whisper zamanina bagli)
 const cue = (p, scene, word, fallback = 0) => {
   const s = p.scenes.find((x) => x.id === scene);
-  const w = p.words.find((x) => x.scene === scene && x.w.toLowerCase().startsWith(word.toLowerCase()));
+  const w = word && p.words.find((x) => x.scene === scene && x.w.toLowerCase().replace(/^[^\p{L}\p{N}]+/u, "").startsWith(word.toLowerCase()));
   return Math.round((w ? w.start : s.start + fallback) * FPS);
 };
 
-// Yavas kamera: z0->z1 yakinlasma, x/y yuzde kayma
-const Shot = ({img, dur, z = [1.05, 1.14], x = [0, 0], y = [0, 0], origin = "50% 50%"}) => {
-  const f = useCurrentFrame(), k = interpolate(f, [0, dur], [0, 1], clamp);
-  const l = (a) => a[0] + (a[1] - a[0]) * k;
+// Kamera: k = [zaman orani, olcek, odakX%, odakY%]; duraklar arasi yumusak yakinlasma/uzaklasma
+const Shot = ({img, dur, k}) => {
+  const f = useCurrentFrame();
+  const at = (i) => interpolate(f / dur, k.map((q) => q[0]), k.map((q) => q[i]), {...clamp, easing: Easing.inOut(Easing.sin)});
   return (
     <AbsoluteFill style={{overflow: "hidden"}}>
-      <Img src={staticFile(img + ".jpg")} style={{width: "100%", height: "100%", objectFit: "cover", transformOrigin: origin,
-        transform: `translate(${l(x)}%, ${l(y)}%) scale(${l(z)})`, filter: "contrast(1.05) saturate(.93)"}} />
+      <Img src={staticFile(img + ".jpg")} style={{width: "100%", height: "100%", objectFit: "cover", transformOrigin: `${at(2)}% ${at(3)}%`,
+        transform: `scale(${at(1)})`, filter: "contrast(1.05) saturate(.93)"}} />
     </AbsoluteFill>
   );
 };
@@ -55,7 +55,6 @@ const Look = () => {
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 52%, rgba(4,8,10,.72) 100%)"}} />
-      <Img src={staticFile("grain.png")} style={{position: "absolute", left: -random("gx" + f) * 100, top: -random("gy" + f) * 60, width: 2040, height: 1200, opacity: 0.09, mixBlendMode: "overlay"}} />
     </AbsoluteFill>
   );
 };
@@ -74,12 +73,13 @@ const Caption = ({at, color = C.text, size = 54, children, sub, pos = {left: 110
 // Acilis: iki gelecek yan yana
 const Split = ({p, dur, t0}) => {
   const f = useCurrentFrame();
-  const right = cue(p, "s01_2", "On", 0) - t0, one = cue(p, "s01_3", "That", 0) - t0;
+  const fin = t0 > 900;
+  const right = fin ? 20 : cue(p, "s01_2", "On", 0) - t0, one = fin ? 60 : cue(p, "s01_3", "That", 0) - t0;
   const open = ramp(f, right - 8, 28);
   const lw = 1920 - 960 * open;
   const half = (img, k) => (
     <div style={{width: 1920, height: 1080, position: "absolute", left: k}}>
-      <Shot img={img} dur={dur} z={[1.06, 1.16]} />
+      <Shot img={img} dur={dur} k={img.startsWith("g33") ? [[0, 1.0, 40, 35], [0.35, 1.3, 34, 30], [0.65, 1.08, 40, 35], [1, 1.22, 45, 40]] : [[0, 1.0, 50, 45], [0.45, 1.02, 50, 45], [0.75, 1.3, 45, 30], [1, 1.1, 50, 40]]} />
     </div>
   );
   return (
@@ -87,9 +87,9 @@ const Split = ({p, dur, t0}) => {
       <div style={{position: "absolute", left: 0, top: 0, width: lw, height: 1080, overflow: "hidden"}}>{half("g33_suleymaniye", -(1920 - lw) * 0.25)}</div>
       <div style={{position: "absolute", left: lw, top: 0, width: 1920 - lw, height: 1080, overflow: "hidden"}}>{half("g06_byzantine_enclave", -480)}</div>
       <div style={{position: "absolute", left: lw - 3, top: 0, width: 6, height: 1080, background: C.text, opacity: open * (0.55 + 0.45 * (f > one ? Math.abs(Math.sin((f - one) / 9)) : 0))}} />
-      <Caption at={cue(p, "s01_1", "Istanbul", 3) - t0} color={C.historical} size={60} sub="HISTORICAL">ISTANBUL</Caption>
-      <Caption at={cue(p, "s01_2", "Constantinople", 6) - t0} color={C.alternate} size={60} sub="ALTERNATE" pos={{right: 70, bottom: 110}}>CONSTANTINOPLE</Caption>
-      <div style={{position: "absolute", left: 960 - 190, width: 380, top: 60, textAlign: "center", opacity: ramp(f, cue(p, "s01_3", "single", 0) - t0),
+      <Caption at={fin ? 30 : cue(p, "s01_1", "Istanbul", 3) - t0} color={C.historical} size={60} sub="HISTORICAL">ISTANBUL</Caption>
+      <Caption at={fin ? 45 : cue(p, "s01_2", "Constantinople", 6) - t0} color={C.alternate} size={60} sub="ALTERNATE" pos={{right: 70, bottom: 110}}>CONSTANTINOPLE</Caption>
+      <div style={{position: "absolute", left: 960 - 190, width: 380, top: 60, textAlign: "center", opacity: fin ? 0 : ramp(f, cue(p, "s01_3", "single", 0) - t0),
         color: C.text, font: `700 110px ${FONT}`, textShadow: "0 0 30px #000, 0 0 10px #000"}}>1453</div>
     </AbsoluteFill>
   );
@@ -100,7 +100,7 @@ const Crossroads = ({p, dur, t0}) => {
   const words = [["TRADE", "trade"], ["BOOKS", "scholarship"], ["MOSCOW", "Moscow"], ["OTTOMANS", "Ottoman"]];
   return (
     <AbsoluteFill>
-      <Shot img="g07_crossroads" dur={dur} z={[1.14, 1.02]} />
+      <Shot img="g07_crossroads" dur={dur} k={[[0, 1.35, 37, 72], [0.55, 1.0, 50, 50], [1, 1.2, 75, 40]]} />
       <AbsoluteFill style={{background: "linear-gradient(rgba(0,0,0,0) 65%, rgba(5,9,11,.85))"}} />
       <div style={{position: "absolute", bottom: 70, width: "100%", display: "flex", justifyContent: "center", gap: 90}}>
         {words.map(([t, w], i) => { const o = ramp(f, cue(p, "s01_4", w, 2 + i) - t0, 12); return (
@@ -110,32 +110,42 @@ const Crossroads = ({p, dur, t0}) => {
   );
 };
 
+// Kamera hareketleri: [zaman, olcek, odakX, odakY]
+const MOVES = [
+  [[0, 1.0, 50, 50], [0.6, 1.3, 40, 40], [1, 1.14, 50, 45]],
+  [[0, 1.33, 25, 60], [0.55, 1.0, 50, 50], [1, 1.2, 72, 35]],
+  [[0, 1.0, 50, 45], [1, 1.34, 55, 35]],
+  [[0, 1.32, 75, 40], [1, 1.0, 50, 50]],
+  [[0, 1.28, 20, 35], [0.6, 1.08, 50, 50], [1, 1.3, 80, 60]],
+  [[0, 1.0, 50, 50], [0.45, 1.28, 65, 50], [1, 1.02, 50, 50]],
+  [[0, 1.12, 40, 85], [0.5, 1.3, 25, 80], [1, 1.15, 70, 85]],
+  [[0, 1.0, 50, 40], [1, 1.1, 50, 40]],
+];
+
 const Doc = (p) => {
-  const S = (id) => Math.round(p.scenes.find((s) => s.id === id).start * FPS);
   const end = Math.round(p.duration * FPS);
-  // [baslangic karesi, icerik(dur, t0)]
-  const shots = [
-    [0, (d, t0) => <Split p={p} dur={d} t0={t0} />],
-    [S("s01_4"), (d, t0) => <Crossroads p={p} dur={d} t0={t0} />],
-    [S("s02_1"), (d, t0) => <><Shot img="g03_city_dusk" dur={d} z={[1.02, 1.12]} x={[1.5, -1.5]} /><Fog /><Caption at={cue(p, "s02_1", "April", 2) - t0} color={C.historical}>CONSTANTINOPLE · APRIL 1453</Caption></>],
-    [cue(p, "s02_1", "With", 12), (d, t0) => <><Shot img="g08_decayed_city" dur={d} z={[1.18, 1.04]} x={[-2, 1]} /><Caption at={cue(p, "s02_1", "fifty", 16) - t0} size={76} sub="Modern estimate · no census survives">~50,000</Caption></>],
-    [S("s02_2"), (d, t0) => <><Shot img="g02_tent" dur={d} z={[1.06, 1.2]} origin="50% 30%" /><Caption at={cue(p, "s02_2", "Sultan", 2) - t0} color={C.historical} sub="21 years old in 1453">SULTAN MEHMED II</Caption></>],
-    [cue(p, "s02_2", "His", 5), (d, t0) => <><Shot img="g09_rumeli" dur={d} z={[1.04, 1.16]} x={[2, -2]} /><Fog o={0.12} /><Caption at={cue(p, "s02_2", "Rumeli", 7) - t0} color={C.historical} sub="European shore of the Bosphorus · 1452">RUMELİ HİSARI</Caption></>],
-    [S("s02_3"), (d, t0) => <><Shot img="g01_cannon" dur={d} z={[1.04, 1.24]} origin="48% 45%" /><Embers /><Caption at={cue(p, "s02_3", "Orban", 5) - t0} color={C.historical} sub="Bronze bombard · illustrative reconstruction">ORBAN</Caption></>],
-    [S("s02_4"), (d, t0) => <><Shot img="g13_land_walls" dur={d} z={[1.02, 1.16]} x={[1, -2]} /><Fog o={0.12} /><Embers n={25} />
-      <AbsoluteFill style={{background: "linear-gradient(rgba(5,9,11,0) 40%, rgba(5,9,11,.8))"}} />
-      <AbsoluteFill style={{transform: "translateY(300px) scale(.7)", mixBlendMode: "screen"}}><OffthreadVideo src={staticFile("timebar.mp4")} muted style={{filter: "contrast(1.25) brightness(.96)"}} /></AbsoluteFill></>],
-  ];
+  const scene = (id) => p.scenes.find((s) => s.id === id);
+  const list = p.shots.filter((s) => scene(s.scene)).map((s) => ({...s, from: s.word ? cue(p, s.scene, s.word, 0) : Math.round(scene(s.scene).start * FPS)}));
+  const render = (s, d) => {
+    if (s.img === "@split") return <Split p={p} dur={d} t0={s.from} />;
+    if (s.img === "@cross") return <Crossroads p={p} dur={d} t0={s.from} />;
+    if (s.img === "@timebar") return (
+      <><Shot img="g13_land_walls" dur={d} k={MOVES[1]} /><Fog o={0.12} /><Embers n={25} />
+        <AbsoluteFill style={{background: "linear-gradient(rgba(5,9,11,0) 40%, rgba(5,9,11,.8))"}} />
+        <AbsoluteFill style={{transform: "translateY(300px) scale(.7)", mixBlendMode: "screen"}}><OffthreadVideo src={staticFile("timebar.mp4")} muted style={{filter: "contrast(1.25) brightness(.96)"}} /></AbsoluteFill></>);
+    const [word, title, sub] = s.cap || [];
+    return (
+      <><Shot img={s.img} dur={d} k={MOVES[s.move || 0]} />
+        {/g01|g14/.test(s.img) ? <Embers n={40} /> : null}
+        {/g03|g09|g10|g12|g13|g19|g35/.test(s.img) ? <Fog o={0.12} /> : null}
+        {title ? <Caption at={cue(p, s.scene, word, 1) - s.from} color={C.historical} size={title.startsWith("~") ? 76 : 54} sub={sub}>{title}</Caption> : null}</>);
+  };
   return (
     <AbsoluteFill style={{background: C.background}}>
-      {shots.map(([from, render], i) => {
-        const next = i + 1 < shots.length ? shots[i + 1][0] : end;
-        const dur = next - from + (i + 1 < shots.length ? XF : 0);
-        return (
-          <Sequence key={i} from={from} durationInFrames={dur}>
-            <Fade first={i === 0}>{render(dur, from)}</Fade>
-          </Sequence>
-        );
+      {list.map((s, i) => {
+        const last = i + 1 === list.length;
+        const dur = (last ? end : list[i + 1].from) - s.from + (last ? 0 : XF);
+        return <Sequence key={i} from={s.from} durationInFrames={dur}><Fade first={i === 0}>{render(s, dur)}</Fade></Sequence>;
       })}
       <Look />
     </AbsoluteFill>
@@ -147,6 +157,6 @@ const Fade = ({first, children}) => <AbsoluteFill style={{opacity: ramp(useCurre
 
 registerRoot(() => (
   <Composition id="Doc" component={Doc} fps={FPS} width={1920} height={1080} durationInFrames={300}
-    defaultProps={{scenes: [], words: [], duration: 10}}
+    defaultProps={{scenes: [], words: [], shots: [], duration: 10}}
     calculateMetadata={({props}) => ({durationInFrames: Math.round(props.duration * FPS)})} />
 ));

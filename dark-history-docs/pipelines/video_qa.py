@@ -1,7 +1,7 @@
 """Video kontrolu (08_qa_check.py bir .mp4 verildiginde bunu calistirir)."""
 import json, re, shutil, subprocess
 from pathlib import Path
-from textlib import EP
+from textlib import EP, TAG
 
 NAMES = ["Rumeli Hisarı", "Çandarlı Halil Pasha", "Giustiniani", "Ali Qushji", "Süleymaniye", "Palaiologina"]
 
@@ -16,7 +16,8 @@ def check(video: Path):
     add = lambda n, ok, d: rows.append(("GECTI" if ok else "KALDI", n, d))
     add("cozunurluk/fps", (v["width"], v["height"], v["r_frame_rate"]) == (1920, 1080, "30/1"), f"{v['width']}x{v['height']} {v['r_frame_rate']}")
     add("ses ornekleme", a["sample_rate"] == "48000", a["sample_rate"])
-    add("sure 90-103 sn", 90 <= dur <= 103, f"{dur:.1f} sn")
+    lo, hi = (480, 780) if TAG == "full" else (90, 103)
+    add(f"sure {lo}-{hi} sn", lo <= dur <= hi, f"{dur:.1f} sn")
     log = ff("-af", "ebur128=peak=true", "-vn").split("Summary:")[-1]
     lufs, peak = float(re.search(r"I:\s+(-?[\d.]+) LUFS", log)[1]), float(re.search(r"Peak:\s+(-?[\d.]+) dBFS", log)[1])
     add("ses seviyesi -14±1", -15 <= lufs <= -13, f"{lufs} LUFS")
@@ -32,11 +33,11 @@ def check(video: Path):
     script = (EP / "03_script.md").read_text(encoding="utf-8")
     srt = video.with_suffix(".srt").read_text(encoding="utf-8").replace("\n", " ")
     said = srt.split()
-    narr = " ".join(x["display_text"] for x in json.loads((EP / "audio/mini_pilot/narration_manifest.json").read_text(encoding="utf-8")))
+    narr = " ".join(x["display_text"] for x in json.loads((EP / f"audio/{TAG}/narration_manifest.json").read_text(encoding="utf-8")))
     wrong = [n for n in NAMES if n not in script] + [n for n in NAMES if n in narr and n not in srt]
     add("ozel isim yazimi", not wrong, f"sorunlu: {wrong}" if wrong else f"senaryo ve altyazi ({len(said)} kelime)")
-    a_ = json.loads((EP / "audio/mini_pilot/alignment.json").read_text(encoding="utf-8"))
+    a_ = json.loads((EP / f"audio/{TAG}/alignment.json").read_text(encoding="utf-8"))
     add("Whisper hizalama >=%90", a_["match"] >= 0.9, f"%{a_['match']*100:.0f}")
     text = "| sonuc | kontrol | deger |\n|---|---|---|\n" + "".join(f"| {r} | {n} | {d} |\n" for r, n, d in rows)
-    (EP / "renders/qa_mini_pilot.md").write_text(text, encoding="utf-8")
+    (EP / f"renders/qa_{TAG}.md").write_text(text, encoding="utf-8")
     print(text)

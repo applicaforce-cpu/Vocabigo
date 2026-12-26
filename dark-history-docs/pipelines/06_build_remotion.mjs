@@ -9,9 +9,9 @@ const EP = path.join(ROOT, "episodes", "ep001_constantinople_what_if");
 const REM = path.join(ROOT, "templates", "remotion");
 const pub = path.join(EP, "renders", "public");
 fs.mkdirSync(pub, {recursive: true});
-const a = JSON.parse(fs.readFileSync(path.join(EP, "audio", "mini_pilot", "alignment.json"), "utf-8"));
+const a = JSON.parse(fs.readFileSync(path.join(EP, "audio", process.env.TAG || "mini_pilot", "alignment.json"), "utf-8"));
 const props = path.join(EP, "renders", "props.json");
-fs.writeFileSync(props, JSON.stringify(a), "utf-8");
+fs.writeFileSync(props, JSON.stringify({...a, shots: JSON.parse(fs.readFileSync(path.join(EP, "shots.json"), "utf-8"))}), "utf-8");
 const args = ["remotion", "render", "src/index.jsx", "Doc", path.join(EP, "renders", "mini_video.mp4"), `--props=${props}`, `--public-dir=${pub}`, "--muted", "--log=error", "--concurrency=4"];
 const base = "/opt/pw-browsers";
 if (fs.existsSync(base)) {

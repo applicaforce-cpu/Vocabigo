@@ -1,0 +1,727 @@
+1
+00:00:00,000 --> 00:00:03,390
+Put two maps of the eastern Mediterranean side by side.
+
+2
+00:00:03,500 --> 00:00:07,880
+On the first sits the Istanbul we know: an imperial capital linking two
+
+3
+00:00:07,880 --> 00:00:11,790
+seas, anchored by Ottoman domes and broad market districts.
+
+4
+00:00:12,200 --> 00:00:15,850
+On the second map, the city is still right there—same peninsula,
+
+5
+00:00:16,120 --> 00:00:18,760
+same Golden Horn, same deep harbour.
+
+6
+00:00:18,760 --> 00:00:20,610
+Yet the name has never changed.
+
+7
+00:00:20,920 --> 00:00:25,490
+Constantinople remains a modest Christian enclave ringed by Ottoman borders,
+
+8
+00:00:25,780 --> 00:00:28,380
+surviving past the spring of 1453.
+
+9
+00:00:28,380 --> 00:00:33,110
+That single divergence alters far more than a flag on the walls.
+
+10
+00:00:33,540 --> 00:00:37,460
+Over the next ten minutes, let us trace how a surviving Byzantine capital
+
+11
+00:00:37,460 --> 00:00:40,690
+reshapes maritime trade, Greek scholarship,
+
+12
+00:00:40,980 --> 00:00:44,410
+Moscow’s imperial myths, and the Ottoman world itself.
+
+13
+00:00:45,080 --> 00:00:50,650
+To see how plausible that outcome was, step briefly into April 1453.
+
+14
+00:00:50,800 --> 00:00:56,640
+Civil wars, recurring plague, and the Crusader sack of 1204 had shrunk Constantinople
+
+15
+00:00:56,640 --> 00:00:58,890
+far below its medieval peak.
+
+16
+00:00:58,940 --> 00:01:03,560
+With no census surviving, historians usually estimate around fifty thousand
+
+17
+00:01:03,560 --> 00:01:06,010
+inhabitants across working neighbourhoods,
+
+18
+00:01:06,040 --> 00:01:10,590
+monasteries, and harbours interspersed with gardens and neglected ground.
+
+19
+00:01:10,980 --> 00:01:15,270
+Outside waited the twenty-one-year-old Sultan Mehmed II.
+
+20
+00:01:15,500 --> 00:01:20,080
+His new fortress of Rumeli Hisarı, raised on the European Bosphorus shore
+
+21
+00:01:20,080 --> 00:01:24,190
+in 1452, already choked traffic from the Black Sea.
+
+22
+00:01:24,560 --> 00:01:28,450
+Heavy artillery then opened fire against the western land walls,
+
+23
+00:01:28,720 --> 00:01:33,390
+led by a massive bronze bombard cast by the Hungarian founder Orban.
+
+24
+00:01:33,720 --> 00:01:36,450
+Cumbersome to haul and slow to cool and reload,
+
+25
+00:01:36,740 --> 00:01:41,200
+it fired sparingly, yet its heavy stone shot steadily battered the outer
+
+26
+00:01:41,200 --> 00:01:42,050
+defences.
+
+27
+00:01:42,580 --> 00:01:47,440
+Yet the Golden Horn stayed shut behind a heavy iron chain floated on wooden
+
+28
+00:01:47,440 --> 00:01:52,400
+buoys, keeping Ottoman vessels outside while Byzantine and Italian ships
+
+29
+00:01:52,400 --> 00:01:53,630
+sheltered within.
+
+30
+00:01:53,980 --> 00:01:59,570
+Around the twenty-second of April 1453, Mehmed bypassed the barrier by land.
+
+31
+00:01:59,700 --> 00:02:03,070
+Crews cleared a steep track across the hillside behind Galata,
+
+32
+00:02:03,360 --> 00:02:07,500
+skirting the Genoese quarter, and laid greased wooden planks and rollers
+
+33
+00:02:07,500 --> 00:02:09,330
+down towards the upper harbour.
+
+34
+00:02:09,460 --> 00:02:13,160
+Accounts differ sharply on both the exact route and the fleet’s size;
+
+35
+00:02:13,160 --> 00:02:16,970
+historians commonly treat several dozen lighter vessels,
+
+36
+00:02:17,200 --> 00:02:21,190
+often cited as roughly sixty to seventy in traditional estimates,
+
+37
+00:02:21,360 --> 00:02:23,290
+as plausible rather than certain.
+
+38
+00:02:23,660 --> 00:02:28,170
+Dragged by oxen and labourers under cover of artillery fire along the strait,
+
+39
+00:02:28,360 --> 00:02:30,990
+those hulls appeared inside the Horn by morning,
+
+40
+00:02:31,260 --> 00:02:35,740
+forcing Emperor Constantine XI to spread scarce defenders thinner along
+
+41
+00:02:35,740 --> 00:02:36,810
+the sea walls.
+
+42
+00:02:37,320 --> 00:02:42,290
+Even had that crossing failed, the siege would scarcely have ended overnight;
+
+43
+00:02:42,660 --> 00:02:46,820
+Ottoman artillery and infantry still outnumbered the garrison along the
+
+44
+00:02:46,820 --> 00:02:47,730
+land walls.
+
+45
+00:02:48,100 --> 00:02:52,000
+Historically, the final assault on the twenty-ninth of May broke the city
+
+46
+00:02:52,000 --> 00:02:55,650
+through combined exhaustion, sustained bombardment,
+
+47
+00:02:55,880 --> 00:02:59,560
+breaches across the defences, and the wounding of the Genoese commander
+
+48
+00:02:59,560 --> 00:03:04,470
+Giovanni Giustiniani, whose retreat shook morale at a decisive hour.
+
+49
+00:03:04,760 --> 00:03:08,910
+For our alternate timeline, suppose that combination tilts the other way:
+
+50
+00:03:09,340 --> 00:03:12,250
+stiffer resistance, relief fears from the West,
+
+51
+00:03:12,420 --> 00:03:17,540
+and arguments by Grand Vizier Çandarlı Halil Pasha persuade Mehmed to lift
+
+52
+00:03:17,540 --> 00:03:21,390
+the siege as a strategic pause rather than a permanent defeat.
+
+53
+00:03:22,040 --> 00:03:24,830
+Start with the question most viewers ask first:
+
+54
+00:03:25,160 --> 00:03:27,290
+what changes along the trade routes?
+
+55
+00:03:27,400 --> 00:03:31,760
+In this alternate timeline, Constantinople remains an independent Christian
+
+56
+00:03:31,760 --> 00:03:35,770
+port surrounded by Ottoman customs, overland highways,
+
+57
+00:03:36,000 --> 00:03:36,770
+and garrisons.
+
+58
+00:03:37,140 --> 00:03:39,270
+Which states feel the shift immediately?
+
+59
+00:03:39,540 --> 00:03:43,780
+Venice and Genoa, the maritime republics whose Black Sea colonies and grain
+
+60
+00:03:43,780 --> 00:03:47,090
+shipments rely on open passage through the straits,
+
+61
+00:03:47,300 --> 00:03:51,500
+alongside the Ottoman state itself and the Mamluk Sultanate controlling
+
+62
+00:03:51,500 --> 00:03:53,450
+Egypt’s Red Sea links.
+
+63
+00:03:53,800 --> 00:03:56,790
+To buy mercenaries, grain, and naval backing,
+
+64
+00:03:57,100 --> 00:04:01,260
+Byzantine emperors likely extend still broader commercial privileges to
+
+65
+00:04:01,260 --> 00:04:06,190
+Venetian and Genoese merchants, trading practical autonomy for survival.
+
+66
+00:04:06,360 --> 00:04:10,680
+Meanwhile, Ottoman administrators cannot unify the straits under one tax
+
+67
+00:04:10,680 --> 00:04:14,350
+regime, forcing negotiated tolls and tense truces.
+
+68
+00:04:14,720 --> 00:04:16,029
+What follows next?
+
+69
+00:04:16,279 --> 00:04:20,630
+Contrary to textbook myth, Europe’s push south along Africa does not halt.
+
+70
+00:04:20,779 --> 00:04:25,000
+Portuguese captains had already begun exploring the West African coast decades
+
+71
+00:04:25,000 --> 00:04:29,430
+before 1453, driven by competition, gold,
+
+72
+00:04:29,640 --> 00:04:31,630
+and direct Asian spice access.
+
+73
+00:04:31,820 --> 00:04:36,120
+In our actual history, Bartolomeu Dias rounded the Cape of Good Hope in
+
+74
+00:04:36,120 --> 00:04:40,770
+1488 and Vasco da Gama reached India in 1498;
+
+75
+00:04:41,200 --> 00:04:43,490
+those Atlantic ventures still unfold.
+
+76
+00:04:43,960 --> 00:04:48,340
+What shifts is the eastern bargain: Italian leverage in the Black Sea lingers
+
+77
+00:04:48,340 --> 00:04:52,820
+longer, raising the friction between land-based Ottoman power and maritime
+
+78
+00:04:52,820 --> 00:04:53,590
+Europe.
+
+79
+00:04:54,140 --> 00:04:58,460
+Now follow the second shift: what changes in the world of scholarship and
+
+80
+00:04:58,460 --> 00:04:59,010
+books?
+
+81
+00:04:59,160 --> 00:05:03,930
+Historically, the Italian Renaissance did not begin in 1453.
+
+82
+00:05:04,140 --> 00:05:07,530
+Greek scholars had been travelling west long before the siege.
+
+83
+00:05:07,900 --> 00:05:12,110
+Manuel Chrysoloras taught Greek in Florence around 1397,
+
+84
+00:05:12,260 --> 00:05:16,780
+and Cardinal Bessarion moved into the Latin Church orbit after the Council
+
+85
+00:05:16,780 --> 00:05:22,060
+of Florence in the late 1430s, donating his celebrated manuscript library
+
+86
+00:05:22,060 --> 00:05:24,530
+to Venice in 1468.
+
+87
+00:05:24,680 --> 00:05:29,110
+So Florence, Rome, and Venice are affected alongside Constantinople,
+
+88
+00:05:29,360 --> 00:05:32,650
+yet Italy’s universities, emerging printing houses,
+
+89
+00:05:32,920 --> 00:05:36,730
+and wealthy patrons keep driving humanist study regardless.
+
+90
+00:05:37,160 --> 00:05:41,330
+What changes in our alternate scenario is the circulation network.
+
+91
+00:05:41,660 --> 00:05:46,050
+Instead of monastic holdings dispersing abruptly through collapse and exile,
+
+92
+00:05:46,360 --> 00:05:49,810
+Greek manuscripts remain anchored inside working libraries,
+
+93
+00:05:50,140 --> 00:05:52,830
+churches, and court circles on the Bosphorus.
+
+94
+00:05:53,200 --> 00:05:55,950
+The consequence is a two-centred scholarly world:
+
+95
+00:05:56,360 --> 00:05:59,770
+students and envoys still travel across the Adriatic,
+
+96
+00:05:59,980 --> 00:06:02,550
+copying texts and translating philosophy,
+
+97
+00:06:02,800 --> 00:06:06,870
+but Constantinople competes with Italian cities for patronage and prestige,
+
+98
+00:06:07,260 --> 00:06:11,260
+preserving a livelier eastern centre for classical Greek learning longer
+
+99
+00:06:11,260 --> 00:06:12,930
+into the early modern age.
+
+100
+00:06:13,620 --> 00:06:17,870
+Look north across the Black Sea, and the political ripple grows sharper.
+
+101
+00:06:18,040 --> 00:06:20,830
+What changes here is religious legitimacy.
+
+102
+00:06:21,140 --> 00:06:25,510
+In actual history, Muscovy’s claim to be the Third Rome developed slowly,
+
+103
+00:06:25,780 --> 00:06:29,510
+rather than as an automatic consequence of 1453.
+
+104
+00:06:29,900 --> 00:06:35,360
+Grand Prince Ivan III strengthened ties to Byzantine prestige in 1472 by
+
+105
+00:06:35,360 --> 00:06:38,960
+marrying Zoe, later Sophia, Palaiologina,
+
+106
+00:06:38,960 --> 00:06:40,870
+niece of Constantine XI.
+
+107
+00:06:40,960 --> 00:06:44,030
+Decades later, in the early sixteenth century,
+
+108
+00:06:44,240 --> 00:06:48,920
+the monk Philotheus of Pskov articulated Moscow as the enduring seat of
+
+109
+00:06:48,920 --> 00:06:50,550
+Orthodox guardianship.
+
+110
+00:06:50,760 --> 00:06:53,050
+Which states feel the alternate timeline?
+
+111
+00:06:53,120 --> 00:06:56,500
+Principally Muscovy, alongside Hungary, Wallachia,
+
+112
+00:06:56,500 --> 00:06:59,510
+Moldavia, and Venice along the Balkan frontier.
+
+113
+00:06:59,860 --> 00:07:04,710
+With a living emperor and unbroken patriarchate still seated in Constantinople,
+
+114
+00:07:04,920 --> 00:07:09,290
+Moscow does not lose the capacity to imagine a sacred imperial mission,
+
+115
+00:07:09,520 --> 00:07:13,170
+yet claiming sole succession grows far more contested.
+
+116
+00:07:13,220 --> 00:07:18,100
+Meanwhile, Balkan rulers gain a potent diplomatic emblem for rallying alliances
+
+117
+00:07:18,100 --> 00:07:20,410
+and resisting Ottoman advance.
+
+118
+00:07:20,580 --> 00:07:23,450
+The downstream consequence is a more crowded,
+
+119
+00:07:23,560 --> 00:07:28,580
+cautious eastern European arena, even though symbolic defiance still cannot
+
+120
+00:07:28,580 --> 00:07:32,830
+replenish Byzantium’s treasury or guarantee decades of safety.
+
+121
+00:07:33,420 --> 00:07:37,070
+Now turn to the state most profoundly reshaped of all:
+
+122
+00:07:37,320 --> 00:07:39,010
+the Ottoman Empire itself.
+
+123
+00:07:39,140 --> 00:07:40,450
+What changes first?
+
+124
+00:07:40,660 --> 00:07:42,470
+The geography of the capital.
+
+125
+00:07:42,900 --> 00:07:48,360
+Before 1453, the Ottomans already possessed a maturing urban and administrative
+
+126
+00:07:48,360 --> 00:07:49,250
+tradition.
+
+127
+00:07:49,420 --> 00:07:52,650
+Bursa had served as an early fourteenth-century capital,
+
+128
+00:07:52,900 --> 00:07:57,360
+while Edirne functioned as the principal European seat of governance before
+
+129
+00:07:57,360 --> 00:07:58,230
+the conquest.
+
+130
+00:07:58,720 --> 00:08:01,710
+If Constantinople remains outside Ottoman hands,
+
+131
+00:08:01,940 --> 00:08:05,930
+Edirne very likely serves as the dynasty’s primary capital far longer,
+
+132
+00:08:06,220 --> 00:08:09,090
+expanding along its river valleys with new palaces,
+
+133
+00:08:09,240 --> 00:08:14,000
+barracks, and judicial centres, while Bursa continues thriving as a powerhouse
+
+134
+00:08:14,000 --> 00:08:17,670
+of silk commerce, charitable endowments, and scholarship.
+
+135
+00:08:17,980 --> 00:08:20,270
+Which neighbouring regions feel that shift?
+
+136
+00:08:20,420 --> 00:08:24,510
+The Balkans, Hungary, and Anatolia, because imperial roads,
+
+137
+00:08:24,700 --> 00:08:29,170
+tax collection, and diplomatic embassies orient themselves around inland
+
+138
+00:08:29,440 --> 00:08:31,170
+Thrace rather than the Bosphorus.
+
+139
+00:08:31,560 --> 00:08:33,990
+Crucially, Ottoman growth does not stall.
+
+140
+00:08:34,159 --> 00:08:38,630
+Architects, jurists, and scholars still rise within an expanding state,
+
+141
+00:08:38,940 --> 00:08:42,750
+yet without a single harbour-capital anchoring both Europe and Asia,
+
+142
+00:08:43,020 --> 00:08:47,220
+their monuments and institutions disperse across several cities at a different
+
+143
+00:08:47,220 --> 00:08:49,070
+scale and political rhythm.
+
+144
+00:08:49,520 --> 00:08:53,050
+Place that alternative map beside actual history,
+
+145
+00:08:53,160 --> 00:08:57,110
+and the scale of what followed 1453 becomes clear.
+
+146
+00:08:57,240 --> 00:09:00,030
+The conquest did not invent Ottoman civilisation;
+
+147
+00:09:00,260 --> 00:09:05,330
+it handed an expanding empire an unmatched capital fusing deep-water harbours,
+
+148
+00:09:05,480 --> 00:09:08,830
+overland crossroads, and Roman imperial legacy.
+
+149
+00:09:09,180 --> 00:09:13,310
+Mehmed II repopulated the city through two distinct policies:
+
+150
+00:09:13,620 --> 00:09:17,770
+voluntary migration drawn by tax exemptions and property incentives,
+
+151
+00:09:18,060 --> 00:09:21,120
+and compulsory resettlement, known as sürgün,
+
+152
+00:09:21,120 --> 00:09:25,520
+relocating Muslim, Christian, and Jewish households from Anatolia and the
+
+153
+00:09:25,520 --> 00:09:25,960
+Balkans.
+
+154
+00:09:25,960 --> 00:09:31,790
+Harbours reopened, hans multiplied, and the Grand Bazaar emerged gradually,
+
+155
+00:09:31,960 --> 00:09:34,990
+expanding from early vaulted stone market halls,
+
+156
+00:09:35,100 --> 00:09:39,390
+the bedestens, into covered streets linking caravan routes to sea docks.
+
+157
+00:09:39,720 --> 00:09:44,800
+Completed in 1470, the Fatih Complex joined a mosque with the Sahn-ı Seman
+
+158
+00:09:44,800 --> 00:09:49,170
+colleges, a darüşşifa hospital, an imaret public kitchen,
+
+159
+00:09:49,420 --> 00:09:51,950
+and libraries under the vakıf endowment system.
+
+160
+00:09:52,280 --> 00:09:57,580
+In the early 1470s, the Timurid-trained astronomer and mathematician Ali
+
+161
+00:09:57,580 --> 00:10:02,540
+Qushji arrived in Istanbul, teaching mathematical sciences in its leading
+
+162
+00:10:02,540 --> 00:10:03,490
+madrasas.
+
+163
+00:10:03,820 --> 00:10:08,060
+A century later, Mimar Sinan reshaped the skyline and water supply with
+
+164
+00:10:08,060 --> 00:10:11,210
+aqueducts, bridges, and the Süleymaniye Complex,
+
+165
+00:10:11,620 --> 00:10:15,790
+completed in 1557, integrating mosque, colleges,
+
+166
+00:10:15,940 --> 00:10:18,310
+hospital, bathhouse, and public kitchen.
+
+167
+00:10:18,680 --> 00:10:23,720
+Without 1453, Ottoman architects and scholars could still have built lasting
+
+168
+00:10:23,720 --> 00:10:28,520
+work in Edirne or Bursa, yet within a very different urban and political
+
+169
+00:10:28,520 --> 00:10:29,210
+setting.
+
+170
+00:10:29,900 --> 00:10:33,250
+Place those two maps side by side one final time.
+
+171
+00:10:33,360 --> 00:10:37,640
+Neither version erases a civilisation, and neither turns on a single stray
+
+172
+00:10:37,640 --> 00:10:39,410
+oar or broken wheel.
+
+173
+00:10:39,500 --> 00:10:43,200
+Instead, each traces what happens when a crossroads changes hands,
+
+174
+00:10:43,200 --> 00:10:45,210
+or keeps its old masters.
+
+175
+00:10:45,640 --> 00:10:50,000
+On one sheet, Istanbul grows into the monumental anchor linking Ottoman
+
+176
+00:10:50,000 --> 00:10:53,630
+institutions, caravan commerce, and three continents.
+
+177
+00:10:53,960 --> 00:10:57,530
+On the other, Constantinople breathes on behind ancient walls,
+
+178
+00:10:57,780 --> 00:11:01,590
+steering merchants, scholars, and rival crowns onto quieter,
+
+179
+00:11:01,820 --> 00:11:03,130
+more divided paths.
+
+180
+00:11:03,440 --> 00:11:06,000
+The same peninsula rests on the same waters.
+
+181
+00:11:06,000 --> 00:11:11,060
+Look closely, though, and the world around it belongs to two entirely different
+
+182
+00:11:11,060 --> 00:11:11,730
+futures.

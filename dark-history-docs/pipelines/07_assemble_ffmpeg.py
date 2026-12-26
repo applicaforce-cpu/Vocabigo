@@ -1,15 +1,16 @@
 """Anlatim + kisik muzik (ducking), iki gecisli loudnorm, video ile birlestirme."""
 import json, re, shutil, subprocess
-from textlib import EP, ROOT
+from textlib import EP, ROOT, TAG
 
 A = json.loads((ROOT / "config/brand_style.json").read_text(encoding="utf-8"))["audio"]
 ffmpeg = shutil.which("ffmpeg")
 run = lambda *a: subprocess.run([ffmpeg, "-hide_banner", "-y", *map(str, a)], capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stderr
 ren = EP / "renders"
-narr = EP / "audio/mini_pilot/narration.wav"
-dur = json.loads((EP / "audio/mini_pilot/alignment.json").read_text(encoding="utf-8"))["duration"]
+narr = EP / f"audio/{TAG}/narration.wav"
+dur = json.loads((EP / f"audio/{TAG}/alignment.json").read_text(encoding="utf-8"))["duration"]
 src = json.loads((EP / "02_sources.json").read_text(encoding="utf-8"))
 music = next((EP / a["file"] for a in src["assets"] if a["id"] == "music"), None)
+name = "ep001_final" if TAG == "full" else "mini_pilot"
 mix = ren / "mix.wav"
 if music:
     run("-i", narr, "-stream_loop", "-1", "-i", music, "-filter_complex",
@@ -23,6 +24,6 @@ m = json.loads(re.findall(r"\{[^{}]+\}", run("-i", mix, "-af", f"loudnorm={targe
 norm = (f"loudnorm={target}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
         f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
 run("-i", ren / "mini_video.mp4", "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "23", "-preset", "medium", "-pix_fmt", "yuv420p", "-af", norm, "-c:a", "aac", "-b:a", "192k",
-    "-ar", "48000", "-movflags", "+faststart", "-shortest", ren / "mini_pilot.mp4")
-shutil.copy(EP / "audio/mini_pilot/narration.srt", ren / "mini_pilot.srt")
-print("tamam", ren / "mini_pilot.mp4")
+    "-ar", "48000", "-movflags", "+faststart", "-shortest", ren / f"{name}.mp4")
+shutil.copy(EP / f"audio/{TAG}/narration.srt", ren / f"{name}.srt")
+print("tamam", ren / f"{name}.mp4")

@@ -1,4 +1,6 @@
 """display_text -> tts_text katmani. Senaryo, ekran yazisi ve SRT hep display_text kullanir."""
+import os as _os
+TAG = _os.environ.get("TAG", "mini_pilot")  # mini_pilot | full
 import json, re
 from pathlib import Path
 

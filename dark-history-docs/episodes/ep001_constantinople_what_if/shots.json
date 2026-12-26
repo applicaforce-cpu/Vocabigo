@@ -1,0 +1,546 @@
+[
+ {
+  "scene": "s01_1",
+  "word": null,
+  "img": "@split"
+ },
+ {
+  "scene": "s01_4",
+  "word": null,
+  "img": "@cross"
+ },
+ {
+  "scene": "s02_1",
+  "word": null,
+  "img": "g03_city_dusk",
+  "move": 0,
+  "cap": [
+   "April",
+   "CONSTANTINOPLE · APRIL 1453",
+   null
+  ]
+ },
+ {
+  "scene": "s02_1",
+  "word": "With",
+  "img": "g08_decayed_city",
+  "move": 1,
+  "cap": [
+   "fifty",
+   "~50,000",
+   "Modern estimate · no census survives"
+  ]
+ },
+ {
+  "scene": "s02_2",
+  "word": null,
+  "img": "g02_tent",
+  "move": 2,
+  "cap": [
+   "Sultan",
+   "SULTAN MEHMED II",
+   "21 years old in 1453"
+  ]
+ },
+ {
+  "scene": "s02_2",
+  "word": "His",
+  "img": "g09_rumeli",
+  "move": 3,
+  "cap": [
+   "Rumeli",
+   "RUMELİ HİSARI",
+   "European shore of the Bosphorus · 1452"
+  ]
+ },
+ {
+  "scene": "s02_3",
+  "word": null,
+  "img": "g01_cannon",
+  "move": 4,
+  "cap": [
+   "Orban",
+   "ORBAN",
+   "Bronze bombard · illustrative reconstruction"
+  ]
+ },
+ {
+  "scene": "s02_4",
+  "word": null,
+  "img": "@timebar"
+ },
+ {
+  "scene": "s03_1",
+  "word": null,
+  "img": "g10_chain",
+  "move": 0,
+  "cap": [
+   "chain",
+   "THE CHAIN",
+   "Across the Golden Horn"
+  ]
+ },
+ {
+  "scene": "s03_2",
+  "word": null,
+  "img": "g11_overland",
+  "move": 1,
+  "cap": [
+   "Around",
+   "22 APRIL 1453",
+   "Ships over land"
+  ]
+ },
+ {
+  "scene": "s03_2",
+  "word": "Accounts",
+  "img": "g11_overland",
+  "move": 4
+ },
+ {
+  "scene": "s03_3",
+  "word": null,
+  "img": "g11_overland",
+  "move": 3
+ },
+ {
+  "scene": "s03_3",
+  "word": "appeared",
+  "img": "g12_in_the_horn",
+  "move": 2
+ },
+ {
+  "scene": "s04_1",
+  "word": null,
+  "img": "g13_land_walls",
+  "move": 5
+ },
+ {
+  "scene": "s04_2",
+  "word": null,
+  "img": "g14_breach",
+  "move": 2,
+  "cap": [
+   "May",
+   "29 MAY 1453",
+   null
+  ]
+ },
+ {
+  "scene": "s04_2",
+  "word": "wounding",
+  "img": "g14_breach",
+  "move": 0,
+  "cap": [
+   "Giovanni",
+   "GIOVANNI GIUSTINIANI",
+   "Genoese commander"
+  ]
+ },
+ {
+  "scene": "s04_3",
+  "word": null,
+  "img": "g13_land_walls",
+  "move": 4
+ },
+ {
+  "scene": "s04_3",
+  "word": "arguments",
+  "img": "g02_tent",
+  "move": 5,
+  "cap": [
+   "Çandarlı",
+   "ÇANDARLI HALIL PASHA",
+   "Grand Vizier"
+  ]
+ },
+ {
+  "scene": "s04_3",
+  "word": "lift",
+  "img": "g15_siege_lifted",
+  "move": 1,
+  "cap": [
+   "lift",
+   "ALTERNATE TIMELINE",
+   "The siege is lifted"
+  ]
+ },
+ {
+  "scene": "s05_1",
+  "word": null,
+  "img": "g06_byzantine_enclave",
+  "move": 0
+ },
+ {
+  "scene": "s05_1",
+  "word": "In",
+  "img": "g16_italian_harbour",
+  "move": 1
+ },
+ {
+  "scene": "s05_2",
+  "word": null,
+  "img": "g16_italian_harbour",
+  "move": 3,
+  "cap": [
+   "Venice",
+   "VENICE · GENOA",
+   null
+  ]
+ },
+ {
+  "scene": "s05_2",
+  "word": "Black",
+  "img": "g19_black_sea",
+  "move": 2
+ },
+ {
+  "scene": "s05_3",
+  "word": null,
+  "img": "g17_customs",
+  "move": 0,
+  "cap": [
+   "privileges",
+   "TRADE PRIVILEGES",
+   null
+  ]
+ },
+ {
+  "scene": "s05_3",
+  "word": "Meanwhile",
+  "img": "g17_customs",
+  "move": 4
+ },
+ {
+  "scene": "s05_4",
+  "word": null,
+  "img": "g18_caravel",
+  "move": 5
+ },
+ {
+  "scene": "s05_4",
+  "word": "Portuguese",
+  "img": "g18_caravel",
+  "move": 1
+ },
+ {
+  "scene": "s05_4",
+  "word": "Bartolomeu",
+  "img": "g18_caravel",
+  "move": 2,
+  "cap": [
+   "Bartolomeu",
+   "1488 · 1498",
+   "Dias rounds the Cape · da Gama reaches India"
+  ]
+ },
+ {
+  "scene": "s05_5",
+  "word": null,
+  "img": "g19_black_sea",
+  "move": 3
+ },
+ {
+  "scene": "s06_1",
+  "word": null,
+  "img": "g04_scriptorium",
+  "move": 0
+ },
+ {
+  "scene": "s06_2",
+  "word": null,
+  "img": "g20_florence",
+  "move": 2,
+  "cap": [
+   "Manuel",
+   "MANUEL CHRYSOLORAS",
+   "Florence, c. 1397"
+  ]
+ },
+ {
+  "scene": "s06_2",
+  "word": "Cardinal",
+  "img": "g21_venice_books",
+  "move": 6,
+  "cap": [
+   "Cardinal",
+   "CARDINAL BESSARION",
+   "Library given to Venice, 1468"
+  ]
+ },
+ {
+  "scene": "s06_2",
+  "word": "So",
+  "img": "g20_florence",
+  "move": 4
+ },
+ {
+  "scene": "s06_3",
+  "word": null,
+  "img": "g07_crossroads",
+  "move": 2
+ },
+ {
+  "scene": "s06_4",
+  "word": null,
+  "img": "g04_scriptorium",
+  "move": 1
+ },
+ {
+  "scene": "s06_5",
+  "word": null,
+  "img": "g21_venice_books",
+  "move": 6
+ },
+ {
+  "scene": "s06_5",
+  "word": "Constantinople",
+  "img": "g06_byzantine_enclave",
+  "move": 3
+ },
+ {
+  "scene": "s07_1",
+  "word": null,
+  "img": "g22_moscow_wedding",
+  "move": 0,
+  "cap": [
+   "Third",
+   "THE THIRD ROME",
+   null
+  ]
+ },
+ {
+  "scene": "s07_2",
+  "word": null,
+  "img": "g22_moscow_wedding",
+  "move": 1,
+  "cap": [
+   "Ivan",
+   "IVAN III · SOPHIA PALAIOLOGINA",
+   "Married 1472"
+  ]
+ },
+ {
+  "scene": "s07_2",
+  "word": "Decades",
+  "img": "g23_pskov_monk",
+  "move": 2,
+  "cap": [
+   "Philotheus",
+   "PHILOTHEUS OF PSKOV",
+   "Early 16th century"
+  ]
+ },
+ {
+  "scene": "s07_3",
+  "word": null,
+  "img": "g23_pskov_monk",
+  "move": 5
+ },
+ {
+  "scene": "s07_4",
+  "word": null,
+  "img": "g06_byzantine_enclave",
+  "move": 4
+ },
+ {
+  "scene": "s07_4",
+  "word": "Meanwhile,",
+  "img": "g24_balkan_council",
+  "move": 0
+ },
+ {
+  "scene": "s07_4",
+  "word": "downstream",
+  "img": "g24_balkan_council",
+  "move": 3
+ },
+ {
+  "scene": "s08_1",
+  "word": null,
+  "img": "g27_edirne_court",
+  "move": 1,
+  "cap": [
+   "capital",
+   "THE CAPITAL",
+   null
+  ]
+ },
+ {
+  "scene": "s08_2",
+  "word": null,
+  "img": "g25_bursa",
+  "move": 0,
+  "cap": [
+   "Bursa",
+   "BURSA",
+   "Early 14th-century capital"
+  ]
+ },
+ {
+  "scene": "s08_2",
+  "word": "Edirne",
+  "img": "g26_edirne",
+  "move": 2,
+  "cap": [
+   "Edirne",
+   "EDIRNE",
+   "European seat of government"
+  ]
+ },
+ {
+  "scene": "s08_3",
+  "word": null,
+  "img": "g26_edirne",
+  "move": 5
+ },
+ {
+  "scene": "s08_3",
+  "word": "while",
+  "img": "g25_bursa",
+  "move": 4
+ },
+ {
+  "scene": "s08_4",
+  "word": null,
+  "img": "g27_edirne_court",
+  "move": 3
+ },
+ {
+  "scene": "s08_5",
+  "word": null,
+  "img": "g34_master_plans",
+  "move": 0
+ },
+ {
+  "scene": "s08_5",
+  "word": "yet",
+  "img": "g32_qushji",
+  "move": 5
+ },
+ {
+  "scene": "s09_1",
+  "word": null,
+  "img": "g33_suleymaniye",
+  "move": 1
+ },
+ {
+  "scene": "s09_1",
+  "word": "handed",
+  "img": "g28_new_capital",
+  "move": 7
+ },
+ {
+  "scene": "s09_2",
+  "word": null,
+  "img": "g29_settlers",
+  "move": 0,
+  "cap": [
+   "sürgün",
+   "SÜRGÜN",
+   "Compulsory resettlement"
+  ]
+ },
+ {
+  "scene": "s09_3",
+  "word": null,
+  "img": "g16_italian_harbour",
+  "move": 4
+ },
+ {
+  "scene": "s09_3",
+  "word": "Grand",
+  "img": "g30_bazaar",
+  "move": 2,
+  "cap": [
+   "Grand",
+   "THE GRAND BAZAAR",
+   null
+  ]
+ },
+ {
+  "scene": "s09_4",
+  "word": null,
+  "img": "g31_fatih",
+  "move": 3,
+  "cap": [
+   "1470",
+   "FATIH COMPLEX",
+   "Completed 1470"
+  ]
+ },
+ {
+  "scene": "s09_5",
+  "word": null,
+  "img": "g32_qushji",
+  "move": 1,
+  "cap": [
+   "Ali",
+   "ALI QUSHJI",
+   "Astronomer and mathematician"
+  ]
+ },
+ {
+  "scene": "s09_6",
+  "word": null,
+  "img": "g34_master_plans",
+  "move": 4,
+  "cap": [
+   "Mimar",
+   "MIMAR SINAN",
+   null
+  ]
+ },
+ {
+  "scene": "s09_6",
+  "word": "Süleymaniye",
+  "img": "g33_suleymaniye",
+  "move": 5,
+  "cap": [
+   "Süleymaniye",
+   "SÜLEYMANİYE",
+   "1557"
+  ]
+ },
+ {
+  "scene": "s09_7",
+  "word": null,
+  "img": "g26_edirne",
+  "move": 0
+ },
+ {
+  "scene": "s10_1",
+  "word": null,
+  "img": "@split"
+ },
+ {
+  "scene": "s10_1",
+  "word": "Instead,",
+  "img": "g36_parchment",
+  "move": 2
+ },
+ {
+  "scene": "s10_2",
+  "word": null,
+  "img": "g33_suleymaniye",
+  "move": 3
+ },
+ {
+  "scene": "s10_2",
+  "word": "other,",
+  "img": "g06_byzantine_enclave",
+  "move": 1
+ },
+ {
+  "scene": "s10_2",
+  "word": "same",
+  "img": "g35_same_waters",
+  "move": 5
+ },
+ {
+  "scene": "s10_3",
+  "word": null,
+  "img": "g35_same_waters",
+  "move": 0
+ }
+]
