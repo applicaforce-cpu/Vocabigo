@@ -25,7 +25,11 @@ class Scene:
         self.n1, self.n2 = noise(71, 90, sh, 3), noise(72, 90, sh, 3)
         self.jit = noise(73, 220, sh)
         Y, X = np.mgrid[0:1920, 0:1920].astype(np.float32)
-        self.X, self.Y = X, Y
+        self.legend = text_layer([("TIDE RANGE", 560, 846, 28, 0.9), ("today, average", 1330, 846, 28, 0.9),
+                                  ("Sun only", 1710, 846, 28, 1.0)])
+        for x, col in ((1290, (214, 190, 160)), (1674, (110, 178, 240))):
+            cv2.line(self.legend[0], (x, 866), (x + 26, 866), tuple(v / 255 for v in col), 2, cv2.LINE_AA)
+            cv2.line(self.legend[1], (x, 866), (x + 26, 866), 1.0, 2, cv2.LINE_AA)
 
     def frame(self, t):
         u = smooth(-1.0, DUR + 1.0, t)
@@ -57,23 +61,30 @@ class Scene:
         # bulut golgesi ve gunes piriltisi
         shade = smooth(0.45, 0.75, g(np.roll(self.jit, int(t * 70), 1)))
         c *= (1 - 0.14 * shade)[..., None]
-        return self.panel(c, t)
+        return c
 
-    def panel(self, c, t):
-        a = smooth(3.0, 3.8, t)
+    def overlay(self, c, t):
+        """Alt kenarda koyu degrade bant icine gomulu ince cizgili gelgit grafigi (sanal kameradan sonra)."""
+        t0 = word("coast", "sun", 2.5)
+        a = float(smooth(t0, t0 + 0.9, t))
         if a <= 0:
             return c
-        x0, y0, pw, ph = 1140, 700, 720, 290
-        box = c[y0:y0 + ph, x0:x0 + pw]
-        lay = ((box * 0.28 + np.array([0.09, 0.05, 0.025], np.float32) * 0.72) * 255).clip(0, 255).astype(np.uint8)
-        xs = np.linspace(30, pw - 30, 300)
-        ph_ = xs / 52 - t * 1.6
-        for amp, col, th in ((66.0, (216, 183, 140), 2), (66.0 * 0.46, (76, 178, 255), 4)):
-            pts = np.stack([xs, 165 - np.sin(ph_) * amp], 1).astype(np.int32)
-            n = max(2, int(300 * smooth(3.3, 5.0, t)))
+        band = smooth(760, 940, YY) * 0.86 * a
+        c = c * (1 - band)[..., None] + (band[..., None] * np.array([0.055, 0.030, 0.016], np.float32))
+        lay = np.zeros((H, W, 3), np.uint8)
+        xs = np.linspace(560, 1840, 500)
+        ph = xs / 76 - t * 1.35
+        base = 952
+        grid = np.zeros((H, W), np.uint8)
+        for y in (base - 62, base, base + 62):
+            cv2.line(grid, (560, y), (1840, y), 60, 1, cv2.LINE_AA)
+        n = max(2, int(500 * smooth(t0 + 0.2, t0 + 2.2, t)))
+        cols = ((214, 190, 160), (110, 178, 240))     # BGR: bugun, yalniz Gunes
+        for amp, col, th in ((62.0, cols[0], 2), (62.0 * 0.46, cols[1], 3)):
+            pts = np.stack([xs, base - np.sin(ph) * amp], 1).astype(np.int32)
             cv2.polylines(lay, [pts[:n]], False, col, th, cv2.LINE_AA)
-        cv2.putText(lay, "TIDE HEIGHT (schematic)", (30, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.72, (242, 237, 229), 1, cv2.LINE_AA)
-        cv2.putText(lay, "today (average)", (30, 268), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (216, 183, 140), 1, cv2.LINE_AA)
-        cv2.putText(lay, "Sun only", (470, 268), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (76, 178, 255), 2, cv2.LINE_AA)
-        c[y0:y0 + ph, x0:x0 + pw] = mix(box, lay.astype(np.float32) / 255, float(a))
-        return c
+        c = c + grid[..., None].astype(np.float32) / 255 * a * 0.6
+        l = lay.astype(np.float32) / 255
+        c = mix(c, l, np.clip(l.max(2) * 1.6, 0, 1) * a)
+        rgb, al = self.legend
+        return mix(c, rgb, al * a)

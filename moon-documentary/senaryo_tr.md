@@ -1,18 +1,17 @@
-# Ay yarın yok olsaydı? — Türkçe metin ve sahne planı (ONAYLANDI)
+# Ay yarın yok olsaydı? — v2 metin ve çekim planı (ONAY BEKLİYOR)
 
-İngilizce seslendirme metni ve altyazılar `script.py` içinde. Film 90 sn; aşağıdaki süreler ilk tahmindir.
-
-| # | Görsel | Süre | Anlatım | Hareket |
+| Sahne | Süre | İngilizce | Türkçe | Alt çekimler |
 |---|---|---|---|---|
-| 1 | Astronot | 8 sn | İnsanlar Ay'da yürüdü, oradan dönüp evine baktı. Peki yarın o zemin hiç var olmamış gibi kaybolsaydı? | 3B kamera, zemin perspektifi, dönen Dünya bulutları (testte var) |
-| 2 | Uzaydan 3B (yeni üretim) | 6 sn | Ay bir anda yok oluyor. Patlama yok, enkaz yok: yalnızca yokluk. | Dönen Dünya, yörüngedeki Ay, Dünya'ya dalış (testte var) |
-| 3 | Ay ve okyanus | 10 sn | Yaklaşık 1,3 saniye sonra Dünya'dan bakan biri ışığın söndüğünü görür. Denizdeki altın yol silinir. | Dalgalar, serpinti, Ay'ın sönüşü, yıldızların belirmesi (testte var) |
-| 4 | Samanyolu ve dağlar | 8 sn | Geceler çok daha karanlık. Yıldızlar yerinde; hatta artık daha kolay görünüyorlar. | Akan bulut denizi, göz kırpan yıldızlar, ay ışıklı → aysız geçiş |
-| 5 | Kayalık kıyı (havadan) | 9 sn | Gelgitler bitmez. Güneş de denizleri çeker; etkisi Ay'ınkinin kabaca yarısı kadardır. Ama sular eskisi kadar yükselip alçalmaz. | Köpük ve dalga akışı, kıyıdaki su çizgisinin daralması |
-| 6 | Fırtınalı kıyı | 8 sn | Kıyıda yaşayan pek çok canlı, hayatını bu ritme göre kurdu. Ritim zayıflayınca onların dünyası da değişir. | Akan su, bulut, sis, yağmur, şimşek (testte var) |
-| 7 | Deniz kaplumbağaları | 8 sn | Yavrular denizi, kara tarafından daha aydınlık olan ufka bakarak bulur. Ay olmasa da bu fark büyük ölçüde sürebilir; asıl tehlike yapay ışıklardır. | Ay yansımasının sönmesi, su, kum üzerinde ağır kamera (hayvanlar deforme edilmeyecek) |
-| 8 | Kutup ışığı | 7 sn | Bazı şeyler ise değişmez. Kutup ışıkları Güneş'ten gelen parçacıklarla oluşur; Ay'a ihtiyaç duymaz. | Bağımsız dalgalanan ışık perdeleri ve su yansıması |
-| 9 | Ay ve Dünya ufku | 10 sn | Uzun vadede Dünya'nın eksen eğikliği daha fazla oynayabilir. Ne kadar? Eski çalışmalar çok büyük sapmalar öngördü, yenileri daha sınırlı değişimler buluyor. Bu konu kesinleşmiş değil. | Eksen çizgisi, eğilen 3B Dünya ("temsilî" etiketi) |
+| hook | 4.6 sn | What if that ground simply wasn't there tomorrow? | Peki yarın o zemin yerinde olmasaydı? | okyanusta isik soner → astronot yakin → genis, geri cekilme |
+| astronaut | 6.7 sn | People have walked on the Moon, and looked back from it towards home. / Now take it away. | İnsanlar Ay'da yürüdü ve oradan dönüp evine baktı. / Şimdi onu ortadan kaldırın. | genis plan, baslik → Dunya detayi → zemin ve ayak izleri, ters yon |
+| space | 9.4 sn | In an instant, the Moon is gone. / No explosion. No debris. Only absence. / But Earth doesn't know yet. | Ay bir anda yok oluyor. / Patlama yok, enkaz yok. Yalnızca yokluk. / Ama Dünya henüz bilmiyor. | Ay detayi, gozun onunde yok olur → genis yorunge: enkaz yok → Ay'in bos kalan yeri → Dunya'ya yaklasma |
+| moon_ocean | 12.5 sn | For about 1.3 seconds, nothing changes. / Then the light goes out, and the golden path across the sea disappears. / So how dark is the night now? | Yaklaşık 1,3 saniye boyunca hiçbir şey değişmiyor. / Sonra ışık sönüyor ve denizdeki altın yol siliniyor. / Peki gece şimdi ne kadar karanlık? | genis plan → Ay detayi → genis: isik soner → yansima detayi → karanlik gokyuzu |
+| milkyway | 8.5 sn | Far darker. Yet the stars remain, easier to see than before. / The sea, however, has noticed something else. | Çok daha karanlık. Ama yıldızlar yerinde; artık daha kolay görünüyorlar. / Deniz ise başka bir şeyi fark etti. | genis → Samanyolu detayi → bulut denizi, yana kayma |
+| coast | 14.3 sn | The tides don't stop. / The Sun pulls on the oceans too, about half as strongly as the Moon did. / But the water no longer rises and falls as far. For life on the shore, that matters. | Gelgitler bitmiyor. / Güneş de denizleri çekiyor; etkisi Ay'ınkinin kabaca yarısı. / Ama sular artık o kadar yükselip alçalmıyor. Kıyıdaki yaşam için bu önemli. | genis hava cekimi → gelgit bandi → kopuk detayi → geri cekilme |
+| storm | 9.5 sn | Many creatures have built their lives around that rhythm. / When it weakens, their world changes. Some are only just hatching. | Pek çok canlı hayatını bu ritme göre kurdu. / Ritim zayıflayınca dünyaları değişiyor. Bazıları daha yumurtadan yeni çıkıyor. | genis → dalga detayi → ufka yaklasma |
+| turtles | 12.4 sn | Young sea turtles head for the brighter horizon over the ocean. / That difference may largely survive without the Moon. / The greater danger is our own light. | Yavru deniz kaplumbağaları denizin daha aydınlık ufkuna yöneliyor. / Bu fark Ay olmasa da büyük ölçüde sürebilir. / Asıl tehlike bizim yaktığımız ışıklar. | genis kumsal → deniz ufku ve yansima → kaplumbaga, yavas kaydirma → karadaki isiklar |
+| aurora | 10.4 sn | Overhead, something carries on as before. / The aurora is lit by particles from the Sun. It never needed the Moon. Earth's balance might. | Yukarıda ise bir şey eskisi gibi sürüyor. / Kutup ışıkları Güneş'ten gelen parçacıklarla oluşuyor; Ay'a hiç ihtiyaç duymadı. Dünya'nın dengesi ise duyabilir. | gokyuzunden asagi tilt → isik perdesi detayi → dag ve yansima |
+| tilt | 14.6 sn | Over very long spans, Earth's tilt could wander more. / How much? Early studies predicted wild swings. Later ones found something more limited. / The question is still open. | Çok uzun sürelerde Dünya'nın eksen eğikliği daha fazla oynayabilir. / Ne kadar? İlk çalışmalar büyük sapmalar öngördü; sonrakiler daha sınırlı buldu. / Soru hâlâ açık. | Aysiz ufuk → Dunya ve eksen → eksen ve belirsizlik yayi → geri cekilme |
 
 ## Bilim notları
 - **Doğrulandı:** Güneş gelgitleri Ay gelgitlerinin yaklaşık yarısı (NOAA, https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html).

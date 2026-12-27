@@ -3,3 +3,4 @@ out/
 models/
 assets/
 __pycache__/
+renders/

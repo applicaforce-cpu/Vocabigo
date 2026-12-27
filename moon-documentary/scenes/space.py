@@ -2,7 +2,7 @@
 from common import *
 
 DUR = duration("space", 6.5)
-T_GONE = 2.0
+T_GONE = word("space", "gone", 2.0) - 0.1
 
 
 def tex(name, alpha=False):
@@ -44,7 +44,7 @@ class Scene:
 
     def frame(self, t):
         u = smooth(-0.5, DUR + 0.3, t)
-        dive = smooth(T_GONE + 0.7, DUR + 0.6, t)
+        dive = smooth(word("space", "but", T_GONE + 0.7) - 0.2, DUR + 0.6, t)
         ro = np.array([0.55 - 0.5 * u, 0.75 - 0.3 * u, 6.6 - 2.0 * u - 1.6 * dive])
         look = np.array([0.55 * (1 - dive), 0.05, 0])
         f = norm(look - ro)
@@ -98,23 +98,15 @@ class Scene:
             if hit[y, x] and th[y, x] < dist[i]:
                 continue
             cv2.circle(lay, (x, y), 1, 1.0, -1, cv2.LINE_AA)
-        flash = np.exp(-max(t - T_GONE, 0) * 2.2) * (t >= T_GONE)
-        c += (lay * (0.22 + 0.45 * flash) * (1 - 0.6 * dive))[..., None] * np.array([1.0, 0.82, 0.62], np.float32)
+        # yorunge cizgisi Ay ile birlikte 0,6 sn icinde erir
+        fade = 1 - smooth(T_GONE, T_GONE + 0.6, t)
+        c += (lay * 0.22 * fade)[..., None] * np.array([1.0, 0.82, 0.62], np.float32)
 
-        if t < T_GONE + 0.05:
+        if t < T_GONE:
             mhit, mth, mn, mclose, mb = self.sphere(ro, rd, mp, 0.27)
             msd = mn @ self.sun.astype(np.float32)
             m = self.sample(self.moon, mn, 0.0) * (np.maximum(msd, 0) * 1.35 + 0.025)[..., None]
             front = mhit & (~hit | (mth < th))
             a = np.clip((0.27 - mclose) * 500, 0, 1) * front
             c = mix(c, m, a.astype(np.float32))
-        if t >= T_GONE:                                # patlama yok, parcacik yok: yalnizca yoklugu isaretle
-            v = mp - ro
-            z = v @ f
-            x = ((v @ r) / (z * tf * W / H) + 1) * W / 2
-            y = (1 - (v @ up) / (z * tf)) * H / 2
-            rad = 0.27 / (z * tf) * H / 2
-            d = np.hypot(XX - x, YY - y)
-            ring = np.exp(-((d - rad) / 1.6) ** 2) * (np.sin(np.arctan2(YY - y, XX - x) * 22) > 0)
-            c += (ring * 0.55 * smooth(T_GONE + 0.25, T_GONE + 0.8, t) * (1 - dive))[..., None]
         return c.astype(np.float32)

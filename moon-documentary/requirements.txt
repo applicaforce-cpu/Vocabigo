@@ -5,3 +5,4 @@ onnxruntime
 scipy
 soundfile
 kokoro-onnx
+faster-whisper

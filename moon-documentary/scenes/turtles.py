@@ -4,6 +4,10 @@ from common import *
 DUR = duration("turtles", 14)
 
 
+SURVIVE = word("turtles", "survive", 5.8)
+DANGER = word("turtles", "danger", 10.4)
+
+
 class Scene:
     def __init__(self):
         img, dep, pt, k = load("07_turtles")
@@ -33,8 +37,8 @@ class Scene:
                       ((1392, 168), (1420, 163), (1441, 160), (1458, 157), (1476, 154))]
 
     def frame(self, t):
-        gone = smooth(5.4, 7.0, t)
-        lamp = smooth(10.2, 11.6, t)
+        gone = smooth(SURVIVE - 0.8, SURVIVE + 0.8, t)
+        lamp = smooth(DANGER - 0.2, DANGER + 1.2, t)
         amp = np.clip((YY - self.hz) / 260, 0, 1)
         ph = 5200 / (np.maximum(YY - self.hz, 0) + 36) * 1.5 + t * 2.3 + self.n1 * 2
         sea = flow(self.wsrc, 6 + 10 * amp, 10 + 22 * amp, t, 2.4, self.jit)
@@ -55,13 +59,13 @@ class Scene:
             c = c + (glow * lamp * 0.34)[..., None] * warm
             dots = np.zeros((H, W), np.float32)
             for (x, y), p, d in self.lamps:
-                on = smooth(10.2 + d, 10.5 + d, t)
+                on = smooth(DANGER - 0.2 + d, DANGER + 0.1 + d, t)
                 cv2.circle(dots, (int(x), int(y)), 3, float(on * (0.92 + 0.08 * np.sin(t * 7 + p))), -1, cv2.LINE_AA)
             c += (dots + cv2.GaussianBlur(dots, (0, 0), 9) * 6)[..., None] * warm
 
         u = smooth(-0.8, DUR + 0.8, t)
-        d = self.dep - 0.3
-        z = 1.05 + 0.04 * u + 0.085 * u * d
-        mx = W * 0.55 + (XX - W * 0.55) / z + (u - 0.5) * 55 * d
+        # derinlik bukmesi yok: hayvanlarin bicimi aynen kalir, yalniz agir kaydirma
+        z = 1.03 + 0.05 * u
+        mx = W / 2 + (XX - W / 2) / z + (u - 0.5) * 40
         my = self.hz + 60 + (YY - self.hz - 60) / z
         return remap(c, mx, my)

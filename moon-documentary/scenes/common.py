@@ -134,17 +134,27 @@ def text_layer(lines):
     im = Image.new("RGBA", (W, H))
     d = ImageDraw.Draw(im)
     for s, x, y, size, op in lines:
-        f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", size)
+        f = ImageFont.truetype(str(ROOT / "fonts/Inter-Regular.otf"), size)
         d.text((x + 2, y + 2), s, font=f, fill=(0, 0, 0, int(160 * op)))
         d.text((x, y), s, font=f, fill=(235, 238, 245, int(255 * op)))
     a = np.asarray(im, np.float32) / 255
-    return a[..., [2, 1, 0]], a[..., 3]
+    return np.ascontiguousarray(a[..., [2, 1, 0]]), np.ascontiguousarray(a[..., 3])
 
 
 def duration(name, default):
     """Sahne suresi seslendirmeye gore (out/timing.json)."""
     f = ROOT / "out/timing.json"
-    return json.loads(f.read_text())[name]["dur"] if f.exists() else default
+    return json.loads(f.read_text(encoding="utf-8"))[name]["dur"] if f.exists() else default
+
+
+def word(scene, w, default, nth=1):
+    """Kelimenin sahne icindeki baslangic ani (alignment.json)."""
+    f = ROOT / "out/alignment.json"
+    if f.exists():
+        hits = [x["s"] for x in json.loads(f.read_text(encoding="utf-8"))[scene] if x["w"] == w]
+        if len(hits) >= nth:
+            return hits[nth - 1]
+    return default
 
 
 def raw(name):

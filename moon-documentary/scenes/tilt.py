@@ -3,7 +3,7 @@ from common import *
 import space
 
 DUR = duration("tilt", 14)
-CUT = 4.2
+CUT = word("tilt", "how", 4.6) - 0.3
 
 
 class Scene:
@@ -36,7 +36,8 @@ class Scene:
     def globe(self, t):
         s = self.sp
         v = t - CUT
-        tilt = np.radians(23.4 + 14 * np.sin(v * 0.75) * smooth(0, 2, v))
+        # agir, tek yonlu kayma: geri donen sarkac yok; belirsizlik yayi yavasca acilir
+        tilt = np.radians(23.4 + 11 * smooth(0.3, DUR - CUT + 1.5, v))
         dist = 5.2 - 0.7 * smooth(0, DUR - CUT, v)
         tf = np.tan(np.radians(34) / 2)
         px = ((XX + 0.5) / W * 2 - 1) * tf * W / H
@@ -65,6 +66,14 @@ class Scene:
         c = mix(c, e, (np.clip((1 - closest) * 500, 0, 1) * (b < 0)).astype(np.float32)).astype(np.float32)
 
         rpx = H / 2 / (tf * np.sqrt(dist * dist - 1))
+        spread = np.radians(2 + 13 * smooth(word("tilt", "early", 6.5) - CUT, DUR - CUT, v))
+        fan = np.zeros((H, W), np.float32)
+        for sign in (1, -1):
+            a_mid = np.degrees(tilt) - 90 if sign > 0 else np.degrees(tilt) + 90
+            for rr in (1.12, 1.22, 1.32):
+                cv2.ellipse(fan, (W // 2, H // 2), (int(rpx * rr), int(rpx * rr)), 0, a_mid - np.degrees(spread),
+                            a_mid + np.degrees(spread), 1.0 - (rr - 1.12) * 2, 1, cv2.LINE_AA)
+        c += fan[..., None] * np.array([0.30, 0.55, 0.85], np.float32)
         for ang, col, th_, dash in ((np.radians(23.4), (0.75, 0.75, 0.75), 2, True), (tilt, (0.35, 0.72, 1.0), 4, False)):
             d = np.array([np.sin(ang), -np.cos(ang)])
             for sign in (1, -1):
