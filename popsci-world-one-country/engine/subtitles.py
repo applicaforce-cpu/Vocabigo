@@ -1,0 +1,74 @@
+"""Burns the narration into a finished film as subtitles (no re-render needed).
+
+    python -m engine.subtitles projects/<slug>/film.json projects/<slug>/videos/film-vN.mp4
+
+Lines move to the top of the frame while a graphic or title occupies the bottom.
+"""
+import json
+import subprocess
+import sys
+import textwrap
+from pathlib import Path
+
+
+def stamp(t):
+    cs = round(t * 100)
+    return f"{cs // 360000}:{cs // 6000 % 60:02}:{cs // 100 % 60:02}.{cs % 100:02}"
+
+
+def build(film_path):
+    film = json.loads(Path(film_path).read_text())
+    project = Path(film_path).parent
+    sentences = json.loads((project / "timing.json").read_text())["sentences"]
+    busy = [(w["in"], w["out"]) for w in film["overlays"]
+            if w["kind"] in ("stat", "lower", "question") or (w["kind"] == "bars" and not w.get("top"))]
+    busy += [(t["in"], t["out"]) for t in film["titles"]]
+    events = []
+    for s in sentences:
+        lines = textwrap.wrap(s["text"], 46)
+        pages = [lines[i:i + 2] for i in range(0, len(lines), 2)]
+        total = sum(len(" ".join(p)) for p in pages)
+        a = s["start"]
+        for page in pages:
+            b = a + (s["end"] - s["start"]) * len(" ".join(page)) / total
+            top = any(a < y and b > x for x, y in busy)
+            events.append(f"Dialogue: 0,{stamp(a)},{stamp(b)},S,,0,0,0,,{'{' + chr(92) + 'an8}' if top else ''}"
+                          + "\\N".join(page))
+            a = b
+    head = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
+Style: S,Inter,48,&H00F2F6F8,&H30100A08,&H80000000,0,1,2.6,1.2,2,240,240,48
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    out = project / "cache" / "subtitles.ass"
+    out.write_text(head + "\n".join(events) + "\n")
+    return out
+
+
+def main(film_path, video):
+    ass, video = build(film_path), Path(video)
+    vf = f"ass={ass}:fontsdir={Path(__file__).parent.parent / 'assets' / 'fonts'}"
+    master = video.with_name(video.stem + "-altyazili.mp4")
+    small = video.with_name(video.stem + "-altyazili-onizleme.mp4")
+    if master.exists() or small.exists():
+        sys.exit("output exists; finished videos are never overwritten")
+    base = ["ffmpeg", "-n", "-loglevel", "error", "-i", str(video)]
+    subprocess.run(base + ["-vf", vf, "-c:v", "libx264", "-preset", "medium", "-crf", "17",
+                           "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(master)], check=True)
+    log = str(ass.parent / "x264pass")
+    rate = ["-vf", "hqdn3d=2:2:3:3," + vf, "-c:v", "libx264", "-preset", "slow", "-b:v", "1150k", "-passlogfile", log]
+    subprocess.run(base + rate + ["-pass", "1", "-an", "-f", "null", "-"], check=True)
+    subprocess.run(base + rate + ["-pass", "2", "-maxrate", "4M", "-bufsize", "8M", "-pix_fmt", "yuv420p",
+                                  "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(small)], check=True)
+    print(master, small)
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])
