@@ -92,13 +92,17 @@ def reverb(x, rng, secs=2.4, wet=0.25):
     return x + w * wet
 
 
-def narration(cfg, total):
+def load_voice():
     from kokoro_onnx import Kokoro
     MODELS.mkdir(exist_ok=True)
     for f in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
         if not (MODELS / f).exists():
             urllib.request.urlretrieve(URL + f, MODELS / f)
-    k = Kokoro(str(MODELS / "kokoro-v1.0.onnx"), str(MODELS / "voices-v1.0.bin"))
+    return Kokoro(str(MODELS / "kokoro-v1.0.onnx"), str(MODELS / "voices-v1.0.bin"))
+
+
+def narration(cfg, total):
+    k = load_voice()
     nar = cfg["narration"]
     track = np.zeros((int(total * SR), 2))
     spans = []
@@ -131,6 +135,15 @@ def main(path):
         if kind == "pad":
             place(bed, pad(c["freqs"], min(d, total - at), rng, c.get("attack", 2.0), c.get("release", 2.0),
                            c.get("bright", 900)), at, gain)
+        elif kind == "melody":                     # sparse soft piano-like notes
+            r2 = np.random.default_rng(c.get("seed", 0) + 20)
+            x = at
+            while x < at + d - 4:
+                f = r2.choice(c["freqs"]) * (2 if r2.random() < 0.2 else 1)
+                tn = tl(4.0)
+                note = sum(np.sin(2 * np.pi * f * k * tn) * np.exp(-tn * (1.1 + k * 0.8)) / k ** 1.6 for k in (1, 2, 3))
+                place(fx, note * env(len(tn), 0.012, 0.8), x, gain, r2.uniform(-0.4, 0.4))
+                x += r2.choice([1.6, 2.4, 3.2, 4.8])
         elif kind == "boom":
             place(fx, boom(rng), at, gain)
         elif kind == "riser":
@@ -156,7 +169,13 @@ def main(path):
         else:
             sys.exit(f"unknown audio cue '{kind}'")
     music = reverb(bed + fx, rng)
-    voice, spans = narration(cfg, total)
+    if "narration_wav" in cfg:
+        v = sf.read(Path(path).resolve().parent / cfg["narration_wav"])[0]
+        voice = np.zeros((N, 2))
+        place(voice, v, 0.0, 0.75)
+        spans = cfg["spans"]
+    else:
+        voice, spans = narration(cfg, total)
     duck = np.ones(N)
     for a, b in spans:
         duck[int(max(a - 0.15, 0) * SR):int(min(b + 0.25, total) * SR)] = 0.5
@@ -167,7 +186,7 @@ def main(path):
     mix = np.tanh(mix / max(np.abs(mix).max(), 1e-9) * 1.3) * 0.85
     cache = Path(path).resolve().parent / "cache"
     cache.mkdir(exist_ok=True)
-    sf.write(cache / f"{Path(path).stem}-audio.wav", mix, SR, subtype="PCM_24")
+    sf.write(cache / f"{Path(path).stem}-audio.wav", mix.astype("f4"), SR, subtype="PCM_24")
     print("audio written")
 
 

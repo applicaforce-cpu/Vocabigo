@@ -1,7 +1,8 @@
 """Scene: night-side Earth from space, camera approach, borders igniting and breaking apart."""
 import numpy as np
 import moderngl
-from engine.core import ROOT, FULLSCREEN_VS, NOISE_GLSL, Track, ease
+from engine.core import ROOT, FULLSCREEN_VS, NOISE_GLSL, ease
+from engine.stage import keys
 
 ORIGIN = (29.0, 41.0)  # lon, lat where the border wave starts
 
@@ -220,6 +221,7 @@ class Scene:
 
         c = np.load(ROOT / "assets/geo/cities.npz")["c"]
         P = xyz(c[:, 0], c[:, 1]) * 1.002
+        self.city_xyz = P[np.argsort(-c[:, 2])][:700]
         size = 1.0 + 5.0 * np.sqrt(c[:, 2] / c[:, 2].max())
         data = np.column_stack([P, size, rng.random(len(P)), wave_of(P)]).astype("f4")
         self.cities = (ctx.vertex_array(self.point, [(ctx.buffer(data.tobytes()), "3f 1f 1f 1f", "a", "size", "seed", "wave")]), len(P))
@@ -250,61 +252,65 @@ class Scene:
         self.pulse_vbo = ctx.buffer(reserve=len(self.pulse_a) * 8 * 24)
         self.pulse_vao = ctx.vertex_array(self.point, [(self.pulse_vbo, "3f 1f 1f 1f", "a", "size", "seed", "wave")])
 
-        # camera: time -> lat, lon, altitude (log), aim offset up, fov
-        self.lat = Track([(0, 8), (5, 20), (8.5, 29), (11.5, 27), (13.6, 41)])
-        self.lon = Track([(0, -38), (5, 6), (8.5, 24), (11.5, 34), (13.6, 29)])
-        self.alt = Track([(0, np.log(3.3)), (4.5, np.log(2.25)), (8, np.log(1.30)), (11.3, np.log(1.45)), (13.6, np.log(0.20))])
-        self.tilt = Track([(0, 0.0), (4, 0.10), (8, 0.06), (11.5, 0.0), (13.6, 0.0)])
-        self.roll = Track([(0, -0.14), (6, 0.0), (11, 0.05), (13.6, 0.16)])
-
-    def camera(self, t):
-        pos = xyz(float(self.lon(t)), float(self.lat(t))) * (1 + float(np.exp(self.alt(t))))
+    def camera(self, u, p):
+        """p["cam"] rows: [u, lat, lon, altitude, aim-up, roll]; altitude is in Earth radii."""
+        table = np.array(p["cam"], float)
+        table[:, 3] = np.log(table[:, 3])
+        lat, lon, alt, tilt, roll = keys(table, u)
+        pos = xyz(float(lon), float(lat)) * (1 + float(np.exp(alt)))
         up = np.array([0, 1, 0], "f4")
         f = -pos / np.linalg.norm(pos)
         rt = np.cross(f, up); rt /= np.linalg.norm(rt)
-        u = np.cross(rt, f)
-        target = u * float(self.tilt(t)) * 2.0
-        f = target - pos; f /= np.linalg.norm(f)
+        uu = np.cross(rt, f)
+        f = uu * float(tilt) * 2.0 - pos; f /= np.linalg.norm(f)
         rt = np.cross(f, up); rt /= np.linalg.norm(rt)
-        u = np.cross(rt, f)
-        a = float(self.roll(t))
-        rt, u = rt * np.cos(a) + u * np.sin(a), u * np.cos(a) - rt * np.sin(a)
-        return pos.astype("f4"), rt.astype("f4"), u.astype("f4"), f.astype("f4")
+        uu = np.cross(rt, f)
+        a = float(roll)
+        rt, uu = rt * np.cos(a) + uu * np.sin(a), uu * np.cos(a) - rt * np.sin(a)
+        return pos.astype("f4"), rt.astype("f4"), uu.astype("f4"), f.astype("f4"), float(lon)
 
-    def render(self, t):
+    def render(self, t, p, dur):
         r, ctx = self.r, self.r.ctx
-        pos, rt, up, f = self.camera(t)
+        u = t / dur
+        pos, rt, up, f, lon = self.camera(u, p)
         tanf = float(np.tan(np.radians(38) / 2))
         cam = dict(cam_pos=tuple(pos), cam_r=tuple(rt), cam_u=tuple(up), cam_f=tuple(f), tanf=tanf, aspect=r.w / r.h)
+
+        def ramp(name, default=0.0):
+            v = p.get(name)
+            return default if v is None else ease(u, v[0], v[1])
 
         def put(prog, **kw):
             for k, v in kw.items():
                 if k in prog:
                     prog[k].value = v
 
-        dissolve = ease(t, 8.6, 11.6) * 1.25
-        unity = ease(t, 9.6, 11.8)
-        sun = xyz(float(self.lon(t)) - 112 + 6 * ease(t, 0, 13), 12)
+        mode = p.get("borders", "none")          # none | static | ignite | dissolve | gone
+        dissolve = ramp("dissolve_at") * 1.25 if mode == "dissolve" else 0.0
+        unity = ramp("unity_at", p.get("unity", 0.0))
+        sun = xyz(lon + p.get("sun", -112.0) + 6 * u, 12)
         r.scene_fbo.use()
         ctx.disable(moderngl.BLEND | moderngl.DEPTH_TEST)
-        put(self.planet, **cam, sun=tuple(sun), time=t, unity=unity, cloud_boost=ease(t, 12.7, 13.45) * 0.6)
+        put(self.planet, **cam, sun=tuple(sun), time=t, unity=unity, cloud_boost=ramp("cloud_at") * 0.6)
         self.night.use(0); self.marble.use(1); self.water.use(2)
         put(self.planet, night=0, marble=1, water=2)
         r.fullscreen(self.planet)
 
         ctx.enable(moderngl.BLEND)
         ctx.blend_func = moderngl.ONE, moderngl.ONE
-        fade_near = 1 - ease(t, 12.6, 13.4)
+        fade_near = 1 - ramp("cloud_at")
         put(self.line, **cam, res=(float(r.w), float(r.h)), time=t)
 
-        put(self.line, color=(1.0, 0.36, 0.07), gain=(0.30 + 1.0 * unity) * fade_near, width=1.6 + 0.9 * unity,
-            reveal=ease(t, 2.6, 6.0) * 1.3, dissolve=0.0, radius=1.0015)
+        coast_on = ramp("coast_at", 1.0) * p.get("coast", 1.0)
+        put(self.line, color=(1.0, 0.36, 0.07), gain=(0.30 + 1.0 * unity) * fade_near * coast_on,
+            width=1.6 + 0.9 * unity, reveal=1.3, dissolve=0.0, radius=1.0015)
         self.coast[0].render(moderngl.TRIANGLE_STRIP, instances=self.coast[1])
-        put(self.line, color=(1.0, 0.62, 0.30), gain=0.95 * fade_near, width=1.9,
-            reveal=ease(t, 4.9, 7.6) * 1.2, dissolve=dissolve, radius=1.0025)
-        self.border[0].render(moderngl.TRIANGLE_STRIP, instances=self.border[1])
+        if mode in ("static", "ignite", "dissolve"):
+            put(self.line, color=(1.0, 0.62, 0.30), gain=0.95 * fade_near, width=1.9,
+                reveal=ramp("ignite_at") * 1.2 if mode == "ignite" else 1.3, dissolve=dissolve, radius=1.0025)
+            self.border[0].render(moderngl.TRIANGLE_STRIP, instances=self.border[1])
 
-        arc_reveal = ease(t, 10.2, 12.8) * 1.05
+        arc_reveal = ramp("arcs_at") * 1.05
         if arc_reveal > 0:
             put(self.line, color=(0.16, 0.42, 1.0), gain=0.85 * fade_near, width=1.7,
                 reveal=arc_reveal, dissolve=0.0, radius=1.0)
@@ -312,7 +318,7 @@ class Scene:
 
         ctx.enable(moderngl.PROGRAM_POINT_SIZE)
         put(self.point, **cam, time=t, dissolve=dissolve, pscale=1.0)
-        put(self.point, mode=0.0, amount=(0.20 + 0.55 * unity) * fade_near * ease(t, 3, 6), color=(1.0, 0.55, 0.18))
+        put(self.point, mode=0.0, amount=(p.get("heat", 0.3) + 0.45 * unity) * fade_near, color=(1.0, 0.55, 0.18))
         self.cities[0].render(moderngl.POINTS, vertices=self.cities[1])
         if dissolve > 0:
             put(self.point, mode=1.0, color=(1.0, 0.42, 0.10))
@@ -332,4 +338,22 @@ class Scene:
                 put(self.point, mode=0.0, amount=1.3 * fade_near, color=(0.45, 0.7, 1.0))
                 self.pulse_vao.render(moderngl.POINTS, vertices=len(rows))
 
+        if p.get("flares"):                      # unrest breaking out inside a single state
+            rows, rng = [], np.random.default_rng(12)
+            picks = self.city_xyz[rng.choice(len(self.city_xyz), 46, replace=False)]
+            for k, c in enumerate(picks):
+                born = 0.08 + 0.8 * k / len(picks)
+                if u > born:
+                    age = (u - born) * dur
+                    ring = (age * 0.8) % 1.0
+                    rows.append((*c, 17.0, 0.3, 0.0))
+                    rows.append((*c, 24.0 + 80 * ring, 0.3, 0.0))
+            if rows:
+                arr = np.array(rows, "f4")
+                self.pulse_vbo.write(arr[::2].tobytes())
+                put(self.point, mode=0.0, amount=3.2, color=(1.0, 0.07, 0.02))
+                self.pulse_vao.render(moderngl.POINTS, vertices=len(arr[::2]))
+                self.pulse_vbo.write(arr[1::2].tobytes())
+                put(self.point, amount=0.55)
+                self.pulse_vao.render(moderngl.POINTS, vertices=len(arr[1::2]))
         return 0.0

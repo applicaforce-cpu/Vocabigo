@@ -1,15 +1,16 @@
 """Scene: a hypothetical world capital at night, seen by a flying camera."""
 import numpy as np
 import moderngl
-from engine.core import FULLSCREEN_VS, NOISE_GLSL, Track, ease
+from engine.core import FULLSCREEN_VS, NOISE_GLSL, ease
+from engine.stage import keys
 
 FOG = """
-uniform vec3 cam_pos; uniform float time;
+uniform vec3 cam_pos; uniform float time, alarm;
 vec3 fogcol(vec3 d){
   float h=max(d.y,0.);
   vec3 c=mix(vec3(0.075,0.052,0.060), vec3(0.004,0.009,0.028), smoothstep(0.0,0.28,h));
   c+=vec3(0.36,0.13,0.035)*exp(-h*14.)*(0.35+0.65*pow(max(dot(normalize(vec3(d.x,0,d.z)),vec3(0,0,-1)),0.),3.));
-  return c;
+  return mix(c, vec3(dot(c,vec3(0.5,0.3,0.2)))*vec3(1.25,0.28,0.20), alarm);
 }
 vec3 fogged(vec3 c, vec3 wp){
   vec3 v=wp-cam_pos; float d=length(v);
@@ -42,7 +43,7 @@ void main(){
     vec2 base=vec2((fi-1.)*0.55+0.1,0.0); float ang=sin(time*(0.45+0.13*fi)+fi*2.1)*0.55;
     vec2 q=vec2(atan(d.x,-d.z),d.y)-base; vec2 dir=vec2(sin(ang),cos(ang));
     float along=dot(q,dir), across=abs(q.x*dir.y-q.y*dir.x);
-    if(along>0.) c+=vec3(0.16,0.28,0.55)*exp(-pow(across/(0.004+along*0.035),2.))*exp(-along*3.4)*0.55;
+    if(along>0.) c+=mix(vec3(0.16,0.28,0.55),vec3(0.75,0.04,0.02),alarm)*exp(-pow(across/(0.004+along*0.035),2.))*exp(-along*3.4)*0.55;
   }
   o=vec4(c,1.);
 }
@@ -65,7 +66,7 @@ void main(){
 BOX_FS = """
 #version 410
 in vec3 wp; in vec3 n; in vec3 local; in vec3 dim; in float sd; flat in int knd; out vec4 o;
-uniform float curved;
+uniform float curved, blackout;
 """ + FOG + NOISE_GLSL + """
 float band(float x,float lo,float hi,float aa){ return smoothstep(lo-aa,lo+aa,x)-smoothstep(hi-aa,hi+aa,x); }
 void main(){
@@ -77,6 +78,7 @@ void main(){
   c+=fogcol(reflect(v,n))*(0.10+0.55*rim);                           // glass picks up the sky
   float u=curved>0.5 ? atan(local.x,local.z)*dim.x*0.5 : (abs(n.x)>abs(n.z)?local.z:local.x);
   float w=abs(n.x)>abs(n.z)?dim.z:dim.x;
+  float lit=step(blackout, fract(sd*91.7));
   if(knd==0){
     if(n.y<0.6){
       float style=fract(sd*23.7);
@@ -91,11 +93,11 @@ void main(){
       float on=step(0.76-0.24*step(0.82,floorlit),h)*step(0.015,fract(h*19.+time*0.02));
       vec3 wc=mix(vec3(1.0,0.60,0.26),vec3(0.55,0.78,1.0),step(0.78,fract(sd*13.7)));
       float far=clamp(max(aa.x,aa.y)*1.6,0.,1.);
-      c+=wc*mix(win*on*(0.3+1.0*fract(h*7.)), 0.07, far);
-      c+=vec3(1.0,0.55,0.2)*smoothstep(0.55,0.0,local.y)*0.25;         // lit lobbies
+      c+=lit*wc*mix(win*on*(0.3+1.0*fract(h*7.)), 0.07, far);
+      c+=lit*vec3(1.0,0.55,0.2)*smoothstep(0.55,0.0,local.y)*0.25;         // lit lobbies
       float crown=step(0.86,fract(sd*5.3))*smoothstep(0.14,0.0,abs(local.y-dim.y+0.16));
-      c+=mix(vec3(1.0,0.5,0.15),vec3(0.2,0.7,0.9),step(0.5,fract(sd*9.)))*crown*2.0;
-      if(curved<0.5){ float edge=step(0.93,fract(sd*3.1))*smoothstep(0.07,0.02,w*0.5-abs(u)); c+=vec3(0.3,0.65,1.0)*edge; }
+      c+=lit*mix(vec3(1.0,0.5,0.15),vec3(0.2,0.7,0.9),step(0.5,fract(sd*9.)))*crown*2.0;
+      if(curved<0.5){ float edge=step(0.93,fract(sd*3.1))*smoothstep(0.07,0.02,w*0.5-abs(u)); c+=lit*vec3(0.3,0.65,1.0)*edge; }
     } else {
       c=c*0.8+vec3(0.012,0.014,0.022);                                 // roofs
       vec2 q=abs(local.xz)/dim.xz;
@@ -238,7 +240,7 @@ class Scene:
         self.r = r
         ctx = r.ctx
         rng = np.random.default_rng(11)
-        box, rnd, tap, octa, dom = [], [], [], [], []      # instances per mesh
+        box, rnd, tap, octa, dom, bush = [], [], [], [], [], []   # instances per mesh
         lamps, tops = [], []
         add = lambda lst, x, y, z, w, h, d, seed=None, kind=0: lst.append(
             (x, y, z, w, h, d, rng.random() if seed is None else seed, kind))
@@ -254,7 +256,7 @@ class Scene:
                     for _ in range(38):
                         x, z = cx + rng.uniform(-2.3, 2.3), cz + rng.uniform(-2.3, 2.3)
                         d = rng.uniform(0.35, 0.8)
-                        add(dom, x, 0.15, z, d, d * 0.8, d, kind=2)
+                        add(bush, x, 0.15, z, d, d * 0.8, d, kind=2)
                     lamps += [(cx + rng.uniform(-2, 2), 0.3, cz + rng.uniform(-2, 2)) for _ in range(5)]
                     continue
                 for dx in (-1.25, 1.25):
@@ -360,7 +362,7 @@ class Scene:
 
         square = prism(4, turn=np.pi / 4)
         self.batches = [batch(square, box, 0), batch(prism(20), rnd, 1), batch(prism(4, 0.55, np.pi / 4), tap, 0),
-                        batch(prism(8, turn=np.pi / 8), octa, 0), batch(dome(), dom, 1)]
+                        batch(prism(8, turn=np.pi / 8), octa, 0), batch(dome(32, 10), dom, 1), batch(dome(7, 3), bush, 1)]
         self.trains = batch(square, None, 0, reserve=64 * 32)
         self.refl = ctx.texture((r.w // 2, r.h // 2), 4, dtype="f2")
         self.refl.repeat_x = self.refl.repeat_y = False
@@ -386,11 +388,6 @@ class Scene:
         self.dust_s = rng.random(m)
         self.sbuf = ctx.buffer(reserve=200000 * 32)
         self.svao = ctx.vertex_array(self.sprite, [(self.sbuf, "3f 4f 1f", "pos", "col", "size")])
-
-        self.eye = Track([(0, (5, 30, 46)), (2.2, (3, 14, 6)), (4.4, (0, 7.5, -36)), (6.2, (-3, 12, -75)),
-                          (7.6, (-5, 17, -96))])
-        self.look = Track([(0, (-6, 6, -60)), (2.2, (-6, 5, -75)), (4.4, (-11, 9, -130)), (6.2, (-18, 13, -165)),
-                           (7.6, (-20, 16, -165))])
 
     def sprites(self, t):
         parts = []
@@ -453,7 +450,7 @@ class Scene:
         self.box["cam_pos"].value = tuple(eye)
         if "time" in self.box:
             self.box["time"].value = t
-        self.box["rise"].value = ease(t, 0.0, 2.6)
+        self.box["rise"].value = self.rise_value
         cars = self.train_cars(t)
         self.trains[4].write(cars.tobytes())
         self.trains[2] = len(cars)
@@ -470,14 +467,25 @@ class Scene:
         self.svao.render(moderngl.POINTS, vertices=count)
         ctx.disable(moderngl.BLEND)
 
-    def render(self, t):
-        """t is local scene time in seconds."""
+    def render(self, t, p, dur):
         r, ctx = self.r, self.r.ctx
-        eye = np.array(self.eye(t), float)
-        look = np.array(self.look(t), float)
-        fov = np.radians(56 - 8 * ease(t, 0, 6))
-        roll = 0.07 * (1 - ease(t, 0, 3.5))
+        u = t / dur
+        row = keys(p["cam"], u)                   # [u, eye x y z, look x y z, fov]
+        eye, look = np.array(row[:3], float), np.array(row[3:6], float)
+        fov = np.radians(float(row[6]))
+        roll = p.get("roll", 0.0) * (1 - ease(u, 0, 0.5))
         mvp, rt, up, f = perspective(eye, look, roll, fov, r.w / r.h)
+        v = p.get("blackout_at")
+        blackout = 0.0 if v is None else 0.88 * ease(u, v[0], v[1])
+        v = p.get("alarm_at")
+        alarm = p.get("alarm", 0.0) if v is None else ease(u, v[0], v[1])
+        self.rise_value = ease(t, 0.0, 2.6) if p.get("rise") else 1.0
+        self.blackout = blackout
+        for prog in (self.sky, self.ground, self.box):
+            if "alarm" in prog:
+                prog["alarm"].value = alarm
+        if "blackout" in self.box:
+            self.box["blackout"].value = blackout
 
         def put(prog, **kw):
             for k, v in kw.items():
@@ -485,6 +493,8 @@ class Scene:
                     prog[k].value = v
 
         data = self.sprites(t)
+        if blackout > 0:                          # traffic and street lights die with the grid
+            data[:, 6] *= np.where((data[:, 3] > 0.9) & (data[:, 4] < 0.2), 1.0, 1.0 - 0.85 * blackout)
         self.sbuf.write(data.tobytes())
 
         # 1) mirrored city, used by the river

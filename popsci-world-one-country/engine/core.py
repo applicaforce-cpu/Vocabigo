@@ -167,16 +167,18 @@ class Text:
                 x += wd + track
             from PIL import ImageFilter
             shadow = a.filter(ImageFilter.GaussianBlur(10))
+            if len(self.cache) > 240:
+                self.cache.pop(next(iter(self.cache)))
             self.cache[key] = (np.asarray(a, np.float32) / 255, np.asarray(shadow, np.float32) / 255)
         return self.cache[key]
 
     def draw(self, frame, text, center, size, t, t_in, t_out, weight="InterDisplay-Bold",
-             color=(245, 238, 228), track=6.0):
+             color=(245, 238, 228), track=6.0, breathe=True):
         if not (t_in <= t <= t_out):
             return
         k = (t - t_in) / (t_out - t_in)
         alpha = ease(t, t_in, t_in + 0.6) * (1 - ease(t, t_out - 0.5, t_out))
-        tr = round((track + (10 * k + 14 * (1 - ease(t, t_in, t_in + 1.1))) * min(size / 66, 1) ** 2) * 2) / 2
+        tr = round((track + breathe * (10 * k + 14 * (1 - ease(t, t_in, t_in + 1.1))) * min(size / 66, 1) ** 2) * 2) / 2
         a, sh = self.layer(text, size, weight, color, tr)
         h, w = a.shape
         x0 = int(center[0] - w / 2)

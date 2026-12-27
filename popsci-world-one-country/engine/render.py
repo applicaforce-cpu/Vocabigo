@@ -12,7 +12,7 @@ import argparse, hashlib, importlib, json, subprocess, sys, time
 from pathlib import Path
 from PIL import Image
 from engine.core import ROOT, Renderer, Text, ease
-from engine import qc
+from engine import qc, widgets
 
 
 def load(path):
@@ -42,9 +42,9 @@ def transition(cfg, i):
 def frame(cfg, r, objs, text, i, n):
     sc = cfg["scenes"][i]
     t = n / cfg["fps"]
-    if sc["id"] not in objs:
-        objs[sc["id"]] = importlib.import_module(f"scenes.{sc['type']}").Scene(r)
-    flash = objs[sc["id"]].render(t - sc["start"])
+    if sc["type"] not in objs:           # one instance per type: textures and meshes are reused
+        objs[sc["type"]] = importlib.import_module(f"scenes.{sc['type']}").Scene(r)
+    flash = objs[sc["type"]].render(n / cfg["fps"] - sc["start"], sc.get("params", {}), sc["end"] - sc["start"])
     fade, rush = 1.0, 0.0
     if "fade_in" in sc:
         fade *= ease(t, sc["start"], sc["start"] + sc["fade_in"])
@@ -58,6 +58,8 @@ def frame(cfg, r, objs, text, i, n):
         elif kind == "dip":                      # dip through black
             fade *= ease(t, at, at + 0.5) if side == "in" else 1 - ease(t, at - 0.5, at)
     img = r.post(t, fade, flash, rush)
+    for w in cfg.get("overlays", []):
+        widgets.draw(text, img, w, t)
     for tl in cfg["titles"]:
         text.draw(img, tl["text"], tl["pos"], tl["size"], t, tl["in"], tl["out"],
                   weight=tl.get("weight", "InterDisplay-Bold"), color=tuple(tl.get("color", (245, 238, 228))),
@@ -65,12 +67,18 @@ def frame(cfg, r, objs, text, i, n):
     return img
 
 
+def sc_label(cfg, i):
+    return f"{cfg['scenes'][i]['id']}({cfg['scenes'][i]['type']})"
+
+
 def cache_key(cfg, i):
     sc = cfg["scenes"][i]
     h = hashlib.sha1(json.dumps([cfg["width"], cfg["height"], cfg["fps"], sc, transition(cfg, i), transition(cfg, i + 1),
+                                 [w for w in cfg.get("overlays", []) if w["in"] < sc["end"] and w["out"] > sc["start"]],
                                  [t for t in cfg["titles"] if t["in"] < sc["end"] and t["out"] > sc["start"]]],
                                 sort_keys=True).encode())
-    for f in (ROOT / "scenes" / f"{sc['type']}.py", ROOT / "engine" / "core.py", ROOT / "engine" / "render.py"):
+    for f in (ROOT / "scenes" / f"{sc['type']}.py", ROOT / "engine" / "core.py", ROOT / "engine" / "render.py",
+              ROOT / "engine" / "widgets.py", ROOT / "engine" / "stage.py"):
         h.update(f.read_bytes())
     return h.hexdigest()[:12]
 
@@ -103,7 +111,7 @@ def main():
             i = next(k for k, x in enumerate(cfg["scenes"]) if x["start"] <= t < x["end"])
             t0 = time.time()
             Image.fromarray(frame(cfg, r, objs, text, i, round(t * fps))).save(cache / f"still_{s}.png")
-            print(s, f"{time.time() - t0:.2f}s")
+            print(s, sc_label(cfg, i), f"{time.time() - t0:.2f}s")
         return
 
     clips = []
@@ -133,7 +141,6 @@ def main():
         if ff.wait():
             sys.exit(f"ffmpeg failed for scene {sc['id']}")
         part.rename(clip)
-        objs.clear()
 
     lst = cache / f"{stem}-list.txt"
     lst.write_text("".join(f"file '{c}'\n" for c in clips))

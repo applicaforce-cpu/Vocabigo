@@ -12,8 +12,7 @@ ekran yazıları, seslendirme satırları ve ses işaretleri. Yeni sahne türü 
 - Büyük NASA görselleri ilk çalıştırmada `tools/fetch_assets.py` ile iner (depoya girmez).
 
 ## Henüz olmayanlar
-Hazır ses kaydını (kendi seslendirmeniz) ve müzik dosyasını içeri alma, sahne sürelerini sese göre otomatik ayarlama,
-fotoğraf parallax sahne türü. Bunlar senaryo onayı ve görsellerle birlikte eklenecek.
+Kendi ses kaydınızı ve hazır müzik dosyasını içeri alma.
 
 ## Klasörler
 `engine/` render, ses, kalite kontrol · `scenes/` sahneler · `projects/` videolar ve senaryo · `docs/` rapor ve görsel plan
