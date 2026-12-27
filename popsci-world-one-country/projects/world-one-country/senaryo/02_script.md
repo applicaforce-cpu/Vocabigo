@@ -67,6 +67,5 @@ For the family already waiting three years for a flat in Munich, it may not be. 
 [I] Today, if you cannot live with your government, there is, at least in principle, somewhere else to go.
 [I] In a world with one country, you could move to another city, or another continent. You would never leave the same authority.
 [I] So a well-meaning government is not enough. When it gets something badly wrong, who is there to stop it?
-If it were up to you, would you sign?
-Before you answer, one last question.
+One last question.
 [I] If humanity became one country, where would you go if you disagreed with the government?

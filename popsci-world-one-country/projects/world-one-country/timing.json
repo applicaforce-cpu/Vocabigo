@@ -1,5 +1,5 @@
 {
- "duration": 579.01,
+ "duration": 575.11,
  "sentences": [
   {
    "part": 1,
@@ -1029,25 +1029,17 @@
    "part": 6,
    "para": 56,
    "tag": "",
-   "text": "If it were up to you, would you sign?",
+   "text": "One last question.",
    "start": 563.936,
-   "end": 566.027
+   "end": 565.237
   },
   {
    "part": 6,
    "para": 57,
-   "tag": "",
-   "text": "Before you answer, one last question.",
-   "start": 566.777,
-   "end": 569.145
-  },
-  {
-   "part": 6,
-   "para": 58,
    "tag": "I",
    "text": "If humanity became one country, where would you go if you disagreed with the government?",
-   "start": 569.895,
-   "end": 575.015
+   "start": 565.987,
+   "end": 571.107
   }
  ]
 }

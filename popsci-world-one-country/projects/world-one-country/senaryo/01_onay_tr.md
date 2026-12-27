@@ -11,7 +11,7 @@
 3. **Düşmansız ordu:** 2,9 trilyon dolarlık askerî harcama eve dönebilir; ama ülkeler arası savaş iç savaşa dönüşebilir. → *Kaçan nereye gider?*
 4. **Tek hazine:** Servet uçurumu iç mesele olur; dünya vergisi; sınırsız göç. → *Ülkeyi ne bir arada tutar?*
 5. **Aynı yollar, tek sahip:** Deniz ticareti, tek para, dünya başkenti. → *Başkent "hayır" derse?*
-6. **Şalter:** Kant'ın uyarısı, karanlık ve aydınlık iki senaryo. → *Sen imzalar mıydın?*
+6. **Şalter:** Kant'ın uyarısı, karanlık ve aydınlık iki senaryo. → *Tek ülkede hükümetle anlaşmazlığa düşersen nereye giderdin?*
 
 ## YouTube açıklaması (taslak, İngilizce)
 What would really happen if every border disappeared and humanity became a single country? A cinematic thought experiment about power, war, money and freedom. Facts are sourced; scenarios are clearly labelled.

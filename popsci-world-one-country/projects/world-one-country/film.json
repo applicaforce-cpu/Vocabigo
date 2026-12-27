@@ -2,7 +2,7 @@
  "fps": 30,
  "width": 1920,
  "height": 1080,
- "duration": 585.0,
+ "duration": 581.1,
  "scenes": [
   {
    "id": "s00",
@@ -1885,7 +1885,7 @@
    "id": "s53",
    "type": "chamber",
    "start": 563.6333333333333,
-   "end": 569.6,
+   "end": 565.7,
    "transition": "dip",
    "params": {
     "cam": [
@@ -1918,8 +1918,8 @@
   {
    "id": "s54",
    "type": "earth",
-   "start": 569.6,
-   "end": 585.0,
+   "start": 565.7,
+   "end": 581.1,
    "transition": "dip",
    "params": {
     "cam": [
@@ -2338,14 +2338,8 @@
   },
   {
    "kind": "question",
-   "in": 564.136,
-   "out": 566.577,
-   "text": "IF IT WERE UP TO YOU,|WOULD YOU SIGN?"
-  },
-  {
-   "kind": "question",
-   "in": 570.095,
-   "out": 584.4,
+   "in": 566.187,
+   "out": 580.5,
    "text": "IF HUMANITY BECAME ONE COUNTRY,|WHERE WOULD YOU GO IF YOU|DISAGREED WITH THE GOVERNMENT?"
   }
  ],
@@ -2865,15 +2859,11 @@
   ],
   [
    563.936,
-   566.027
+   565.237
   ],
   [
-   566.777,
-   569.145
-  ],
-  [
-   569.895,
-   575.015
+   565.987,
+   571.107
   ]
  ],
  "audio": [
@@ -3042,7 +3032,7 @@
   {
    "fx": "pad",
    "at": 453.71299999999997,
-   "dur": 133.78700000000003,
+   "dur": 129.88700000000006,
    "freqs": [
     36.7,
     73.4,
@@ -3057,7 +3047,7 @@
   {
    "fx": "melody",
    "at": 457.71299999999997,
-   "dur": 125.28700000000003,
+   "dur": 121.38700000000006,
    "freqs": [
     293.6,
     440,
@@ -3311,7 +3301,7 @@
   },
   {
    "fx": "whoosh",
-   "at": 568.95,
+   "at": 565.0500000000001,
    "gain": 0.1,
    "pan": -0.4
   },

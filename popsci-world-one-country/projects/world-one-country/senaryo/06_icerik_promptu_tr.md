@@ -16,7 +16,7 @@ AKIŞ
 4. Tek hazine: En zengin yüzde 10 servetin yaklaşık yüzde 75'ine, en yoksul yüzde 50 yalnızca yüzde 2'sine sahip. Dünya vergisi tartışması. Bugün 304 milyon göçmen var; sınırlar kalkarsa ne olur? Lagos'tan Münih'e belgesiz yolculuk eden genç bir mühendis ve Münih'te ev bekleyen aile.
 5. Aynı yollar, farklı sahip: Dünya ticaretinin yüzde 80'den fazlası denizden taşınır. Gümrüksüz tek pazar, göz kamaştıran bir başkent. Tek para biriminin bedeli: Kuraklık vuran eyalet yalnızca başkentten yardım isteyebilir. Başkent hayır derse?
 6. Şalter: Kant 1795'te tek dünya devletine karşı uyarmış, özgür devletler federasyonunu tercih etmişti. Karanlık senaryo: olağanüstü hâl, ertelenen seçimler, kaçacak yer yok. Parlak senaryo: ortak bilim, ortak dayanışma, silahsızlanma. Fark, oylamayı kaybettikten sonra itiraz etme, protesto etme ve gidebilme hakkında.
-Final: Bugün hükümetinden memnun değilsen, en azından ilkece gidebileceğin başka bir ülke var. Tek ülkede başka şehre ya da kıtaya taşınabilirsin ama aynı egemenliğin altında kalırsın. Hükümetin iyi niyetli olması yetmez; kötü karar aldığında onu kim durduracak? Önce "Karar sana kalsa, imzalar mıydın?", ardından filmin son ve en güçlü sorusu:
+Final: Bugün hükümetinden memnun değilsen, en azından ilkece gidebileceğin başka bir ülke var. Tek ülkede başka şehre ya da kıtaya taşınabilirsin ama aynı egemenliğin altında kalırsın. Hükümetin iyi niyetli olması yetmez; kötü karar aldığında onu kim durduracak? Filmin son ve en güçlü sorusu:
 "İnsanlık tek bir ülke olsaydı, hükümetle anlaşmazlığa düştüğünde nereye giderdin?"
 
 GÖRSEL DİL
