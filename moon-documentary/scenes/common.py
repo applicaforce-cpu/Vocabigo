@@ -1,4 +1,5 @@
 """Ortak araclar: kirpma (germe yok), kamera, akis animasyonu, parcacik, renk, yazi."""
+import json
 from pathlib import Path
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
@@ -138,3 +139,13 @@ def text_layer(lines):
         d.text((x, y), s, font=f, fill=(235, 238, 245, int(255 * op)))
     a = np.asarray(im, np.float32) / 255
     return a[..., [2, 1, 0]], a[..., 3]
+
+
+def duration(name, default):
+    """Sahne suresi seslendirmeye gore (out/timing.json)."""
+    f = ROOT / "out/timing.json"
+    return json.loads(f.read_text())[name]["dur"] if f.exists() else default
+
+
+def raw(name):
+    return cv2.imread(str(ROOT / f"refs/{name}.jpg")).astype(np.float32) / 255

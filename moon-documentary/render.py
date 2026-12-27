@@ -9,11 +9,13 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "scenes"))
 import common
 
-# (ekrandaki etiket, temsili canlandirma notu)
-META = {"astronaut": ("TEST 1 · 3B kamera ve katmanlı derinlik", "Temsilî canlandırma"),
-        "storm": ("TEST 2 · Su, bulut, sis ve ışık", "Temsilî canlandırma · atmosfer planı"),
-        "space": ("TEST 3 · Ay yok oluyor", "Temsilî canlandırma · ölçek gerçek değil"),
-        "moon_ocean": ("Aynı an, Dünya'dan bakış", "Temsilî canlandırma · Güneş gelgitleri sürer")}
+# (baslik, alt not) - film Ingilizce
+R_ = "Artist's reconstruction"
+META = {"astronaut": ("WHAT IF THE MOON DISAPPEARED TOMORROW?", R_),
+        "space": ("", "Thought experiment · not to scale"),
+        "moon_ocean": ("", R_), "milkyway": ("", R_), "coast": ("", R_), "storm": ("", R_),
+        "turtles": ("", R_), "aurora": ("", R_),
+        "tilt": ("", "Schematic · angle and speed exaggerated")}
 S = {}
 
 
@@ -22,14 +24,18 @@ def init(name):
     mod = importlib.import_module(name)
     S["m"], S["s"] = mod, mod.Scene()
     a, b = META[name]
-    S["txt"] = common.text_layer([(a, 64, 52, 30, 0.85), (b, 64, 1010, 24, 0.7)])
+    S["txt"] = common.text_layer([(b, 64, 1020, 22, 0.6)])
+    S["title"] = common.text_layer([(a, (common.W - 1180) // 2, 930, 50, 1.0)]) if a else None
 
 
 def one(i):
-    c = S["s"].frame(i / common.FPS)
+    t = i / common.FPS
+    c = common.np.clip(S["s"].frame(t), 0, 1)
     rgb, al = S["txt"]
-    c = common.np.clip(c, 0, 1)
     c = common.mix(c, rgb, al)
+    if S["title"]:
+        rgb, al = S["title"]
+        c = common.mix(c, rgb, al * float(common.smooth(0.8, 1.8, t) * common.smooth(6.0, 5.0, t)))
     return common.finish(c, i).tobytes()
 
 

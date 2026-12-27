@@ -1,7 +1,7 @@
 """Test 1 - gercek perspektifli 3B kamera: zemin duzlemi, astronot, Dunya, yildizlar ayri katman."""
 from common import *
 
-DUR = 8.0
+DUR = duration("astronaut", 8)
 
 
 class Scene:

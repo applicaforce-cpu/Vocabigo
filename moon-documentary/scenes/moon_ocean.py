@@ -1,8 +1,8 @@
 """Test 3b - Dunya'dan bakis: Ay bir anda soner, yakamoz ve bulut kenarlari kararir, yildizlar belirir."""
 from common import *
 
-DUR = 10.0
-T_GONE = 3.6
+DUR = duration("moon_ocean", 10)
+T_GONE = 5.6
 
 
 class Scene:
@@ -59,7 +59,7 @@ class Scene:
         self.wz = 5200 / (below + 34)                 # su duzlemindeki uzaklik
         self.below = below
         src = []
-        for t0 in (0.5, 3.0, 5.6, 8.1):
+        for t0 in (0.5, 3.0, 5.6, 8.1, 10.4):
             src += [(*pt(215, 545), t0, 430), (*pt(95, 560), t0 + 0.35, 330), (*pt(985, 705), t0 + 1.3, 300),
                     (*pt(1240, 765), t0 + 1.8, 260)]
         self.spray = Spray(44, src, DUR, n=750, scale=k)

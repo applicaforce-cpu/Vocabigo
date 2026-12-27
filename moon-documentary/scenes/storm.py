@@ -1,7 +1,7 @@
 """Test 2 - bagimsiz cevre animasyonu: akan su, kabaran dalga, serpinti, suruklenen bulut, sis, yagmur."""
 from common import *
 
-DUR = 8.0
+DUR = duration("storm", 8)
 
 
 class Scene:

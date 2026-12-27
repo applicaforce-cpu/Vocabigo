@@ -1,0 +1,25 @@
+"""Onaylanan metin: sahne sirasi, Ingilizce anlatim, Turkce altyazi."""
+# (sahne, en az sure, ses baslangici, [(ingilizce, turkce)])
+SCENES = [
+ ("astronaut", 8, 0.8, [("People have walked on the Moon, and looked back from it towards home.", "İnsanlar Ay'da yürüdü ve oradan dönüp evine baktı."),
+                        ("But what if, tomorrow, that ground simply was not there?", "Peki yarın o zemin bir anda yok olsaydı?")]),
+ ("space", 6.5, 0.6, [("In an instant, the Moon is gone.", "Ay bir anda yok oluyor."),
+                      ("No explosion. No debris. Only absence.", "Patlama yok, enkaz yok: yalnızca yokluk.")]),
+ ("moon_ocean", 10, 2.0, [("About one point three seconds later, anyone watching from Earth sees the light go out.", "Yaklaşık 1,3 saniye sonra Dünya'dan bakan biri ışığın söndüğünü görür."),
+                          ("The golden path across the sea disappears.", "Denizdeki altın yol silinir.")]),
+ ("milkyway", 8, 0.8, [("The nights are far darker now.", "Geceler artık çok daha karanlık."),
+                       ("The stars are still there. In fact, they are easier to see.", "Yıldızlar yerinde; hatta daha kolay görünüyorlar.")]),
+ ("coast", 9, 0.6, [("The tides do not stop.", "Gelgitler bitmez."),
+                    ("The Sun pulls on the oceans too, about half as strongly as the Moon did.", "Güneş de denizleri çeker; etkisi Ay'ınkinin kabaca yarısı kadardır."),
+                    ("But the water no longer rises and falls as far.", "Ama sular eskisi kadar yükselip alçalmaz.")]),
+ ("storm", 8, 0.6, [("Many creatures along the shore have built their lives around that rhythm.", "Kıyıdaki pek çok canlı hayatını bu ritme göre kurdu."),
+                    ("When the rhythm weakens, their world changes too.", "Ritim zayıflayınca onların dünyası da değişir.")]),
+ ("turtles", 8, 0.6, [("Newly hatched sea turtles find the water by heading for the brighter horizon over the ocean.", "Yavru deniz kaplumbağaları, denizin daha aydınlık ufkuna yönelerek suyu bulur."),
+                      ("That difference may largely survive without the Moon.", "Bu fark Ay olmasa da büyük ölçüde sürebilir."),
+                      ("The greater danger is artificial light.", "Asıl tehlike yapay ışıklardır.")]),
+ ("aurora", 7, 0.6, [("Some things do not change.", "Bazı şeyler değişmez."),
+                     ("The aurora is lit by particles from the Sun. It never needed the Moon.", "Kutup ışıkları Güneş'ten gelen parçacıklarla oluşur; Ay'a ihtiyaç duymaz.")]),
+ ("tilt", 10, 0.8, [("Over the very long term, the tilt of Earth's axis could wander more.", "Uzun vadede Dünya'nın eksen eğikliği daha fazla oynayabilir."),
+                    ("How much? Early studies predicted wild swings. Later ones found something more limited.", "Ne kadar? İlk çalışmalar büyük sapmalar öngördü; sonrakiler daha sınırlı buldu."),
+                    ("The question is not settled.", "Bu soru henüz kesinleşmiş değil.")]),
+]

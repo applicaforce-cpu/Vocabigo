@@ -1,8 +1,8 @@
 """Test 3a - uzaydan bakis: 3B donen Dunya, bagimsiz bulutlar, yorungedeki Ay ve yok olusu. (Olcek temsili.)"""
 from common import *
 
-DUR = 6.5
-T_GONE = 4.0
+DUR = duration("space", 6.5)
+T_GONE = 2.0
 
 
 def tex(name, alpha=False):
