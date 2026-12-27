@@ -7,9 +7,9 @@ The Moon's light (faint on Earth's night side, exaggerated) goes out 1.28 s afte
 """
 import numpy as np
 import moderngl
-from PIL import Image
 from core import ROOT, FULLSCREEN_VS, ease
 from glsl import COMMON
+import moonmap
 
 MOON_POS = np.array([2.75, 0.50, 0.15])
 MOON_R = 0.273
@@ -86,7 +86,9 @@ void main(){
   }
   if(tm>0. && (te<0.||tm<te)){
     vec3 n=normalize(cam_pos+rd*tm-moonPos);
-    vec3 m=moonShade(moonMap,rotY(n,2.2),rotY(sun,2.2),0.006);
+    /* tidal locking: the near side (map longitude 0) faces Earth */
+    float yaw=atan(moonPos.x,-moonPos.z);
+    vec3 m=moonShade(moonMap,rotY(n,yaw),rotY(sun,yaw),0.006);
     col=mix(col,m*1.05,moonVis);
   }
   o=vec4(col,1.);
@@ -102,8 +104,7 @@ class Scene:
         self.night = r.image_texture(hi / "BlackMarble_2016_3km.jpg")
         self.marble = r.image_texture(hi / "day_16k.jpg")
         self.water = r.image_texture(hi / "water_16k.png")
-        im = Image.open(ROOT / "assets/moon/clementine.png").convert("RGB")
-        self.moonmap = r.ctx.texture(im.size, 3, im.tobytes())
+        self.moonmap = moonmap.texture(r.ctx)
         self.tracks = {}
 
     def render(self, t, p, dur):

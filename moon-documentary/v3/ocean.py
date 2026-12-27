@@ -7,6 +7,7 @@ import numpy as np
 import moderngl
 from core import ROOT, FULLSCREEN_VS, Track, ease
 from glsl import COMMON
+import moonmap
 
 PANO = (3072, 640)
 
@@ -228,9 +229,7 @@ class Scene:
             t = ctx.texture(PANO, 4, dtype="f2")
             t.repeat_y = False
             self.pano.append([None, t, ctx.framebuffer([t])])
-        from PIL import Image
-        im = Image.open(ROOT / "assets/moon/clementine.png").convert("RGB")
-        self.moonmap = ctx.texture(im.size, 3, im.tobytes())
+        self.moonmap = moonmap.texture(r.ctx)
         az, el = np.radians(4.0), np.radians(9.0)
         self.moon = (float(np.sin(az) * np.cos(el)), float(np.sin(el)), float(np.cos(az) * np.cos(el)))
 

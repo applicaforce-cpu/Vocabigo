@@ -37,31 +37,20 @@ vec3 milkyway(vec3 d, vec3 axis){
   return col;
 }
 
-/* crater field on the unit sphere: height used for relief lighting */
-float craters(vec3 p, float freq, float density){
-  vec3 q=p*freq, c=floor(q), f=fract(q); float h=0.;
-  for(int z=-1;z<=1;z++) for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){
-    vec3 o=vec3(x,y,z); vec3 id=c+o;
-    if(hash(id+11.)>density) continue;
-    vec3 cen=o+vec3(hash(id+1.),hash(id+2.),hash(id+3.))-f;
-    float rad=0.12+0.38*pow(hash(id+5.),2.);
-    float r=length(cen)/rad;
-    if(r<1.7) h+=(smoothstep(1.0,0.0,r)*-0.9 + exp(-pow((r-1.0)*3.6,2.))*0.45)*rad/freq;
-  }
-  return h;
-}
-float moonHeight(vec3 n){
-  return craters(n,6.,0.42)*0.30+craters(n+3.1,17.,0.40)*0.24+craters(n+7.7,46.,0.35)*0.14;
-}
-/* albedo and relief-shaded radiance of the Moon at surface direction n (body frame) */
+/* albedo and relief-shaded radiance of the Moon at surface direction n (body frame).
+   map: LRO colour in rgb, measured elevation in a; relief is exaggerated about 2x. */
+vec2 moonUV(vec3 n){ return vec2(atan(n.x,n.z)/(2.*PI)+0.5, 0.5-asin(clamp(n.y,-1.,1.))/PI); }
 vec3 moonShade(sampler2D map, vec3 n, vec3 L, float earthshine){
-  vec2 st=vec2(atan(n.x,n.z)/(2.*PI)+0.5, 0.5-asin(clamp(n.y,-1.,1.))/PI);
-  float a=textureLod(map,st,0.).r;
-  a=mix(0.07,0.66,pow(smoothstep(0.05,0.92,a),1.35))*(0.88+0.24*fbm(n*14.));
+  const float LOD=2.6, K=0.030;
+  vec4 m=textureLod(map,moonUV(n),LOD);
   vec3 t=normalize(cross(vec3(0,1,0),n)), b=cross(n,t);
-  float e=0.0022, h0=moonHeight(n);
-  vec3 nn=normalize(n - t*(moonHeight(normalize(n+t*e))-h0)/e - b*(moonHeight(normalize(n+b*e))-h0)/e);
+  float e=0.0095;
+  float dt=textureLod(map,moonUV(normalize(n+t*e)),LOD).a-textureLod(map,moonUV(normalize(n-t*e)),LOD).a;
+  float db=textureLod(map,moonUV(normalize(n+b*e)),LOD).a-textureLod(map,moonUV(normalize(n-b*e)),LOD).a;
+  vec3 nn=normalize(n - (t*dt+b*db)*K/(2.*e));
+  vec3 a=mix(vec3(dot(m.rgb,vec3(.299,.587,.114))),m.rgb,0.7);
+  a=pow(a,vec3(1.45))*1.05;
   float ndl=max(dot(nn,L),0.)*smoothstep(-0.06,0.12,dot(n,L));
-  return vec3(1.0,0.985,0.955)*a*(ndl*1.25+earthshine);
+  return a*(ndl*1.25+earthshine);
 }
 """
