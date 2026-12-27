@@ -1,0 +1,12 @@
+assets/hires/
+assets/reference/
+models/
+cache/
+__pycache__/
+renders/frames/
+renders/*.mp4
+renders/previews/
+narration/*.wav
+subtitles_en.srt
+engine/widgets.py
+engine/subtitles.py

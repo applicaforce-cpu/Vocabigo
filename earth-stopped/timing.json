@@ -1,0 +1,1181 @@
+{
+ "duration": 659.59,
+ "sentences": [
+  {
+   "part": 1,
+   "para": 1,
+   "tag": "H",
+   "text": "Seven fifty-eight, on an ordinary morning.",
+   "start": 1.2,
+   "end": 4.187
+  },
+  {
+   "part": 1,
+   "para": 2,
+   "tag": "",
+   "text": "Somebody is pouring coffee.",
+   "start": 4.987,
+   "end": 7.184
+  },
+  {
+   "part": 1,
+   "para": 2,
+   "tag": "",
+   "text": "A train pulls away from a platform.",
+   "start": 7.534,
+   "end": 10.009
+  },
+  {
+   "part": 1,
+   "para": 2,
+   "tag": "",
+   "text": "Above the city, the clouds drift, as they always do.",
+   "start": 10.359,
+   "end": 14.22
+  },
+  {
+   "part": 1,
+   "para": 3,
+   "tag": "H",
+   "text": "Now imagine that, at exactly eight o'clock, the Earth stops.",
+   "start": 15.02,
+   "end": 19.244
+  },
+  {
+   "part": 1,
+   "para": 4,
+   "tag": "H",
+   "text": "Not slows.",
+   "start": 20.044,
+   "end": 21.196
+  },
+  {
+   "part": 1,
+   "para": 4,
+   "tag": "H",
+   "text": "Stops.",
+   "start": 22.146,
+   "end": 22.914
+  },
+  {
+   "part": 1,
+   "para": 5,
+   "tag": "H",
+   "text": "The planet might come to rest.",
+   "start": 25.914,
+   "end": 28.133
+  },
+  {
+   "part": 1,
+   "para": 5,
+   "tag": "H",
+   "text": "But everything on its surface would want to keep going.",
+   "start": 28.483,
+   "end": 31.875
+  },
+  {
+   "part": 1,
+   "para": 6,
+   "tag": "H",
+   "text": "The air.",
+   "start": 32.675,
+   "end": 33.592
+  },
+  {
+   "part": 1,
+   "para": 6,
+   "tag": "H",
+   "text": "The oceans.",
+   "start": 33.942,
+   "end": 35.073
+  },
+  {
+   "part": 1,
+   "para": 6,
+   "tag": "H",
+   "text": "You.",
+   "start": 35.423,
+   "end": 36.106
+  },
+  {
+   "part": 2,
+   "para": 7,
+   "tag": "F",
+   "text": "You have never felt it, but you are travelling right now.",
+   "start": 39.906,
+   "end": 43.213
+  },
+  {
+   "part": 2,
+   "para": 8,
+   "tag": "F",
+   "text": "The Earth turns from west to east, and at the equator the ground is carried along at about one thousand six hundred and seventy kilometres an hour.",
+   "start": 44.013,
+   "end": 54.018
+  },
+  {
+   "part": 2,
+   "para": 9,
+   "tag": "F",
+   "text": "You don't notice, because everything around you is moving with it: the chair, the room, the air in your lungs.",
+   "start": 54.818,
+   "end": 61.687
+  },
+  {
+   "part": 2,
+   "para": 10,
+   "tag": "F",
+   "text": "Physics has a name for what happens next.",
+   "start": 62.487,
+   "end": 65.282
+  },
+  {
+   "part": 2,
+   "para": 10,
+   "tag": "F",
+   "text": "Inertia.",
+   "start": 65.632,
+   "end": 66.635
+  },
+  {
+   "part": 2,
+   "para": 10,
+   "tag": "F",
+   "text": "A moving object keeps moving until something stops it.",
+   "start": 66.985,
+   "end": 70.654
+  },
+  {
+   "part": 2,
+   "para": 11,
+   "tag": "H",
+   "text": "In our impossible morning, something stops the rock.",
+   "start": 71.454,
+   "end": 74.675
+  },
+  {
+   "part": 2,
+   "para": 11,
+   "tag": "H",
+   "text": "Nothing stops the rest.",
+   "start": 75.025,
+   "end": 76.689
+  },
+  {
+   "part": 2,
+   "para": 12,
+   "tag": "H",
+   "text": "Near the equator, anything not anchored to the bedrock would be travelling east at faster than the speed of sound.",
+   "start": 77.489,
+   "end": 84.401
+  },
+  {
+   "part": 2,
+   "para": 13,
+   "tag": "F",
+   "text": "That speed is not the same everywhere.",
+   "start": 85.201,
+   "end": 87.868
+  },
+  {
+   "part": 2,
+   "para": 13,
+   "tag": "F",
+   "text": "It shrinks as you move towards the poles.",
+   "start": 88.218,
+   "end": 91.098
+  },
+  {
+   "part": 2,
+   "para": 13,
+   "tag": "F",
+   "text": "London is carried at roughly a thousand kilometres an hour.",
+   "start": 91.448,
+   "end": 95.736
+  },
+  {
+   "part": 2,
+   "para": 13,
+   "tag": "F",
+   "text": "Oslo, a little over eight hundred.",
+   "start": 96.086,
+   "end": 98.561
+  },
+  {
+   "part": 2,
+   "para": 13,
+   "tag": "F",
+   "text": "At the poles themselves, almost nothing.",
+   "start": 98.911,
+   "end": 101.727
+  },
+  {
+   "part": 2,
+   "para": 14,
+   "tag": "H",
+   "text": "So the first thing that decides your fate is simply where you happen to be standing.",
+   "start": 102.527,
+   "end": 107.54
+  },
+  {
+   "part": 2,
+   "para": 15,
+   "tag": "H",
+   "text": "And no, you would not be flung into space.",
+   "start": 108.34,
+   "end": 111.028
+  },
+  {
+   "part": 2,
+   "para": 15,
+   "tag": "H",
+   "text": "You are moving far too slowly to escape gravity.",
+   "start": 111.378,
+   "end": 114.706
+  },
+  {
+   "part": 2,
+   "para": 15,
+   "tag": "H",
+   "text": "You would be thrown sideways, into a world that had suddenly stopped coming with you.",
+   "start": 115.056,
+   "end": 120.176
+  },
+  {
+   "part": 3,
+   "para": 16,
+   "tag": "H",
+   "text": "The danger people picture is the jolt.",
+   "start": 122.376,
+   "end": 125.235
+  },
+  {
+   "part": 3,
+   "para": 16,
+   "tag": "H",
+   "text": "The greater danger is the sky.",
+   "start": 125.585,
+   "end": 128.081
+  },
+  {
+   "part": 3,
+   "para": 17,
+   "tag": "H",
+   "text": "The atmosphere is still moving.",
+   "start": 128.881,
+   "end": 131.249
+  },
+  {
+   "part": 3,
+   "para": 17,
+   "tag": "H",
+   "text": "Across much of the inhabited world, the ground would now be meeting a wind several times faster than anything a hurricane has ever produced.",
+   "start": 131.599,
+   "end": 140.815
+  },
+  {
+   "part": 3,
+   "para": 18,
+   "tag": "H",
+   "text": "No modern building is designed for that.",
+   "start": 141.615,
+   "end": 144.516
+  },
+  {
+   "part": 3,
+   "para": 18,
+   "tag": "H",
+   "text": "Glass would fail first.",
+   "start": 144.866,
+   "end": 146.722
+  },
+  {
+   "part": 3,
+   "para": 18,
+   "tag": "H",
+   "text": "Then roofs, walls, bridges.",
+   "start": 147.072,
+   "end": 149.483
+  },
+  {
+   "part": 3,
+   "para": 18,
+   "tag": "H",
+   "text": "Soil would be stripped from fields and carried as a wall of dust and debris.",
+   "start": 149.833,
+   "end": 154.868
+  },
+  {
+   "part": 3,
+   "para": 19,
+   "tag": "H",
+   "text": "It would not stop at the city limits, because this is not a storm with an edge.",
+   "start": 155.668,
+   "end": 160.532
+  },
+  {
+   "part": 3,
+   "para": 19,
+   "tag": "H",
+   "text": "It is the whole atmosphere, sliding across the whole planet.",
+   "start": 160.882,
+   "end": 164.829
+  },
+  {
+   "part": 3,
+   "para": 20,
+   "tag": "F",
+   "text": "Friction between air and ground would, in time, drag those winds down.",
+   "start": 165.629,
+   "end": 170.749
+  },
+  {
+   "part": 3,
+   "para": 20,
+   "tag": "F",
+   "text": "But all that motion has to go somewhere, and much of it would end up as heat and turbulence.",
+   "start": 171.099,
+   "end": 176.667
+  },
+  {
+   "part": 3,
+   "para": 21,
+   "tag": "H",
+   "text": "And beneath the wind, something far heavier is also still travelling.",
+   "start": 177.467,
+   "end": 181.862
+  },
+  {
+   "part": 3,
+   "para": 22,
+   "tag": "H",
+   "text": "The sea.",
+   "start": 182.662,
+   "end": 183.622
+  },
+  {
+   "part": 3,
+   "para": 23,
+   "tag": "H",
+   "text": "The oceans would continue east, piling against the western edges of the continents: the Pacific coast of the Americas, the Atlantic coasts of Europe and Africa.",
+   "start": 184.422,
+   "end": 195.494
+  },
+  {
+   "part": 3,
+   "para": 23,
+   "tag": "H",
+   "text": "Water would climb far inland.",
+   "start": 195.844,
+   "end": 198.276
+  },
+  {
+   "part": 3,
+   "para": 23,
+   "tag": "H",
+   "text": "How far, nobody can honestly say.",
+   "start": 198.626,
+   "end": 201.271
+  },
+  {
+   "part": 3,
+   "para": 23,
+   "tag": "H",
+   "text": "No one has ever modelled a morning like this to the last wave.",
+   "start": 201.621,
+   "end": 205.93
+  },
+  {
+   "part": 3,
+   "para": 24,
+   "tag": "H",
+   "text": "The safest places would be very close to the poles, where the ground was barely moving to begin with.",
+   "start": 206.73,
+   "end": 213.365
+  },
+  {
+   "part": 3,
+   "para": 24,
+   "tag": "H",
+   "text": "A research station in Antarctica might feel a shudder, and then watch the sky change.",
+   "start": 213.715,
+   "end": 219.411
+  },
+  {
+   "part": 3,
+   "para": 25,
+   "tag": "H",
+   "text": "But suppose some of humanity endures.",
+   "start": 220.211,
+   "end": 223.134
+  },
+  {
+   "part": 3,
+   "para": 25,
+   "tag": "H",
+   "text": "The water eventually settles.",
+   "start": 223.484,
+   "end": 225.873
+  },
+  {
+   "part": 3,
+   "para": 25,
+   "tag": "H",
+   "text": "The winds die down.",
+   "start": 226.223,
+   "end": 228.079
+  },
+  {
+   "part": 3,
+   "para": 26,
+   "tag": "F",
+   "text": "It would be natural to expect the oceans to flow back where they came from.",
+   "start": 228.879,
+   "end": 233.658
+  },
+  {
+   "part": 3,
+   "para": 27,
+   "tag": "H",
+   "text": "They won't.",
+   "start": 234.458,
+   "end": 235.418
+  },
+  {
+   "part": 4,
+   "para": 28,
+   "tag": "F",
+   "text": "The Earth is not a perfect sphere.",
+   "start": 239.418,
+   "end": 241.786
+  },
+  {
+   "part": 4,
+   "para": 28,
+   "tag": "F",
+   "text": "Spinning has made it bulge.",
+   "start": 242.136,
+   "end": 244.12
+  },
+  {
+   "part": 4,
+   "para": 28,
+   "tag": "F",
+   "text": "From the centre of the planet to the equator is about twenty-one kilometres further than from the centre to either pole.",
+   "start": 244.47,
+   "end": 252.214
+  },
+  {
+   "part": 4,
+   "para": 29,
+   "tag": "F",
+   "text": "The oceans bulge with it, held there by the same rotation.",
+   "start": 253.014,
+   "end": 257.003
+  },
+  {
+   "part": 4,
+   "para": 30,
+   "tag": "H",
+   "text": "Take the spin away, and the rock is still swollen at the middle, at least for now.",
+   "start": 257.803,
+   "end": 262.624
+  },
+  {
+   "part": 4,
+   "para": 30,
+   "tag": "H",
+   "text": "But nothing is holding the water up there any more.",
+   "start": 262.974,
+   "end": 266.153
+  },
+  {
+   "part": 4,
+   "para": 31,
+   "tag": "H",
+   "text": "Slowly, over a period that no one can fix precisely, the seas would drain away from the tropics and gather towards the poles, where gravity now says \"downhill\" is.",
+   "start": 266.953,
+   "end": 277.982
+  },
+  {
+   "part": 4,
+   "para": 32,
+   "tag": "H",
+   "text": "The geographer Witold Fraczek modelled this end state.",
+   "start": 278.782,
+   "end": 282.835
+  },
+  {
+   "part": 4,
+   "para": 32,
+   "tag": "H",
+   "text": "His map shows two separate oceans, one in the north and one in the south.",
+   "start": 283.185,
+   "end": 288.07
+  },
+  {
+   "part": 4,
+   "para": 33,
+   "tag": "H",
+   "text": "Between them, wrapping around the entire planet, lies a single vast continent.",
+   "start": 288.87,
+   "end": 294.054
+  },
+  {
+   "part": 4,
+   "para": 34,
+   "tag": "H",
+   "text": "Not every estimate goes that far.",
+   "start": 294.854,
+   "end": 297.201
+  },
+  {
+   "part": 4,
+   "para": 34,
+   "tag": "H",
+   "text": "Some leave deep seas stranded in the tropics.",
+   "start": 297.551,
+   "end": 300.708
+  },
+  {
+   "part": 4,
+   "para": 34,
+   "tag": "H",
+   "text": "But the direction is the same: towards the poles.",
+   "start": 301.058,
+   "end": 304.429
+  },
+  {
+   "part": 4,
+   "para": 35,
+   "tag": "S",
+   "text": "Much of Canada, northern Europe and Russia would vanish beneath the northern sea.",
+   "start": 305.229,
+   "end": 310.541
+  },
+  {
+   "part": 4,
+   "para": 35,
+   "tag": "S",
+   "text": "Ocean floors that have not seen daylight in millions of years would become plains, ridges and mountain ranges.",
+   "start": 310.891,
+   "end": 318.486
+  },
+  {
+   "part": 4,
+   "para": 36,
+   "tag": "F",
+   "text": "The tides would not disappear.",
+   "start": 319.286,
+   "end": 321.59
+  },
+  {
+   "part": 4,
+   "para": 36,
+   "tag": "F",
+   "text": "The Moon would still pull, and so would the Sun, with roughly half the Moon's strength.",
+   "start": 321.94,
+   "end": 327.124
+  },
+  {
+   "part": 4,
+   "para": 37,
+   "tag": "H",
+   "text": "So the new coasts would still rise and fall.",
+   "start": 327.924,
+   "end": 330.889
+  },
+  {
+   "part": 4,
+   "para": 38,
+   "tag": "H",
+   "text": "But the strangest change is not on the ground.",
+   "start": 331.689,
+   "end": 334.825
+  },
+  {
+   "part": 4,
+   "para": 38,
+   "tag": "H",
+   "text": "Look up.",
+   "start": 335.175,
+   "end": 336.092
+  },
+  {
+   "part": 5,
+   "para": 39,
+   "tag": "F",
+   "text": "The Earth does two things at once.",
+   "start": 339.892,
+   "end": 342.303
+  },
+  {
+   "part": 5,
+   "para": 39,
+   "tag": "F",
+   "text": "It spins, and it travels around the Sun.",
+   "start": 342.653,
+   "end": 345.298
+  },
+  {
+   "part": 5,
+   "para": 40,
+   "tag": "H",
+   "text": "We have stopped only the first.",
+   "start": 346.098,
+   "end": 348.189
+  },
+  {
+   "part": 5,
+   "para": 41,
+   "tag": "H",
+   "text": "So the Sun would still move across our sky, but only because of our orbit.",
+   "start": 348.989,
+   "end": 353.682
+  },
+  {
+   "part": 5,
+   "para": 41,
+   "tag": "H",
+   "text": "Slowly.",
+   "start": 354.032,
+   "end": 354.992
+  },
+  {
+   "part": 5,
+   "para": 41,
+   "tag": "H",
+   "text": "And backwards.",
+   "start": 355.342,
+   "end": 356.473
+  },
+  {
+   "part": 5,
+   "para": 41,
+   "tag": "H",
+   "text": "It would rise in the west and set in the east.",
+   "start": 356.823,
+   "end": 360.044
+  },
+  {
+   "part": 5,
+   "para": 42,
+   "tag": "H",
+   "text": "From one sunrise to the next would take an entire year.",
+   "start": 360.844,
+   "end": 364.684
+  },
+  {
+   "part": 5,
+   "para": 43,
+   "tag": "H",
+   "text": "Roughly six months of daylight.",
+   "start": 365.484,
+   "end": 367.937
+  },
+  {
+   "part": 5,
+   "para": 43,
+   "tag": "H",
+   "text": "Then roughly six months of night.",
+   "start": 368.287,
+   "end": 370.655
+  },
+  {
+   "part": 5,
+   "para": 44,
+   "tag": "H",
+   "text": "This is not the same as a planet locked with one face to the Sun.",
+   "start": 371.455,
+   "end": 375.807
+  },
+  {
+   "part": 5,
+   "para": 44,
+   "tag": "H",
+   "text": "Every longitude still gets its morning and its evening.",
+   "start": 376.157,
+   "end": 379.954
+  },
+  {
+   "part": 5,
+   "para": 44,
+   "tag": "H",
+   "text": "It simply has to wait.",
+   "start": 380.304,
+   "end": 382.075
+  },
+  {
+   "part": 5,
+   "para": 45,
+   "tag": "H",
+   "text": "During the long day, the ground would bake for week after week.",
+   "start": 382.875,
+   "end": 386.715
+  },
+  {
+   "part": 5,
+   "para": 45,
+   "tag": "H",
+   "text": "Simulations of slowly rotating planets suggest that thick cloud could build beneath the Sun and soften the heat, but how much that would protect us here is uncertain.",
+   "start": 387.065,
+   "end": 398.414
+  },
+  {
+   "part": 5,
+   "para": 46,
+   "tag": "H",
+   "text": "During the long night, heat would drain into space.",
+   "start": 399.214,
+   "end": 402.414
+  },
+  {
+   "part": 5,
+   "para": 46,
+   "tag": "H",
+   "text": "Much of the land would grow bitterly cold, fed only by warm air travelling from the daylit side.",
+   "start": 402.764,
+   "end": 409.399
+  },
+  {
+   "part": 5,
+   "para": 47,
+   "tag": "F",
+   "text": "Even the weather would lose a familiar shape.",
+   "start": 410.199,
+   "end": 413.399
+  },
+  {
+   "part": 5,
+   "para": 47,
+   "tag": "F",
+   "text": "Hurricanes take their spin from the Earth's rotation.",
+   "start": 413.749,
+   "end": 417.376
+  },
+  {
+   "part": 5,
+   "para": 48,
+   "tag": "H",
+   "text": "Without it, they could not form as we know them.",
+   "start": 418.176,
+   "end": 421.163
+  },
+  {
+   "part": 5,
+   "para": 48,
+   "tag": "H",
+   "text": "Instead, great currents of air might flow from the hot side of the planet towards the cold.",
+   "start": 421.513,
+   "end": 427.166
+  },
+  {
+   "part": 5,
+   "para": 49,
+   "tag": "H",
+   "text": "And there is one more surprise.",
+   "start": 427.966,
+   "end": 429.971
+  },
+  {
+   "part": 5,
+   "para": 49,
+   "tag": "H",
+   "text": "The Earth's axis would still be tilted.",
+   "start": 430.321,
+   "end": 433.222
+  },
+  {
+   "part": 5,
+   "para": 49,
+   "tag": "H",
+   "text": "So each place would meet its midday Sun at the same point in the year, for ever.",
+   "start": 433.572,
+   "end": 438.735
+  },
+  {
+   "part": 5,
+   "para": 49,
+   "tag": "H",
+   "text": "Some lands would always have a high summer noon.",
+   "start": 439.085,
+   "end": 442.328
+  },
+  {
+   "part": 5,
+   "para": 49,
+   "tag": "H",
+   "text": "Others, never.",
+   "start": 442.678,
+   "end": 443.958
+  },
+  {
+   "part": 6,
+   "para": 50,
+   "tag": "S",
+   "text": "There is no honest number for how many people would be left.",
+   "start": 446.158,
+   "end": 449.934
+  },
+  {
+   "part": 6,
+   "para": 51,
+   "tag": "S",
+   "text": "But survivors would face a simple question.",
+   "start": 450.734,
+   "end": 453.87
+  },
+  {
+   "part": 6,
+   "para": 51,
+   "tag": "S",
+   "text": "Where can a human being live?",
+   "start": 454.22,
+   "end": 456.396
+  },
+  {
+   "part": 6,
+   "para": 52,
+   "tag": "S",
+   "text": "Perhaps underground, where rock changes temperature far more slowly than air.",
+   "start": 457.196,
+   "end": 462.316
+  },
+  {
+   "part": 6,
+   "para": 52,
+   "tag": "S",
+   "text": "Perhaps near the new coasts, where an ocean stores warmth through the night.",
+   "start": 462.666,
+   "end": 467.146
+  },
+  {
+   "part": 6,
+   "para": 52,
+   "tag": "S",
+   "text": "Perhaps in the middle latitudes of the new world, away from the worst of the extremes.",
+   "start": 467.496,
+   "end": 473.085
+  },
+  {
+   "part": 6,
+   "para": 53,
+   "tag": "S",
+   "text": "Farming as we know it would break.",
+   "start": 473.885,
+   "end": 476.189
+  },
+  {
+   "part": 6,
+   "para": 53,
+   "tag": "S",
+   "text": "Most crops cannot sit through months of darkness.",
+   "start": 476.539,
+   "end": 479.888
+  },
+  {
+   "part": 6,
+   "para": 53,
+   "tag": "S",
+   "text": "Food might come from stored harvests, from fast crops grown in the long day, and from lamps burning in sealed greenhouses, powered by geothermal heat or nuclear reactors.",
+   "start": 480.238,
+   "end": 491.63
+  },
+  {
+   "part": 6,
+   "para": 54,
+   "tag": "H",
+   "text": "And then there is a possibility that sounds like a legend.",
+   "start": 492.43,
+   "end": 496.441
+  },
+  {
+   "part": 6,
+   "para": 55,
+   "tag": "H",
+   "text": "At the equator, the line of sunset would creep around the world at under five kilometres an hour.",
+   "start": 497.241,
+   "end": 503.513
+  },
+  {
+   "part": 6,
+   "para": 56,
+   "tag": "H",
+   "text": "A walking pace.",
+   "start": 504.313,
+   "end": 505.636
+  },
+  {
+   "part": 6,
+   "para": 57,
+   "tag": "S",
+   "text": "A people could live in permanent evening, moving east to west behind the Sun, never letting the night catch them.",
+   "start": 507.836,
+   "end": 514.748
+  },
+  {
+   "part": 6,
+   "para": 57,
+   "tag": "S",
+   "text": "Though between them and that dream would lie mountains, and seas.",
+   "start": 515.098,
+   "end": 519.194
+  },
+  {
+   "part": 6,
+   "para": 58,
+   "tag": "S",
+   "text": "Nations might become caravans.",
+   "start": 519.994,
+   "end": 522.639
+  },
+  {
+   "part": 6,
+   "para": 58,
+   "tag": "S",
+   "text": "A home might be something you carry.",
+   "start": 522.989,
+   "end": 525.506
+  },
+  {
+   "part": 7,
+   "para": 59,
+   "tag": "S",
+   "text": "Now move forward.",
+   "start": 527.706,
+   "end": 529.157
+  },
+  {
+   "part": 7,
+   "para": 59,
+   "tag": "S",
+   "text": "Not years.",
+   "start": 529.507,
+   "end": 530.616
+  },
+  {
+   "part": 7,
+   "para": 59,
+   "tag": "S",
+   "text": "Millennia.",
+   "start": 530.966,
+   "end": 531.99
+  },
+  {
+   "part": 7,
+   "para": 59,
+   "tag": "S",
+   "text": "What follows is reconstruction, not prediction.",
+   "start": 532.34,
+   "end": 535.519
+  },
+  {
+   "part": 7,
+   "para": 60,
+   "tag": "S",
+   "text": "Children are born who have never heard of a twenty-four hour day.",
+   "start": 536.319,
+   "end": 540.522
+  },
+  {
+   "part": 7,
+   "para": 60,
+   "tag": "S",
+   "text": "To them, \"tomorrow\" is a season.",
+   "start": 540.872,
+   "end": 543.453
+  },
+  {
+   "part": 7,
+   "para": 61,
+   "tag": "S",
+   "text": "Their forests grow furiously in the light and sleep through the dark.",
+   "start": 544.253,
+   "end": 548.413
+  },
+  {
+   "part": 7,
+   "para": 61,
+   "tag": "S",
+   "text": "Their oldest songs might be about a time when the Sun came back every single morning.",
+   "start": 548.763,
+   "end": 554.395
+  },
+  {
+   "part": 7,
+   "para": 62,
+   "tag": "F",
+   "text": "But the planet has not finished changing.",
+   "start": 555.195,
+   "end": 557.819
+  },
+  {
+   "part": 7,
+   "para": 62,
+   "tag": "F",
+   "text": "Deep below, the mantle can flow.",
+   "start": 558.169,
+   "end": 560.686
+  },
+  {
+   "part": 7,
+   "para": 62,
+   "tag": "F",
+   "text": "We know this because land once crushed under ice-age glaciers is still rising today, thousands of years after the ice left.",
+   "start": 561.036,
+   "end": 569.847
+  },
+  {
+   "part": 7,
+   "para": 63,
+   "tag": "H",
+   "text": "The swollen waist of a world that no longer spins would slowly sag back towards a sphere.",
+   "start": 570.647,
+   "end": 576.834
+  },
+  {
+   "part": 7,
+   "para": 64,
+   "tag": "H",
+   "text": "As it does, the sea would begin to return.",
+   "start": 577.634,
+   "end": 580.514
+  },
+  {
+   "part": 7,
+   "para": 64,
+   "tag": "H",
+   "text": "The great equatorial continent could break apart, and coastlines that look strangely like our own might, very slowly, reappear.",
+   "start": 580.864,
+   "end": 589.461
+  },
+  {
+   "part": 7,
+   "para": 65,
+   "tag": "S",
+   "text": "How long that takes, and how violently the rock would protest, we do not know.",
+   "start": 590.261,
+   "end": 595.338
+  },
+  {
+   "part": 7,
+   "para": 66,
+   "tag": "S",
+   "text": "The people of that age might dig through the returning shallows and find our roads.",
+   "start": 596.138,
+   "end": 601.45
+  },
+  {
+   "part": 8,
+   "para": 67,
+   "tag": "H",
+   "text": "Now come back.",
+   "start": 603.65,
+   "end": 604.887
+  },
+  {
+   "part": 8,
+   "para": 68,
+   "tag": "H",
+   "text": "It is eight o'clock.",
+   "start": 605.687,
+   "end": 607.33
+  },
+  {
+   "part": 8,
+   "para": 68,
+   "tag": "H",
+   "text": "The coffee is still warm.",
+   "start": 607.68,
+   "end": 609.685
+  },
+  {
+   "part": 8,
+   "para": 68,
+   "tag": "H",
+   "text": "The train is leaving.",
+   "start": 610.035,
+   "end": 611.806
+  },
+  {
+   "part": 8,
+   "para": 68,
+   "tag": "H",
+   "text": "The clouds are drifting over the city.",
+   "start": 612.156,
+   "end": 614.844
+  },
+  {
+   "part": 8,
+   "para": 69,
+   "tag": "F",
+   "text": "And you are moving.",
+   "start": 615.644,
+   "end": 617.009
+  },
+  {
+   "part": 8,
+   "para": 69,
+   "tag": "F",
+   "text": "Around the axis of the Earth, around the Sun, around the centre of a galaxy, at speeds that would terrify you if you could feel them.",
+   "start": 617.359,
+   "end": 625.978
+  },
+  {
+   "part": 8,
+   "para": 70,
+   "tag": "F",
+   "text": "We like to think of the ground as the one thing that stays still.",
+   "start": 626.778,
+   "end": 630.597
+  },
+  {
+   "part": 8,
+   "para": 70,
+   "tag": "F",
+   "text": "It never has.",
+   "start": 630.947,
+   "end": 632.248
+  },
+  {
+   "part": 8,
+   "para": 71,
+   "tag": "F",
+   "text": "Every morning you have ever had arrived because a ball of rock kept turning, without asking anything of you, and without once being thanked.",
+   "start": 633.048,
+   "end": 641.453
+  },
+  {
+   "part": 8,
+   "para": 72,
+   "tag": "H",
+   "text": "Tomorrow, the Sun will come up again.",
+   "start": 642.253,
+   "end": 644.92
+  },
+  {
+   "part": 8,
+   "para": 72,
+   "tag": "H",
+   "text": "You will probably be too busy to watch.",
+   "start": 645.27,
+   "end": 647.787
+  },
+  {
+   "part": 8,
+   "para": 73,
+   "tag": "H",
+   "text": "So here is a question.",
+   "start": 648.587,
+   "end": 650.486
+  },
+  {
+   "part": 8,
+   "para": 73,
+   "tag": "H",
+   "text": "If you only had one sunrise a year, who would you want beside you when it came?",
+   "start": 650.836,
+   "end": 655.593
+  }
+ ]
+}
