@@ -11,6 +11,10 @@ ekran yazıları, seslendirme satırları ve ses işaretleri. Yeni sahne türü 
 - Videolar sürümlenir, üzerine yazılmaz.
 - Büyük NASA görselleri ilk çalıştırmada `tools/fetch_assets.py` ile iner (depoya girmez).
 
+## Film
+`./make.sh projects/world-one-country/film.json` seslendirmeyi, zaman çizelgesini, sesi ve görüntüyü sırayla üretir.
+Görseller `projects/world-one-country/images/p0X_ad.jpg` olarak konunca ilgili plan fotoğraf parallax sahnesine döner.
+
 ## Henüz olmayanlar
 Kendi ses kaydınızı ve hazır müzik dosyasını içeri alma.
 
