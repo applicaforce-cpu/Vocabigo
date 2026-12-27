@@ -2,7 +2,7 @@
 import json, subprocess
 from pathlib import Path
 import numpy as np, soundfile as sf
-from scipy.signal import resample_poly, butter, sosfilt
+from scipy.signal import resample_poly, butter, sosfilt, fftconvolve
 from script import SCENES
 
 R = Path(__file__).parent
@@ -48,7 +48,11 @@ for n, level in (("moon_ocean", 0.07), ("coast", 0.05), ("storm", 0.10), ("turtl
     sea += noise * swell * level * window(starts[i], starts[i] + durs[i])
 bed = pad + sea
 env = np.convolve(np.abs(voice), np.ones(SR // 5) / (SR // 5), "same")
-mix = voice * 0.95 + bed * (1 - 0.45 * np.clip(env * 20, 0, 1))
+# referanstaki hafif oda yankisi (1,4 sn, %10)
+ti = np.arange(int(1.4 * SR)) / SR
+ir = sosfilt(butter(2, 5000, "low", fs=SR, output="sos"), rng.standard_normal(len(ti))) * np.exp(-ti * 2.8)
+wet = fftconvolve(voice, ir / np.sqrt((ir ** 2).sum()))[:N]
+mix = (voice + wet * 0.10) * 0.82 + bed * (1 - 0.45 * np.clip(env * 20, 0, 1))
 sf.write(O / "mix.wav", np.clip(mix, -1, 1), SR)
 
 
