@@ -106,7 +106,7 @@ q = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(O / f"{tag}_norm.wav"), 
                    capture_output=True, text=True, encoding="utf-8", errors="replace", check=True)
 gain = -14.0 - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", q.stderr)[-1])
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(O / f"{tag}_norm.wav"), "-af",
-                f"volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.85:attack=5:release=60:level=false,aresample=48000",
+                f"volume={gain + 0.6:.2f}dB,aresample=192000,alimiter=limit=0.81:attack=5:release=60:level=false,aresample=48000",
                 str(O / f"{tag}_mix.wav")], check=True)
 
 lst = O / f"{tag}_list.txt"
