@@ -86,10 +86,7 @@ class Scene:
                     cv2.line(c, tuple(p.astype(int).tolist()), tuple(q.astype(int).tolist()), col, th_, cv2.LINE_AA)
         return c
 
-    def frame(self, t):
-        a = smooth(CUT - 0.5, CUT + 0.5, t)
-        if a <= 0:
-            return self.horizon(t)
-        if a >= 1:
-            return self.globe(t)
-        return mix(self.horizon(t), self.globe(t), float(a))
+    def frame(self, t):                               # bindirme yok: kararip acilir
+        if t < CUT:
+            return self.horizon(t) * smooth(CUT, CUT - 0.5, t)
+        return self.globe(t) * smooth(CUT, CUT + 0.5, t)

@@ -2,6 +2,7 @@
 from common import *
 
 DUR = duration("astronaut", 8)
+OFF = duration("hook", 4.6) - 1.25      # kancada gecen sure: hareket oradan devam eder
 
 
 class Scene:
@@ -55,8 +56,9 @@ class Scene:
         clouds = cv2.imread(str(ROOT / "assets/earth_clouds_1024.png"), cv2.IMREAD_UNCHANGED).astype(np.float32) / 255
         self.clouds = clouds[..., 3] if clouds.shape[2] == 4 else clouds[..., 0]
 
-    def frame(self, t):
-        u = smooth(-0.6, DUR + 0.6, t)
+    def frame(self, t, raw=False):
+        t = t if raw else t + OFF
+        u = smooth(-0.6, DUR + OFF + 0.6, t)
         cx = W / 2
         dz = 0.00078 * u                              # ileri kamera yolu (zemin duzlemi)
         truck = (u - 0.5) * 0.20                      # yana kayma

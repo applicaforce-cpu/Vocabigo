@@ -77,7 +77,7 @@ for h in hits:
 # sahne kirilmalarinda zor duyulan doku gecisi
 sw_t = np.arange(int(0.9 * SR)) / SR
 swish = band(rng.standard_normal(len(sw_t)), 400, 2600) * np.sin(np.pi * sw_t / 0.9) ** 3
-for b in list(starts[1:]) + [1.25]:
+for b in list(starts[2:]) + [1.25]:
     place(sfx, swish, b - 0.45, 0.035)
 
 sf.write(O / f"{tag}_voice.wav", voice, SR, subtype="FLOAT")

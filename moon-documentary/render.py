@@ -5,6 +5,7 @@ from multiprocessing import Pool
 from pathlib import Path
 import cv2
 import numpy as np
+from scipy.interpolate import PchipInterpolator
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scenes"))
@@ -14,9 +15,10 @@ from shots import SHOTS, NTH
 
 W, H, FPS = common.W, common.H, common.FPS
 SCHEMATIC = {"space", "tilt"}
-# (acilis, kapanis) kararma suresi; 0 = duz kesme
-FADES = {"hook": (0.0, 0.0), "astronaut": (0.0, 0.25), "space": (0.25, 0.2), "moon_ocean": (0.2, 0.3),
-         "tilt": (0.3, 1.2)}
+BREAKS = {"hook": lambda m: 1.25, "tilt": lambda m: m.CUT}
+# (acilis, kapanis) kararma suresi; hook -> astronaut kesintisiz
+FADES = {"hook": (0.0, 0.0), "astronaut": (0.0, 0.55), "space": (0.55, 0.55), "moon_ocean": (0.55, 0.45),
+         "tilt": (0.45, 1.2)}
 S = {}
 
 
@@ -33,13 +35,19 @@ def resolve(name):
     return out
 
 
+def path(shots, t0, t1):
+    """Alt cekim kadrajlarindan gecen kesintisiz kamera yolu (PCHIP: tasma yok, hiz surekli)."""
+    ends = [s[0] for s in shots[1:]] + [t1]
+    ts = [t0] + [s[0] + 0.72 * (e - s[0]) for s, e in zip(shots, ends)] + [t1]
+    vs = [shots[0][1]] + [s[2] for s in shots] + [shots[-1][2]]
+    return PchipInterpolator(ts, np.array(vs, float), axis=0)
+
+
 def camera(c, name, t, dur):
-    shots = S["shots"]
-    i = max(j for j, s in enumerate(shots) if s[0] <= t + 1e-6)
-    t0, a, b, _ = shots[i]
-    t1 = shots[i + 1][0] if i + 1 < len(shots) else dur
-    u = float(common.smooth(0, 1, (t - t0) / max(t1 - t0, 0.01)) * 0.7 + 0.3 * (t - t0) / max(t1 - t0, 0.01))
-    cx, cy, z = (a[k] + (b[k] - a[k]) * u for k in range(3))
+    for t0, t1, f in S["paths"]:
+        if t < t1:
+            break
+    cx, cy, z = f(min(max(t, t0), t1))
     z = max(z, 1.0) * 1.012                           # nefes payi
     cx = min(max(cx, 0.5 / z), 1 - 0.5 / z) * W + np.sin(t * 0.9) * 2.2
     cy = min(max(cy, 0.5 / z), 1 - 0.5 / z) * H + np.sin(t * 0.63 + 1) * 1.8
@@ -51,6 +59,9 @@ def init(name):
     cv2.setNumThreads(1)
     mod = importlib.import_module(name)
     S.update(name=name, mod=mod, s=mod.Scene(), shots=resolve(name))
+    # icerik gercekten degisiyorsa (BREAKS) yol bolunur; aksi halde sahne tek cekimdir
+    edges = [0.0] + ([BREAKS[name](mod)] if name in BREAKS else []) + [mod.DUR]
+    S["paths"] = [(a, b, path([s for s in S["shots"] if a <= s[0] < b], a, b)) for a, b in zip(edges, edges[1:])]
     S["label"] = common.text_layer([("SCHEMATIC" if name in SCHEMATIC else "REPRESENTATIVE", 56, 1032, 18, 0.45)])
     S["title"] = common.text_layer([("WHAT IF THE MOON", 72, 70, 46, 0.95), ("DISAPPEARED TOMORROW?", 72, 128, 46, 0.95)]) \
         if name == "astronaut" else None
@@ -67,7 +78,7 @@ def one(i):
     if S["title"]:
         rgb, al = S["title"]
         c = common.mix(c, rgb, al * float(common.smooth(0.2, 0.9, t) * common.smooth(3.2, 2.5, t)))
-    fin, fout = FADES.get(name, (0.3, 0.3))
+    fin, fout = FADES.get(name, (0.45, 0.45))
     k = (common.smooth(0, fin, t) if fin else 1.0) * (common.smooth(dur, dur - fout, t) if fout else 1.0)
     return common.finish(c * float(k), i).tobytes()
 

@@ -1,6 +1,6 @@
 # Ay yarın yok olsaydı? — v2 metin ve çekim planı (ONAY BEKLİYOR)
 
-| Sahne | Süre | İngilizce | Türkçe | Alt çekimler |
+| Sahne | Süre | İngilizce | Türkçe | Kamera hareketi (sahne içinde kesme yok) |
 |---|---|---|---|---|
 | hook | 4.6 sn | What if that ground simply wasn't there tomorrow? | Peki yarın o zemin yerinde olmasaydı? | okyanusta isik soner → astronot yakin → genis, geri cekilme |
 | astronaut | 6.7 sn | People have walked on the Moon, and looked back from it towards home. / Now take it away. | İnsanlar Ay'da yürüdü ve oradan dönüp evine baktı. / Şimdi onu ortadan kaldırın. | genis plan, baslik → Dunya detayi → zemin ve ayak izleri, ters yon |
