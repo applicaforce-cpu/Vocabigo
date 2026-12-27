@@ -55,7 +55,7 @@ FS = """
 #version 410
 in vec2 uv; out vec4 o;
 uniform sampler2D sky0, sky1, moonMap;
-uniform float mixk, time, tanf, aspect, moonI, adapt, moonR;
+uniform float mixk, time, tanf, aspect, moonI, adapt, moonR, storm, bolt;
 uniform vec3 cam_pos, cam_r, cam_u, cam_f, moon;
 """ + COMMON + """
 const vec3 MOONLIGHT=vec3(1.0,0.66,0.33);
@@ -90,7 +90,12 @@ vec3 sky(vec3 d, float detail){
     }
   }
   vec3 cloud=MOONLIGHT*cl.r*0.36*moonI + mix(vec3(0.0022,0.0042,0.010),vec3(0.0095,0.015,0.032),moonI)*cl.g;
-  return c*cl.a + cloud;
+  /* storm: a heavy overcast lit from a pale break on the horizon and by lightning */
+  float deck=fbm(vec3(d.x*3.5+time*0.09, d.y*11., d.z*3.5));
+  vec3 grey=mix(vec3(0.004,0.008,0.016),vec3(0.055,0.078,0.11),smoothstep(0.35,0.75,deck))
+            + vec3(0.10,0.14,0.18)*exp(-max(d.y,0.)*13.)*(0.5+deck)
+            + vec3(0.55,0.62,0.85)*bolt*smoothstep(0.3,0.75,deck)*exp(-pow(d.x+0.25,2.)*5.);
+  return mix(c*cl.a + cloud, grey*1.5, storm);
 }
 
 /* ---------- sea ---------- */
@@ -110,7 +115,7 @@ float sea(vec2 p, int oct){
     h+=a*(1.-abs(2.*n-1.))-a*0.5;
     q=M*q; a*=0.50; f*=1.04;
   }
-  return h*0.86;
+  return h*0.86*(1.+1.5*storm);
 }
 
 /* ---------- rocks ---------- */
@@ -123,7 +128,7 @@ float rockShape(vec3 p){
     float b=length(q)-R*1.45;
     if(b>0.8){ d=min(d,b); continue; }
     float e=length(q*vec3(1.0,1.22,1.08))-R;
-    e+=(noise(q*0.85+float(i)*5.)-0.5)*1.35+(noise(q*2.4)-0.5)*0.50+(noise(q*7.)-0.5)*0.13;
+    e+=(noise(q*0.85+float(i)*5.)-0.5)*1.1-abs(noise(q*1.5+2.)-0.5)*1.3+0.3-abs(noise(q*2.6)-0.5)*0.75+0.19-abs(noise(q*vec3(2.,7.,2.)+4.)-0.5)*0.30+0.07+(noise(q*9.)-0.5)*0.16;
     d=min(d,e*0.62);
   }
   return d;
@@ -142,8 +147,8 @@ void main(){
   vec2 s=(uv*2.-1.)*vec2(aspect,1.)*tanf;
   vec3 rd=normalize(cam_f+s.x*cam_r+s.y*cam_u);
   float tSea=1e9, tRock=1e9;
-  if(rd.y<0.02){
-    float t=rd.y<-0.001 ? max((1.0-cam_pos.y)/rd.y,0.2) : 0.2;
+  if(rd.y<0.02+0.12*storm){
+    float t=rd.y<-0.001 ? max((1.0+1.6*storm-cam_pos.y)/rd.y,0.2) : 0.2;
     float prevT=t, prevH=1.;
     for(int i=0;i<150;i++){
       vec3 p=cam_pos+rd*t; float h=p.y-sea(p.xz,4);
@@ -151,7 +156,7 @@ void main(){
                   if(pm.y-sea(pm.xz,5)<0.) t=m; else prevT=m; }
                 tSea=t; break; }
       prevT=t; t+=max(h*0.55,0.015*t*0.35+0.02);
-      if(t>900.||(rd.y>0.&&p.y>1.2)) break;
+      if(t>900.||(rd.y>0.&&p.y>1.2+2.*storm)) break;
     }
     if(tSea>1e8 && rd.y<-0.0005) tSea=-cam_pos.y/rd.y;
   }
@@ -177,6 +182,7 @@ void main(){
     vec3 h=normalize(moon-rd);
     col=alb*(MOONLIGHT*ndl*1.6*moonI + mix(vec3(0.05,0.08,0.16),vec3(0.14,0.21,0.40),moonI)*(0.4+0.6*n.y));
     col+=MOONLIGHT*moonI*pow(max(dot(n,h),0.),mix(12.,90.,wet))*wet*0.9*step(0.,dot(n,moon));
+    col+=alb*vec3(0.75,0.95,1.3)*storm*(0.5+0.5*n.y)*(1.+5.*bolt);
     float fres=pow(1.-max(dot(n,-rd),0.),4.);
     col+=MOONLIGHT*moonI*fres*0.22*smoothstep(-0.1,0.4,dot(n,moon));
     float fl=smoothstep(0.40,0.0,p.y-sea(p.xz,4))*smoothstep(0.38,0.75,0.55*noise(p*5.+time)+0.45*noise(p*14.-time*2.));
@@ -194,6 +200,10 @@ void main(){
     vec3 body=mix(vec3(0.0010,0.0050,0.0095),vec3(0.004,0.016,0.020),smoothstep(-0.2,0.7,h0))*(0.45+0.55*moonI);
     body+=vec3(0.020,0.055,0.050)*MOONLIGHT*moonI*pow(max(dot(rd,moon),0.),3.)*smoothstep(0.05,0.75,h0);
     col=mix(body, sky(r,0.), fres);
+    if(storm>0.001){     /* overcast light: slopes facing the pale horizon catch it, crests glow grey-green */
+      float face=clamp(0.5-n.z*2.2,0.,1.);
+      col+=storm*(1.+3.*bolt)*(vec3(0.030,0.048,0.068)*face*face + vec3(0.012,0.045,0.042)*smoothstep(0.2,1.6,h0));
+    }
     /* glitter path: GGX reflection of the Moon, rougher with distance */
     float rough=mix(0.085,0.26,smoothstep(8.,350.,tSea));
     vec3 hv=normalize(moon-rd); float nh=max(dot(n,hv),0.), a2=rough*rough;
@@ -201,16 +211,26 @@ void main(){
     col+=MOONLIGHT*moonI*D*(0.02+0.98*pow(1.-max(dot(hv,-rd),0.),5.))*max(dot(n,moon),0.)*0.36/max(dot(n,-rd),0.14);
     /* foam: breaking crests and surf on the rocks */
     float tex=smoothstep(0.42,0.78,0.55*vnoise2(p.xz*3.1+time*0.6)+0.45*vnoise2(p.xz*8.7-time*0.9));
-    float crest=smoothstep(0.55,0.95,h0+0.18*(vnoise2(p.xz*0.7-time*0.4)-0.5));
+    float crest=smoothstep(0.55-0.15*storm,0.95+0.55*storm,h0+0.18*(vnoise2(p.xz*0.7-time*0.4)-0.5));
+    tex*=mix(1., smoothstep(0.30,0.70,0.5*vnoise2(p.xz*19.+time*2.)+0.5*vnoise2(p.xz*41.-time*3.))*1.4, storm);
     float foam=clamp(crest*0.8+surf(p.xz),0.,1.)*tex*exp(-tSea*0.006);
-    vec3 foamCol=MOONLIGHT*(0.10+0.20*max(dot(n,moon),0.))*moonI+vec3(0.013,0.020,0.036);
+    vec3 foamCol=MOONLIGHT*(0.10+0.20*max(dot(n,moon),0.))*moonI+vec3(0.013,0.020,0.036)+vec3(0.30,0.37,0.45)*storm+vec3(0.3)*bolt;
     col=mix(col,foamCol,foam);
-    col=mix(col,horizonCol,1.-exp(-pow(tSea*0.0022,1.4)));
+    col=mix(col,mix(horizonCol,vec3(0.085,0.115,0.155),storm),1.-exp(-pow(tSea*mix(0.0022,0.0075,storm),1.4)));
   } else {
     col=sky(rd,1.);
   }
   /* eye adaptation: after moonlight is gone the starlit sea is read slightly brighter */
   col*=1.+adapt*1.7*(1.-moonI);
+  /* wind-driven rain */
+  if(storm>0.001){
+    for(int i=0;i<3;i++){
+      float k=float(i);
+      vec2 q=vec2((uv.x*aspect+uv.y*0.22)*(90.+k*55.), uv.y*(5.+k*3.)+time*(9.+k*2.));
+      vec2 c=floor(q); float h=hash(vec3(c,k));
+      if(h>0.80) col+=vec3(0.10,0.13,0.17)*(1.+4.*bolt)*storm*smoothstep(0.5,0.,abs(fract(q.x)-0.5)*2.2)*sin(PI*fract(q.y))*(h-0.80)*1.6;
+    }
+  }
   o=vec4(col,1.);
 }
 """
@@ -266,12 +286,20 @@ class Scene:
         up = np.cross(f, rt)
         gone = p.get("gone_at")
         moonI = 1.0 if gone is None else 1.0 - ease(t, gone, gone + 0.12)
-        adapt = 0.0 if gone is None else ease(t, gone + 0.25, gone + 3.2)
+        storm = float(p.get("storm", 0.0))
+        bolt = 0.0
+        if storm:
+            moonI = 0.0
+            for at in p.get("bolts", ()):
+                x = t - at
+                if 0.0 <= x < 0.7:
+                    bolt = max(bolt, float(np.exp(-x * 7.0) + 0.7 * np.exp(-((x - 0.22) / 0.05) ** 2)))
+        adapt = float(p.get("adapt", 0.0)) if gone is None else ease(t, gone + 0.15, gone + 2.4)
         r.scene_fbo.use()
         self.pano[0][1].use(0)
         self.pano[1][1].use(1)
         self.moonmap.use(2)
-        vals = dict(sky0=0, sky1=1, moonMap=2, mixk=t / step - k, time=t, tanf=float(np.tan(np.radians(42) / 2)),
+        vals = dict(storm=storm, bolt=bolt, sky0=0, sky1=1, moonMap=2, mixk=t / step - k, time=t, tanf=float(np.tan(np.radians(42) / 2)),
                     aspect=r.w / r.h, moonI=moonI, adapt=adapt, moonR=float(np.radians(3.4)), cam_pos=tuple(eye),
                     cam_r=tuple(rt), cam_u=tuple(up), cam_f=tuple(f), moon=self.moon)
         for key, v in vals.items():

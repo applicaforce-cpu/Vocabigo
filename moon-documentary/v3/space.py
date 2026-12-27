@@ -20,11 +20,13 @@ FS = """
 in vec2 uv; out vec4 o;
 uniform sampler2D night, marble, water, moonMap;
 uniform vec3 cam_pos, cam_r, cam_u, cam_f, sun, moonPos;
-uniform float tanf, aspect, time, moonVis, moonLight, spin, moonR;
+uniform float tanf, aspect, time, moonVis, moonLight, spin, moonR, tilt;
 """ + COMMON + """
 float lod_base;
 vec4 tex(sampler2D s, vec2 t){ return textureLod(s,t,max(0.,lod_base+log2(float(textureSize(s,0).x)))); }
 vec3 rotY(vec3 p, float a){ return vec3(cos(a)*p.x+sin(a)*p.z, p.y, -sin(a)*p.x+cos(a)*p.z); }
+/* world -> Earth-fixed frame for an axis leaning by `tilt` in the x-y plane */
+vec3 lean(vec3 p){ return vec3(cos(tilt)*p.x-sin(tilt)*p.y, sin(tilt)*p.x+cos(tilt)*p.y, p.z); }
 float clouds(vec3 n){
   vec3 w=vec3(fbm(n*2.6+time*0.012),fbm(n*2.6+5.),fbm(n*2.6+9.));
   float bands=0.10*sin(n.y*9.0+w.x*4.0);
@@ -45,7 +47,7 @@ void main(){
   vec3 col;
   if(te>0.){
     vec3 n=normalize(cam_pos+rd*te);
-    vec3 g=rotY(n,spin);
+    vec3 g=rotY(lean(n),spin);
     vec2 st=vec2(atan(g.x,g.z)/(2.*PI)+0.5, 0.5-asin(clamp(g.y,-1.,1.))/PI);
     lod_base=log2(2.*tanf/1080.*te/max(dot(n,-rd),0.25)/(2.*PI));
     vec3 nt=tex(night,st).rgb, dm=tex(marble,st).rgb; float w=tex(water,st).r;
@@ -62,8 +64,8 @@ void main(){
     vec3 rf=reflect(rd,n);
     col+=vec3(1.0,0.78,0.52)*w*(pow(max(dot(rf,sun),0.),140.)*0.30+pow(max(dot(rf,sun),0.),18.)*0.10)*day;
     float tc=sphere(cam_pos,rd,1.010);
-    vec3 cn=rotY(normalize(cam_pos+rd*tc),spin*1.02+time*0.002);
-    float cl=clouds(cn), sh=clouds(rotY(normalize(n+sun*0.010),spin*1.02+time*0.002));
+    vec3 cn=rotY(lean(normalize(cam_pos+rd*tc)),spin*1.02+time*0.002);
+    float cl=clouds(cn), sh=clouds(rotY(lean(normalize(n+sun*0.010)),spin*1.02+time*0.002));
     col*=1.-0.42*sh*day;
     float csd=max(sd+0.06,0.);
     vec3 cloudcol=vec3(0.004,0.007,0.016)+vec3(1.0,0.97,0.93)*csd*1.15+vec3(0.10,0.13,0.20)*ml*moonLight*0.9+lights*0.06;
@@ -120,7 +122,8 @@ class Scene:
         up = np.cross(rt, f)
         gone = p.get("gone_at")
         vis = 1.0 if gone is None else 1.0 - ease(t, gone, gone + 0.07)
-        light = 1.0 if gone is None else 1.0 - ease(t, gone + LIGHT_DELAY, gone + LIGHT_DELAY + 0.25)
+        out_at = p.get("light_at", None if gone is None else gone + LIGHT_DELAY)
+        light = 1.0 if gone is None else 1.0 - ease(t, out_at, out_at + 0.25)
         sun = np.array(p.get("sun", (0.20, 0.22, 0.95)), float)
         sun /= np.linalg.norm(sun)
         r.scene_fbo.use()
@@ -129,7 +132,7 @@ class Scene:
             tx.use(i)
         vals = dict(night=0, marble=1, water=2, moonMap=3, cam_pos=tuple(eye), cam_r=tuple(rt), cam_u=tuple(up),
                     cam_f=tuple(f), sun=tuple(sun), moonPos=tuple(MOON_POS), moonR=MOON_R, time=t, moonVis=vis,
-                    moonLight=light, spin=float(p.get("spin", 0.0)) + 0.008 * t,
+                    moonLight=light, tilt=float(np.radians(p.get("tilt", 0.0))), spin=float(p.get("spin", 0.0)) + 0.008 * t,
                     tanf=float(np.tan(np.radians(36) / 2)), aspect=r.w / r.h)
         for key, val in vals.items():
             if key in self.prog:
