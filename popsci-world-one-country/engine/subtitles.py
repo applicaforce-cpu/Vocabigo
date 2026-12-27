@@ -21,10 +21,14 @@ def build(film_path):
     project = Path(film_path).parent
     sentences = json.loads((project / "timing.json").read_text())["sentences"]
     busy = [(w["in"], w["out"]) for w in film["overlays"]
-            if w["kind"] in ("stat", "lower", "question") or (w["kind"] == "bars" and not w.get("top"))]
+            if w["kind"] in ("stat", "lower", "question", "ledger") or (w["kind"] == "bars" and not w.get("top"))]
     busy += [(t["in"], t["out"]) for t in film["titles"]]
     events = []
+    plain = lambda x: "".join(c for c in x.upper() if c.isalnum())
+    shown = {plain(w["text"]) for w in film["overlays"] if w["kind"] == "question"}
     for s in sentences:
+        if plain(s["text"]) in shown:
+            continue
         lines = textwrap.wrap(s["text"], 46)
         pages = [lines[i:i + 2] for i in range(0, len(lines), 2)]
         total = sum(len(" ".join(p)) for p in pages)

@@ -61,6 +61,17 @@ def draw(text, frame, w, t):
         if "source" in w:
             left(text, frame, w["source"], x, y + len(w["rows"]) * 74 + 20, 20, t, a + 0.8, b,
                  weight="Inter-Regular", color=DIM, track=1)
+    elif kind == "ledger":                       # a list that builds line by line with the narration
+        x, y = 130, 1000 - len(w["rows"]) * 66
+        box(frame, x - 40, y - 100, x + 720, y + len(w["rows"]) * 66 - 6, (4, 8, 20), 0.66 * k)
+        left(text, frame, w["title"], x, y - 58, 26, t, a, b, weight="Inter-SemiBold", color=DIM, track=2)
+        for i, (label, value, at) in enumerate(w["rows"]):
+            yy = y + 12 + i * 66
+            left(text, frame, label, x, yy, 32, t, at, b, weight="Inter-SemiBold", track=0)
+            left(text, frame, value, x + 400, yy, 32, t, at + 0.2, b, color=AMBER, track=0)
+        if "source" in w:
+            left(text, frame, w["source"], x, y + len(w["rows"]) * 66 - 22, 18, t, a + 0.8, b,
+                 weight="Inter-Regular", color=DIM, track=1)
     elif kind == "lower":                        # one-line caption
         scrim(frame, 0.5 * k)
         box(frame, 130, 884, 136, 884 + 70 * ease(t, a, a + 0.6), AMBER, k)

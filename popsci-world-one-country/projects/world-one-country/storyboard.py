@@ -74,8 +74,9 @@ shots = [
     # ---- Part 2: the thousand seats
     ("Build a world parliament", chamber([[0, -20, 15, 8, 0, -7], [1, -5, 17, 13, 0, -8]], dim=0.42), "dip"),
     ("India, with about", atlas("seats", [[0, 4, -6, 25, 2, 0], [1, 7, -4, 19, 5, 1]], morph=[1, 1]), "cut"),
-    ("In your new chamber", chamber([[0, -13, 13, 10, 0, -8], [1, 9, 14, 9, 0, -9]], fill=(0.04, 0.36, 0.64, -1)), "cut"),
-    ("Those three blocs alone", chamber([[0, 2, 21, 4, 0, -8], [1, -2, 25, 1, 0, -9]], fill=(-2, -2, -2, 0.45)), "cut"),
+    ("In your new chamber", chamber([[0, -13, 13, 10, 0, -8], [1, 9, 14, 9, 0, -9]], fill=(0.1, 0.6, -1, -1)), "cut"),
+    ("Africa, taken together", atlas("seats", [[0, -1.0, -3.5, 16.5, -1.5, 0.1], [1, -1.6, -2.4, 14.5, -1.4, 0]], morph=[1, 1], india_at=-1, china_at=-1, africa_at=[0.02, 0.42], union_at=[0.45, 0.66]), "cut"),
+    ("Entire nations", chamber([[0, 2, 21, 4, 0, -8], [1, -2, 25, 1, 0, -9]], fill=(-2, -2, -2, 0.2)), "cut"),
     ("Is that unfair", crowd([[0, "crowd", "slate"], [0.45, "scales", "amber"]], [[0, -5, 9, 20, 2.5], [1, 3, 5, 17, 3.5]]), "dip"),
     ("One person, one vote sounds", photo("p06_village", crowd([[0, "crowd", "blue"], [0.55, "ballot", "white"]], [[0, 6, 6, 18, 3], [1, -3, 5, 16, 3.5]])), "cut"),
     ("So the new state would face", chamber([[0, 0, 8, 14, 1, -9], [1, 0, 16, 12, 0, -9]], fill=(-2, -2, -2, -2), dispute=True), "dip"),
@@ -117,7 +118,11 @@ shots = [
     ("The brighter version is real", city([[0, -8, 12, 30, -4, 8, -60, 54], [1, 4, 34, -10, -16, 10, -150, 52]]), "dip"),
     ("Which one you get", chamber([[0, 8, 7, 10, 1, -8], [1, -8, 11, 12, 0, -9]], fill=(-2, -2, -2, -2)), "cut"),
     ("Seen from orbit", earth([[0, 30, 25, 1.2, 0.05, 0], [1, 10, -25, 3.4, 0.0, -0.18]], borders="dissolve", dissolve_at=[0.1, 0.45], unity=0.0, heat=0.2, sun=-140), "dip"),
-    ("If it were up to you", earth([[0, 10, -25, 3.4, 0.0, -0.18], [1, 8, -48, 4.2, 0.0, -0.25]], borders="ignite", ignite_at=[0.2, 0.9], heat=0.2, sun=-140), "cut"),
+    ("Today, if you cannot live", earth([[0, 30, 5, 1.7, 0.05, 0], [1, 34, 30, 1.25, 0.06, 0]], borders="static", arcs_at=[0.15, 0.85], heat=0.5), "dip"),
+    ("In a world with one country, you could", earth([[0, 20, 40, 1.3, 0.06, 0], [1, 10, -5, 1.8, 0.03, 0]], borders="gone", unity=1.0, arcs_at=[0.05, 0.6], heat=0.7), "cut"),
+    ("So a well-meaning government", city([[0, 14, 19, -108, -20, 12, -165, 50], [1, -8, 13, -124, -20, 14, -168, 48]], alarm_at=[0.45, 0.95]), "dip"),
+    ("If it were up to you", chamber([[0, 0, 5, 12, 1.5, -8], [1, 0, 9, 17, 0.5, -8]], fill=(-2, -2, -2, -2), dim=0.3), "dip"),
+    ("If humanity became one country", earth([[0, 10, -25, 3.0, 0.0, -0.16], [1, 8, -48, 4.4, 0.0, -0.26]], borders="gone", unity=1.0, heat=0.35, sun=-140), "dip"),
 ]
 
 starts = [0.0] + [round(max(at(s[0]) - 0.3, 0) * FPS) / FPS for s in shots[1:]]
@@ -163,8 +168,11 @@ def stat(first, last=None, lead=0.3, **kw):
 stat("Today there are one hundred", "Eight point two billion", value=195, label="states: 193 UN members and 2 observers", source="United Nations")
 stat("India, with about", value=1.45, decimals=2, suffix=" bn", label="India, the most populous country", source="UN World Population Prospects 2024")
 stat("China has about", value=1.41, decimals=2, suffix=" bn", label="China", source="UN World Population Prospects 2024", lead=0.1)
-add("bars", *span("In your new chamber", "Those three blocs alone", 1.0), title="SEATS OUT OF 1,000, BY POPULATION",
-    rows=[["India", 177, "177"], ["China", 172, "172"], ["Africa", 186, "186"], ["Everyone else", 465, "465"]],
+add("ledger", at("In your new chamber") + 0.6, at("Entire nations") + 4.5, title="WORLD PARLIAMENT · 1,000 SEATS",
+    rows=[["India", "177 seats", round(at("In your new chamber") + 1.8, 3)],
+          ["China", "172 seats", round(at("The former China") + 0.6, 3)],
+          ["African countries, total", "186 seats", round(at("Africa, taken together") + 2.6, 3)],
+          ["Other regions", "the remaining 465", round(at("Those three blocs alone") + 0.6, 3)]],
     source="Calculated from UN World Population Prospects 2024")
 stat("In 2025, the world spent", "eleventh annual rise", value=2.887, decimals=3, prefix="$", suffix=" tn", label="world military spending, 2025", source="SIPRI, April 2026")
 stat("It comes to roughly", value=350, prefix="≈ $", label="for every person alive", source="$2.887 tn ÷ 8.2 bn people")
@@ -180,7 +188,9 @@ for phrase in ("Who is in charge", "Is that unfair", "where exactly would they g
             "where exactly would they go": "WHERE WOULD THEY GO?", "So what holds this country": "WHAT HOLDS IT TOGETHER?",
             "What happens when the capital": "AND IF THE CAPITAL SAYS NO?"}[phrase]
     add("question", s["start"] + (s["end"] - s["start"]) * 0.35, s["end"] + 1.2, text=text)
-add("question", at("If it were up to you") + 0.2, DURATION - 0.6, text="IF IT WERE UP TO YOU,|WOULD YOU SIGN?")
+add("question", at("If it were up to you") + 0.2, at("Before you answer") - 0.2, text="IF IT WERE UP TO YOU,|WOULD YOU SIGN?")
+add("question", at("If humanity became one country") + 0.2, DURATION - 0.6,
+    text="IF HUMANITY BECAME ONE COUNTRY,|WHERE WOULD YOU GO IF YOU|DISAGREED WITH THE GOVERNMENT?")
 
 # the opening title
 a, b = span("Tonight, there is one country", "Tonight, there is one country", 0.0, 3.2)
@@ -209,7 +219,7 @@ for sc in scenes[1:]:
     if sc["params"].get("borders") == "dissolve":
         audio.append(dict(fx="shimmer", at=sc["start"] + 0.45 * (sc["end"] - sc["start"]), gain=0.8))
 for w in overlays:
-    if w["kind"] in ("stat", "bars"):
+    if w["kind"] in ("stat", "bars", "ledger"):
         audio.append(dict(fx="pings", at=w["in"] + 0.2, count=4, gain=0.04))
 
 film = dict(fps=FPS, width=1920, height=1080, duration=DURATION, scenes=scenes, titles=titles, overlays=overlays,

@@ -1,5 +1,6 @@
 """World parliament: one thousand seats, filled by population share."""
 import numpy as np
+from engine import africa
 from engine.core import ease
 from engine.stage import Stage, camera, keys
 
@@ -22,6 +23,7 @@ class Scene:
         self.seats = s[np.lexsort((s[:, 4], s[:, 3]))]       # sweep left to right: wedges per bloc
         self.group = np.repeat(np.arange(4), [g[0] for g in GROUPS])
         self.col = np.array([g[1] for g in GROUPS])[self.group]
+        self.col[self.group == 2] = africa.seats(186)        # many countries, not one bloc
         self.rand = np.random.default_rng(2).random(1000)
 
     def render(self, t, p, dur):

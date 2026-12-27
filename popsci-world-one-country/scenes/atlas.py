@@ -2,6 +2,8 @@
 import json
 import numpy as np
 from PIL import Image, ImageDraw
+from scipy import ndimage
+from engine import africa
 from engine.core import ROOT, ease
 from engine.stage import Stage, camera, keys
 
@@ -78,6 +80,24 @@ class Scene:
         self.is_india = self.cid == names.index("India") + 1
         self.is_china = self.cid == names.index("China") + 1
         self.is_africa = cont == "Africa"
+        nations, ids_a = africa.load()
+        num = ids_a[((90 - self.lat) / 180 * H).astype(int), ((self.lon + 180) / 360 * W).astype(int).clip(0, W - 1)]
+        self.af_num, self.n_af = num, len(nations)
+        self.af_col = np.array([(0, 0, 0)] + [c["col"] for c in nations], float)[num]
+        a, b, col, order = [], [], [], []
+        for i, c in enumerate(nations):
+            for ring in c["rings"]:
+                v = flat(*np.array(ring + ring[:1], float).T)
+                v[:, 2] = 0.24
+                a.append(v[:-1]); b.append(v[1:])
+                order.append(np.full(len(ring), i))
+        self.af_a, self.af_b, self.af_order = np.concatenate(a), np.concatenate(b), np.concatenate(order)
+        land = ndimage.binary_closing(ids_a > 0, iterations=2)          # the continent's outer edge only
+        yy, xx = np.nonzero(land & ~ndimage.binary_erosion(land))
+        lo, la = (xx + 0.5) / W * 360 - 180, 90 - (yy + 0.5) / H * 180
+        self.rim = flat(lo, la)
+        self.rim[:, 2] = 0.3
+        self.rim_at = (np.arctan2(la - 2, lo - 18) / (2 * np.pi)) % 1
         c = np.load(ROOT / "assets/geo/cities.npz")["c"]
         self.cities = c[c[:, 2] > 60000]
 
@@ -140,12 +160,19 @@ class Scene:
             alpha = alpha + 0.35 * np.sin(np.pi * k[:, 0])
         elif mode == "seats":
             col = np.tile((0.30, 0.36, 0.55), (len(pos), 1))
-            for mask, c, start in ((self.is_india, AMBER, 0.08), (self.is_china, RED * 0.8 + 0.1, 0.36), (self.is_africa, TEAL, 0.62)):
-                k = ease(u, start, start + 0.1)
+            for mask, c, at in ((self.is_india, AMBER, p.get("india_at", 0.08)), (self.is_china, RED * 0.8 + 0.1, p.get("china_at", 0.62))):
+                k = 1.0 if at < 0 else ease(u, at, at + 0.1)
                 col[mask] = col[mask] * (1 - k) + np.array(c) * k
                 alpha = np.where(mask, alpha + 0.45 * k, alpha)
                 if m0 == m1 == 1:
                     pos[mask, 2] += 0.55 * k
+            if "africa_at" in p:                      # country after country
+                a0, a1 = p["africa_at"]
+                when = a0 + (a1 - a0) * np.arange(self.n_af + 1) / self.n_af
+                k = np.clip((u - when[self.af_num]) / 0.07, 0, 1) * (self.af_num > 0)
+                col = col * (1 - k[:, None]) + self.af_col * k[:, None]
+                alpha = alpha + 0.40 * k
+                pos[:, 2] += 0.16 * k
         elif mode in ("cities", "routes", "migration", "tax", "drought", "capital"):
             col = np.tile((0.28, 0.40, 0.75), (len(pos), 1))
             alpha = alpha * 0.8
@@ -157,6 +184,18 @@ class Scene:
         rgba = np.column_stack([col, alpha * front])
         self.stage.points(cam, pos, rgba, size)
 
+        if mode == "seats" and "africa_at" in p:
+            a0, a1 = p["africa_at"]
+            shown = np.clip((u - (a0 + (a1 - a0) * self.af_order / self.n_af)) / 0.07, 0, 1)
+            on = shown > 0
+            if on.any():
+                self.stage.lines(cam, self.af_a[on], self.af_b[on],
+                                 np.column_stack([np.tile((0.95, 1.0, 0.95), (on.sum(), 1)), 0.55 * shown[on]]), 1.6)
+            g0, g1 = p.get("union_at", [0.55, 0.75])
+            sweep = ease(u, g0, g1) * 1.05
+            edge = self.rim_at < sweep                 # one gold frame: many countries, one total
+            if edge.any():
+                self.stage.points(cam, self.rim[edge], (1.0, 0.74, 0.30, 0.95), 0.085)
         c = self.cities
         cm = mm
         if mode in ("cities", "seats", "capital", "migration"):
