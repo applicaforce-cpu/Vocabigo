@@ -109,7 +109,7 @@ shots = [
     ("A single currency has a catch", atlas("capital", [[0, 0, -10, 24, 1, 1], [1, 4, -8, 20, 3, 2]], morph=[1, 1]), "dip"),
     ("So when a drought hits", atlas("drought", [[0, 9, -9, 19, 5, 2], [1, 7, -7, 13, 6, 3]], morph=[1, 1]), "cut"),
     # ---- Part 6: the switch
-    ("In 1795", crowd([[0, "scatter", "slate"], [0.08, "text:1795", "amber"], [0.55, "crowd", "blue"]], [[0, -2, 4, 19, 3.8], [1, 2, 6, 17, 3.2]], jitter=0.02), "dip"),
+    ("In 1795", crowd([[0, "scatter", "slate"], [0.46, "text:1795", "amber"], [0.9, "crowd", "blue"]], [[0, -2, 4, 19, 3.8], [1, 2, 6, 17, 3.2]], jitter=0.02), "dip"),
     ("Here is the darker version", city([[0, 6, 26, 20, -6, 6, -80, 52], [1, 1, 8, -40, -14, 10, -140, 50]], alarm_at=[0.15, 0.7]), "dip"),
     ("There is one network", crowd([[0, "crowd", "slate"], [0.3, "enclosed", "ring"]], [[0, -4, 14, 17, 0], [1, 4, 10, 14, 0]], glow=[0.05, 0.008, 0.005]), "cut"),
     ("No neighbouring state", photo("p07_dystopia", city([[0, 2, 5, -30, -8, 6, -110, 50], [1, -3, 9, -74, -20, 9, -165, 48]], alarm=1.0, blackout_at=[0.05, 0.9])), "cut"),
