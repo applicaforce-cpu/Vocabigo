@@ -6,3 +6,5 @@ scipy
 soundfile
 kokoro-onnx
 faster-whisper
+moderngl
+glcontext
