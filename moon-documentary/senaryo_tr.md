@@ -1,6 +1,6 @@
-# Ay yarın yok olsaydı? — Türkçe metin ve sahne planı (ONAY BEKLİYOR)
+# Ay yarın yok olsaydı? — Türkçe metin ve sahne planı (ONAYLANDI)
 
-Onaydan sonra İngilizce seslendirme metni hazırlanacak. Toplam yaklaşık 75-85 sn.
+İngilizce seslendirme metni ve altyazılar `script.py` içinde. Film 90 sn; aşağıdaki süreler ilk tahmindir.
 
 | # | Görsel | Süre | Anlatım | Hareket |
 |---|---|---|---|---|

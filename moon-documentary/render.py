@@ -35,7 +35,9 @@ def one(i):
     c = common.mix(c, rgb, al)
     if S["title"]:
         rgb, al = S["title"]
-        c = common.mix(c, rgb, al * float(common.smooth(0.8, 1.8, t) * common.smooth(6.0, 5.0, t)))
+        k = float(common.smooth(0.8, 1.8, t) * common.smooth(6.0, 5.0, t))
+        c = c * (1 - 0.62 * k * common.np.exp(-((common.YY - 958) / 85) ** 2))[..., None]     # yazi arkasi
+        c = common.mix(c, rgb, al * k)
     return common.finish(c, i).tobytes()
 
 
