@@ -22,7 +22,7 @@ vec3 stars(vec3 d){
     if(h>0.982){ vec3 j=vec3(hash(c+1.),hash(c+2.),hash(c+3.))-0.5; float r=length(fract(p)-0.5-j*0.5);
       col+=mix(vec3(1.0,0.86,0.70),vec3(0.74,0.85,1.0),hash(c+4.))*smoothstep(0.20,0.0,r)*(h-0.982)*60./(1.+float(i)); } }
   float band=exp(-pow(dot(d,normalize(vec3(0.30,0.86,-0.40)))*3.0,2.));
-  col+=vec3(0.040,0.040,0.058)*band*smoothstep(0.28,0.75,fbm(d*4.))*(0.4+fbm(d*8.));
+  col+=vec3(0.012,0.012,0.018)*band*(0.4+fbm(d*8.));
   return col;
 }
 float sph(vec3 ro, vec3 rd, vec3 c, float r){ vec3 q=ro-c; float b=dot(q,rd), d=b*b-dot(q,q)+r*r; return d<0.?1e9:-b-sqrt(d); }
@@ -52,7 +52,7 @@ void main(){
     vec3 al=pow(textureLod(marble,st,max(lod+2.,0.)).rgb,vec3(1.6)); float cl=smoothstep(0.22,0.75,textureLod(cloudmap,st,max(lod,0.)).r);
     al=mix(al,vec3(0.85),cl*0.9); float dayw=smoothstep(-0.05,0.25,sd);
     vec3 nt=textureLod(night,st,max(lod+1.7,0.)).rgb; float lum=max(nt.r-nt.b*0.55-0.045,0.);
-    col=al*max(sd,0.)*2.0*lit+al*vec3(0.05,0.07,0.12)+vec3(1.0,0.55,0.2)*lum*2.2*(1.-dayw*lit);
+    col=al*max(sd,0.)*2.0*lit+al*vec3(0.10,0.14,0.24)+vec3(1.0,0.55,0.2)*lum*2.2*(1.-dayw*lit);
     col+=vec3(0.10,0.28,0.80)*pow(1.-max(dot(n,-rd),0.),2.6)*(0.10+1.1*lit*smoothstep(-0.2,0.4,sd)); }
   if(te>1e8 && ts>1e8){ vec3 be=eye+rd*max(dot(earth-eye,rd),0.); float d=length(be-earth)/er; if(d>1.) col+=vec3(0.10,0.30,0.85)*exp(-(d-1.)*16.)*0.55*(0.08+sunl*smoothstep(-0.5,0.5,dot(normalize(be-earth),normalize(-earth)))); }
   if(ts>1e8){ float h=max(ds-1.,0.); col+=smoothstep(-0.15,0.75,dot(rd,normalize(-eye)))*step(1e8,te)*(vec3(1.5,0.66,0.22)*exp(-h*3.4)*0.9*mix(0.25,1.,smoothstep(1.5,9.,length(eye)-sr))+vec3(1.0,0.5,0.2)*exp(-h*0.8)*0.10+vec3(0.8,0.5,0.35)*exp(-h*0.16)*0.018)*sunl; }
@@ -99,7 +99,7 @@ class Scene:
                 wave = 10 * x
         put = dict(eye=tuple(eye), R=tuple(R), U=tuple(U), F=tuple(F), earth=tuple(pos), dir=tuple(d), away=float(away),
                    tanf=float(np.tan(np.radians(k[6]) / 2)), aspect=r.w / r.h, time=t, sunl=float(sunl), wave=wave,
-                   er=float(p.get("er", 0.55)), sr=float(p.get("sr", 1.9)), orbit=float(p.get("orbit", 1.0)),
+                   er=float(p.get("er", 0.55)), sr=float(p.get("sr", 1.9)) if sunl > 0.002 else 0.001, orbit=float(p.get("orbit", 1.0)),
                    a304=0, a171=1, marble=2, night=3, cloudmap=4)
         r.scene_fbo.use()
         r.ctx.disable(moderngl.BLEND | moderngl.DEPTH_TEST)

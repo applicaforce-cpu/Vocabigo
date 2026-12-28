@@ -1,0 +1,3587 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "duration": 559.8333333333334,
+ "scenes": [
+  {
+   "id": "s00",
+   "type": "planet",
+   "start": 0.0,
+   "end": 4.266666666666667,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      36,
+      5,
+      0.07,
+      0.66,
+      0.05
+     ],
+     [
+      1,
+      36.6,
+      7,
+      0.07,
+      0.66,
+      0
+     ]
+    ],
+    "heading": 80,
+    "sun": [
+     10,
+     101
+    ],
+    "sunsize": 0.011,
+    "fov": 50,
+    "lamps": 1
+   },
+   "fade_in": 1.4
+  },
+  {
+   "id": "s01",
+   "type": "sun",
+   "start": 4.266666666666667,
+   "end": 11.9,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      0.62,
+      0.1,
+      -0.03,
+      0
+     ],
+     [
+      1,
+      0.4,
+      0.0,
+      0.05,
+      0.06
+     ]
+    ],
+    "fade_at": [
+     0.7,
+     4.6
+    ],
+    "embers": 0.22,
+    "spin": 0.1
+   }
+  },
+  {
+   "id": "s02",
+   "type": "footage",
+   "start": 11.9,
+   "end": 15.533333333333333,
+   "transition": "dip",
+   "params": {
+    "clip": "7101175",
+    "start": 0.5
+   }
+  },
+  {
+   "id": "s03",
+   "type": "footage",
+   "start": 15.533333333333333,
+   "end": 17.0,
+   "transition": "cut",
+   "params": {
+    "clip": "6229589",
+    "start": 1.0,
+    "speed": 2.2,
+    "warm": 0.6
+   }
+  },
+  {
+   "id": "s04",
+   "type": "footage",
+   "start": 17.0,
+   "end": 18.5,
+   "transition": "cut",
+   "params": {
+    "clip": "20327707",
+    "start": 1.0,
+    "warm": 0.62
+   }
+  },
+  {
+   "id": "s05",
+   "type": "footage",
+   "start": 18.5,
+   "end": 24.7,
+   "transition": "cut",
+   "params": {
+    "clip": "6516822",
+    "start": 0.3,
+    "warm": 0.6
+   }
+  },
+  {
+   "id": "s06",
+   "type": "footage",
+   "start": 24.7,
+   "end": 27.9,
+   "transition": "cut",
+   "params": {
+    "clip": "5487156",
+    "start": 1.0,
+    "warm": 0.65
+   }
+  },
+  {
+   "id": "s07",
+   "type": "sun",
+   "start": 27.9,
+   "end": 31.1,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      1.15,
+      -0.75,
+      -0.25,
+      0.3
+     ],
+     [
+      1,
+      1.02,
+      -0.62,
+      -0.2,
+      0.36
+     ]
+    ],
+    "spin": 0.05
+   }
+  },
+  {
+   "id": "s08",
+   "type": "sun",
+   "start": 31.1,
+   "end": 35.0,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      0.36,
+      0.0,
+      0.0,
+      0
+     ],
+     [
+      1,
+      0.31,
+      0.0,
+      0.0,
+      0
+     ]
+    ],
+    "view": "white",
+    "spin": 0.06
+   }
+  },
+  {
+   "id": "s09",
+   "type": "footage",
+   "start": 35.0,
+   "end": 38.7,
+   "transition": "dip",
+   "params": {
+    "clip": "4514373",
+    "start": 1.0,
+    "warm": 0.6
+   }
+  },
+  {
+   "id": "s10",
+   "type": "cosmos",
+   "start": 38.7,
+   "end": 47.3,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      -7,
+      5.5,
+      18,
+      2,
+      0,
+      0,
+      40
+     ],
+     [
+      1,
+      -4,
+      4.6,
+      16.5,
+      2.6,
+      0,
+      0,
+      40
+     ]
+    ],
+    "earth": [
+     0.55,
+     0.95
+    ],
+    "off_at": [
+     6.2,
+     8.4
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "type": "footage",
+   "start": 47.3,
+   "end": 52.2,
+   "transition": "dip",
+   "params": {
+    "clip": "3992460",
+    "start": 0.5,
+    "warm": 0.62
+   }
+  },
+  {
+   "id": "s12",
+   "type": "cosmos",
+   "start": 52.2,
+   "end": 60.0,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      -2.0,
+      0.7,
+      1.9,
+      10,
+      0,
+      0,
+      40
+     ],
+     [
+      0.45,
+      4.4,
+      0.75,
+      1.9,
+      10,
+      0,
+      0,
+      40
+     ],
+     [
+      1,
+      8.2,
+      0.55,
+      1.5,
+      10,
+      0.05,
+      0,
+      40
+     ]
+    ],
+    "earth": [
+     0,
+     0.02
+    ],
+    "sr": 1.5
+   }
+  },
+  {
+   "id": "s13",
+   "type": "footage",
+   "start": 60.0,
+   "end": 63.53333333333333,
+   "transition": "dip",
+   "params": {
+    "clip": "853949",
+    "start": 2.0,
+    "warm": 0.6
+   }
+  },
+  {
+   "id": "s14",
+   "type": "footage",
+   "start": 63.53333333333333,
+   "end": 68.6,
+   "transition": "cut",
+   "params": {
+    "clip": "5183601",
+    "start": 1.0,
+    "warm": 0.68
+   }
+  },
+  {
+   "id": "s15",
+   "type": "footage",
+   "start": 68.6,
+   "end": 71.0,
+   "transition": "cut",
+   "params": {
+    "clip": "2954002",
+    "start": 3.0,
+    "warm": 0.55
+   }
+  },
+  {
+   "id": "s16",
+   "type": "footage",
+   "start": 71.0,
+   "end": 77.2,
+   "transition": "cut",
+   "params": {
+    "clip": "7304300",
+    "start": 3.0,
+    "warm": 0.6
+   }
+  },
+  {
+   "id": "s17",
+   "type": "cosmos",
+   "start": 77.2,
+   "end": 85.9,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      3,
+      10,
+      18,
+      4.5,
+      0,
+      3,
+      42
+     ],
+     [
+      1,
+      3,
+      12,
+      22,
+      4.5,
+      0,
+      5.5,
+      42
+     ]
+    ],
+    "earth": [
+     0.1,
+     1.45
+    ],
+    "off_at": [
+     1.5,
+     1.6
+    ],
+    "orbit": 1.3,
+    "escape_at": 3.0,
+    "er": 0.7
+   }
+  },
+  {
+   "id": "s18",
+   "type": "planet",
+   "start": 85.9,
+   "end": 90.0,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      18,
+      60,
+      2.7,
+      0.1,
+      0.1
+     ],
+     [
+      1,
+      20,
+      42,
+      2.45,
+      0.08,
+      0.05
+     ]
+    ],
+    "sun": [
+     12,
+     100
+    ],
+    "starry": 0.35
+   }
+  },
+  {
+   "id": "s19",
+   "type": "footage",
+   "start": 90.0,
+   "end": 92.6,
+   "transition": "cut",
+   "params": {
+    "clip": "4870890",
+    "start": 0.2,
+    "warm": 0.6,
+    "speed": 0.9
+   }
+  },
+  {
+   "id": "s20",
+   "type": "sun",
+   "start": 92.6,
+   "end": 97.2,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      0.95,
+      0.42,
+      -0.12,
+      0.1
+     ],
+     [
+      1,
+      0.86,
+      0.34,
+      -0.1,
+      0.14
+     ]
+    ],
+    "spin": 0.12
+   }
+  },
+  {
+   "id": "s21",
+   "type": "sun",
+   "start": 97.2,
+   "end": 104.13333333333334,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      0.27,
+      0.0,
+      0.0,
+      0
+     ],
+     [
+      1,
+      0.3,
+      0.0,
+      0.0,
+      0
+     ]
+    ],
+    "view": "white"
+   }
+  },
+  {
+   "id": "s22",
+   "type": "sun",
+   "start": 104.13333333333334,
+   "end": 112.0,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      0.32,
+      0.0,
+      0.0,
+      0
+     ],
+     [
+      1,
+      0.36,
+      0.0,
+      0.0,
+      0
+     ]
+    ],
+    "view": "white",
+    "spot_at": [
+     0.4,
+     6.5
+    ]
+   }
+  },
+  {
+   "id": "s23",
+   "type": "footage",
+   "start": 112.0,
+   "end": 117.7,
+   "transition": "cut",
+   "params": {
+    "clip": "3195294",
+    "start": 9.0,
+    "exposure": 0.3,
+    "warm": 0.45,
+    "sat": 0.7
+   }
+  },
+  {
+   "id": "s24",
+   "type": "footage",
+   "start": 117.7,
+   "end": 122.2,
+   "transition": "dip",
+   "params": {
+    "clip": "7101175",
+    "start": 5.0,
+    "off_at": 0.6,
+    "dim": 0.62
+   }
+  },
+  {
+   "id": "s25",
+   "type": "planet",
+   "start": 122.2,
+   "end": 127.73333333333333,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      18,
+      10,
+      2.35,
+      0.0,
+      0
+     ],
+     [
+      1,
+      24,
+      18,
+      2.05,
+      0.0,
+      0
+     ]
+    ],
+    "sun": [
+     8,
+     5
+    ],
+    "off_at": 0.7,
+    "lamps_at": [
+     2.4,
+     5.2
+    ],
+    "expo": 0.72
+   }
+  },
+  {
+   "id": "s26",
+   "type": "footage",
+   "start": 127.73333333333333,
+   "end": 129.8,
+   "transition": "cut",
+   "params": {
+    "clip": "3621230",
+    "start": 0.5,
+    "sat": 0.8
+   }
+  },
+  {
+   "id": "s27",
+   "type": "footage",
+   "start": 129.8,
+   "end": 131.3,
+   "transition": "cut",
+   "params": {
+    "clip": "854127",
+    "start": 3.0
+   }
+  },
+  {
+   "id": "s28",
+   "type": "footage",
+   "start": 131.3,
+   "end": 136.5,
+   "transition": "cut",
+   "params": {
+    "clip": "11861875",
+    "start": 0.5,
+    "sat": 0.7
+   }
+  },
+  {
+   "id": "s29",
+   "type": "footage",
+   "start": 136.5,
+   "end": 138.73333333333332,
+   "transition": "cut",
+   "params": {
+    "clip": "5338469",
+    "start": 1.0,
+    "sat": 0.8,
+    "exposure": 1.3
+   }
+  },
+  {
+   "id": "s30",
+   "type": "footage",
+   "start": 138.73333333333332,
+   "end": 143.3,
+   "transition": "cut",
+   "params": {
+    "clip": "4173415",
+    "start": 0.5,
+    "sat": 0.6
+   }
+  },
+  {
+   "id": "s31",
+   "type": "footage",
+   "start": 143.3,
+   "end": 150.9,
+   "transition": "dip",
+   "params": {
+    "clip": "15432968",
+    "start": 0.3,
+    "out_at": [
+     4.9,
+     7.2
+    ],
+    "push": [
+     1.1,
+     1.2
+    ]
+   }
+  },
+  {
+   "id": "s32",
+   "type": "footage",
+   "start": 150.9,
+   "end": 157.2,
+   "transition": "dip",
+   "params": {
+    "clip": "13382270",
+    "start": 2.0,
+    "sat": 0.6
+   }
+  },
+  {
+   "id": "s33",
+   "type": "footage",
+   "start": 157.2,
+   "end": 162.1,
+   "transition": "cut",
+   "params": {
+    "clip": "12182831",
+    "start": 2.0,
+    "point": [
+     0.62,
+     0.66,
+     0.9
+    ],
+    "exposure": 1.3,
+    "push": [
+     1.0,
+     1.0001
+    ]
+   }
+  },
+  {
+   "id": "s34",
+   "type": "footage",
+   "start": 162.1,
+   "end": 167.5,
+   "transition": "dip",
+   "params": {
+    "clip": "13423306",
+    "start": 2.0,
+    "point": [
+     0.56,
+     0.74,
+     1.1
+    ],
+    "exposure": 1.6,
+    "push": [
+     1.0,
+     1.0001
+    ]
+   }
+  },
+  {
+   "id": "s35",
+   "type": "footage",
+   "start": 167.5,
+   "end": 169.66666666666666,
+   "transition": "dip",
+   "params": {
+    "clip": "8088611",
+    "start": 2.0
+   }
+  },
+  {
+   "id": "s36",
+   "type": "footage",
+   "start": 169.66666666666666,
+   "end": 172.3,
+   "transition": "cut",
+   "params": {
+    "clip": "6183991",
+    "start": 6.0
+   }
+  },
+  {
+   "id": "s37",
+   "type": "planet",
+   "start": 172.3,
+   "end": 178.1,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      24,
+      78,
+      2.2,
+      0.0,
+      0
+     ],
+     [
+      1,
+      28,
+      100,
+      2.0,
+      0.0,
+      0
+     ]
+    ],
+    "light": 0.0,
+    "sun": [
+     0,
+     90
+    ],
+    "lamps": 1
+   }
+  },
+  {
+   "id": "s38",
+   "type": "footage",
+   "start": 178.1,
+   "end": 183.3,
+   "transition": "dip",
+   "params": {
+    "clip": "19302786",
+    "start": 2.0,
+    "light": 0.0
+   }
+  },
+  {
+   "id": "s39",
+   "type": "planet",
+   "start": 183.3,
+   "end": 191.6,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      6,
+      -30,
+      0.55,
+      0.45,
+      0
+     ],
+     [
+      1,
+      9,
+      -18,
+      0.55,
+      0.45,
+      0
+     ]
+    ],
+    "sun": [
+     6,
+     25
+    ],
+    "heading": 60,
+    "fov": 46,
+    "expo": 0.72
+   }
+  },
+  {
+   "id": "s40",
+   "type": "planet",
+   "start": 191.6,
+   "end": 199.93333333333334,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      14,
+      -10,
+      2.5,
+      0,
+      0
+     ],
+     [
+      1,
+      18,
+      15,
+      2.35,
+      0,
+      0
+     ]
+    ],
+    "sun": [
+     10,
+     15
+    ],
+    "thermal": 1,
+    "cool": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "s41",
+   "type": "footage",
+   "start": 199.93333333333334,
+   "end": 206.6,
+   "transition": "dip",
+   "params": {
+    "clip": "8774553",
+    "start": 1.0,
+    "light": 0.0,
+    "exposure": 1.5
+   }
+  },
+  {
+   "id": "s42",
+   "type": "planet",
+   "start": 206.6,
+   "end": 216.86666666666667,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      26,
+      30,
+      2.3,
+      0,
+      0
+     ],
+     [
+      1,
+      30,
+      75,
+      2.2,
+      0,
+      0
+     ]
+    ],
+    "sun": [
+     10,
+     45
+    ],
+    "thermal": 1,
+    "cool": [
+     0,
+     0.8
+    ]
+   }
+  },
+  {
+   "id": "s43",
+   "type": "footage",
+   "start": 216.86666666666667,
+   "end": 222.6,
+   "transition": "dip",
+   "params": {
+    "clip": "7895581",
+    "start": 1.0,
+    "light": 0.0,
+    "stars": 1.0,
+    "sky": [
+     0.62,
+     0.15
+    ]
+   }
+  },
+  {
+   "id": "s44",
+   "type": "footage",
+   "start": 222.6,
+   "end": 229.06666666666666,
+   "transition": "cut",
+   "params": {
+    "clip": "14869897",
+    "start": 4.0,
+    "light": 0.0,
+    "exposure": 1.4
+   }
+  },
+  {
+   "id": "s45",
+   "type": "footage",
+   "start": 229.06666666666666,
+   "end": 234.0,
+   "transition": "dip",
+   "params": {
+    "clip": "5562983",
+    "start": 1.0,
+    "light": 0.0
+   }
+  },
+  {
+   "id": "s46",
+   "type": "footage",
+   "start": 234.0,
+   "end": 241.6,
+   "transition": "dip",
+   "params": {
+    "clip": "6193979",
+    "start": 2.0,
+    "exposure": 0.8
+   }
+  },
+  {
+   "id": "s47",
+   "type": "footage",
+   "start": 241.6,
+   "end": 243.6,
+   "transition": "cut",
+   "params": {
+    "clip": "855697",
+    "start": 3.0,
+    "exposure": 0.5,
+    "sat": 0.5,
+    "warm": 0.2
+   }
+  },
+  {
+   "id": "s48",
+   "type": "footage",
+   "start": 243.6,
+   "end": 247.33333333333334,
+   "transition": "cut",
+   "params": {
+    "clip": "10823401",
+    "start": 1.0,
+    "exposure": 0.5,
+    "sat": 0.25,
+    "warm": 0.2
+   }
+  },
+  {
+   "id": "s49",
+   "type": "footage",
+   "start": 247.33333333333334,
+   "end": 249.4,
+   "transition": "cut",
+   "params": {
+    "clip": "14189694",
+    "start": 2.0,
+    "light": 0.0
+   }
+  },
+  {
+   "id": "s50",
+   "type": "footage",
+   "start": 249.4,
+   "end": 254.4,
+   "transition": "cut",
+   "params": {
+    "clip": "4035240",
+    "start": 2.0,
+    "light": 0.0,
+    "exposure": 1.6
+   }
+  },
+  {
+   "id": "s51",
+   "type": "planet",
+   "start": 254.4,
+   "end": 257.93333333333334,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      48,
+      10,
+      0.5,
+      0.35,
+      0
+     ],
+     [
+      1,
+      52,
+      22,
+      0.5,
+      0.35,
+      0
+     ]
+    ],
+    "light": 0.0,
+    "sun": [
+     0,
+     90
+    ],
+    "lamps": 1,
+    "heading": 40,
+    "fov": 46
+   }
+  },
+  {
+   "id": "s52",
+   "type": "footage",
+   "start": 257.93333333333334,
+   "end": 266.0,
+   "transition": "dip",
+   "params": {
+    "clip": "1985825",
+    "start": 1.0,
+    "light": 0.0,
+    "exposure": 0.9
+   }
+  },
+  {
+   "id": "s53",
+   "type": "footage",
+   "start": 266.0,
+   "end": 270.3,
+   "transition": "cut",
+   "params": {
+    "clip": "9306244",
+    "start": 1.0,
+    "light": 0.0,
+    "exposure": 1.7
+   }
+  },
+  {
+   "id": "s54",
+   "type": "footage",
+   "start": 270.3,
+   "end": 278.5,
+   "transition": "dip",
+   "params": {
+    "clip": "5563080",
+    "start": 4.0,
+    "light": 0.0,
+    "exposure": 1.3
+   }
+  },
+  {
+   "id": "s55",
+   "type": "footage",
+   "start": 278.5,
+   "end": 281.6,
+   "transition": "dip",
+   "params": {
+    "clip": "8746007",
+    "start": 0.0
+   }
+  },
+  {
+   "id": "s56",
+   "type": "footage",
+   "start": 281.6,
+   "end": 288.93333333333334,
+   "transition": "cut",
+   "params": {
+    "clip": "10421034",
+    "start": 4.0,
+    "off_at": 3.4
+   }
+  },
+  {
+   "id": "s57",
+   "type": "footage",
+   "start": 288.93333333333334,
+   "end": 291.0,
+   "transition": "dip",
+   "params": {
+    "clip": "3116952",
+    "start": 0.5,
+    "light": 0.0
+   }
+  },
+  {
+   "id": "s58",
+   "type": "footage",
+   "start": 291.0,
+   "end": 296.9,
+   "transition": "cut",
+   "params": {
+    "clip": "854990",
+    "start": 0.0,
+    "light": 0.0,
+    "exposure": 1.4,
+    "speed": 0.9
+   }
+  },
+  {
+   "id": "s59",
+   "type": "footage",
+   "start": 296.9,
+   "end": 300.0,
+   "transition": "cut",
+   "params": {
+    "clip": "10906676",
+    "start": 0.0,
+    "light": 0.0,
+    "speed": 0.85,
+    "exposure": 1.3
+   }
+  },
+  {
+   "id": "s60",
+   "type": "footage",
+   "start": 300.0,
+   "end": 304.46666666666664,
+   "transition": "cut",
+   "params": {
+    "clip": "5692323",
+    "start": 2.0,
+    "on_at": 0.3,
+    "warm": 0.65
+   }
+  },
+  {
+   "id": "s61",
+   "type": "footage",
+   "start": 304.46666666666664,
+   "end": 308.6,
+   "transition": "dip",
+   "params": {
+    "clip": "17981111",
+    "start": 1.0
+   }
+  },
+  {
+   "id": "s62",
+   "type": "footage",
+   "start": 308.6,
+   "end": 312.46666666666664,
+   "transition": "cut",
+   "params": {
+    "clip": "16590272",
+    "start": 1.0,
+    "off_at": 1.2
+   }
+  },
+  {
+   "id": "s63",
+   "type": "footage",
+   "start": 312.46666666666664,
+   "end": 319.6666666666667,
+   "transition": "dip",
+   "params": {
+    "clip": "13384219",
+    "start": 1.0
+   }
+  },
+  {
+   "id": "s64",
+   "type": "footage",
+   "start": 319.6666666666667,
+   "end": 325.4,
+   "transition": "dip",
+   "params": {
+    "clip": "2558530",
+    "start": 1.0,
+    "sat": 0.8
+   }
+  },
+  {
+   "id": "s65",
+   "type": "footage",
+   "start": 325.4,
+   "end": 330.1333333333333,
+   "transition": "cut",
+   "params": {
+    "clip": "856882",
+    "start": 20.0,
+    "sat": 0.75,
+    "exposure": 0.8
+   }
+  },
+  {
+   "id": "s66",
+   "type": "footage",
+   "start": 330.1333333333333,
+   "end": 336.46666666666664,
+   "transition": "cut",
+   "params": {
+    "clip": "2397239",
+    "start": 3.0,
+    "exposure": 0.6
+   }
+  },
+  {
+   "id": "s67",
+   "type": "footage",
+   "start": 336.46666666666664,
+   "end": 341.2,
+   "transition": "dip",
+   "params": {
+    "clip": "2519222",
+    "start": 0.5,
+    "off_at": 1.4,
+    "push": [
+     1.12,
+     1.16
+    ]
+   }
+  },
+  {
+   "id": "s68",
+   "type": "footage",
+   "start": 341.2,
+   "end": 350.3,
+   "transition": "cut",
+   "params": {
+    "clip": "4814492",
+    "start": 3.0,
+    "light": 0.0,
+    "exposure": 1.2
+   }
+  },
+  {
+   "id": "s69",
+   "type": "footage",
+   "start": 350.3,
+   "end": 356.0,
+   "transition": "cut",
+   "params": {
+    "clip": "4064718",
+    "start": 27.0,
+    "light": 0.0,
+    "exposure": 1.6
+   }
+  },
+  {
+   "id": "s70",
+   "type": "footage",
+   "start": 356.0,
+   "end": 358.6,
+   "transition": "dip",
+   "params": {
+    "clip": "6857389",
+    "start": 1.0,
+    "light": 0.0,
+    "exposure": 1.2
+   }
+  },
+  {
+   "id": "s71",
+   "type": "footage",
+   "start": 358.6,
+   "end": 362.46666666666664,
+   "transition": "cut",
+   "params": {
+    "clip": "4377026",
+    "start": 3.0,
+    "light": 0.0,
+    "exposure": 1.2
+   }
+  },
+  {
+   "id": "s72",
+   "type": "footage",
+   "start": 362.46666666666664,
+   "end": 365.1,
+   "transition": "dip",
+   "params": {
+    "clip": "6344301",
+    "start": 1.0,
+    "light": 0.0,
+    "exposure": 1.1
+   }
+  },
+  {
+   "id": "s73",
+   "type": "footage",
+   "start": 365.1,
+   "end": 369.8666666666667,
+   "transition": "dip",
+   "params": {
+    "clip": "3108018",
+    "start": 0.5,
+    "sat": 0.8
+   }
+  },
+  {
+   "id": "s74",
+   "type": "footage",
+   "start": 369.8666666666667,
+   "end": 374.5,
+   "transition": "dip",
+   "params": {
+    "clip": "10354740",
+    "start": 0.5,
+    "light": 0.0,
+    "exposure": 0.8,
+    "glow": 1.0
+   }
+  },
+  {
+   "id": "s75",
+   "type": "footage",
+   "start": 374.5,
+   "end": 378.5,
+   "transition": "cut",
+   "params": {
+    "clip": "11860943",
+    "start": 0.5
+   }
+  },
+  {
+   "id": "s76",
+   "type": "footage",
+   "start": 378.5,
+   "end": 381.8666666666667,
+   "transition": "cut",
+   "params": {
+    "clip": "14595848",
+    "start": 5.0
+   }
+  },
+  {
+   "id": "s77",
+   "type": "footage",
+   "start": 381.8666666666667,
+   "end": 388.1333333333333,
+   "transition": "dip",
+   "params": {
+    "clip": "9921131",
+    "start": 1.0
+   }
+  },
+  {
+   "id": "s78",
+   "type": "footage",
+   "start": 388.1333333333333,
+   "end": 394.6666666666667,
+   "transition": "dip",
+   "params": {
+    "clip": "8851164",
+    "start": 1.0,
+    "warm": 0.6
+   }
+  },
+  {
+   "id": "s79",
+   "type": "footage",
+   "start": 394.6666666666667,
+   "end": 401.46666666666664,
+   "transition": "cut",
+   "params": {
+    "clip": "12858696",
+    "start": 1.0,
+    "off_at": 0.8
+   }
+  },
+  {
+   "id": "s80",
+   "type": "footage",
+   "start": 401.46666666666664,
+   "end": 403.3,
+   "transition": "cut",
+   "params": {
+    "clip": "5053182",
+    "start": 2.0,
+    "light": 0.0,
+    "exposure": 1.2
+   }
+  },
+  {
+   "id": "s81",
+   "type": "footage",
+   "start": 403.3,
+   "end": 405.2,
+   "transition": "cut",
+   "params": {
+    "clip": "4188243",
+    "start": 1.0,
+    "light": 0.0
+   }
+  },
+  {
+   "id": "s82",
+   "type": "footage",
+   "start": 405.2,
+   "end": 408.4,
+   "transition": "cut",
+   "params": {
+    "clip": "5809540",
+    "start": 0.0,
+    "out_at": [
+     1.7,
+     2.1
+    ],
+    "exposure": 1.3
+   }
+  },
+  {
+   "id": "s83",
+   "type": "planet",
+   "start": 408.4,
+   "end": 412.4,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      12,
+      -60,
+      0.3,
+      0.5,
+      0
+     ],
+     [
+      1,
+      13,
+      -56,
+      0.3,
+      0.5,
+      0
+     ]
+    ],
+    "sun": [
+     14,
+     -10
+    ],
+    "fov": 44,
+    "sat": [
+     [
+      0,
+      0.62,
+      0.1,
+      3.1,
+      0.42,
+      0.35,
+      0.62,
+      0.2
+     ],
+     [
+      1,
+      0.3,
+      0.06,
+      2.7,
+      0.42,
+      0.28,
+      0.8,
+      0.15
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s84",
+   "type": "planet",
+   "start": 412.4,
+   "end": 421.2,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      20,
+      20,
+      0.45,
+      0.5,
+      0
+     ],
+     [
+      1,
+      22,
+      28,
+      0.45,
+      0.5,
+      0
+     ]
+    ],
+    "heading": 30,
+    "sun": [
+     10,
+     -45
+    ],
+    "off_at": 4.2,
+    "fov": 44,
+    "sat": [
+     [
+      0,
+      -0.7,
+      0.2,
+      2.9,
+      0.44,
+      0.1,
+      -0.75,
+      -0.12
+     ],
+     [
+      1,
+      -0.3,
+      0.16,
+      2.5,
+      0.44,
+      0.18,
+      -0.95,
+      -0.05
+     ]
+    ],
+    "lamps": 1
+   }
+  },
+  {
+   "id": "s85",
+   "type": "planet",
+   "start": 421.2,
+   "end": 428.6,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      40,
+      0,
+      0.4,
+      0.5,
+      0
+     ],
+     [
+      1,
+      42,
+      12,
+      0.4,
+      0.5,
+      0
+     ]
+    ],
+    "heading": 50,
+    "light": 0.0,
+    "sun": [
+     0,
+     90
+    ],
+    "lamps": 1,
+    "fov": 44,
+    "sat": [
+     [
+      0,
+      0.62,
+      0.1,
+      3.1,
+      0.42,
+      0.35,
+      0.62,
+      0.2
+     ],
+     [
+      1,
+      0.3,
+      0.06,
+      2.7,
+      0.42,
+      0.28,
+      0.8,
+      0.15
+     ]
+    ],
+    "silent_at": 5.4
+   }
+  },
+  {
+   "id": "s86",
+   "type": "footage",
+   "start": 428.6,
+   "end": 433.1,
+   "transition": "cut",
+   "params": {
+    "clip": "2954002",
+    "start": 14.0,
+    "light": 0.0,
+    "exposure": 1.3
+   }
+  },
+  {
+   "id": "s87",
+   "type": "footage",
+   "start": 433.1,
+   "end": 436.6,
+   "transition": "dip",
+   "params": {
+    "clip": "8381601",
+    "start": 1.0,
+    "exposure": 0.45,
+    "warm": 0.35
+   }
+  },
+  {
+   "id": "s88",
+   "type": "footage",
+   "start": 436.6,
+   "end": 438.1333333333333,
+   "transition": "cut",
+   "params": {
+    "clip": "856360",
+    "start": 2.0
+   }
+  },
+  {
+   "id": "s89",
+   "type": "footage",
+   "start": 438.1333333333333,
+   "end": 441.1,
+   "transition": "cut",
+   "params": {
+    "clip": "7675225",
+    "start": 1.0
+   }
+  },
+  {
+   "id": "s90",
+   "type": "footage",
+   "start": 441.1,
+   "end": 447.0,
+   "transition": "cut",
+   "params": {
+    "clip": "5930354",
+    "start": 2.0,
+    "exposure": 0.3,
+    "warm": 0.75
+   }
+  },
+  {
+   "id": "s91",
+   "type": "footage",
+   "start": 447.0,
+   "end": 450.26666666666665,
+   "transition": "dip",
+   "params": {
+    "clip": "4069295",
+    "start": 6.0,
+    "exposure": 1.5
+   }
+  },
+  {
+   "id": "s92",
+   "type": "footage",
+   "start": 450.26666666666665,
+   "end": 451.6,
+   "transition": "cut",
+   "params": {
+    "clip": "5203510",
+    "start": 0.3,
+    "exposure": 0.4
+   }
+  },
+  {
+   "id": "s93",
+   "type": "footage",
+   "start": 451.6,
+   "end": 453.0,
+   "transition": "cut",
+   "params": {
+    "clip": "2835988",
+    "start": 2.0,
+    "light": 0.0,
+    "exposure": 1.3
+   }
+  },
+  {
+   "id": "s94",
+   "type": "footage",
+   "start": 453.0,
+   "end": 458.1,
+   "transition": "cut",
+   "params": {
+    "clip": "4514373",
+    "start": 8.0,
+    "light": 0.0,
+    "exposure": 1.2
+   }
+  },
+  {
+   "id": "s95",
+   "type": "footage",
+   "start": 458.1,
+   "end": 462.6,
+   "transition": "dip",
+   "params": {
+    "clip": "10312216",
+    "start": 5.0
+   }
+  },
+  {
+   "id": "s96",
+   "type": "footage",
+   "start": 462.6,
+   "end": 466.26666666666665,
+   "transition": "cut",
+   "params": {
+    "clip": "6183991",
+    "start": 20.0
+   }
+  },
+  {
+   "id": "s97",
+   "type": "footage",
+   "start": 466.26666666666665,
+   "end": 470.4,
+   "transition": "dip",
+   "params": {
+    "clip": "9685496",
+    "start": 1.0,
+    "exposure": 0.8,
+    "warm": 0.4
+   }
+  },
+  {
+   "id": "s98",
+   "type": "footage",
+   "start": 470.4,
+   "end": 475.0,
+   "transition": "cut",
+   "params": {
+    "clip": "3195294",
+    "start": 2.0,
+    "exposure": 0.5,
+    "warm": 0.85
+   }
+  },
+  {
+   "id": "s99",
+   "type": "cosmos",
+   "start": 475.0,
+   "end": 483.9,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      9,
+      4.5,
+      13,
+      5,
+      0,
+      1,
+      42
+     ],
+     [
+      1,
+      3,
+      5.5,
+      16,
+      4,
+      0,
+      2,
+      42
+     ]
+    ],
+    "earth": [
+     0.45,
+     1.05
+    ],
+    "sun": 0.03,
+    "orbit": 1.3,
+    "er": 0.7
+   }
+  },
+  {
+   "id": "s100",
+   "type": "sun",
+   "start": 483.9,
+   "end": 492.2,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      0.44,
+      0.0,
+      0.0,
+      0
+     ],
+     [
+      1,
+      0.7,
+      -0.15,
+      -0.05,
+      0.08
+     ]
+    ],
+    "kindle_at": [
+     0.8,
+     6.5
+    ],
+    "spin": 0.08
+   }
+  },
+  {
+   "id": "s101",
+   "type": "footage",
+   "start": 492.2,
+   "end": 494.4,
+   "transition": "dip",
+   "params": {
+    "clip": "11839819",
+    "start": 1.0
+   }
+  },
+  {
+   "id": "s102",
+   "type": "footage",
+   "start": 494.4,
+   "end": 501.0,
+   "transition": "cut",
+   "params": {
+    "clip": "9121282",
+    "start": 0.0,
+    "speed": 0.95
+   }
+  },
+  {
+   "id": "s103",
+   "type": "sun",
+   "start": 501.0,
+   "end": 505.9,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      0.24,
+      0.0,
+      0.0,
+      0
+     ],
+     [
+      1,
+      0.3,
+      0.0,
+      0.0,
+      0
+     ]
+    ],
+    "view": "white",
+    "grow_at": [
+     0.5,
+     3.6
+    ]
+   }
+  },
+  {
+   "id": "s104",
+   "type": "planet",
+   "start": 505.9,
+   "end": 509.4,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      36,
+      5,
+      0.07,
+      0.66,
+      0
+     ],
+     [
+      1,
+      36.6,
+      7,
+      0.07,
+      0.66,
+      0
+     ]
+    ],
+    "heading": 80,
+    "sun": [
+     10,
+     98
+    ],
+    "sunsize": 0.011,
+    "fov": 50,
+    "on_at": 0.3,
+    "lamps": 1
+   }
+  },
+  {
+   "id": "s105",
+   "type": "footage",
+   "start": 509.4,
+   "end": 511.0,
+   "transition": "cut",
+   "params": {
+    "clip": "7101175",
+    "start": 10.0,
+    "on_at": 0.1
+   }
+  },
+  {
+   "id": "s106",
+   "type": "footage",
+   "start": 511.0,
+   "end": 512.9666666666667,
+   "transition": "cut",
+   "params": {
+    "clip": "2711140",
+    "start": 4.0,
+    "warm": 0.6
+   }
+  },
+  {
+   "id": "s107",
+   "type": "footage",
+   "start": 512.9666666666667,
+   "end": 517.3,
+   "transition": "cut",
+   "params": {
+    "clip": "854990",
+    "start": 0.0,
+    "warm": 0.6
+   }
+  },
+  {
+   "id": "s108",
+   "type": "footage",
+   "start": 517.3,
+   "end": 522.3,
+   "transition": "dip",
+   "params": {
+    "clip": "18309548",
+    "start": 4.0,
+    "warm": 0.6
+   }
+  },
+  {
+   "id": "s109",
+   "type": "planet",
+   "start": 522.3,
+   "end": 526.5333333333333,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      24,
+      -70,
+      0.35,
+      0.5,
+      0
+     ],
+     [
+      1,
+      26,
+      -64,
+      0.35,
+      0.5,
+      0
+     ]
+    ],
+    "heading": 20,
+    "sun": [
+     14,
+     -20
+    ],
+    "fov": 44,
+    "sat": [
+     [
+      0,
+      -0.7,
+      0.2,
+      2.9,
+      0.44,
+      0.1,
+      -0.75,
+      -0.12
+     ],
+     [
+      1,
+      -0.3,
+      0.16,
+      2.5,
+      0.44,
+      0.18,
+      -0.95,
+      -0.05
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s110",
+   "type": "footage",
+   "start": 526.5333333333333,
+   "end": 531.4,
+   "transition": "dip",
+   "params": {
+    "clip": "5809540",
+    "start": 12.0,
+    "speed": 6.0
+   }
+  },
+  {
+   "id": "s111",
+   "type": "footage",
+   "start": 531.4,
+   "end": 536.7,
+   "transition": "dip",
+   "params": {
+    "clip": "5692316",
+    "start": 2.0,
+    "warm": 0.65
+   }
+  },
+  {
+   "id": "s112",
+   "type": "footage",
+   "start": 536.7,
+   "end": 539.4,
+   "transition": "dip",
+   "params": {
+    "clip": "6516822",
+    "start": 14.0,
+    "warm": 0.65
+   }
+  },
+  {
+   "id": "s113",
+   "type": "footage",
+   "start": 539.4,
+   "end": 542.1,
+   "transition": "cut",
+   "params": {
+    "clip": "5587009",
+    "start": 3.0,
+    "warm": 0.68
+   }
+  },
+  {
+   "id": "s114",
+   "type": "footage",
+   "start": 542.1,
+   "end": 545.4666666666667,
+   "transition": "dip",
+   "params": {
+    "clip": "6507616",
+    "start": 270.0,
+    "speed": 6.0
+   }
+  },
+  {
+   "id": "s115",
+   "type": "planet",
+   "start": 545.4666666666667,
+   "end": 559.8333333333334,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      28,
+      -6,
+      2.6,
+      -0.05,
+      0.05
+     ],
+     [
+      1,
+      32,
+      6,
+      3.3,
+      -0.12,
+      0.0
+     ]
+    ],
+    "sun": [
+     10,
+     75
+    ]
+   },
+   "fade_out": 2.0
+  }
+ ],
+ "titles": [
+  {
+   "text": "WHAT IF THE SUN WENT DARK",
+   "pos": [
+    960,
+    830
+   ],
+   "size": 70,
+   "in": 8.616000000000001,
+   "out": 11.75
+  },
+  {
+   "text": "FOR 24 HOURS?",
+   "pos": [
+    960,
+    925
+   ],
+   "size": 70,
+   "in": 9.216000000000001,
+   "out": 11.75,
+   "color": [
+    255,
+    171,
+    92
+   ]
+  }
+ ],
+ "overlays": [
+  {
+   "kind": "chapter",
+   "in": 51.014,
+   "out": 53.614,
+   "number": "CHAPTER 2",
+   "title": "THE LAST EIGHT MINUTES"
+  },
+  {
+   "kind": "chapter",
+   "in": 115.658,
+   "out": 118.258,
+   "number": "CHAPTER 3",
+   "title": "A WORLD WITHOUT DAYLIGHT"
+  },
+  {
+   "kind": "chapter",
+   "in": 177.76,
+   "out": 180.36,
+   "number": "CHAPTER 4",
+   "title": "THE PLANET BEGINS TO COOL"
+  },
+  {
+   "kind": "chapter",
+   "in": 276.028,
+   "out": 278.628,
+   "number": "CHAPTER 5",
+   "title": "WHAT HAPPENS TO NATURE?"
+  },
+  {
+   "kind": "chapter",
+   "in": 368.217,
+   "out": 370.817,
+   "number": "CHAPTER 6",
+   "title": "CAN HUMANITY ADAPT?"
+  },
+  {
+   "kind": "chapter",
+   "in": 473.292,
+   "out": 475.892,
+   "number": "CHAPTER 7",
+   "title": "THE SUN RETURNS"
+  },
+  {
+   "kind": "stat",
+   "in": 54.464,
+   "out": 59.72,
+   "value": 8,
+   "suffix": " min 20 s",
+   "label": "for light to cross 150 million km",
+   "source": "NASA"
+  },
+  {
+   "kind": "stat",
+   "in": 184.624,
+   "out": 191.596,
+   "value": 340,
+   "suffix": " W/m²",
+   "label": "average sunlight at the top of the atmosphere",
+   "source": "NASA Earth Observatory"
+  },
+  {
+   "kind": "stat",
+   "in": 211.447,
+   "out": 216.914,
+   "value": 2,
+   "prefix": "≈ ",
+   "suffix": " °C",
+   "label": "cooler, averaged through the whole atmosphere",
+   "source": "Rough estimate from Earth's heat loss · colours are illustrative"
+  },
+  {
+   "kind": "stat",
+   "in": 223.203,
+   "out": 229.011,
+   "value": 20,
+   "prefix": "10 to ",
+   "suffix": " °C",
+   "label": "colder in some dry, inland places",
+   "source": "Estimate for clear skies, below a normal morning"
+  },
+  {
+   "kind": "stat",
+   "in": 291.636,
+   "out": 296.947,
+   "value": 29,
+   "suffix": " of 52",
+   "label": "species changed their calling",
+   "source": "Science, 2025 · Bloomington, Indiana"
+  },
+  {
+   "kind": "stat",
+   "in": 346.029,
+   "out": 350.177,
+   "value": 95,
+   "prefix": "≈ ",
+   "suffix": "%",
+   "label": "of the night's starch store used by dawn",
+   "source": "Studies of Arabidopsis thaliana"
+  },
+  {
+   "kind": "stat",
+   "in": 389.42,
+   "out": 394.537,
+   "value": 9,
+   "prefix": "almost ",
+   "suffix": "%",
+   "label": "of the world's electricity came from the Sun",
+   "source": "Calculated from Ember, Global Electricity Review 2026"
+  },
+  {
+   "kind": "stat",
+   "in": 415.575,
+   "out": 421.103,
+   "value": 72,
+   "prefix": "up to ",
+   "suffix": " min",
+   "label": "a day on batteries, in Earth's shadow",
+   "source": "NOAA"
+  },
+  {
+   "kind": "stat",
+   "in": 477.742,
+   "out": 483.555,
+   "value": 2.5,
+   "decimals": 1,
+   "prefix": "> ",
+   "suffix": " million km",
+   "label": "travelled in one day, exactly on course",
+   "source": "From Earth's orbital speed, 29.8 km/s"
+  },
+  {
+   "kind": "question",
+   "in": 175.067,
+   "out": 177.76,
+   "text": "HOW LONG BEFORE WE FREEZE?"
+  },
+  {
+   "kind": "question",
+   "in": 458.344,
+   "out": 462.035,
+   "text": "WHO DECIDES|WHICH ONE GOES DARK?"
+  },
+  {
+   "kind": "question",
+   "in": 545.87,
+   "out": 559.033,
+   "text": "WHAT ELSE IS KEEPING YOU ALIVE|THAT YOU HAVE NEVER THOUGHT|TO PROTECT?"
+  },
+  {
+   "kind": "badge",
+   "in": 24.951,
+   "out": 30.951,
+   "fact": true
+  },
+  {
+   "kind": "badge",
+   "in": 47.551,
+   "out": 51.014,
+   "fact": false
+  },
+  {
+   "kind": "badge",
+   "in": 53.614,
+   "out": 59.614,
+   "fact": true
+  },
+  {
+   "kind": "badge",
+   "in": 60.27,
+   "out": 66.27,
+   "fact": false
+  },
+  {
+   "kind": "badge",
+   "in": 77.578,
+   "out": 83.578,
+   "fact": true
+  },
+  {
+   "kind": "badge",
+   "in": 92.945,
+   "out": 98.945,
+   "fact": true
+  },
+  {
+   "kind": "badge",
+   "in": 136.693,
+   "out": 142.693,
+   "fact": true
+  },
+  {
+   "kind": "badge",
+   "in": 143.587,
+   "out": 149.587,
+   "fact": false
+  },
+  {
+   "kind": "badge",
+   "in": 151.078,
+   "out": 157.078,
+   "fact": true
+  },
+  {
+   "kind": "badge",
+   "in": 162.367,
+   "out": 168.367,
+   "fact": false
+  },
+  {
+   "kind": "badge",
+   "in": 180.36,
+   "out": 186.36,
+   "fact": true
+  },
+  {
+   "kind": "badge",
+   "in": 200.182,
+   "out": 206.182,
+   "fact": false
+  },
+  {
+   "kind": "badge",
+   "in": 241.86,
+   "out": 247.86,
+   "fact": false
+  },
+  {
+   "kind": "badge",
+   "in": 254.748,
+   "out": 260.748,
+   "fact": true
+  },
+  {
+   "kind": "badge",
+   "in": 278.628,
+   "out": 284.628,
+   "fact": true
+  },
+  {
+   "kind": "badge",
+   "in": 319.961,
+   "out": 325.961,
+   "fact": true
+  },
+  {
+   "kind": "badge",
+   "in": 330.439,
+   "out": 336.193,
+   "fact": false
+  },
+  {
+   "kind": "badge",
+   "in": 336.693,
+   "out": 342.693,
+   "fact": true
+  },
+  {
+   "kind": "badge",
+   "in": 370.817,
+   "out": 376.817,
+   "fact": true
+  },
+  {
+   "kind": "badge",
+   "in": 388.42,
+   "out": 394.387,
+   "fact": true
+  },
+  {
+   "kind": "badge",
+   "in": 394.887,
+   "out": 400.887,
+   "fact": false
+  },
+  {
+   "kind": "badge",
+   "in": 408.671,
+   "out": 414.671,
+   "fact": true
+  },
+  {
+   "kind": "badge",
+   "in": 421.453,
+   "out": 427.453,
+   "fact": false
+  },
+  {
+   "kind": "badge",
+   "in": 466.543,
+   "out": 472.543,
+   "fact": false
+  },
+  {
+   "kind": "badge",
+   "in": 475.892,
+   "out": 481.892,
+   "fact": true
+  },
+  {
+   "kind": "badge",
+   "in": 484.105,
+   "out": 490.105,
+   "fact": false
+  },
+  {
+   "kind": "badge",
+   "in": 536.878,
+   "out": 541.821,
+   "fact": false
+  }
+ ],
+ "narration_wav": "cache/narration.wav",
+ "spans": [
+  [
+   1.2,
+   4.229
+  ],
+  [
+   4.549,
+   8.496
+  ],
+  [
+   8.816,
+   11.419
+  ],
+  [
+   12.169,
+   15.454
+  ],
+  [
+   15.774,
+   16.841
+  ],
+  [
+   17.161,
+   18.356
+  ],
+  [
+   18.676,
+   24.201
+  ],
+  [
+   24.951,
+   26.679
+  ],
+  [
+   26.999,
+   27.874
+  ],
+  [
+   28.194,
+   30.69
+  ],
+  [
+   31.44,
+   35.003
+  ],
+  [
+   35.323,
+   38.694
+  ],
+  [
+   39.014,
+   40.699
+  ],
+  [
+   41.019,
+   44.838
+  ],
+  [
+   45.158,
+   46.801
+  ],
+  [
+   47.551,
+   50.964
+  ],
+  [
+   52.864,
+   59.52
+  ],
+  [
+   60.27,
+   63.534
+  ],
+  [
+   63.854,
+   68.185
+  ],
+  [
+   68.935,
+   70.876
+  ],
+  [
+   71.196,
+   76.828
+  ],
+  [
+   77.578,
+   85.834
+  ],
+  [
+   86.154,
+   87.989
+  ],
+  [
+   88.309,
+   89.589
+  ],
+  [
+   90.339,
+   92.195
+  ],
+  [
+   92.945,
+   97.148
+  ],
+  [
+   97.468,
+   103.719
+  ],
+  [
+   104.469,
+   106.666
+  ],
+  [
+   106.986,
+   107.946
+  ],
+  [
+   108.266,
+   110.25
+  ],
+  [
+   110.57,
+   111.466
+  ],
+  [
+   112.216,
+   113.475
+  ],
+  [
+   113.795,
+   115.608
+  ],
+  [
+   117.508,
+   118.916
+  ],
+  [
+   119.236,
+   122.137
+  ],
+  [
+   122.457,
+   127.257
+  ],
+  [
+   128.007,
+   129.714
+  ],
+  [
+   130.034,
+   131.143
+  ],
+  [
+   131.463,
+   135.943
+  ],
+  [
+   136.693,
+   138.613
+  ],
+  [
+   138.933,
+   140.298
+  ],
+  [
+   140.618,
+   142.837
+  ],
+  [
+   143.587,
+   150.328
+  ],
+  [
+   151.078,
+   157.073
+  ],
+  [
+   157.393,
+   161.617
+  ],
+  [
+   162.367,
+   167.018
+  ],
+  [
+   167.768,
+   169.496
+  ],
+  [
+   169.816,
+   172.163
+  ],
+  [
+   172.483,
+   175.747
+  ],
+  [
+   176.067,
+   177.71
+  ],
+  [
+   179.61,
+   180.591
+  ],
+  [
+   180.911,
+   182.874
+  ],
+  [
+   183.624,
+   191.496
+  ],
+  [
+   191.816,
+   194.376
+  ],
+  [
+   194.696,
+   199.432
+  ],
+  [
+   200.182,
+   201.654
+  ],
+  [
+   201.974,
+   203.553
+  ],
+  [
+   203.873,
+   206.177
+  ],
+  [
+   206.927,
+   208.527
+  ],
+  [
+   208.847,
+   216.314
+  ],
+  [
+   217.064,
+   219.283
+  ],
+  [
+   219.603,
+   229.011
+  ],
+  [
+   229.331,
+   233.534
+  ],
+  [
+   234.284,
+   236.289
+  ],
+  [
+   236.609,
+   241.11
+  ],
+  [
+   241.86,
+   243.545
+  ],
+  [
+   243.865,
+   247.321
+  ],
+  [
+   247.641,
+   249.326
+  ],
+  [
+   249.646,
+   253.998
+  ],
+  [
+   254.748,
+   257.777
+  ],
+  [
+   258.097,
+   265.564
+  ],
+  [
+   266.314,
+   267.914
+  ],
+  [
+   268.234,
+   270.175
+  ],
+  [
+   270.495,
+   273.247
+  ],
+  [
+   273.567,
+   275.978
+  ],
+  [
+   277.878,
+   279.201
+  ],
+  [
+   279.521,
+   288.502
+  ],
+  [
+   289.252,
+   290.916
+  ],
+  [
+   291.236,
+   296.847
+  ],
+  [
+   297.167,
+   299.919
+  ],
+  [
+   300.239,
+   303.994
+  ],
+  [
+   304.744,
+   311.997
+  ],
+  [
+   312.747,
+   315.435
+  ],
+  [
+   315.755,
+   319.211
+  ],
+  [
+   319.961,
+   329.689
+  ],
+  [
+   330.439,
+   335.943
+  ],
+  [
+   336.693,
+   339.168
+  ],
+  [
+   339.488,
+   341.109
+  ],
+  [
+   341.429,
+   349.877
+  ],
+  [
+   350.627,
+   352.547
+  ],
+  [
+   352.867,
+   355.939
+  ],
+  [
+   356.259,
+   358.52
+  ],
+  [
+   358.84,
+   361.955
+  ],
+  [
+   362.705,
+   364.988
+  ],
+  [
+   365.308,
+   368.167
+  ],
+  [
+   370.067,
+   378.366
+  ],
+  [
+   378.686,
+   379.646
+  ],
+  [
+   379.966,
+   381.395
+  ],
+  [
+   382.145,
+   385.409
+  ],
+  [
+   385.729,
+   387.67
+  ],
+  [
+   388.42,
+   394.137
+  ],
+  [
+   394.887,
+   401.287
+  ],
+  [
+   401.607,
+   405.063
+  ],
+  [
+   405.383,
+   406.62
+  ],
+  [
+   406.94,
+   407.921
+  ],
+  [
+   408.671,
+   409.674
+  ],
+  [
+   409.994,
+   412.255
+  ],
+  [
+   412.575,
+   420.703
+  ],
+  [
+   421.453,
+   422.797
+  ],
+  [
+   423.117,
+   424.61
+  ],
+  [
+   424.93,
+   432.653
+  ],
+  [
+   433.403,
+   436.432
+  ],
+  [
+   436.752,
+   438.096
+  ],
+  [
+   438.416,
+   440.933
+  ],
+  [
+   441.253,
+   443.557
+  ],
+  [
+   443.877,
+   446.586
+  ],
+  [
+   447.336,
+   450.109
+  ],
+  [
+   450.429,
+   451.389
+  ],
+  [
+   451.709,
+   452.904
+  ],
+  [
+   453.224,
+   455.784
+  ],
+  [
+   456.104,
+   458.024
+  ],
+  [
+   458.344,
+   460.435
+  ],
+  [
+   461.185,
+   462.529
+  ],
+  [
+   462.849,
+   465.793
+  ],
+  [
+   466.543,
+   473.242
+  ],
+  [
+   475.142,
+   483.355
+  ],
+  [
+   484.105,
+   487.369
+  ],
+  [
+   487.689,
+   491.721
+  ],
+  [
+   492.471,
+   494.348
+  ],
+  [
+   494.668,
+   499.084
+  ],
+  [
+   499.404,
+   500.961
+  ],
+  [
+   501.281,
+   504.076
+  ],
+  [
+   504.396,
+   505.761
+  ],
+  [
+   506.081,
+   508.94
+  ],
+  [
+   509.69,
+   510.821
+  ],
+  [
+   511.141,
+   512.72
+  ],
+  [
+   513.04,
+   516.837
+  ],
+  [
+   517.587,
+   519.187
+  ],
+  [
+   519.507,
+   526.056
+  ],
+  [
+   526.806,
+   531.286
+  ],
+  [
+   531.606,
+   533.931
+  ],
+  [
+   534.251,
+   536.128
+  ],
+  [
+   536.878,
+   541.571
+  ],
+  [
+   542.321,
+   545.35
+  ],
+  [
+   545.67,
+   549.339
+  ]
+ ],
+ "audio": [
+  {
+   "fx": "pad",
+   "at": 0.0,
+   "dur": 53.763999999999996,
+   "freqs": [
+    43.65,
+    87.3,
+    130.8,
+    174.6,
+    220
+   ],
+   "gain": 0.3,
+   "attack": 3.0,
+   "release": 3.0,
+   "bright": 1000
+  },
+  {
+   "fx": "melody",
+   "at": 5.0,
+   "dur": 43.263999999999996,
+   "freqs": [
+    349.2,
+    523.2,
+    698.4,
+    880
+   ],
+   "gain": 0.1,
+   "seed": 3
+  },
+  {
+   "fx": "pad",
+   "at": 51.263999999999996,
+   "dur": 67.144,
+   "freqs": [
+    36.7,
+    73.4,
+    110,
+    146.8,
+    174.6
+   ],
+   "gain": 0.3,
+   "attack": 3.0,
+   "release": 3.0,
+   "bright": 850
+  },
+  {
+   "fx": "melody",
+   "at": 56.263999999999996,
+   "dur": 56.644000000000005,
+   "freqs": [
+    293.6,
+    440,
+    587.2,
+    698.4
+   ],
+   "gain": 0.1,
+   "seed": 4
+  },
+  {
+   "fx": "boom",
+   "at": 51.263999999999996,
+   "gain": 0.28
+  },
+  {
+   "fx": "pad",
+   "at": 115.908,
+   "dur": 64.60200000000002,
+   "freqs": [
+    32.7,
+    65.4,
+    98,
+    116.5
+   ],
+   "gain": 0.27,
+   "attack": 3.0,
+   "release": 3.0,
+   "bright": 520
+  },
+  {
+   "fx": "melody",
+   "at": 120.908,
+   "dur": 54.10200000000002,
+   "freqs": [
+    261.6,
+    392,
+    466.0
+   ],
+   "gain": 0.08,
+   "seed": 5
+  },
+  {
+   "fx": "boom",
+   "at": 115.908,
+   "gain": 0.28
+  },
+  {
+   "fx": "pad",
+   "at": 178.01000000000002,
+   "dur": 100.76799999999994,
+   "freqs": [
+    36.7,
+    73.4,
+    110,
+    130.8
+   ],
+   "gain": 0.27,
+   "attack": 3.0,
+   "release": 3.0,
+   "bright": 620
+  },
+  {
+   "fx": "melody",
+   "at": 183.01000000000002,
+   "dur": 90.26799999999994,
+   "freqs": [
+    293.6,
+    440,
+    523.2
+   ],
+   "gain": 0.1,
+   "seed": 6
+  },
+  {
+   "fx": "boom",
+   "at": 178.01000000000002,
+   "gain": 0.28
+  },
+  {
+   "fx": "pad",
+   "at": 276.27799999999996,
+   "dur": 94.68900000000002,
+   "freqs": [
+    41.2,
+    82.4,
+    123.5,
+    164.8,
+    196
+   ],
+   "gain": 0.3,
+   "attack": 3.0,
+   "release": 3.0,
+   "bright": 800
+  },
+  {
+   "fx": "melody",
+   "at": 281.27799999999996,
+   "dur": 84.18900000000002,
+   "freqs": [
+    329.6,
+    494.0,
+    659.2,
+    784
+   ],
+   "gain": 0.1,
+   "seed": 7
+  },
+  {
+   "fx": "boom",
+   "at": 276.27799999999996,
+   "gain": 0.28
+  },
+  {
+   "fx": "pad",
+   "at": 368.467,
+   "dur": 107.57499999999999,
+   "freqs": [
+    32.7,
+    65.4,
+    98,
+    155.6
+   ],
+   "gain": 0.27,
+   "attack": 3.0,
+   "release": 3.0,
+   "bright": 600
+  },
+  {
+   "fx": "melody",
+   "at": 373.467,
+   "dur": 97.07499999999999,
+   "freqs": [
+    261.6,
+    392,
+    622.4
+   ],
+   "gain": 0.08,
+   "seed": 8
+  },
+  {
+   "fx": "boom",
+   "at": 368.467,
+   "gain": 0.28
+  },
+  {
+   "fx": "pad",
+   "at": 473.542,
+   "dur": 88.7913333333334,
+   "freqs": [
+    43.65,
+    87.3,
+    130.8,
+    220,
+    261.6
+   ],
+   "gain": 0.3,
+   "attack": 3.0,
+   "release": 3.0,
+   "bright": 1200
+  },
+  {
+   "fx": "melody",
+   "at": 478.542,
+   "dur": 78.2913333333334,
+   "freqs": [
+    349.2,
+    523.2,
+    880,
+    1046.4
+   ],
+   "gain": 0.1,
+   "seed": 9
+  },
+  {
+   "fx": "boom",
+   "at": 473.542,
+   "gain": 0.28
+  },
+  {
+   "fx": "boom",
+   "at": 5.0,
+   "gain": 0.7
+  },
+  {
+   "fx": "ambience",
+   "at": 12.0,
+   "dur": 12.7,
+   "gain": 0.07
+  },
+  {
+   "fx": "ambience",
+   "at": 60.0,
+   "dur": 8.6,
+   "gain": 0.06
+  },
+  {
+   "fx": "riser",
+   "at": 99.0,
+   "dur": 5.4,
+   "lo": 80,
+   "hi": 1800,
+   "gain": 0.1
+  },
+  {
+   "fx": "silence",
+   "at": 110.4,
+   "dur": 3.2,
+   "fall": 0.05,
+   "rise": 4.0
+  },
+  {
+   "fx": "silence",
+   "at": 117.9,
+   "dur": 1.7,
+   "fall": 0.5,
+   "rise": 2.5
+  },
+  {
+   "fx": "boom",
+   "at": 122.9,
+   "gain": 0.6
+  },
+  {
+   "fx": "ambience",
+   "at": 127.7,
+   "dur": 3.6,
+   "gain": 0.07
+  },
+  {
+   "fx": "silence",
+   "at": 148.3,
+   "dur": 1.5,
+   "fall": 0.3,
+   "rise": 2.0
+  },
+  {
+   "fx": "wind",
+   "at": 178.1,
+   "dur": 5.2,
+   "gain": 0.1
+  },
+  {
+   "fx": "wind",
+   "at": 200.0,
+   "dur": 6.6,
+   "gain": 0.09
+  },
+  {
+   "fx": "wind",
+   "at": 216.8,
+   "dur": 17.2,
+   "gain": 0.1
+  },
+  {
+   "fx": "wind",
+   "at": 234.0,
+   "dur": 20.4,
+   "gain": 0.12
+  },
+  {
+   "fx": "wind",
+   "at": 258.0,
+   "dur": 19.5,
+   "gain": 0.12
+  },
+  {
+   "fx": "wind",
+   "at": 285.0,
+   "dur": 15.0,
+   "gain": 0.07
+  },
+  {
+   "fx": "wind",
+   "at": 350.3,
+   "dur": 14.7,
+   "gain": 0.08
+  },
+  {
+   "fx": "wind",
+   "at": 369.8,
+   "dur": 18.2,
+   "gain": 0.09
+  },
+  {
+   "fx": "hum",
+   "at": 388.2,
+   "dur": 7.2,
+   "gain": 0.018
+  },
+  {
+   "fx": "boom",
+   "at": 395.5,
+   "gain": 0.5
+  },
+  {
+   "fx": "boom",
+   "at": 406.9,
+   "gain": 0.5
+  },
+  {
+   "fx": "silence",
+   "at": 426.5,
+   "dur": 1.9,
+   "fall": 0.4,
+   "rise": 2.5
+  },
+  {
+   "fx": "hum",
+   "at": 433.1,
+   "dur": 3.5,
+   "gain": 0.03
+  },
+  {
+   "fx": "train",
+   "at": 436.4,
+   "dur": 2.0,
+   "gain": 0.22
+  },
+  {
+   "fx": "wind",
+   "at": 466.2,
+   "dur": 8.8,
+   "gain": 0.05
+  },
+  {
+   "fx": "silence",
+   "at": 499.2,
+   "dur": 2.0,
+   "fall": 0.8,
+   "rise": 0.5
+  },
+  {
+   "fx": "shimmer",
+   "at": 501.4,
+   "gain": 0.7
+  },
+  {
+   "fx": "riser",
+   "at": 502.0,
+   "dur": 4.1,
+   "lo": 150,
+   "hi": 6000,
+   "gain": 0.16
+  },
+  {
+   "fx": "boom",
+   "at": 506.1,
+   "gain": 0.7
+  },
+  {
+   "fx": "shimmer",
+   "at": 509.6,
+   "gain": 0.5
+  },
+  {
+   "fx": "ambience",
+   "at": 526.5,
+   "dur": 15.5,
+   "gain": 0.05
+  },
+  {
+   "fx": "whoosh",
+   "at": 11.25,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 38.05,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 51.55,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 85.25,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 91.95,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 117.05,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 150.25,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 161.45,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 177.45,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 190.95,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 205.95,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 233.35,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 257.283,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 269.65,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 319.017,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 355.35,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 361.817,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 369.217,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 387.483,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 483.25,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 516.65,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 525.883,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 536.05,
+   "gain": 0.06,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 541.45,
+   "gain": 0.06,
+   "pan": 0.4
+  }
+ ]
+}

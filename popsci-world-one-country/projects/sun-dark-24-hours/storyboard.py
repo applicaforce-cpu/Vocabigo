@@ -58,19 +58,19 @@ shots = [
     (63.55, clip(5183601, 1.0, warm=0.68), "cut"),
     (68.6, clip(2954002, 3.0, warm=0.55), "cut"),
     (71.0, clip(7304300, 3.0, warm=0.6), "cut"),
-    (77.2, cosmos([[0, 3, 11, 17, 5, 0, 3, 42], [1, 2, 12, 19, 4.5, 0, 5, 42]], earth=[0.35, 1.15], off_at=[1.5, 1.6], orbit=1.3, escape_at=3.4, er=0.7), "dip"),
+    (77.2, cosmos([[0, 3, 10, 18, 4.5, 0, 3, 42], [1, 3, 12, 22, 4.5, 0, 5.5, 42]], earth=[0.10, 1.45], off_at=[1.5, 1.6], orbit=1.3, escape_at=3.0, er=0.7), "dip"),
     (85.9, planet([[0, 18, 60, 2.7, 0.1, 0.1], [1, 20, 42, 2.45, 0.08, 0.05]], sun=[12, 100], starry=0.35), "dip"),
     (90.0, clip(4870890, 0.2, warm=0.6, speed=0.9), "cut"),
     (92.6, sun([[0, 0.95, 0.42, -0.12, 0.1], [1, 0.86, 0.34, -0.10, 0.14]], spin=0.12), "dip"),
     (97.2, sun([[0, 0.27, 0.0, 0.0, 0], [1, 0.30, 0.0, 0.0, 0]], view="white"), "dip"),
     (104.15, sun([[0, 0.32, 0.0, 0.0, 0], [1, 0.36, 0.0, 0.0, 0]], view="white", spot_at=[0.4, 6.5]), "cut"),
-    (112.0, night(7405923, 0.5, warm=0.6), "cut"),
+    (112.0, clip(3195294, 9.0, exposure=0.30, warm=0.45, sat=0.7), "cut"),
     # ---- 3: a world without daylight
-    (117.2, clip(7101175, 5.0, off_at=0.9), "dip"),
-    (122.2, planet([[0, 18, 10, 2.35, 0.0, 0], [1, 24, 18, 2.05, 0.0, 0]], sun=[8, 5], off_at=0.7, lamps_at=[2.4, 5.2]), "cut"),
+    (117.7, clip(7101175, 5.0, off_at=0.6, dim=0.62), "dip"),
+    (122.2, planet([[0, 18, 10, 2.35, 0.0, 0], [1, 24, 18, 2.05, 0.0, 0]], sun=[8, 5], off_at=0.7, lamps_at=[2.4, 5.2], expo=0.72), "cut"),
     (127.75, clip(3621230, 0.5, sat=0.8), "cut"),
     (129.8, clip(854127, 3.0), "cut"),
-    (131.3, clip(11861875, 0.5, sat=0.7), "dip"),
+    (131.3, clip(11861875, 0.5, sat=0.7), "cut"),
     (136.5, clip(5338469, 1.0, sat=0.8, exposure=1.3), "cut"),
     (138.75, clip(4173415, 0.5, sat=0.6), "cut"),
     (143.3, clip(15432968, 0.3, out_at=[4.9, 7.2], push=[1.1, 1.2]), "dip"),
@@ -82,7 +82,7 @@ shots = [
     (172.3, planet([[0, 24, 78, 2.2, 0.0, 0], [1, 28, 100, 2.0, 0.0, 0]], light=0.0, sun=[0, 90], lamps=1), "dip"),
     # ---- 4: the planet begins to cool
     (178.1, night(19302786, 2.0), "dip"),
-    (183.3, planet([[0, 6, -30, 0.55, 0.45, 0], [1, 9, -18, 0.55, 0.45, 0]], sun=[6, 25], heading=60, fov=46), "dip"),
+    (183.3, planet([[0, 6, -30, 0.55, 0.45, 0], [1, 9, -18, 0.55, 0.45, 0]], sun=[6, 25], heading=60, fov=46, expo=0.72), "dip"),
     (191.6, planet([[0, 14, -10, 2.5, 0, 0], [1, 18, 15, 2.35, 0, 0]], sun=[10, 15], thermal=1, cool=[0, 0]), "dip"),
     (199.95, night(8774553, 1.0, exposure=1.5), "dip"),
     (206.6, planet([[0, 26, 30, 2.3, 0, 0], [1, 30, 75, 2.2, 0, 0]], sun=[10, 45], thermal=1, cool=[0, 0.8]), "dip"),
@@ -99,7 +99,7 @@ shots = [
     (266.0, night(9306244, 1.0, exposure=1.7), "cut"),
     (270.3, night(5563080, 4.0, exposure=1.3), "dip"),
     # ---- 5: nature
-    (277.55, clip(8746007, 0.0, speed=0.85), "dip"),
+    (278.5, clip(8746007, 0.0), "dip"),
     (281.6, clip(10421034, 4.0, off_at=3.4), "cut"),
     (288.95, night(3116952, 0.5), "dip"),
     (291.0, night(854990, 0.0, exposure=1.4, speed=0.9), "cut"),
@@ -194,7 +194,7 @@ stat("As a rough estimate, one day", "As a rough estimate, one day", lead=2.6, v
 stat("Dry land gives up its heat", "Dry land gives up its heat", lead=3.6, tail=0.0, value=20, prefix="10 to ", suffix=" °C", label="colder in some dry, inland places", source="Estimate for clear skies, below a normal morning")
 stat("Of fifty-two bird species", "Of fifty-two bird species", lead=0.4, tail=0.1, value=29, suffix=" of 52", label="species changed their calling", source="Science, 2025 · Bloomington, Indiana")
 stat("They store starch by day", "They store starch by day", lead=4.6, tail=0.3, value=95, prefix="≈ ", suffix="%", label="of the night's starch store used by dawn", source="Studies of Arabidopsis thaliana")
-stat("In 2025, solar power", "In 2025, solar power", lead=1.0, tail=0.4, value=9, prefix="almost ", suffix="%", label="of the world's electricity came from the Sun", source="Ember, Global Electricity Review 2026")
+stat("In 2025, solar power", "In 2025, solar power", lead=1.0, tail=0.4, value=9, prefix="almost ", suffix="%", label="of the world's electricity came from the Sun", source="Calculated from Ember, Global Electricity Review 2026")
 stat("weather satellites, high above", "weather satellites, high above", lead=3.0, tail=0.4, value=72, prefix="up to ", suffix=" min", label="a day on batteries, in Earth's shadow", source="NOAA")
 stat("In those twenty-four hours, Earth", "In those twenty-four hours, Earth", lead=2.6, tail=0.2, value=2.5, decimals=1, prefix="> ", suffix=" million km", label="travelled in one day, exactly on course", source="From Earth's orbital speed, 29.8 km/s")
 
@@ -205,7 +205,24 @@ add("question", s["start"], s["end"] + 1.6, text="WHO DECIDES|WHICH ONE GOES DAR
 add("question", find("What else is keeping you alive")["start"] + 0.2, DURATION - 0.8,
     text="WHAT ELSE IS KEEPING YOU ALIVE|THAT YOU HAVE NEVER THOUGHT|TO PROTECT?")
 
+# fact / scenario badges follow the tags in the script: at most 6 s at the start of a run, never on a chapter card or in the two climaxes
 CARDS = [(o["in"], o["out"]) for o in overlays if o["kind"] == "chapter"]
+CLEAR = [(4.0, 12.0), (103.5, 122.3), (499.0, 517.3), (DURATION - 14, DURATION)]
+run = None
+for x in S + [{"tag": "", "start": DURATION, "end": DURATION}]:
+    if run and x["tag"] != run[0]:
+        if run[0] in ("F", "S"):
+            a = max([run[1]] + [y for q, y in CARDS if q <= run[1] < y])
+            b = min(run[2] + 0.25, a + 6.0)
+            b = min([b] + [q for q, y in CARDS if a < q < b])
+            if b - a >= 2.6 and not any(a < y and b > q for q, y in CLEAR):
+                add("badge", a, b, fact=run[0] == "F")
+        run = None
+    if run:
+        run[2] = x["end"]
+    elif x["tag"]:
+        run = [x["tag"], x["start"], x["end"]]
+
 s = find("And stays that way")
 titles = [{"text": "WHAT IF THE SUN WENT DARK", "pos": [960, 830], "size": 70, "in": s["start"] - 0.2, "out": 11.75},
           {"text": "FOR 24 HOURS?", "pos": [960, 925], "size": 70, "in": s["start"] + 0.4, "out": 11.75, "color": [255, 171, 92]}]
@@ -221,7 +238,7 @@ for n in range(7):
                       bright=[1000, 850, 520, 620, 800, 600, 1200][n]))
     audio.append(dict(fx="melody", at=a + 5, dur=b - a - 8, freqs=[f * 4 for f in CHORDS[n][1:]], gain=0.08 if n in (2, 5) else 0.10, seed=n + 3))
     if n:
-        audio.append(dict(fx="boom", at=a, gain=0.45))
+        audio.append(dict(fx="boom", at=a, gain=0.28))
 
 
 def cue(fx, a, b=None, **kw):

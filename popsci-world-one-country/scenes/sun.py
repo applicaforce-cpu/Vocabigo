@@ -53,6 +53,7 @@ void main(){
     float halo=exp(-(r-1.)*5.)*0.30+exp(-(r-1.)*1.3)*0.10;
     float remain=pow(clamp(1.-spot,0.,1.),1.);
     col+=vec3(1.0,0.62,0.28)*halo*(1.-disc)*life*mix(remain,1.,step(spot,0.))*glare*(0.15*smoothstep(0.1,0.9,grow)+0.85*smoothstep(0.93,1.1,grow));
+    if(grow<1.) col+=vec3(1.0,0.60,0.26)*(exp(-max(r-grow,0.)*7.)*0.55+exp(-max(r-grow,0.)*1.6)*0.10)*step(grow,r)*smoothstep(0.02,0.30,grow)*smoothstep(1.03,0.90,grow);
     if(spot>0.) col+=vec3(1.0,0.55,0.22)*exp(-abs(r-1.)*26.)*0.5*life*step(spot,1.0);
   } else {
     // AIA disc radius is 0.3925 of the frame width

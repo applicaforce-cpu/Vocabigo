@@ -12,7 +12,7 @@ from engine.core import ROOT, FULLSCREEN_VS, NOISE_GLSL, ease
 FS = """
 #version 410
 in vec2 uv; out vec4 o;
-uniform sampler2D img; uniform vec2 shift, sky; uniform float zoom, time, light, exposure, sat, warm, contrast, glow, stars, gain; uniform vec3 point;
+uniform sampler2D img; uniform vec2 shift, sky; uniform float zoom, time, light, exposure, sat, warm, contrast, glow, stars, gain, dim; uniform vec3 point;
 """ + NOISE_GLSL + """
 void main(){
   vec2 q=(uv-0.5)/zoom+0.5+shift; q.y=1.-q.y;
@@ -23,7 +23,7 @@ void main(){
   c=pow(max(c,0.)*exposure/0.18,vec3(contrast))*0.18;
   // without the Sun: starlight level, blue, soft; only things that shine by themselves keep their brightness
   float lamp=smoothstep(0.55,0.95,s.r)*smoothstep(0.02,0.30,s.r-s.b)*glow;
-  vec3 n=pow(vec3(l),vec3(0.80))*vec3(0.36,0.50,0.86)*0.26+c*0.055;
+  vec3 n=pow(vec3(l),vec3(0.80))*vec3(0.36,0.50,0.86)*0.26*dim+c*0.055*dim;
   n=mix(n,c*1.1,lamp);
   c=mix(n,c,light);
   if(stars>0.){ float up=smoothstep(sky.x,sky.x+sky.y,uv.y); vec2 g=uv*vec2(230.,130.); vec2 f=floor(g); float h=hash(vec3(f,2.));
@@ -89,7 +89,7 @@ class Scene:
         zoom = z0 + (z1 - z0) * u
         lim = 0.5 - 0.5 / zoom
         shift = (float(np.clip(dx * (u - 0.5), -lim, lim)), float(np.clip(dy * (u - 0.5), -lim, lim)))
-        put = dict(img=0, shift=shift, zoom=zoom, time=t, light=float(light), exposure=p.get("exposure", 1.0), sat=p.get("sat", 0.92),
+        put = dict(img=0, shift=shift, zoom=zoom, time=t, light=float(light), exposure=p.get("exposure", 1.0), dim=float(p.get("dim", 1.0)), sat=p.get("sat", 0.92),
                    warm=p.get("warm", 0.5), contrast=p.get("contrast", 1.08), glow=p.get("glow", 0.0), stars=float(p.get("stars", 0.0)),
                    sky=tuple(p.get("sky", [0.6, 0.15])), gain=p.get("gain", 1.0) * (1 - 0.985 * ease(t, *p["out_at"]) if "out_at" in p else 1.0),
                    point=tuple(p.get("point", [0.0, 0.0, 0.0])))
