@@ -127,6 +127,7 @@ def main(path):
     N = int(total * SR)
     bed = np.zeros((N, 2))
     fx = np.zeros((N, 2))
+    hushes = []
     air = filt(rng.standard_normal((N, 2)), [120, 700], "bandpass")
     place(bed, air * env(N, 2, 2)[:, None], 0.0, 0.025)
     for c in cfg["audio"]:                        # every cue comes from the project file
@@ -157,6 +158,17 @@ def main(path):
         elif kind == "ambience":
             x = filt(rng.standard_normal((int(min(d, total - at) * SR), 2)), [180, 1400], "bandpass")
             place(bed, x * env(len(x), 0.5, 1.0)[:, None], at, gain)
+        elif kind == "wind":                       # slow gusts, wide
+            n = int(min(d, total - at) * SR)
+            g = np.interp(np.arange(n) / SR, np.arange(0, d + 3, 1.7), rng.uniform(0.35, 1.0, len(np.arange(0, d + 3, 1.7))))
+            low = filt(rng.standard_normal((n, 2)), [90, 420], "bandpass") + 0.35 * filt(rng.standard_normal((n, 2)), [500, 1100], "bandpass") * g[:, None]
+            place(bed, low * (g * env(n, c.get("attack", 1.5), c.get("release", 1.5)))[:, None], at, gain)
+        elif kind == "hum":                        # mains / generator
+            t = tl(min(d, total - at))
+            x = sum(np.sin(2 * np.pi * 50 * k * t + k) / k ** 1.3 for k in (1, 2, 3, 4)) * (1 + 0.08 * np.sin(2 * np.pi * 6.3 * t))
+            place(bed, x * env(len(t), 0.6, 0.8), at, gain)
+        elif kind == "silence":                    # everything but the voice drops away, then breathes back
+            hushes.append((at, d, c.get("fall", 0.12), c.get("rise", 3.0)))
         elif kind == "whoosh":
             t = tl(1.3)
             sw = filt(rng.standard_normal(len(t)), [300, 2200], "bandpass") * np.sin(np.pi * t / 1.3) ** 4
@@ -169,6 +181,9 @@ def main(path):
         else:
             sys.exit(f"unknown audio cue '{kind}'")
     music = reverb(bed + fx, rng)
+    for a, d, fall, rise in hushes:
+        x = np.arange(N) / SR
+        music *= np.interp(x, [a - fall, a, a + d, a + d + rise], [1, 0.04, 0.04, 1])[:, None]
     if "narration_wav" in cfg:
         v = sf.read(Path(path).resolve().parent / cfg["narration_wav"])[0]
         voice = np.zeros((N, 2))

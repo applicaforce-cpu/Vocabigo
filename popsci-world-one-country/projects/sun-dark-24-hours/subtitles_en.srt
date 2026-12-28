@@ -1,0 +1,580 @@
+1
+00:00:01,200 --> 00:00:04,229
+Tomorrow, the Sun will rise as it always does.
+
+2
+00:00:04,549 --> 00:00:08,496
+But imagine that, just minutes later, it suddenly goes dark.
+
+3
+00:00:08,816 --> 00:00:11,419
+And stays that way for 24 hours.
+
+4
+00:00:12,169 --> 00:00:15,454
+It is an ordinary morning in an ordinary city.
+
+5
+00:00:15,774 --> 00:00:16,841
+Shutters go up.
+
+6
+00:00:17,161 --> 00:00:18,356
+Buses pull out.
+
+7
+00:00:18,676 --> 00:00:24,201
+A baker carries the first tray to the window, and low sunlight slides across the counter.
+
+8
+00:00:24,951 --> 00:00:26,679
+That light feels like now.
+
+9
+00:00:26,999 --> 00:00:27,874
+It isn't.
+
+10
+00:00:28,194 --> 00:00:30,690
+It left the Sun more than eight minutes ago.
+
+11
+00:00:31,440 --> 00:00:35,003
+No known process could switch a star off and on again.
+
+12
+00:00:35,323 --> 00:00:38,694
+So this is a thought experiment, with one strict rule.
+
+13
+00:00:39,014 --> 00:00:40,699
+The Sun does not vanish.
+
+14
+00:00:41,019 --> 00:00:44,838
+It is still there, with all of its mass and all of its gravity.
+
+15
+00:00:45,158 --> 00:00:46,801
+It simply stops shining.
+
+16
+00:00:47,551 --> 00:00:50,964
+And as the baker turns back to the oven, it already has.
+
+17
+00:00:52,864 --> 00:00:59,520
+Sunlight needs about eight minutes and twenty seconds to cross the hundred and fifty million kilometres to Earth.
+
+18
+00:01:00,270 --> 00:01:03,534
+So for eight minutes and twenty seconds, nobody knows.
+
+19
+00:01:03,854 --> 00:01:08,185
+Children walk to school in sunshine from a star that has already gone out.
+
+20
+00:01:08,935 --> 00:01:10,876
+No telescope could warn us.
+
+21
+00:01:11,196 --> 00:01:16,828
+The warning would have to travel at the speed of light, and the last of the light is already on its way.
+
+22
+00:01:17,578 --> 00:01:25,834
+If the Sun had physically vanished, its gravity would be lost to us after the same delay, and Earth would drift off in a nearly straight line.
+
+23
+00:01:26,154 --> 00:01:27,989
+But our Sun is only dark.
+
+24
+00:01:28,309 --> 00:01:29,589
+The orbit holds.
+
+25
+00:01:30,339 --> 00:01:32,195
+Then the last light arrives.
+
+26
+00:01:32,945 --> 00:01:37,148
+The middle of the Sun's face is slightly closer to us than its edge.
+
+27
+00:01:37,468 --> 00:01:43,719
+So the darkness would begin as a spot in the centre, and spread to the rim in a little over two seconds.
+
+28
+00:01:44,469 --> 00:01:46,666
+A black circle opens in the Sun.
+
+29
+00:01:46,986 --> 00:01:47,946
+It widens.
+
+30
+00:01:48,266 --> 00:01:50,250
+A thin ring of fire is left.
+
+31
+00:01:50,570 --> 00:01:51,466
+Then nothing.
+
+32
+00:01:52,216 --> 00:01:53,475
+The baker looks up.
+
+33
+00:01:53,795 --> 00:01:55,608
+Why has the street gone quiet?
+
+34
+00:01:57,508 --> 00:01:58,916
+There is no sunset.
+
+35
+00:01:59,236 --> 00:02:02,137
+No red horizon, no slow blue dusk.
+
+36
+00:02:02,457 --> 00:02:07,257
+Across the whole daylit half of the planet, day becomes night almost at once.
+
+37
+00:02:08,007 --> 00:02:09,714
+Street lamps flicker on.
+
+38
+00:02:10,034 --> 00:02:11,143
+Drivers brake.
+
+39
+00:02:11,463 --> 00:02:15,943
+And beyond the lamps, above a city at breakfast time, the stars come out.
+
+40
+00:02:16,693 --> 00:02:18,613
+The stars make their own light.
+
+41
+00:02:18,933 --> 00:02:20,298
+The Moon does not.
+
+42
+00:02:20,618 --> 00:02:22,837
+Moonlight is reflected sunlight.
+
+43
+00:02:23,587 --> 00:02:30,328
+So on the night side, where a full Moon is shining, someone watches it go out, between one breath and the next.
+
+44
+00:02:31,078 --> 00:02:37,073
+The planets shine by reflected sunlight too, and some of that light has a longer road to travel.
+
+45
+00:02:37,393 --> 00:02:41,617
+At its closest to us, Jupiter would go on shining for more than an hour.
+
+46
+00:02:42,367 --> 00:02:47,018
+A bright, steady point, still lit by a Sun that is no longer there to see.
+
+47
+00:02:47,768 --> 00:02:49,496
+At first, people film it.
+
+48
+00:02:49,816 --> 00:02:52,163
+Then they telephone the people they love.
+
+49
+00:02:52,483 --> 00:02:55,747
+Within minutes, the whole world is asking the same thing.
+
+50
+00:02:56,067 --> 00:02:57,710
+How long before we freeze?
+
+51
+00:02:59,610 --> 00:03:00,591
+Not today.
+
+52
+00:03:00,911 --> 00:03:02,874
+And the reason is all around you.
+
+53
+00:03:03,624 --> 00:03:11,496
+Averaged over the whole planet, about three hundred and forty watts of sunlight reach every square metre at the top of the atmosphere.
+
+54
+00:03:11,816 --> 00:03:14,376
+Around seventy per cent is absorbed.
+
+55
+00:03:14,696 --> 00:03:19,432
+And Earth sends almost exactly as much energy back out to space, as heat.
+
+56
+00:03:20,182 --> 00:03:21,654
+Now the income stops.
+
+57
+00:03:21,974 --> 00:03:23,553
+The spending does not.
+
+58
+00:03:23,873 --> 00:03:26,177
+The planet is living on its savings.
+
+59
+00:03:26,927 --> 00:03:28,527
+The savings are large.
+
+60
+00:03:28,847 --> 00:03:36,314
+As a rough estimate, one day of that loss would cool the atmosphere, taken as a whole, by about two degrees Celsius.
+
+61
+00:03:37,064 --> 00:03:39,283
+But no one lives in an average.
+
+62
+00:03:39,603 --> 00:03:49,011
+Dry land gives up its heat quickly, so under clear skies some inland places might fall ten or even twenty degrees below a normal morning.
+
+63
+00:03:49,331 --> 00:03:53,534
+Beneath cloud, or beside the sea, the change could be far smaller.
+
+64
+00:03:54,284 --> 00:03:56,289
+The ocean would hardly notice.
+
+65
+00:03:56,609 --> 00:04:01,110
+Spread through its upper layers, a day's loss is a fraction of a degree.
+
+66
+00:04:01,860 --> 00:04:03,545
+So there is no wall of ice.
+
+67
+00:04:03,865 --> 00:04:07,321
+There is frost on a field that should have been warm by noon.
+
+68
+00:04:07,641 --> 00:04:09,326
+There is fog above a lake.
+
+69
+00:04:09,646 --> 00:04:13,998
+There is breath, suddenly visible, in a city that left its coats at home.
+
+70
+00:04:14,748 --> 00:04:17,777
+Make the darkness last, and the story changes.
+
+71
+00:04:18,097 --> 00:04:25,564
+One Caltech estimate says that within days to a week, the surface would fall below the freezing point of salt water.
+
+72
+00:04:26,314 --> 00:04:27,914
+One day is a warning.
+
+73
+00:04:28,234 --> 00:04:30,175
+One week is a different planet.
+
+74
+00:04:30,495 --> 00:04:33,247
+But some living things cannot tell the difference.
+
+75
+00:04:33,567 --> 00:04:35,978
+What do they do when morning is cancelled?
+
+76
+00:04:37,878 --> 00:04:39,201
+We have a small clue.
+
+77
+00:04:39,521 --> 00:04:48,502
+In April 2024, a total solar eclipse crossed North America, and near Bloomington, Indiana, it was dark for about four minutes.
+
+78
+00:04:49,252 --> 00:04:50,916
+Researchers were listening.
+
+79
+00:04:51,236 --> 00:04:56,847
+Of fifty-two bird species they studied, twenty-nine changed their calling at some point.
+
+80
+00:04:57,167 --> 00:04:59,919
+Barred owls called about four times as often.
+
+81
+00:05:00,239 --> 00:05:03,994
+And when the light came back, many birds sang as if it were dawn.
+
+82
+00:05:04,744 --> 00:05:11,997
+During another eclipse, in 2017, microphones placed among flowers recorded the bees falling almost silent.
+
+83
+00:05:12,747 --> 00:05:15,435
+Those animals got their Sun back in minutes.
+
+84
+00:05:15,755 --> 00:05:19,211
+Ours would wait, and we do not know how all of them would behave.
+
+85
+00:05:19,961 --> 00:05:29,689
+In the ocean, billions upon billions of small animals rise each night to feed, and sink again by day to hide from hunters that need light to see.
+
+86
+00:05:30,439 --> 00:05:35,943
+In our darkness, many may rise at the wrong hour, into a night that does not end on time.
+
+87
+00:05:36,693 --> 00:05:39,168
+In every leaf, photosynthesis stops.
+
+88
+00:05:39,488 --> 00:05:41,109
+But plants are ready for night.
+
+89
+00:05:41,429 --> 00:05:49,877
+They store starch by day, and one well-studied species rations it so precisely that about ninety-five per cent is gone by dawn.
+
+90
+00:05:50,627 --> 00:05:52,547
+This time, dawn does not come.
+
+91
+00:05:52,867 --> 00:05:55,939
+Growth would stall, and some seedlings would suffer.
+
+92
+00:05:56,259 --> 00:05:58,520
+But a forest does not die in a day.
+
+93
+00:05:58,840 --> 00:06:01,955
+Nor does a wheat field, unless the frost finds it.
+
+94
+00:06:02,705 --> 00:06:04,988
+Nature, for the most part, would bend.
+
+95
+00:06:05,308 --> 00:06:08,167
+The more fragile thing may be the one we built.
+
+96
+00:06:10,067 --> 00:06:18,366
+More than two thousand people live in Svalbard, high in the Arctic, where for about two and a half months each winter the Sun never rises.
+
+97
+00:06:18,686 --> 00:06:19,646
+Shops open.
+
+98
+00:06:19,966 --> 00:06:21,395
+Children go to school.
+
+99
+00:06:22,145 --> 00:06:25,409
+So darkness alone does not end civilisation.
+
+100
+00:06:25,729 --> 00:06:27,670
+Surprise might come closer.
+
+101
+00:06:28,420 --> 00:06:34,137
+In 2025, solar power supplied almost nine per cent of the world's electricity.
+
+102
+00:06:34,887 --> 00:06:41,287
+In the sunlit countries, nearly all of it stops within seconds, just as millions of people reach for a switch.
+
+103
+00:06:41,607 --> 00:06:45,063
+Gas plants, dams and batteries race to fill the gap.
+
+104
+00:06:45,383 --> 00:06:46,620
+Some grids hold.
+
+105
+00:06:46,940 --> 00:06:47,921
+Some may not.
+
+106
+00:06:48,671 --> 00:06:49,674
+Then look up.
+
+107
+00:06:49,994 --> 00:06:52,255
+Most satellites run on sunlight.
+
+108
+00:06:52,575 --> 00:07:00,703
+NOAA's weather satellites, high above the equator, use batteries for up to seventy-two minutes a day, when they pass through Earth's shadow.
+
+109
+00:07:01,453 --> 00:07:02,797
+Seventy-two minutes.
+
+110
+00:07:03,117 --> 00:07:04,610
+Not twenty-four hours.
+
+111
+00:07:04,930 --> 00:07:12,653
+One by one, satellites could fall silent, and with them forecasts, signals, and some of the clocks our networks rely on.
+
+112
+00:07:13,403 --> 00:07:16,432
+On the ground, hospitals start their generators.
+
+113
+00:07:16,752 --> 00:07:18,096
+Trains slow down.
+
+114
+00:07:18,416 --> 00:07:20,933
+Families move into one room to save heat.
+
+115
+00:07:21,253 --> 00:07:23,557
+For one day, food is not the problem.
+
+116
+00:07:23,877 --> 00:07:26,586
+There is still bread, if the ovens have power.
+
+117
+00:07:27,336 --> 00:07:30,109
+And in a control room, someone looks at a list.
+
+118
+00:07:30,429 --> 00:07:31,389
+A hospital.
+
+119
+00:07:31,709 --> 00:07:32,904
+A water works.
+
+120
+00:07:33,224 --> 00:07:35,784
+Ten thousand homes with children in them.
+
+121
+00:07:36,104 --> 00:07:38,024
+There is not enough for all three.
+
+122
+00:07:38,344 --> 00:07:40,435
+Who decides which one goes dark?
+
+123
+00:07:41,185 --> 00:07:42,529
+No one alone should.
+
+124
+00:07:42,849 --> 00:07:45,793
+The answer has to exist before the night begins.
+
+125
+00:07:46,543 --> 00:07:53,242
+Across the city, the baker lights a gas oven by torchlight, and opens the door to anyone who is cold.
+
+126
+00:07:55,142 --> 00:08:03,355
+In those twenty-four hours, Earth has travelled more than two and a half million kilometres along its orbit, exactly as it would have done.
+
+127
+00:08:04,105 --> 00:08:07,369
+Now, far away, the Sun begins to shine again.
+
+128
+00:08:07,689 --> 00:08:11,721
+And once more, for eight minutes and twenty seconds, nobody knows.
+
+129
+00:08:12,471 --> 00:08:14,348
+People are standing in the street.
+
+130
+00:08:14,668 --> 00:08:19,084
+It is the same hour as yesterday, and the Sun is due low in the east.
+
+131
+00:08:19,404 --> 00:08:20,961
+So there is no sunrise.
+
+132
+00:08:21,281 --> 00:08:24,076
+There is a spark in the middle of a black sky.
+
+133
+00:08:24,396 --> 00:08:25,761
+It becomes a disc.
+
+134
+00:08:26,081 --> 00:08:28,940
+And across half the planet, the colour comes back.
+
+135
+00:08:29,690 --> 00:08:30,821
+Windows flash.
+
+136
+00:08:31,141 --> 00:08:32,720
+Frost starts to smoke.
+
+137
+00:08:33,040 --> 00:08:36,837
+Somewhere, a bird that has been silent all night begins to sing.
+
+138
+00:08:37,587 --> 00:08:39,187
+The heat will take longer.
+
+139
+00:08:39,507 --> 00:08:46,056
+Fields will need days, power grids perhaps longer, and the satellites that went quiet may not all wake up.
+
+140
+00:08:46,806 --> 00:08:51,286
+For all of human history, we have planned for storms, for wars, for winters.
+
+141
+00:08:51,606 --> 00:08:53,931
+Almost nobody planned for the morning.
+
+142
+00:08:54,251 --> 00:08:56,128
+It had never once failed to come.
+
+143
+00:08:56,878 --> 00:09:01,571
+The baker puts the first tray in the window, and this time stops to feel the light.
+
+144
+00:09:02,321 --> 00:09:05,350
+Tomorrow, the Sun will rise as it always does.
+
+145
+00:09:05,670 --> 00:09:09,339
+What else is keeping you alive that you have never thought to protect?
+

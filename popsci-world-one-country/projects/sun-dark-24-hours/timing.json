@@ -1,0 +1,1165 @@
+{
+ "duration": 553.34,
+ "sentences": [
+  {
+   "part": 1,
+   "para": 1,
+   "tag": "S",
+   "text": "Tomorrow, the Sun will rise as it always does.",
+   "start": 1.2,
+   "end": 4.229
+  },
+  {
+   "part": 1,
+   "para": 1,
+   "tag": "S",
+   "text": "But imagine that, just minutes later, it suddenly goes dark.",
+   "start": 4.549,
+   "end": 8.496
+  },
+  {
+   "part": 1,
+   "para": 1,
+   "tag": "S",
+   "text": "And stays that way for 24 hours.",
+   "start": 8.816,
+   "end": 11.419
+  },
+  {
+   "part": 1,
+   "para": 2,
+   "tag": "S",
+   "text": "It is an ordinary morning in an ordinary city.",
+   "start": 12.169,
+   "end": 15.454
+  },
+  {
+   "part": 1,
+   "para": 2,
+   "tag": "S",
+   "text": "Shutters go up.",
+   "start": 15.774,
+   "end": 16.841
+  },
+  {
+   "part": 1,
+   "para": 2,
+   "tag": "S",
+   "text": "Buses pull out.",
+   "start": 17.161,
+   "end": 18.356
+  },
+  {
+   "part": 1,
+   "para": 2,
+   "tag": "S",
+   "text": "A baker carries the first tray to the window, and low sunlight slides across the counter.",
+   "start": 18.676,
+   "end": 24.201
+  },
+  {
+   "part": 1,
+   "para": 3,
+   "tag": "F",
+   "text": "That light feels like now.",
+   "start": 24.951,
+   "end": 26.679
+  },
+  {
+   "part": 1,
+   "para": 3,
+   "tag": "F",
+   "text": "It isn't.",
+   "start": 26.999,
+   "end": 27.874
+  },
+  {
+   "part": 1,
+   "para": 3,
+   "tag": "F",
+   "text": "It left the Sun more than eight minutes ago.",
+   "start": 28.194,
+   "end": 30.69
+  },
+  {
+   "part": 1,
+   "para": 4,
+   "tag": "F",
+   "text": "No known process could switch a star off and on again.",
+   "start": 31.44,
+   "end": 35.003
+  },
+  {
+   "part": 1,
+   "para": 4,
+   "tag": "F",
+   "text": "So this is a thought experiment, with one strict rule.",
+   "start": 35.323,
+   "end": 38.694
+  },
+  {
+   "part": 1,
+   "para": 4,
+   "tag": "F",
+   "text": "The Sun does not vanish.",
+   "start": 39.014,
+   "end": 40.699
+  },
+  {
+   "part": 1,
+   "para": 4,
+   "tag": "F",
+   "text": "It is still there, with all of its mass and all of its gravity.",
+   "start": 41.019,
+   "end": 44.838
+  },
+  {
+   "part": 1,
+   "para": 4,
+   "tag": "F",
+   "text": "It simply stops shining.",
+   "start": 45.158,
+   "end": 46.801
+  },
+  {
+   "part": 1,
+   "para": 5,
+   "tag": "S",
+   "text": "And as the baker turns back to the oven, it already has.",
+   "start": 47.551,
+   "end": 50.964
+  },
+  {
+   "part": 2,
+   "para": 6,
+   "tag": "F",
+   "text": "Sunlight needs about eight minutes and twenty seconds to cross the hundred and fifty million kilometres to Earth.",
+   "start": 52.864,
+   "end": 59.52
+  },
+  {
+   "part": 2,
+   "para": 7,
+   "tag": "S",
+   "text": "So for eight minutes and twenty seconds, nobody knows.",
+   "start": 60.27,
+   "end": 63.534
+  },
+  {
+   "part": 2,
+   "para": 7,
+   "tag": "S",
+   "text": "Children walk to school in sunshine from a star that has already gone out.",
+   "start": 63.854,
+   "end": 68.185
+  },
+  {
+   "part": 2,
+   "para": 8,
+   "tag": "I",
+   "text": "No telescope could warn us.",
+   "start": 68.935,
+   "end": 70.876
+  },
+  {
+   "part": 2,
+   "para": 8,
+   "tag": "I",
+   "text": "The warning would have to travel at the speed of light, and the last of the light is already on its way.",
+   "start": 71.196,
+   "end": 76.828
+  },
+  {
+   "part": 2,
+   "para": 9,
+   "tag": "F",
+   "text": "If the Sun had physically vanished, its gravity would be lost to us after the same delay, and Earth would drift off in a nearly straight line.",
+   "start": 77.578,
+   "end": 85.834
+  },
+  {
+   "part": 2,
+   "para": 9,
+   "tag": "F",
+   "text": "But our Sun is only dark.",
+   "start": 86.154,
+   "end": 87.989
+  },
+  {
+   "part": 2,
+   "para": 9,
+   "tag": "F",
+   "text": "The orbit holds.",
+   "start": 88.309,
+   "end": 89.589
+  },
+  {
+   "part": 2,
+   "para": 10,
+   "tag": "S",
+   "text": "Then the last light arrives.",
+   "start": 90.339,
+   "end": 92.195
+  },
+  {
+   "part": 2,
+   "para": 11,
+   "tag": "F",
+   "text": "The middle of the Sun's face is slightly closer to us than its edge.",
+   "start": 92.945,
+   "end": 97.148
+  },
+  {
+   "part": 2,
+   "para": 11,
+   "tag": "F",
+   "text": "So the darkness would begin as a spot in the centre, and spread to the rim in a little over two seconds.",
+   "start": 97.468,
+   "end": 103.719
+  },
+  {
+   "part": 2,
+   "para": 12,
+   "tag": "S",
+   "text": "A black circle opens in the Sun.",
+   "start": 104.469,
+   "end": 106.666
+  },
+  {
+   "part": 2,
+   "para": 12,
+   "tag": "S",
+   "text": "It widens.",
+   "start": 106.986,
+   "end": 107.946
+  },
+  {
+   "part": 2,
+   "para": 12,
+   "tag": "S",
+   "text": "A thin ring of fire is left.",
+   "start": 108.266,
+   "end": 110.25
+  },
+  {
+   "part": 2,
+   "para": 12,
+   "tag": "S",
+   "text": "Then nothing.",
+   "start": 110.57,
+   "end": 111.466
+  },
+  {
+   "part": 2,
+   "para": 13,
+   "tag": "S",
+   "text": "The baker looks up.",
+   "start": 112.216,
+   "end": 113.475
+  },
+  {
+   "part": 2,
+   "para": 13,
+   "tag": "S",
+   "text": "Why has the street gone quiet?",
+   "start": 113.795,
+   "end": 115.608
+  },
+  {
+   "part": 3,
+   "para": 14,
+   "tag": "S",
+   "text": "There is no sunset.",
+   "start": 117.508,
+   "end": 118.916
+  },
+  {
+   "part": 3,
+   "para": 14,
+   "tag": "S",
+   "text": "No red horizon, no slow blue dusk.",
+   "start": 119.236,
+   "end": 122.137
+  },
+  {
+   "part": 3,
+   "para": 14,
+   "tag": "S",
+   "text": "Across the whole daylit half of the planet, day becomes night almost at once.",
+   "start": 122.457,
+   "end": 127.257
+  },
+  {
+   "part": 3,
+   "para": 15,
+   "tag": "S",
+   "text": "Street lamps flicker on.",
+   "start": 128.007,
+   "end": 129.714
+  },
+  {
+   "part": 3,
+   "para": 15,
+   "tag": "S",
+   "text": "Drivers brake.",
+   "start": 130.034,
+   "end": 131.143
+  },
+  {
+   "part": 3,
+   "para": 15,
+   "tag": "S",
+   "text": "And beyond the lamps, above a city at breakfast time, the stars come out.",
+   "start": 131.463,
+   "end": 135.943
+  },
+  {
+   "part": 3,
+   "para": 16,
+   "tag": "F",
+   "text": "The stars make their own light.",
+   "start": 136.693,
+   "end": 138.613
+  },
+  {
+   "part": 3,
+   "para": 16,
+   "tag": "F",
+   "text": "The Moon does not.",
+   "start": 138.933,
+   "end": 140.298
+  },
+  {
+   "part": 3,
+   "para": 16,
+   "tag": "F",
+   "text": "Moonlight is reflected sunlight.",
+   "start": 140.618,
+   "end": 142.837
+  },
+  {
+   "part": 3,
+   "para": 17,
+   "tag": "S",
+   "text": "So on the night side, where a full Moon is shining, someone watches it go out, between one breath and the next.",
+   "start": 143.587,
+   "end": 150.328
+  },
+  {
+   "part": 3,
+   "para": 18,
+   "tag": "F",
+   "text": "The planets shine by reflected sunlight too, and some of that light has a longer road to travel.",
+   "start": 151.078,
+   "end": 157.073
+  },
+  {
+   "part": 3,
+   "para": 18,
+   "tag": "F",
+   "text": "At its closest to us, Jupiter would go on shining for more than an hour.",
+   "start": 157.393,
+   "end": 161.617
+  },
+  {
+   "part": 3,
+   "para": 19,
+   "tag": "S",
+   "text": "A bright, steady point, still lit by a Sun that is no longer there to see.",
+   "start": 162.367,
+   "end": 167.018
+  },
+  {
+   "part": 3,
+   "para": 20,
+   "tag": "S",
+   "text": "At first, people film it.",
+   "start": 167.768,
+   "end": 169.496
+  },
+  {
+   "part": 3,
+   "para": 20,
+   "tag": "S",
+   "text": "Then they telephone the people they love.",
+   "start": 169.816,
+   "end": 172.163
+  },
+  {
+   "part": 3,
+   "para": 20,
+   "tag": "S",
+   "text": "Within minutes, the whole world is asking the same thing.",
+   "start": 172.483,
+   "end": 175.747
+  },
+  {
+   "part": 3,
+   "para": 20,
+   "tag": "S",
+   "text": "How long before we freeze?",
+   "start": 176.067,
+   "end": 177.71
+  },
+  {
+   "part": 4,
+   "para": 21,
+   "tag": "F",
+   "text": "Not today.",
+   "start": 179.61,
+   "end": 180.591
+  },
+  {
+   "part": 4,
+   "para": 21,
+   "tag": "F",
+   "text": "And the reason is all around you.",
+   "start": 180.911,
+   "end": 182.874
+  },
+  {
+   "part": 4,
+   "para": 22,
+   "tag": "F",
+   "text": "Averaged over the whole planet, about three hundred and forty watts of sunlight reach every square metre at the top of the atmosphere.",
+   "start": 183.624,
+   "end": 191.496
+  },
+  {
+   "part": 4,
+   "para": 22,
+   "tag": "F",
+   "text": "Around seventy per cent is absorbed.",
+   "start": 191.816,
+   "end": 194.376
+  },
+  {
+   "part": 4,
+   "para": 22,
+   "tag": "F",
+   "text": "And Earth sends almost exactly as much energy back out to space, as heat.",
+   "start": 194.696,
+   "end": 199.432
+  },
+  {
+   "part": 4,
+   "para": 23,
+   "tag": "S",
+   "text": "Now the income stops.",
+   "start": 200.182,
+   "end": 201.654
+  },
+  {
+   "part": 4,
+   "para": 23,
+   "tag": "S",
+   "text": "The spending does not.",
+   "start": 201.974,
+   "end": 203.553
+  },
+  {
+   "part": 4,
+   "para": 23,
+   "tag": "S",
+   "text": "The planet is living on its savings.",
+   "start": 203.873,
+   "end": 206.177
+  },
+  {
+   "part": 4,
+   "para": 24,
+   "tag": "I",
+   "text": "The savings are large.",
+   "start": 206.927,
+   "end": 208.527
+  },
+  {
+   "part": 4,
+   "para": 24,
+   "tag": "I",
+   "text": "As a rough estimate, one day of that loss would cool the atmosphere, taken as a whole, by about two degrees Celsius.",
+   "start": 208.847,
+   "end": 216.314
+  },
+  {
+   "part": 4,
+   "para": 25,
+   "tag": "I",
+   "text": "But no one lives in an average.",
+   "start": 217.064,
+   "end": 219.283
+  },
+  {
+   "part": 4,
+   "para": 25,
+   "tag": "I",
+   "text": "Dry land gives up its heat quickly, so under clear skies some inland places might fall ten or even twenty degrees below a normal morning.",
+   "start": 219.603,
+   "end": 229.011
+  },
+  {
+   "part": 4,
+   "para": 25,
+   "tag": "I",
+   "text": "Beneath cloud, or beside the sea, the change could be far smaller.",
+   "start": 229.331,
+   "end": 233.534
+  },
+  {
+   "part": 4,
+   "para": 26,
+   "tag": "I",
+   "text": "The ocean would hardly notice.",
+   "start": 234.284,
+   "end": 236.289
+  },
+  {
+   "part": 4,
+   "para": 26,
+   "tag": "I",
+   "text": "Spread through its upper layers, a day's loss is a fraction of a degree.",
+   "start": 236.609,
+   "end": 241.11
+  },
+  {
+   "part": 4,
+   "para": 27,
+   "tag": "S",
+   "text": "So there is no wall of ice.",
+   "start": 241.86,
+   "end": 243.545
+  },
+  {
+   "part": 4,
+   "para": 27,
+   "tag": "S",
+   "text": "There is frost on a field that should have been warm by noon.",
+   "start": 243.865,
+   "end": 247.321
+  },
+  {
+   "part": 4,
+   "para": 27,
+   "tag": "S",
+   "text": "There is fog above a lake.",
+   "start": 247.641,
+   "end": 249.326
+  },
+  {
+   "part": 4,
+   "para": 27,
+   "tag": "S",
+   "text": "There is breath, suddenly visible, in a city that left its coats at home.",
+   "start": 249.646,
+   "end": 253.998
+  },
+  {
+   "part": 4,
+   "para": 28,
+   "tag": "F",
+   "text": "Make the darkness last, and the story changes.",
+   "start": 254.748,
+   "end": 257.777
+  },
+  {
+   "part": 4,
+   "para": 28,
+   "tag": "F",
+   "text": "One Caltech estimate says that within days to a week, the surface would fall below the freezing point of salt water.",
+   "start": 258.097,
+   "end": 265.564
+  },
+  {
+   "part": 4,
+   "para": 29,
+   "tag": "I",
+   "text": "One day is a warning.",
+   "start": 266.314,
+   "end": 267.914
+  },
+  {
+   "part": 4,
+   "para": 29,
+   "tag": "I",
+   "text": "One week is a different planet.",
+   "start": 268.234,
+   "end": 270.175
+  },
+  {
+   "part": 4,
+   "para": 29,
+   "tag": "I",
+   "text": "But some living things cannot tell the difference.",
+   "start": 270.495,
+   "end": 273.247
+  },
+  {
+   "part": 4,
+   "para": 29,
+   "tag": "I",
+   "text": "What do they do when morning is cancelled?",
+   "start": 273.567,
+   "end": 275.978
+  },
+  {
+   "part": 5,
+   "para": 30,
+   "tag": "F",
+   "text": "We have a small clue.",
+   "start": 277.878,
+   "end": 279.201
+  },
+  {
+   "part": 5,
+   "para": 30,
+   "tag": "F",
+   "text": "In April 2024, a total solar eclipse crossed North America, and near Bloomington, Indiana, it was dark for about four minutes.",
+   "start": 279.521,
+   "end": 288.502
+  },
+  {
+   "part": 5,
+   "para": 31,
+   "tag": "F",
+   "text": "Researchers were listening.",
+   "start": 289.252,
+   "end": 290.916
+  },
+  {
+   "part": 5,
+   "para": 31,
+   "tag": "F",
+   "text": "Of fifty-two bird species they studied, twenty-nine changed their calling at some point.",
+   "start": 291.236,
+   "end": 296.847
+  },
+  {
+   "part": 5,
+   "para": 31,
+   "tag": "F",
+   "text": "Barred owls called about four times as often.",
+   "start": 297.167,
+   "end": 299.919
+  },
+  {
+   "part": 5,
+   "para": 31,
+   "tag": "F",
+   "text": "And when the light came back, many birds sang as if it were dawn.",
+   "start": 300.239,
+   "end": 303.994
+  },
+  {
+   "part": 5,
+   "para": 32,
+   "tag": "F",
+   "text": "During another eclipse, in 2017, microphones placed among flowers recorded the bees falling almost silent.",
+   "start": 304.744,
+   "end": 311.997
+  },
+  {
+   "part": 5,
+   "para": 33,
+   "tag": "I",
+   "text": "Those animals got their Sun back in minutes.",
+   "start": 312.747,
+   "end": 315.435
+  },
+  {
+   "part": 5,
+   "para": 33,
+   "tag": "I",
+   "text": "Ours would wait, and we do not know how all of them would behave.",
+   "start": 315.755,
+   "end": 319.211
+  },
+  {
+   "part": 5,
+   "para": 34,
+   "tag": "F",
+   "text": "In the ocean, billions upon billions of small animals rise each night to feed, and sink again by day to hide from hunters that need light to see.",
+   "start": 319.961,
+   "end": 329.689
+  },
+  {
+   "part": 5,
+   "para": 35,
+   "tag": "S",
+   "text": "In our darkness, many may rise at the wrong hour, into a night that does not end on time.",
+   "start": 330.439,
+   "end": 335.943
+  },
+  {
+   "part": 5,
+   "para": 36,
+   "tag": "F",
+   "text": "In every leaf, photosynthesis stops.",
+   "start": 336.693,
+   "end": 339.168
+  },
+  {
+   "part": 5,
+   "para": 36,
+   "tag": "F",
+   "text": "But plants are ready for night.",
+   "start": 339.488,
+   "end": 341.109
+  },
+  {
+   "part": 5,
+   "para": 36,
+   "tag": "F",
+   "text": "They store starch by day, and one well-studied species rations it so precisely that about ninety-five per cent is gone by dawn.",
+   "start": 341.429,
+   "end": 349.877
+  },
+  {
+   "part": 5,
+   "para": 37,
+   "tag": "I",
+   "text": "This time, dawn does not come.",
+   "start": 350.627,
+   "end": 352.547
+  },
+  {
+   "part": 5,
+   "para": 37,
+   "tag": "I",
+   "text": "Growth would stall, and some seedlings would suffer.",
+   "start": 352.867,
+   "end": 355.939
+  },
+  {
+   "part": 5,
+   "para": 37,
+   "tag": "I",
+   "text": "But a forest does not die in a day.",
+   "start": 356.259,
+   "end": 358.52
+  },
+  {
+   "part": 5,
+   "para": 37,
+   "tag": "I",
+   "text": "Nor does a wheat field, unless the frost finds it.",
+   "start": 358.84,
+   "end": 361.955
+  },
+  {
+   "part": 5,
+   "para": 38,
+   "tag": "I",
+   "text": "Nature, for the most part, would bend.",
+   "start": 362.705,
+   "end": 364.988
+  },
+  {
+   "part": 5,
+   "para": 38,
+   "tag": "I",
+   "text": "The more fragile thing may be the one we built.",
+   "start": 365.308,
+   "end": 368.167
+  },
+  {
+   "part": 6,
+   "para": 39,
+   "tag": "F",
+   "text": "More than two thousand people live in Svalbard, high in the Arctic, where for about two and a half months each winter the Sun never rises.",
+   "start": 370.067,
+   "end": 378.366
+  },
+  {
+   "part": 6,
+   "para": 39,
+   "tag": "F",
+   "text": "Shops open.",
+   "start": 378.686,
+   "end": 379.646
+  },
+  {
+   "part": 6,
+   "para": 39,
+   "tag": "F",
+   "text": "Children go to school.",
+   "start": 379.966,
+   "end": 381.395
+  },
+  {
+   "part": 6,
+   "para": 40,
+   "tag": "I",
+   "text": "So darkness alone does not end civilisation.",
+   "start": 382.145,
+   "end": 385.409
+  },
+  {
+   "part": 6,
+   "para": 40,
+   "tag": "I",
+   "text": "Surprise might come closer.",
+   "start": 385.729,
+   "end": 387.67
+  },
+  {
+   "part": 6,
+   "para": 41,
+   "tag": "F",
+   "text": "In 2025, solar power supplied almost nine per cent of the world's electricity.",
+   "start": 388.42,
+   "end": 394.137
+  },
+  {
+   "part": 6,
+   "para": 42,
+   "tag": "S",
+   "text": "In the sunlit countries, nearly all of it stops within seconds, just as millions of people reach for a switch.",
+   "start": 394.887,
+   "end": 401.287
+  },
+  {
+   "part": 6,
+   "para": 42,
+   "tag": "S",
+   "text": "Gas plants, dams and batteries race to fill the gap.",
+   "start": 401.607,
+   "end": 405.063
+  },
+  {
+   "part": 6,
+   "para": 42,
+   "tag": "S",
+   "text": "Some grids hold.",
+   "start": 405.383,
+   "end": 406.62
+  },
+  {
+   "part": 6,
+   "para": 42,
+   "tag": "S",
+   "text": "Some may not.",
+   "start": 406.94,
+   "end": 407.921
+  },
+  {
+   "part": 6,
+   "para": 43,
+   "tag": "F",
+   "text": "Then look up.",
+   "start": 408.671,
+   "end": 409.674
+  },
+  {
+   "part": 6,
+   "para": 43,
+   "tag": "F",
+   "text": "Most satellites run on sunlight.",
+   "start": 409.994,
+   "end": 412.255
+  },
+  {
+   "part": 6,
+   "para": 43,
+   "tag": "F",
+   "text": "NOAA's weather satellites, high above the equator, use batteries for up to seventy-two minutes a day, when they pass through Earth's shadow.",
+   "start": 412.575,
+   "end": 420.703
+  },
+  {
+   "part": 6,
+   "para": 44,
+   "tag": "S",
+   "text": "Seventy-two minutes.",
+   "start": 421.453,
+   "end": 422.797
+  },
+  {
+   "part": 6,
+   "para": 44,
+   "tag": "S",
+   "text": "Not twenty-four hours.",
+   "start": 423.117,
+   "end": 424.61
+  },
+  {
+   "part": 6,
+   "para": 44,
+   "tag": "S",
+   "text": "One by one, satellites could fall silent, and with them forecasts, signals, and some of the clocks our networks rely on.",
+   "start": 424.93,
+   "end": 432.653
+  },
+  {
+   "part": 6,
+   "para": 45,
+   "tag": "S",
+   "text": "On the ground, hospitals start their generators.",
+   "start": 433.403,
+   "end": 436.432
+  },
+  {
+   "part": 6,
+   "para": 45,
+   "tag": "S",
+   "text": "Trains slow down.",
+   "start": 436.752,
+   "end": 438.096
+  },
+  {
+   "part": 6,
+   "para": 45,
+   "tag": "S",
+   "text": "Families move into one room to save heat.",
+   "start": 438.416,
+   "end": 440.933
+  },
+  {
+   "part": 6,
+   "para": 45,
+   "tag": "S",
+   "text": "For one day, food is not the problem.",
+   "start": 441.253,
+   "end": 443.557
+  },
+  {
+   "part": 6,
+   "para": 45,
+   "tag": "S",
+   "text": "There is still bread, if the ovens have power.",
+   "start": 443.877,
+   "end": 446.586
+  },
+  {
+   "part": 6,
+   "para": 46,
+   "tag": "S",
+   "text": "And in a control room, someone looks at a list.",
+   "start": 447.336,
+   "end": 450.109
+  },
+  {
+   "part": 6,
+   "para": 46,
+   "tag": "S",
+   "text": "A hospital.",
+   "start": 450.429,
+   "end": 451.389
+  },
+  {
+   "part": 6,
+   "para": 46,
+   "tag": "S",
+   "text": "A water works.",
+   "start": 451.709,
+   "end": 452.904
+  },
+  {
+   "part": 6,
+   "para": 46,
+   "tag": "S",
+   "text": "Ten thousand homes with children in them.",
+   "start": 453.224,
+   "end": 455.784
+  },
+  {
+   "part": 6,
+   "para": 46,
+   "tag": "S",
+   "text": "There is not enough for all three.",
+   "start": 456.104,
+   "end": 458.024
+  },
+  {
+   "part": 6,
+   "para": 46,
+   "tag": "S",
+   "text": "Who decides which one goes dark?",
+   "start": 458.344,
+   "end": 460.435
+  },
+  {
+   "part": 6,
+   "para": 47,
+   "tag": "I",
+   "text": "No one alone should.",
+   "start": 461.185,
+   "end": 462.529
+  },
+  {
+   "part": 6,
+   "para": 47,
+   "tag": "I",
+   "text": "The answer has to exist before the night begins.",
+   "start": 462.849,
+   "end": 465.793
+  },
+  {
+   "part": 6,
+   "para": 48,
+   "tag": "S",
+   "text": "Across the city, the baker lights a gas oven by torchlight, and opens the door to anyone who is cold.",
+   "start": 466.543,
+   "end": 473.242
+  },
+  {
+   "part": 7,
+   "para": 49,
+   "tag": "F",
+   "text": "In those twenty-four hours, Earth has travelled more than two and a half million kilometres along its orbit, exactly as it would have done.",
+   "start": 475.142,
+   "end": 483.355
+  },
+  {
+   "part": 7,
+   "para": 50,
+   "tag": "S",
+   "text": "Now, far away, the Sun begins to shine again.",
+   "start": 484.105,
+   "end": 487.369
+  },
+  {
+   "part": 7,
+   "para": 50,
+   "tag": "S",
+   "text": "And once more, for eight minutes and twenty seconds, nobody knows.",
+   "start": 487.689,
+   "end": 491.721
+  },
+  {
+   "part": 7,
+   "para": 51,
+   "tag": "S",
+   "text": "People are standing in the street.",
+   "start": 492.471,
+   "end": 494.348
+  },
+  {
+   "part": 7,
+   "para": 51,
+   "tag": "S",
+   "text": "It is the same hour as yesterday, and the Sun is due low in the east.",
+   "start": 494.668,
+   "end": 499.084
+  },
+  {
+   "part": 7,
+   "para": 51,
+   "tag": "S",
+   "text": "So there is no sunrise.",
+   "start": 499.404,
+   "end": 500.961
+  },
+  {
+   "part": 7,
+   "para": 51,
+   "tag": "S",
+   "text": "There is a spark in the middle of a black sky.",
+   "start": 501.281,
+   "end": 504.076
+  },
+  {
+   "part": 7,
+   "para": 51,
+   "tag": "S",
+   "text": "It becomes a disc.",
+   "start": 504.396,
+   "end": 505.761
+  },
+  {
+   "part": 7,
+   "para": 51,
+   "tag": "S",
+   "text": "And across half the planet, the colour comes back.",
+   "start": 506.081,
+   "end": 508.94
+  },
+  {
+   "part": 7,
+   "para": 52,
+   "tag": "S",
+   "text": "Windows flash.",
+   "start": 509.69,
+   "end": 510.821
+  },
+  {
+   "part": 7,
+   "para": 52,
+   "tag": "S",
+   "text": "Frost starts to smoke.",
+   "start": 511.141,
+   "end": 512.72
+  },
+  {
+   "part": 7,
+   "para": 52,
+   "tag": "S",
+   "text": "Somewhere, a bird that has been silent all night begins to sing.",
+   "start": 513.04,
+   "end": 516.837
+  },
+  {
+   "part": 7,
+   "para": 53,
+   "tag": "S",
+   "text": "The heat will take longer.",
+   "start": 517.587,
+   "end": 519.187
+  },
+  {
+   "part": 7,
+   "para": 53,
+   "tag": "S",
+   "text": "Fields will need days, power grids perhaps longer, and the satellites that went quiet may not all wake up.",
+   "start": 519.507,
+   "end": 526.056
+  },
+  {
+   "part": 7,
+   "para": 54,
+   "tag": "I",
+   "text": "For all of human history, we have planned for storms, for wars, for winters.",
+   "start": 526.806,
+   "end": 531.286
+  },
+  {
+   "part": 7,
+   "para": 54,
+   "tag": "I",
+   "text": "Almost nobody planned for the morning.",
+   "start": 531.606,
+   "end": 533.931
+  },
+  {
+   "part": 7,
+   "para": 54,
+   "tag": "I",
+   "text": "It had never once failed to come.",
+   "start": 534.251,
+   "end": 536.128
+  },
+  {
+   "part": 7,
+   "para": 55,
+   "tag": "S",
+   "text": "The baker puts the first tray in the window, and this time stops to feel the light.",
+   "start": 536.878,
+   "end": 541.571
+  },
+  {
+   "part": 7,
+   "para": 56,
+   "tag": "I",
+   "text": "Tomorrow, the Sun will rise as it always does.",
+   "start": 542.321,
+   "end": 545.35
+  },
+  {
+   "part": 7,
+   "para": 56,
+   "tag": "I",
+   "text": "What else is keeping you alive that you have never thought to protect?",
+   "start": 545.67,
+   "end": 549.339
+  }
+ ]
+}

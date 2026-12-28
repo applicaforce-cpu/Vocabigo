@@ -12,7 +12,7 @@ from engine.core import ROOT
 from engine.audio import SR, filt, load_voice
 
 VOICE, SPEED = "bm_lewis", 1.0
-SAY = {"2025": "twenty twenty-five", "2026": "twenty twenty-six", "1795": "seventeen ninety-five"}
+SAY = {"2024": "twenty twenty-four", "2017": "twenty seventeen", "24 hours": "twenty-four hours", "NOAA's": "Noah's", "2025": "twenty twenty-five", "2026": "twenty twenty-six", "1795": "seventeen ninety-five"}
 
 
 def parse(md):
