@@ -130,7 +130,7 @@ function sprinkleX(g,n,seed){
 /* 110. bölüm: labirent (tek girişli, 1 genişlikli koridorlar; duvarlar 400 vuruşluk) */
 function labyrinthLevel(i){
   const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
-  D.cannon=true; D.balls=20; D.cap=0; D.heatK=0.25; D.maxHeat=Math.min(D.maxHeat,1.3);   // bu bölümde tuğlaya çarpınca hızlanma çok az
+  D.balls=20; D.cap=0; D.heatK=0.25; D.maxHeat=Math.min(D.maxHeat,1.3);   // bu bölümde tuğlaya çarpınca hızlanma çok az
   const rng=mulberry(i*7919+733), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
   for(let y=2;y<=22;y++) for(let x=1;x<=22;x++) g[y][x]='Z';
   const CW=11, CH=10, seen=[]; for(let j=0;j<CH;j++) seen.push(new Array(CW).fill(false));
