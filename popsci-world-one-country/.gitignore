@@ -8,3 +8,6 @@ projects/*/videos/film-v1-onizleme.mp4
 projects/*/videos/film-v?-altyazili.mp4
 # kodlanmakta olan kopya, bitince elle eklenir (git add -f)
 projects/*/videos/film-v?-altyazili-onizleme.mp4
+projects/*/candidates/
+projects/*/footage/
+projects/*/images/

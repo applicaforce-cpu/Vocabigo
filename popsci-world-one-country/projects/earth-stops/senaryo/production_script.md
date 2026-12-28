@@ -123,7 +123,7 @@ Scores are my own judgement, not audience testing. A is chosen: it is one specif
 | Bulge ≈21 km; more than twice Everest | NSSDC radii 6,378.137 and 6,356.752 km; Everest ≈8.8 km (general knowledge) |
 | Bulge caused by rotation | NOAA |
 | Oceans drain poleward, equatorial supercontinent | Fraczek model (Esri). **The Esri page refused my fetch (403); I relied on a search summary. Please open it before publishing.** The model keeps the solid Earth's shape fixed |
-| Northern Europe, Canada, Siberia flooded | From the same model's maps; **not verified, check the maps on that page** |
+| Northern Europe, Canada, Siberia flooded | A secondary summary of the same map (mapasmilhaud.com, via search) says virtually all of Canada, Europe and Russia are under water; the Esri page itself not opened |
 | Solar day ≈1 year, Sun rises in the west | Geometry: with no spin only orbital motion moves the Sun, eastward against the stars. My derivation |
 | ≈Half year light, half year dark almost everywhere | Geometry: any horizon cuts the Sun's yearly path roughly in half. Ignores refraction and orbital eccentricity |
 | Terminator ≈110 km a day, under 5 km/h | Calculated: 40,075 km ÷ 365.25 days ≈ 110 km; ≈4.6 km/h at the equator |

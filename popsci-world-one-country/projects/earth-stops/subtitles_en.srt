@@ -1,0 +1,524 @@
+1
+00:00:01,200 --> 00:00:02,885
+A city is waking up.
+
+2
+00:00:03,205 --> 00:00:05,146
+Someone is running for a bus.
+
+3
+00:00:05,466 --> 00:00:11,183
+A baker lifts the first tray from the oven, and high overhead, clouds drift west to east.
+
+4
+00:00:11,933 --> 00:00:15,517
+Now imagine that in the next second, the Earth stops spinning.
+
+5
+00:00:16,267 --> 00:00:17,611
+The ground would halt.
+
+6
+00:00:17,931 --> 00:00:20,128
+Everything resting on it would not.
+
+7
+00:00:20,878 --> 00:00:28,473
+The bus, the baker, the ocean beyond the harbour and the sky itself would carry on, at a speed none of us has ever felt.
+
+8
+00:00:28,793 --> 00:00:30,926
+And that is only the first morning.
+
+9
+00:00:32,826 --> 00:00:33,957
+You are moving now.
+
+10
+00:00:34,277 --> 00:00:39,056
+The planet turns once in a little under twenty-four hours, and it carries you with it.
+
+11
+00:00:39,806 --> 00:00:45,950
+At the equator, the surface travels at about one thousand six hundred and seventy kilometres an hour.
+
+12
+00:00:46,270 --> 00:00:49,107
+That is faster than sound moves through the air.
+
+13
+00:00:49,857 --> 00:00:53,740
+Head towards the poles and the circle you travel grows smaller.
+
+14
+00:00:54,060 --> 00:00:57,943
+In London, you are doing roughly a thousand kilometres an hour.
+
+15
+00:00:58,263 --> 00:01:01,271
+At the pole itself, you simply turn on the spot.
+
+16
+00:01:02,021 --> 00:01:09,338
+We feel none of it, because the ground, the air and our own bodies all move together, smoothly, and have done all our lives.
+
+17
+00:01:10,088 --> 00:01:12,029
+What you would feel is a change.
+
+18
+00:01:12,349 --> 00:01:14,888
+Brake a train, and your coffee keeps going.
+
+19
+00:01:15,208 --> 00:01:20,136
+This is inertia: a moving thing stays moving until something makes it stop.
+
+20
+00:01:20,886 --> 00:01:24,491
+So suppose something impossible halts the solid Earth.
+
+21
+00:01:24,811 --> 00:01:30,272
+It is only a thought experiment, but once it is granted, the rest of physics still applies.
+
+22
+00:01:31,022 --> 00:01:32,835
+And physics has a question.
+
+23
+00:01:33,155 --> 00:01:36,142
+What stops the things that were never bolted down?
+
+24
+00:01:38,042 --> 00:01:39,066
+Nothing does.
+
+25
+00:01:39,386 --> 00:01:40,303
+Not quickly.
+
+26
+00:01:41,053 --> 00:01:45,597
+At the equator, the air is suddenly a supersonic wind, blowing east.
+
+27
+00:01:45,917 --> 00:01:48,584
+No hurricane ever measured comes close.
+
+28
+00:01:49,334 --> 00:01:53,942
+Buildings are designed to hold up their own weight and to lean against a storm.
+
+29
+00:01:54,262 --> 00:01:55,841
+They are not designed for this.
+
+30
+00:01:56,161 --> 00:02:00,940
+Glass, steel, soil and forest would be stripped away and carried with the flow.
+
+31
+00:02:01,690 --> 00:02:04,698
+And the passengers on the ground are moving too.
+
+32
+00:02:05,018 --> 00:02:11,610
+A person in Quito or Nairobi would be thrown eastward as if from an aircraft that had vanished around them.
+
+33
+00:02:12,360 --> 00:02:13,853
+Then comes the water.
+
+34
+00:02:14,173 --> 00:02:21,192
+The oceans keep their motion as well, and where they meet a coast facing west, they do not stop politely at the beach.
+
+35
+00:02:21,942 --> 00:02:22,774
+They climb.
+
+36
+00:02:23,094 --> 00:02:26,635
+Across lowlands, up river valleys, over ancient ports.
+
+37
+00:02:27,385 --> 00:02:29,902
+The violence is not equal everywhere.
+
+38
+00:02:30,222 --> 00:02:35,257
+Because the speed depends on latitude, it fades as you travel north or south.
+
+39
+00:02:36,007 --> 00:02:40,316
+Near the poles, a research station might feel little more than a lurch.
+
+40
+00:02:40,636 --> 00:02:45,031
+For a brief while, the most remote places on Earth would be among the safest.
+
+41
+00:02:45,781 --> 00:02:48,704
+Friction would slowly turn that motion into heat.
+
+42
+00:02:49,024 --> 00:02:51,520
+What would be left standing, nobody can say.
+
+43
+00:02:52,270 --> 00:02:55,598
+But suppose the air falls still and the water settles.
+
+44
+00:02:55,918 --> 00:02:59,353
+You might expect the oceans to return to their old shores.
+
+45
+00:02:59,673 --> 00:03:00,548
+They would not.
+
+46
+00:03:02,448 --> 00:03:04,283
+Earth is not a perfect sphere.
+
+47
+00:03:04,603 --> 00:03:09,296
+Its spin flings material outward, so the planet bulges around the middle.
+
+48
+00:03:10,046 --> 00:03:16,126
+A point on the equator sits about twenty-one kilometres farther from the centre than the poles do.
+
+49
+00:03:16,446 --> 00:03:19,134
+That is more than twice the height of Everest.
+
+50
+00:03:19,884 --> 00:03:24,215
+We never notice this hill, because rotation holds the oceans on it.
+
+51
+00:03:24,965 --> 00:03:32,005
+Take the rotation away, and leave the rock in its old shape, and the equator becomes something like an enormous ridge.
+
+52
+00:03:32,325 --> 00:03:35,802
+Water, as it always does, would look for the low ground.
+
+53
+00:03:36,552 --> 00:03:43,400
+In a mapping study by the geographer Witold Fraczek, the oceans gradually drain towards the two poles.
+
+54
+00:03:43,720 --> 00:03:50,184
+Land rises out of the sea around the middle of the world, until a single vast continent circles the planet.
+
+55
+00:03:50,934 --> 00:03:54,305
+To the north and south lie two separate polar oceans.
+
+56
+00:03:54,625 --> 00:03:59,574
+Much of northern Europe, Canada and Siberia disappears beneath one of them.
+
+57
+00:04:00,324 --> 00:04:02,585
+This would not happen in an afternoon.
+
+58
+00:04:02,905 --> 00:04:11,460
+And the rock itself would slowly relax towards a rounder shape, changing the coastlines again, over spans far longer than human history.
+
+59
+00:04:12,210 --> 00:04:16,135
+So the map in every classroom becomes a historical document.
+
+60
+00:04:16,455 --> 00:04:19,698
+Yet the strangest change is not on the ground at all.
+
+61
+00:04:20,018 --> 00:04:20,743
+Look up.
+
+62
+00:04:22,643 --> 00:04:26,184
+The Earth may have stopped turning, but it has not stopped travelling.
+
+63
+00:04:26,504 --> 00:04:28,979
+It still circles the Sun once a year.
+
+64
+00:04:29,729 --> 00:04:33,377
+And that journey alone now moves the Sun across our sky.
+
+65
+00:04:33,697 --> 00:04:37,430
+One full circuit, one solar day, lasting about a year.
+
+66
+00:04:38,180 --> 00:04:39,759
+It would rise in the west.
+
+67
+00:04:40,079 --> 00:04:44,666
+It would creep, over months, to its highest point, and it would set in the east.
+
+68
+00:04:45,416 --> 00:04:51,133
+Almost everywhere, you would have roughly half a year of daylight, then roughly half a year of night.
+
+69
+00:04:51,883 --> 00:04:55,126
+This is not a planet with one face locked to the Sun.
+
+70
+00:04:55,446 --> 00:04:57,793
+Every region still gets its turn.
+
+71
+00:04:58,113 --> 00:05:00,182
+The turn is simply enormous.
+
+72
+00:05:00,932 --> 00:05:07,161
+Picture a woman who wakes, week after week, to find the Sun still hanging over the same row of hills.
+
+73
+00:05:07,481 --> 00:05:09,977
+Her children have never needed a lamp.
+
+74
+00:05:10,297 --> 00:05:15,801
+Then one month the shadows begin to lengthen, and she knows that what is coming is not an evening.
+
+75
+00:05:16,121 --> 00:05:18,062
+It is a season of darkness.
+
+76
+00:05:18,812 --> 00:05:22,012
+Weeks of unbroken sunlight would bake the ground.
+
+77
+00:05:22,332 --> 00:05:25,895
+Months without it would let the heat leak away into space.
+
+78
+00:05:26,645 --> 00:05:30,464
+Air would rise over the sunlit side and pour towards the dark.
+
+79
+00:05:30,784 --> 00:05:40,917
+Studies of slowly turning Earth-like planets find broad circulations carrying heat far towards the poles, though none of them recreates this exact world.
+
+80
+00:05:41,667 --> 00:05:44,398
+For a farmer, the problem is brutally simple.
+
+81
+00:05:44,718 --> 00:05:47,065
+Wheat cannot wait six months for morning.
+
+82
+00:05:47,385 --> 00:05:50,948
+A harvest must fit inside the light, and survive its heat.
+
+83
+00:05:51,698 --> 00:05:54,109
+Even the sea keeps a new kind of time.
+
+84
+00:05:54,429 --> 00:06:00,957
+The Sun still raises tides, at about half the strength of the Moon's, and the Moon still circles overhead.
+
+85
+00:06:01,707 --> 00:06:07,872
+High water would now come about once a fortnight from the Moon, and the Sun's slower tide twice a year.
+
+86
+00:06:08,622 --> 00:06:11,715
+All this can be calculated, at least in outline.
+
+87
+00:06:12,035 --> 00:06:14,104
+Living in it is another question.
+
+88
+00:06:16,004 --> 00:06:20,740
+First, there would have to be survivors, and no one can say how many, or where.
+
+89
+00:06:21,060 --> 00:06:24,132
+But people who remained would not be starting from nothing.
+
+90
+00:06:24,452 --> 00:06:25,689
+They would have knowledge.
+
+91
+00:06:26,439 --> 00:06:31,090
+They might go underground, where rock softens the swing between heat and cold.
+
+92
+00:06:31,410 --> 00:06:41,970
+They might grow food under electric light, powered by whatever still works: geothermal wells, nuclear reactors, or solar arrays strung across the daylight side.
+
+93
+00:06:42,720 --> 00:06:46,219
+Some would settle where the land and climate proved kindest.
+
+94
+00:06:46,539 --> 00:06:48,651
+Where that would be, we do not know.
+
+95
+00:06:49,401 --> 00:06:51,705
+And some might do something far older.
+
+96
+00:06:52,025 --> 00:06:52,729
+Move.
+
+97
+00:06:53,479 --> 00:06:57,810
+The edge of night would now sweep around the equator just once a year.
+
+98
+00:06:58,130 --> 00:07:01,565
+That is about one hundred and ten kilometres a day.
+
+99
+00:07:02,315 --> 00:07:04,427
+Under five kilometres an hour.
+
+100
+00:07:04,747 --> 00:07:05,920
+A walking pace.
+
+101
+00:07:06,670 --> 00:07:11,619
+In principle, a person could stay in the evening for ever, simply by walking east.
+
+102
+00:07:11,939 --> 00:07:16,483
+No real traveller could do it without rest, and oceans would bar the way.
+
+103
+00:07:17,233 --> 00:07:19,494
+But imagine towns built to move.
+
+104
+00:07:19,814 --> 00:07:25,873
+Caravans following the mild light, planting as they arrive, leaving the harvest for those behind.
+
+105
+00:07:26,193 --> 00:07:30,588
+A civilisation that has no fixed address, only a place in the day.
+
+106
+00:07:31,338 --> 00:07:33,066
+What would such people value?
+
+107
+00:07:33,386 --> 00:07:35,434
+Perhaps very different things from us.
+
+108
+00:07:35,754 --> 00:07:40,661
+When no one can survive the night alone, a shared store of food is not charity.
+
+109
+00:07:40,981 --> 00:07:42,816
+It is the calendar itself.
+
+110
+00:07:44,716 --> 00:07:46,103
+Now travel forward.
+
+111
+00:07:46,423 --> 00:07:48,322
+Hundreds of generations.
+
+112
+00:07:48,642 --> 00:07:50,562
+Perhaps thousands of years.
+
+113
+00:07:51,312 --> 00:07:54,704
+No science can tell us what that world would look like.
+
+114
+00:07:55,024 --> 00:07:56,603
+We can only imagine.
+
+115
+00:07:57,353 --> 00:08:01,385
+There are roads across what was once the floor of the Indian Ocean.
+
+116
+00:08:01,705 --> 00:08:06,590
+There are songs for the long sunrise, and ceremonies for the last evening before the dark.
+
+117
+00:08:07,340 --> 00:08:10,433
+A child asks what the word "tomorrow" used to mean.
+
+118
+00:08:10,753 --> 00:08:13,270
+Her grandmother has only read about it.
+
+119
+00:08:14,020 --> 00:08:20,377
+It meant, she explains, that no matter how bad the night, the light was never more than a few hours away.
+
+120
+00:08:21,127 --> 00:08:23,260
+The child does not quite believe her.
+
+121
+00:08:23,580 --> 00:08:26,865
+A whole day and night, between one breakfast and the next?
+
+122
+00:08:27,185 --> 00:08:29,297
+It sounds far too kind to be true.
+
+123
+00:08:31,197 --> 00:08:32,626
+Come back to that city.
+
+124
+00:08:32,946 --> 00:08:34,631
+The bus is pulling away.
+
+125
+00:08:34,951 --> 00:08:36,508
+The bread is still warm.
+
+126
+00:08:36,828 --> 00:08:40,348
+And the Sun is rising, in the east, as it did yesterday.
+
+127
+00:08:41,098 --> 00:08:42,677
+It only seems to rise.
+
+128
+00:08:42,997 --> 00:08:48,053
+In truth, the ground under your feet is turning you towards it, at enormous speed.
+
+129
+00:08:48,803 --> 00:08:50,382
+We call that standing still.
+
+130
+00:08:51,132 --> 00:09:00,860
+It gives us our mornings, holds the seas where our maps say they are, and lets us close our eyes at night without fear of what half a year of darkness might bring.
+
+131
+00:09:01,610 --> 00:09:08,501
+So tomorrow, when the light reaches your window, will you still say that the Sun came up, or that you came round to meet it?
+
