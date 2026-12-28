@@ -61,7 +61,7 @@ class Scene:
 
     def load(self, name):
         if name not in self.tex:
-            path = next((ROOT / "projects").glob(f"*/images/{name}.*"))
+            path = next(f for f in (ROOT / "projects").glob(f"*/images/{name}.*") if ".depth." not in f.name)
             a = self.r.image_texture(path)
             d = depth_of(path)
             b = self.r.ctx.texture(d.size, 1, d.tobytes())
