@@ -81,7 +81,7 @@ shots = [
     ("One person, one vote sounds", photo("p06_village", crowd([[0, "crowd", "blue"], [0.55, "ballot", "white"]], [[0, 6, 6, 18, 3], [1, -3, 5, 16, 3.5]])), "cut"),
     ("So the new state would face", chamber([[0, 0, 8, 14, 1, -9], [1, 0, 16, 12, 0, -9]], fill=(-2, -2, -2, -2), dispute=True), "dip"),
     ("Federations from the United", atlas("unify", [[0, -9, -4, 17, -8, 2], [1, -3, -3, 16, 0, 4]], morph=[1, 1], unify_at=[2, 3]), "cut"),
-    ("Then comes the quieter fight", crowd([[0, "text:HELLO", "amber"], [0.2, "text:MERHABA", "teal"], [0.4, "text:HOLA", "blue"], [0.6, "text:ПРИВЕТ", "white"], [0.8, "crowd", "slate"]], [[0, -3, 4.5, 18, 3.5], [1, 3, 5, 17, 3.5]], jitter=0.03), "cut"),
+    ("Then comes the quieter fight", crowd([[0, "text:HELLO", "amber"], [0.36, "text:HOLA", "teal"], [0.66, "text:ПРИВЕТ", "white"], [0.9, "crowd", "slate"]], [[0, -2, 4.5, 18, 3.8], [1, 2, 5, 17.5, 3.8]], morph_time=1.1, jitter=0.03), "cut"),
     ("Suppose they manage it", photo("p01_parliament", chamber([[0, 0, 4, 13, 2, -8], [1, 0, 2.6, 6, 2, -8]], fill=(-2, -2, -2, -2))), "cut"),
     # ---- Part 3: an army with no enemy
     ("In 2025, the world spent", crowd([[0, "formation", "slate"]], [[0, -14, 3.2, 13, 1.0], [1, -2, 9, 17, 0.5]], jitter=0.015), "dip"),
@@ -95,7 +95,7 @@ shots = [
     ("According to the World Inequality", ("wealth", {"split_at": [0.25, 0.75]}), "dip"),
     ("Inside a single country", ("wealth", {"split_at": [-2, -1], "cam": [[0, 14, 6, 14, 2.5], [1, -2, 11, 19, 2]]}), "cut"),
     ("A world tax is proposed", atlas("tax", [[0, -6, -10, 24, 0, 2], [1, 5, -7, 21, 2, 1]], morph=[1, 1]), "dip"),
-    ("There is a real promise", photo("p05_queue", crowd([[0, "queue", "amber"]], [[0, -12, 4, 12, 0.5], [1, 6, 8, 17, 0.5]])), "cut"),
+    ("There is a real promise", photo("p05_queue", city([[0, 10, 7, -20, 1, 5, -70, 50], [0.5, 5, 9, -48, -8, 6, -110, 50], [1, -2, 13, -74, -16, 8, -140, 50]])), "cut"),
     ("And then people start to move", atlas("migration", [[0, 0, -3, 28, 0, 0], [1, -3, -9, 23, 0, 0]], morph=[0, 1], morph_at=[0.05, 0.45], flow_at=[0.4, 0.95]), "dip"),
     ("Now remove every border", earth([[0, 8, 20, 1.6, 0.0, 0], [1, 40, 8, 0.8, 0.08, 0.06]], borders="gone", unity=1.0, arcs_at=[0.1, 0.8], heat=0.8), "cut"),
     ("Probably not all at once", atlas("cities", [[0, -3, -14, 19, 3, 2], [1, 8, -12, 17, 7, 1]], morph=[1, 1]), "dip"),
@@ -142,7 +142,7 @@ def add(kind, a, b, **kw):
 names = ["ONE PLANET, NO LINES", "THE THOUSAND SEATS", "AN ARMY WITH NO ENEMY", "ONE TREASURY", "THE SAME ROADS", "THE SWITCH"]
 for n, name in enumerate(names[1:], 2):
     first = next(x for x in S if x["part"] == n)
-    add("chapter", first["start"] - 1.5, first["start"] + 1.8, number=f"PART {n}", title=name)
+    add("chapter", first["start"] - 1.9, first["start"] + 0.25, number=f"PART {n}", title=name)
 
 # fact / scenario badges follow the tags in the script
 run = None
@@ -161,7 +161,7 @@ def span(first, last=None, lead=0.0, tail=0.6):
     return at(first) + lead, s["end"] + tail
 
 def stat(first, last=None, lead=0.3, **kw):
-    add("stat", *span(first, last, lead), **kw)
+    add("stat", *span(first, last, max(lead, 0.6)), **kw)
 
 stat("Today there are one hundred", "Eight point two billion", value=195, label="states: 193 UN members and 2 observers", source="United Nations")
 stat("India, with about", value=1.45, decimals=2, suffix=" bn", label="India, the most populous country", source="UN World Population Prospects 2024")

@@ -174,8 +174,8 @@ class Scene:
                 alpha = alpha + 0.40 * k
                 pos[:, 2] += 0.16 * k
         elif mode in ("cities", "routes", "migration", "tax", "drought", "capital"):
-            col = np.tile((0.28, 0.40, 0.75), (len(pos), 1))
-            alpha = alpha * 0.8
+            col = np.tile((0.36, 0.52, 0.95), (len(pos), 1))
+            alpha = alpha * 1.15
         if mode == "drought":
             d = np.hypot((self.lon - 45) * 0.8, self.lat - 12)
             k = np.clip(1 - d / (8 + 26 * ease(u, 0.08, 0.6)), 0, 1)[:, None]

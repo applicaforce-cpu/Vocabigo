@@ -38,7 +38,7 @@ def draw(text, frame, w, t):
         box(frame, 960 - 130 * ease(t, a, a + 1.0), 632, 960 + 130 * ease(t, a, a + 1.0), 635, AMBER, k)
     elif kind == "stat":                         # big counting number
         scrim(frame, 0.55 * k)
-        value = w["value"] * ease(t, a + 0.2, a + 1.9)
+        value = w["value"] * ease(t, a, a + 0.6)          # quick: half-counted figures mislead
         if w["value"] == int(value):
             value = w["value"]
         number = w.get("prefix", "") + f"{value:,.{w.get('decimals', 0)}f}" + w.get("suffix", "")
