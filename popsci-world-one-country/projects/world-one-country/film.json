@@ -1166,38 +1166,12 @@
   },
   {
    "id": "s36",
-   "type": "atlas",
+   "type": "photo",
    "start": 379.2,
    "end": 388.2,
    "transition": "cut",
    "params": {
-    "mode": "migration",
-    "cam": [
-     [
-      0,
-      -2,
-      -6,
-      15,
-      0,
-      3
-     ],
-     [
-      1,
-      2,
-      -5,
-      13,
-      1,
-      2
-     ]
-    ],
-    "morph": [
-     1,
-     1
-    ],
-    "flow_at": [
-     0.0,
-     0.5
-    ]
+    "image": "p03_station"
    }
   },
   {
