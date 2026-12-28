@@ -14,48 +14,48 @@ UA = {"User-Agent": "documentary-research/1.0"}
 OK = re.compile(r"^(cc0|public domain|pd|cc by \d|cc-by-\d)", re.I)
 
 NEEDS = {
-    "city_dawn": ("city skyline sunrise morning clouds", "bitmap"),
-    "bus_street": ("people bus stop city morning", "bitmap"),
-    "baker": ("baker bread oven bakery", "bitmap"),
-    "harbour": ("harbour city aerial ships", "bitmap"),
-    "coffee_train": ("coffee cup train table window", "bitmap"),
-    "train_speed": ("high speed train motion blur", "bitmap"),
-    "storm_wind": ("hurricane wind damage palm trees storm", "bitmap"),
-    "dust_storm": ("haboob dust storm city", "bitmap"),
-    "wave_crash": ("huge storm wave crashing breakwater lighthouse", "bitmap"),
-    "flood": ("flooded city streets aerial flood", "bitmap"),
+    "city_dawn": ("skyline sunrise", "bitmap"),
+    "bus_street": ("bus stop morning", "bitmap"),
+    "baker": ("baker oven bread", "bitmap"),
+    "harbour": ("harbour aerial", "bitmap"),
+    "coffee_train": ("coffee train table", "bitmap"),
+    "train_speed": ("train motion blur", "bitmap"),
+    "storm_wind": ("hurricane palm wind", "bitmap"),
+    "dust_storm": ("haboob", "bitmap"),
+    "wave_crash": ("storm waves lighthouse", "bitmap"),
+    "flood": ("flood aerial street", "bitmap"),
     "quito_nairobi": ("Nairobi skyline", "bitmap"),
-    "polar_station": ("Antarctica research station", "bitmap"),
-    "ruins": ("tornado damage aerial destroyed neighbourhood", "bitmap"),
-    "seabed": ("dry lake bed cracked landscape mountains", "bitmap"),
-    "arctic_sea": ("arctic ocean sea ice aerial", "bitmap"),
-    "balcony": ("woman balcony looking sunset hills", "bitmap"),
-    "sun_hills": ("sun low over hills golden", "bitmap"),
-    "drought": ("drought cracked field scorched crops", "bitmap"),
-    "frost": ("frozen field frost night landscape", "bitmap"),
-    "wheat": ("farmer wheat field harvest evening", "bitmap"),
-    "tide": ("low tide beach wet sand reflection dusk", "bitmap"),
-    "tunnel": ("underground city tunnel people", "bitmap"),
-    "greenhouse": ("vertical farm LED grow lights lettuce", "bitmap"),
-    "geothermal": ("geothermal power station steam dusk", "bitmap"),
-    "caravan": ("camel caravan desert sunset", "bitmap"),
-    "walkers": ("people walking silhouette dusk field", "bitmap"),
-    "tents": ("yurt camp steppe evening", "bitmap"),
-    "old_globe": ("antique globe old map room", "bitmap"),
-    "grandmother": ("grandmother and child reading", "bitmap"),
-    "lantern": ("festival lanterns night people", "bitmap"),
-    "window_light": ("morning sunlight through window bedroom", "bitmap"),
-    "v_clouds": ("time lapse clouds city", "video"),
-    "v_traffic": ("city traffic morning street", "video"),
-    "v_waves": ("waves crashing coast", "video"),
-    "v_sunrise": ("sunrise time lapse", "video"),
+    "polar_station": ("Antarctica station", "bitmap"),
+    "ruins": ("tornado damage aerial", "bitmap"),
+    "seabed": ("dry lake bed", "bitmap"),
+    "arctic_sea": ("arctic sea ice aerial", "bitmap"),
+    "balcony": ("woman balcony sunset", "bitmap"),
+    "sun_hills": ("sunset hills", "bitmap"),
+    "drought": ("drought field", "bitmap"),
+    "frost": ("frosty field night", "bitmap"),
+    "wheat": ("farmer wheat field", "bitmap"),
+    "tide": ("low tide beach", "bitmap"),
+    "tunnel": ("underground city tunnel", "bitmap"),
+    "greenhouse": ("vertical farming", "bitmap"),
+    "geothermal": ("geothermal power station", "bitmap"),
+    "caravan": ("camel caravan", "bitmap"),
+    "walkers": ("silhouette walking sunset", "bitmap"),
+    "tents": ("yurt steppe", "bitmap"),
+    "old_globe": ("antique globe", "bitmap"),
+    "grandmother": ("grandmother reading child", "bitmap"),
+    "lantern": ("lantern festival night", "bitmap"),
+    "window_light": ("sunlight window bedroom", "bitmap"),
+    "v_clouds": ("clouds timelapse", "video"),
+    "v_traffic": ("street traffic", "video"),
+    "v_waves": ("waves coast", "video"),
+    "v_sunrise": ("sunrise timelapse", "video"),
 }
 
 
 def get(url):
     while True:
         try:
-            time.sleep(2.5)
+            time.sleep(45)
             return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
         except urllib.error.HTTPError as e:
             if e.code != 429:
@@ -69,8 +69,8 @@ def search(need, query, kind):
     out = C / f"{need}.json"
     if out.exists():
         return
-    q = dict(action="query", format="json", generator="search", gsrnamespace=6, gsrlimit=30,
-             gsrsearch=f"{query} filetype:{kind} filew:>1900", prop="imageinfo",
+    q = dict(action="query", format="json", generator="search", gsrnamespace=6, gsrlimit=50,
+             gsrsearch=f"{query} filetype:{kind}", prop="imageinfo",
              iiprop="url|size|extmetadata|mime", iiurlwidth=500)
     pages = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(q))).get("query", {}).get("pages", {})
     rows = []
@@ -78,11 +78,11 @@ def search(need, query, kind):
         i = p["imageinfo"][0]
         m = i.get("extmetadata", {})
         lic = m.get("LicenseShortName", {}).get("value", "")
-        if not OK.match(lic) or "sa" in lic.lower().split("-") or " sa" in lic.lower() or i["width"] < i["height"] * 1.2:
+        if not OK.match(lic) or "sa" in lic.lower().split("-") or " sa" in lic.lower() or i["width"] < max(i["height"] * 1.2, 1280 if kind == "video" else 1920):
             continue
         rows.append(dict(title=p["title"], page=i["descriptionurl"], url=i["url"], thumb=i.get("thumburl"), w=i["width"], h=i["height"],
                          size=i["size"], licence=lic, author=re.sub("<[^>]+>", "", m.get("Artist", {}).get("value", "?")).strip()[:80]))
-        if len(rows) == 6:
+        if len(rows) == 3:
             break
     for k, r in enumerate(rows):
         try:
@@ -90,6 +90,8 @@ def search(need, query, kind):
         except Exception as e:
             print("thumb failed", need, k, e)
     out.write_text(json.dumps(rows, indent=1))
+    if not rows:
+        print("nothing usable for", need, flush=True)
     print(need, len(rows), flush=True)
 
 
