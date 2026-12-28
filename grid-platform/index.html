@@ -130,7 +130,7 @@ function sprinkleX(g,n,seed){
 /* 110. bölüm: labirent (tek girişli, 1 genişlikli koridorlar; duvarlar 400 vuruşluk) */
 function labyrinthLevel(i){
   const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
-  D.heatK=0.25; D.maxHeat=Math.min(D.maxHeat,1.3);   // bu bölümde tuğlaya çarpınca hızlanma çok az
+  D.cannon=true; D.balls=20; D.cap=0; D.heatK=0.25; D.maxHeat=Math.min(D.maxHeat,1.3);   // bu bölümde tuğlaya çarpınca hızlanma çok az
   const rng=mulberry(i*7919+733), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
   for(let y=2;y<=22;y++) for(let x=1;x<=22;x++) g[y][x]='Z';
   const CW=11, CH=10, seen=[]; for(let j=0;j<CH;j++) seen.push(new Array(CW).fill(false));
@@ -143,11 +143,12 @@ function labyrinthLevel(i){
     const [a,b,dx,dy]=nb[Math.floor(rng()*nb.length)]; seen[b][a]=true; carve(a,b);
     g[py(j)+dy][px(k)+dx]='.'; deg[key(k,j)]=(deg[key(k,j)]||0)+1; deg[key(a,b)]=(deg[key(a,b)]||0)+1; st.push([a,b]); }
   g[22][11]='.'; g[22][12]='.'; g[21][12]='.';   // tek giriş (altta, 2 tuğla genişliğinde)
+  for(const sx of [3,9,15,20]) for(let y=3;y<=21;y++) g[y][sx]='.';   // girişlerin üstünde dikey şaftlar (top derine inebilsin)
   // çıkmaz sokaklara ve koridorlara tuğla
   for(let j=0;j<CH;j++) for(let k=0;k<CW;k++){ if(k===5&&j===CH-1) continue; const x=px(k), y=py(j), dead=deg[key(k,j)]===1, r=rng();
-    if(dead) g[y][x]=r<0.35?'3':r<0.6?'X':'2';
-    else if(r<0.88) g[y][x]=rng()<0.2+0.2*t?'2':'1'; }
-  for(let y=3;y<=21;y++) for(let x=1;x<=22;x++){ if(g[y][x]==='.'&&(x%2===0||y%2===0)&&rng()<0.65) g[y][x]='1'; }
+    if(dead) g[y][x]=r<0.45?'3':r<0.75?'X':'2';
+    else if(r<0.16) g[y][x]=rng()<0.2+0.2*t?'2':'1'; }
+  for(let y=3;y<=21;y++) for(let x=1;x<=22;x++){ if(g[y][x]==='.'&&(x%2===0||y%2===0)&&rng()<0.04) g[y][x]='1'; }
   g[21][11]='.'; g[21][12]='.';
   // girmesi kolay: altta 3 ayrı geniş (2 tuğla) giriş; çıkması zor: içerisi uzun, dolambaçlı ve çıkmaz sokaklarla dolu
   for(const gx of [2,8,14,19]){ for(let d=0;d<3;d++){ g[22][gx+d]='.'; g[21][gx+d]='.'; } }
@@ -689,14 +690,16 @@ const stage=document.getElementById('app'), UI='button,#msg,#levels,#settings,#p
 function pointerX(e){ const r=canvas.getBoundingClientRect(); return (e.clientX-r.left)/r.width*NX; }
 stage.addEventListener('pointerdown',e=>{
   if(e.target.closest(UI)) return; audio();
-  if(e.pointerType==='mouse') dragTarget=pointerX(e)-PIPE.w/2;
+  if(CUR.cannon){} else if(e.pointerType==='mouse') dragTarget=pointerX(e)-PIPE.w/2;
   else if(dragTarget===null) dragTarget=pipe.x;
   tPid=e.pointerId; tLast=e.clientX; tStart={x:e.clientX,t:performance.now(),moved:0};
   aimTouch=false;
-  if(e.pointerType!=='mouse'&&state==='play'&&!paused){ const ob=orbs.find(o=>o.on); const r=canvas.getBoundingClientRect(); if(ob&&(e.clientY-r.top)/r.height*NY<PIPE.top-4){ aimTouch=true; aimFrom(e); } }
+  if(CUR.cannon&&state==='play'&&!paused){ if(orbs.some(o=>o.on)){ aimTouch=true; aimFrom(e); } }
+  else if(e.pointerType!=='mouse'&&state==='play'&&!paused){ const ob=orbs.find(o=>o.on); const r=canvas.getBoundingClientRect(); if(ob&&(e.clientY-r.top)/r.height*NY<PIPE.top-4){ aimTouch=true; aimFrom(e); } }
 });
 function aimFrom(e){ const ob=orbs.find(o=>o.on); if(!ob) return; const r=canvas.getBoundingClientRect(), fx=(e.clientX-r.left)/r.width*NX, fy=(e.clientY-r.top)/r.height*NY, dx=fx-ob.x, dy=ob.y-fy; if(dy<2) return; aimA=Math.max(-0.95,Math.min(0.95,Math.atan2(dx,dy))); }
 stage.addEventListener('pointermove',e=>{
+  if(CUR.cannon){ if(e.pointerId===tPid&&aimTouch) aimFrom(e); else if(e.pointerType==='mouse'&&orbs.some(o=>o.on)&&!e.target.closest(UI)) aimFrom(e); return; }
   if(e.pointerType==='mouse'){ if(!e.target.closest(UI)) dragTarget=pointerX(e)-PIPE.w/2; return; }
   if(e.pointerId!==tPid) return;
   if(aimTouch){ aimFrom(e); return; }
@@ -794,7 +797,7 @@ function damage(cx,cy,force){
     if(combo>=5&&combo%5===0){ comboPop=1; flashA=Math.max(flashA,0.2); addTrauma(0.25); burst(cx+0.5,cy+0.5,26,TH.acc2); sfx.combo(); vibrate(30); }
     if(hard){ if(spare<MAX_SPARE){ spare++; texts.push({x:cx+0.5,y:cy-1,t:1,s:'+1 ●'}); } else { score+=500; texts.push({x:cx+0.5,y:cy-1,t:1,s:'MAX +500'}); } sfx.bonus(); addTrauma(0.35); freezeUntil=performance.now()+55; vibrate(25); }
     else if(!isBomb){ sfx.break(combo); addTrauma(0.1); }
-    if(orig>=2&&orig<7&&(orig===3||Math.random()<CUR.cap)){ const ks=['W','W','S','S','M','M','L','L','P','P','F']; let k=ks[(Math.random()*ks.length)|0]; if(k==='F'){ if(fireMade>=1) k='M'; else fireMade++; } capsMade++; caps.push({x:cx+0.5,y:cy+0.5,k}); }
+    if(!CUR.cannon&&orig>=2&&orig<7&&(orig===3||Math.random()<CUR.cap)){ const ks=['W','W','S','S','M','M','L','L','P','P','F']; let k=ks[(Math.random()*ks.length)|0]; if(k==='F'){ if(fireMade>=1) k='M'; else fireMade++; } capsMade++; caps.push({x:cx+0.5,y:cy+0.5,k}); }
     setHud();
     if(isBomb) explode(cx,cy);
   } else sfx.hit();
@@ -851,7 +854,7 @@ function moveBall(ball,dt){
   } else ball.def=null;
   { const tgt=(CUR.speed)*ball.m, sp0=Math.hypot(ball.vx,ball.vy), ns=sp0+(tgt-sp0)*Math.min(1,(sp0>tgt?1.6:6)*dt); ball.vx*=ns/sp0; ball.vy*=ns/sp0; }
   // boru
-  if(ball.vy>0 && ball.y+r>=PIPE.top && ball.y-r<PIPE.top+1.2 && ball.x>=pipe.x-r && ball.x<=pipe.x+PIPE.w+r){
+  if(!CUR.cannon && ball.vy>0 && ball.y+r>=PIPE.top && ball.y-r<PIPE.top+1.2 && ball.x>=pipe.x-r && ball.x<=pipe.x+PIPE.w+r){
     const rel=Math.max(-1,Math.min(1,(ball.x-(pipe.x+PIPE.w/2))/(PIPE.w/2+r)));
     const sp=Math.hypot(ball.vx,ball.vy), a=Math.max(-1.25,Math.min(1.25,rel*1.05+Math.max(-26,Math.min(26,pipe.v))*0.022)); // yönlendirme + sürtme
     if(Math.abs(pipe.v)>9){ burst(ball.x,PIPE.top,6,'#fff'); if(Math.abs(pipe.v)>16) texts.push({x:ball.x,y:PIPE.top-2,t:0.5,s:'Spin!'}); }
@@ -890,6 +893,7 @@ function step(dt){
   if(dir) pipe.x+=dir*PIPE.speed*dt;
   else if(dragTarget!==null){ const d=dragTarget-pipe.x, m=PIPE.speed*4*dt; pipe.x+=Math.abs(d)<m?d:Math.sign(d)*m; }
   if(RULES.has('ice')){ const want=(pipe.x-old)/dt; iceV+=(want-iceV)*Math.min(1,dt*3.2); pipe.x=old+iceV*dt; }
+  if(CUR.cannon) pipe.x=(NX-PIPE.w)/2;
   pipe.x=Math.max(1,Math.min(NX-1-PIPE.w,pipe.x)); pipe.v=(pipe.x-old)/dt;
   pipe.sq=Math.max(0,pipe.sq-dt);
   if(slowT>0) slowT-=dt;
@@ -905,7 +909,7 @@ function step(dt){
     if(b.y<0||cellSolid(cx,cy)){ if(grid[cy]&&grid[cy][cx]===2){ damage(cx,cy); } bolts.splice(i,1); } }
   if(CUR.desc>0&&orbs.some(o=>!o.on)){ descT+=dt; if(descT>=CUR.desc) { descT=0; descend(); } }
   if(wideT>0){ wideT-=dt; if(wideT<=0){ PIPE.w=PIPE.base; pipe.x=Math.min(pipe.x,NX-1-PIPE.w); } }
-  if(spare===0&&orbs.length===1&&!orbs[0].on) idleT+=dt; else idleT=0;
+  if(!CUR.cannon&&spare===0&&orbs.length===1&&!orbs[0].on) idleT+=dt; else idleT=0;
   if(idleT>=7&&state==='play'){ idleT=0; texts.push({x:NX/2,y:NY/2,t:1.5,s:'TIME UP!'}); left=0; }
   for(let k=orbs.length-1;k>=0;k--){
     const ball=orbs[k];
@@ -1031,16 +1035,18 @@ function draw(now){
   ctx.setLineDash([cell*0.25,cell*0.4]); ctx.globalAlpha=0.35; ctx.strokeRect(cell*1.5,cell*1.5,W-cell*3,H); ctx.setLineDash([]); ctx.globalAlpha=1;
 
   // boru / paddle: metal gövde, uçlarda ışıklar, alta neon çizgi
+  if(CUR.cannon){ const cx0=(pipe.x+PIPE.w/2)*cell, cy0=(PIPE.top+1.0)*cell; ctx.save(); ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*1.2; ctx.translate(cx0,cy0); ctx.rotate(aimA); const bg=ctx.createLinearGradient(-cell*0.6,0,cell*0.6,0); bg.addColorStop(0,'#1c2433'); bg.addColorStop(0.5,'#8fa0b8'); bg.addColorStop(1,'#1c2433'); ctx.fillStyle=bg; rr(ctx,-cell*0.6,-cell*2.6,cell*1.2,cell*2.6,cell*0.3); ctx.fill(); ctx.strokeStyle='rgba(255,255,255,0.4)'; ctx.lineWidth=Math.max(1,cell*0.07); ctx.stroke(); ctx.fillStyle=TH.acc2; ctx.fillRect(-cell*0.6,-cell*2.6,cell*1.2,cell*0.25); ctx.restore(); ctx.save(); ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*0.8; const pg2=ctx.createLinearGradient(0,cy0-cell*0.2,0,cy0+cell*1.4); pg2.addColorStop(0,'#8fa0b8'); pg2.addColorStop(1,'#1c2433'); ctx.fillStyle=pg2; ctx.beginPath(); ctx.arc(cx0,cy0+cell*0.4,cell*1.5,Math.PI,0); ctx.lineTo(cx0+cell*1.5,cy0+cell*1.2); ctx.lineTo(cx0-cell*1.5,cy0+cell*1.2); ctx.closePath(); ctx.fill(); ctx.strokeStyle='rgba(255,255,255,0.35)'; ctx.lineWidth=Math.max(1,cell*0.07); ctx.stroke(); ctx.restore(); }
   const sq=pipe.sq>0?pipe.sq/0.18:0, ex=cell*0.5*sq;
   const px=pipe.x*cell-ex, pw=PIPE.w*cell+ex*2, ph=cell*(1.7-0.3*sq), py=PIPE.top*cell+cell*0.15+cell*0.3*sq;
   ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*1.3;
+  if(CUR.cannon){ /* top atışı: boru çizilmez */ } else {
   rr(ctx,px,py,pw,ph,ph*0.42); const pg=ctx.createLinearGradient(0,py,0,py+ph); pg.addColorStop(0,'#8fa0b8'); pg.addColorStop(0.35,'#55657d'); pg.addColorStop(1,'#1c2433'); ctx.fillStyle=pg; ctx.fill(); ctx.shadowBlur=0;
   rr(ctx,px,py,pw,ph,ph*0.42); ctx.strokeStyle='rgba(255,255,255,0.35)'; ctx.lineWidth=Math.max(1,cell*0.07); ctx.stroke();
   const lw=pw*0.16, lh=Math.max(2,ph*0.16);
   ctx.fillStyle=TH.acc2; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*0.6;
   for(let k=0;k<3;k++){ ctx.fillRect(px+pw*0.08+k*lw*0.38,py+ph*0.3,lw*0.26,lh); ctx.fillRect(px+pw*0.92-lw*0.26-k*lw*0.38,py+ph*0.3,lw*0.26,lh); }
   const sg=ctx.createLinearGradient(px+pw*0.25,0,px+pw*0.75,0); sg.addColorStop(0,'rgba(255,255,255,0)'); sg.addColorStop(0.5,TH.acc2); sg.addColorStop(1,'rgba(255,255,255,0)');
-  ctx.fillStyle=sg; ctx.fillRect(px+pw*0.2,py+ph*0.78,pw*0.6,Math.max(2,ph*0.12)); ctx.shadowBlur=0;
+  ctx.fillStyle=sg; ctx.fillRect(px+pw*0.2,py+ph*0.78,pw*0.6,Math.max(2,ph*0.12)); ctx.shadowBlur=0; }
   // hareketli engeller
   { const tt=performance.now()/1000;
     if(left>0&&left<=4){ ctx.save(); ctx.strokeStyle='#fff'; ctx.shadowColor=TH.acc2; ctx.shadowBlur=cell*0.8; ctx.lineWidth=cell*0.12; ctx.globalAlpha=0.45+0.4*Math.sin(tt*6); for(let y=1;y<NY;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2){ ctx.beginPath(); ctx.arc((x+0.5)*cell,(y+0.5)*cell,cell*(0.85+0.15*Math.sin(tt*6)),0,7); ctx.stroke(); } ctx.restore(); }
