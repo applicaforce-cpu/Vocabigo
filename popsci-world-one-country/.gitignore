@@ -1,0 +1,10 @@
+models/
+assets/earth/hires/
+projects/*/cache/
+__pycache__/
+# tam kalite ana dosyalar GitHub'ın 100 MB sınırını aşar; repoya paylaşım kopyası girer
+projects/*/videos/film-v?.mp4
+projects/*/videos/film-v1-onizleme.mp4
+projects/*/videos/film-v?-altyazili.mp4
+# kodlanmakta olan kopya, bitince elle eklenir (git add -f)
+projects/*/videos/film-v?-altyazili-onizleme.mp4
