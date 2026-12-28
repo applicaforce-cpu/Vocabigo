@@ -58,3 +58,25 @@ Render süresi (4 çekirdek, GPU yok): yaklaşık 2,5-3 saat, altyazı +40 dk. B
 - İzleme kopyasını gönder (GitHub için 100 MB altı); tam kalite dosyanın geçici ortamda kaldığını belirt.
 - `meta.md`: 3 başlık, açıklama, etiketler, atıflar.
 - Videoların üzerine yazma ve silme. YouTube'a yükleme ve ücretli servis yok.
+
+## Kullanıcının öğrettikleri (her videoda uygula)
+İlk filmde verilen geri bildirimler. Yeni bir geri bildirim gelirse bu listeye ekle.
+
+**Anlatım**
+- En güçlü soru izleyiciyi işin içine koyan, özgürlüğe ve gücün denetimine dokunan sorudur. Örnek: "If humanity became one country, where would you go if you disagreed with the government?"
+- O sorunun gerekçesini de anlat: bugün hükümetinden memnun değilsen başka ülkeye taşınabilirsin; tek ülkede başka şehre ya da bölgeye taşınsan da aynı egemenliğin altındasın. İktidarın iyi niyetli olması yetmez; kötü karar aldığında onu kim denetleyecek?
+- Her konuda bu derinliği ara: "iyi fikir mi?" ile kalma, "ters giderse insan ne yapabilir?" diye sor.
+- Film tek soruyla biter. "Would you sign?" gibi ikinci, daha zayıf bir soru ekleme.
+- Sonu uzatma: kapanış iki kez bitiyor gibi olursa izleyici çıkar.
+
+**Ekrandaki veri**
+- Paylaşımları sade bir liste olarak, anlatıldıkça satır satır ver. Örnek:
+  India: 177 seats · China: 172 seats · African countries, total: 186 seats · Other regions: the remaining seats.
+- Toplam her zaman tamamlanır: "diğer / kalan" satırını unutma.
+- Bir kıta ya da bölge asla tek ülke gibi boyanmaz. Ülkeleri sınırlarıyla ayrı ayrı göster, toplamı sonra kıta ölçeğinde birleştir.
+
+**Teslim**
+- Altyazı görüntüye gömülü olur; yalnız ayrı dosya vermek "altyazı yok" sayılır.
+- Videoyla birlikte, istenirse içeriğin Türkçe prompt'unu da ver (konu, ton, bölüm bölüm akış, kapanış sorusu, görsel dil).
+- Kullanıcıdan bir şey gerekiyorsa açıkça yaz: ne, kaç tane, zorunlu mu, ne yapacak. Gerekmiyorsa "sizden bir şey gerekmiyor" de.
+- Görsel gerekiyorsa beklemeden prompt'unu hazır ver.
