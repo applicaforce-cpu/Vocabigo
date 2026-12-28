@@ -11,6 +11,9 @@ import textwrap
 from pathlib import Path
 
 
+LIMIT = "alimiter=limit=0.72:level=false,aresample=48000"
+
+
 def stamp(t):
     cs = round(t * 100)
     return f"{cs // 360000}:{cs // 6000 % 60:02}:{cs // 100 % 60:02}.{cs % 100:02}"
@@ -65,12 +68,12 @@ def main(film_path, video):
         sys.exit("output exists; finished videos are never overwritten")
     base = ["ffmpeg", "-n", "-loglevel", "error", "-i", str(video)]
     subprocess.run(base + ["-vf", vf, "-c:v", "libx264", "-preset", "medium", "-crf", "17",
-                           "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(master)], check=True)
+                           "-pix_fmt", "yuv420p", "-af", LIMIT, "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", str(master)], check=True)
     log = str(ass.parent / "x264pass")
     rate = ["-vf", "hqdn3d=2:2:3:3," + vf, "-c:v", "libx264", "-preset", "slow", "-b:v", "1150k", "-passlogfile", log]
     subprocess.run(base + rate + ["-pass", "1", "-an", "-f", "null", "-"], check=True)
     subprocess.run(base + rate + ["-pass", "2", "-maxrate", "4M", "-bufsize", "8M", "-pix_fmt", "yuv420p",
-                                  "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(small)], check=True)
+                                  "-af", LIMIT, "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(small)], check=True)
     print(master, small)
 
 
