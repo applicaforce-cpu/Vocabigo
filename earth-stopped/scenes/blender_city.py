@@ -9,6 +9,8 @@ import argparse, math, random, sys
 from pathlib import Path
 import bpy
 from mathutils import Vector
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from city_kit import car, person, tree, stride, built_facade, roof_clutter, street_furniture, weather, coat, tower, growth, textured, photo_sky
 
 ROOT = Path(__file__).resolve().parents[1]
 DUR = {"morning": 13.0, "storm": 11.0, "surge": 9.0, "ruins": 8.0, "settlement": 16.0}
@@ -131,59 +133,13 @@ def empty(loc=(0, 0, 0)):
     return link(o)
 
 
-def car(paint, M, lamps=False):
-    e = empty()
-    obj("cube", paint, (0, 0, 0.72), (1.9, 4.4, 0.62), parent=e, bevel=0.22)
-    obj("cube", M["carglass"], (0, -0.25, 1.24), (1.7, 2.3, 0.52), parent=e, bevel=0.30)
-    obj("cube", paint, (0, -0.35, 1.50), (1.62, 1.5, 0.08), parent=e, bevel=0.04)
-    for x in (-0.92, 0.92):
-        for y in (-1.45, 1.45):
-            obj("cyl", M["tyre"], (x, y, 0.36), (0.72, 0.72, 0.28), (0, math.pi / 2, 0), parent=e)
-            obj("cyl", M["chrome"], (x * 1.16, y, 0.36), (0.40, 0.40, 0.03), (0, math.pi / 2, 0), parent=e)
-    for x in (-0.6, 0.6):
-        obj("cube", M["tail"], (x, -2.21, 0.82), (0.42, 0.04, 0.14), parent=e)
-        obj("cube", M["head"], (x, 2.21, 0.78), (0.42, 0.04, 0.14), parent=e)
-    return e
-
-
-def person(cloth, M, s=1.0):
-    e = empty()
-    e.scale = (s, s, s)
-    legs = []
-    for x in (-0.11, 0.11):
-        hip = empty((x, 0, 0.92))
-        hip.parent = e
-        obj("cyl", M["trouser"], (0, 0, -0.45), (0.17, 0.17, 0.92), parent=hip)
-        obj("cube", M["tyre"], (0, 0.05, -0.90), (0.15, 0.30, 0.10), parent=hip, bevel=0.03)
-        legs.append(hip)
-    obj("ball", cloth, (0, 0, 1.24), (0.46, 0.32, 0.78), parent=e)
-    for x in (-0.27, 0.27):
-        obj("cyl", cloth, (x, 0, 1.19), (0.10, 0.10, 0.66), (0, x * 0.35, 0), parent=e)
-    obj("ball", M["skin"], (0, 0, 1.76), (0.23, 0.25, 0.27), parent=e)
-    obj("ball", M["hair"], (0, -0.02, 1.81), (0.25, 0.27, 0.22), parent=e)
-    return e, legs
-
-
-def tree(x, y, M, s=1.0):
-    e = empty((x, y, 0))
-    obj("cyl", M["trunk"], (0, 0, 1.7 * s), (0.24 * s, 0.24 * s, 3.4 * s), parent=e)
-    crown = empty((0, 0, 3.4 * s))
-    crown.parent = e
-    for _ in range(46):
-        p = Vector((rng.gauss(0, 0.75), rng.gauss(0, 0.75), rng.gauss(0.5, 0.55))) * s
-        d = rng.uniform(0.55, 1.05) * s
-        obj("rough", M["leaf%d" % rng.randrange(3)], p, (d, d, d * 0.75),
-            (rng.random() * 3, rng.random() * 3, rng.random() * 3), parent=crown)
-    return crown
-
-
 def materials():
     M = dict(
         road=mat("road", (0.028, 0.029, 0.032), 0.62), walk=mat("walk", (0.22, 0.20, 0.18), 0.85),
         line=mat("line", (0.7, 0.68, 0.6), 0.6), kerb=mat("kerb", (0.32, 0.30, 0.28), 0.8),
         carglass=mat("carglass", (0.02, 0.03, 0.04), 0.05, 0.6), tyre=mat("tyre", (0.012, 0.012, 0.012), 0.8),
         chrome=mat("chrome", (0.6, 0.6, 0.62), 0.2, 1.0), tail=mat("tail", (0.3, 0.01, 0.01), 0.3, emit=(1, 0.03, 0.01), strength=2),
-        head=mat("head", (0.8, 0.8, 0.8), 0.2, emit=(1, 0.93, 0.8), strength=1.5),
+        head=mat("head", (0.8, 0.8, 0.8), 0.2, emit=(1, 0.93, 0.8), strength=0.25),
         skin=mat("skin", (0.38, 0.21, 0.13), 0.55), hair=mat("hair", (0.03, 0.018, 0.01), 0.6),
         trouser=mat("trouser", (0.035, 0.045, 0.07), 0.8), trunk=mat("trunk", (0.07, 0.045, 0.03), 0.9),
         leaf0=mat("leaf0", (0.055, 0.14, 0.03), 0.6), leaf1=mat("leaf1", (0.10, 0.19, 0.035), 0.6),
@@ -192,11 +148,43 @@ def materials():
         paper=mat("paper", (0.72, 0.68, 0.6), 0.7), shard=mat("shard", (0.5, 0.65, 0.75), 0.03, 0.8),
         rock=mat("rock", (0.10, 0.07, 0.05), 0.95), sand=mat("sand", (0.30, 0.20, 0.11), 0.95),
     )
-    paints = [(0.55, 0.04, 0.03), (0.02, 0.09, 0.28), (0.62, 0.62, 0.64), (0.015, 0.015, 0.018), (0.75, 0.42, 0.03), (0.04, 0.22, 0.18)]
-    M["paint"] = [mat("paint%d" % i, c, 0.18, 0.5) for i, c in enumerate(paints)]
-    cloths = [(0.35, 0.05, 0.04), (0.03, 0.07, 0.18), (0.45, 0.36, 0.22), (0.04, 0.12, 0.08), (0.55, 0.52, 0.48), (0.02, 0.02, 0.025)]
-    M["cloth"] = [mat("cloth%d" % i, c, 0.8) for i, c in enumerate(cloths)]
-    walls = [(0.42, 0.33, 0.25), (0.30, 0.12, 0.07), (0.55, 0.50, 0.43), (0.11, 0.13, 0.15), (0.24, 0.25, 0.27)]
+    paints = [(0.30, 0.012, 0.01), (0.008, 0.035, 0.12), (0.45, 0.46, 0.48), (0.008, 0.008, 0.01), (0.62, 0.63, 0.62), (0.015, 0.09, 0.08), (0.09, 0.095, 0.10)]
+    M["paint"] = [coat(mat("paint%d" % i, c, 0.32, 0.65 if i != 4 else 0.0)) for i, c in enumerate(paints)]
+    cloths = [(0.16, 0.025, 0.02), (0.015, 0.03, 0.08), (0.22, 0.17, 0.10), (0.02, 0.055, 0.04), (0.35, 0.33, 0.30), (0.012, 0.012, 0.015), (0.07, 0.07, 0.075)]
+    M["cloth"] = [weather(mat("cloth%d" % i, c, 0.85), 12, 0.15, 0.05) for i, c in enumerate(cloths)]
+    M["trousers"] = [mat("trousers%d" % i, c, 0.85) for i, c in enumerate([(0.015, 0.02, 0.04), (0.01, 0.01, 0.012), (0.09, 0.07, 0.045), (0.05, 0.06, 0.09)])]
+    M["skins"] = [mat("skin%d" % i, c, 0.5) for i, c in enumerate([(0.55, 0.33, 0.22), (0.38, 0.21, 0.13), (0.17, 0.085, 0.045), (0.62, 0.42, 0.32)])]
+    M["hairs"] = [mat("hair%d" % i, c, 0.45) for i, c in enumerate([(0.008, 0.006, 0.004), (0.05, 0.025, 0.01), (0.14, 0.09, 0.035), (0.20, 0.19, 0.18)])]
+    M.update(
+        rim=mat("rim", (0.55, 0.56, 0.58), 0.28, 1.0), void=mat("void", (0.004, 0.004, 0.005), 0.7), plate=mat("plate", (0.7, 0.66, 0.4), 0.35),
+        shoe=mat("shoe", (0.012, 0.009, 0.008), 0.35), wood=weather(mat("wood", (0.11, 0.055, 0.022), 0.55), 8, 0.35, 0.1),
+        joint=mat("joint", (0.07, 0.065, 0.06), 0.9), lamp_red=mat("lamp_red", (0.3, 0.01, 0.01), 0.3, emit=(1, 0.04, 0.01), strength=6),
+        shopglass=mat("shopglass", (0.012, 0.016, 0.018), 0.03, 0.55), interior=mat("interior", (0.8, 0.6, 0.35), 0.5, emit=(1.0, 0.72, 0.42), strength=3),
+        blind=mat("blind", (0.35, 0.32, 0.26), 0.8),
+    )
+    tints = [(0.012, 0.022, 0.032), (0.025, 0.040, 0.052), (0.006, 0.010, 0.016), (0.040, 0.046, 0.050), (0.018, 0.030, 0.030)]
+    M["panes"] = [weather(mat("pane%d" % i, c, 0.025, 0.75), 2.0, 0.0, 0.02) for i, c in enumerate(tints)]
+    for n in ("leaf0", "leaf1", "leaf2"):
+        b = M[n].node_tree.nodes["Principled BSDF"]
+        b.inputs["Roughness"].default_value = 0.45
+        b.inputs["Subsurface Weight"].default_value = 0.0
+    weather(M["road"], 1.0, 0.45, 0.25, 0.006, 45)
+    weather(M["walk"], 1.0, 0.22, 0.10, 0.004, 25)
+    weather(M["kerb"], 2.0, 0.2, 0.1, 0.003)
+    weather(M["line"], 3.0, 0.3, 0.15)
+    weather(M["metal"], 3.0, 0.2, 0.12)
+    weather(M["trunk"], 6.0, 0.4, 0.05, 0.03, 9)
+    weather(M["roof"], 0.6, 0.3, 0.1, 0.01)
+    weather(M["sand"], 0.25, 0.4, 0.0, 0.08, 5)
+    weather(M["rock"], 1.0, 0.45, 0.0, 0.12, 6)
+    walls = [(0.36, 0.27, 0.19), (0.24, 0.085, 0.05), (0.48, 0.44, 0.37), (0.10, 0.11, 0.12), (0.22, 0.22, 0.22)]
+    textured(M["road"], "asphalt_02", 5.0, relief=0.008)
+    textured(M["walk"], "concrete_pavement", 3.0, relief=0.01)
+    textured(M["kerb"], "concrete_wall_008", 2.0)
+    textured(M["trunk"], "bark_brown_02", 0.9, relief=0.05)
+    textured(M["rock"], "rock_face_03", 3.5, relief=0.12)
+    textured(M["sand"], "coast_sand_rocks_02", 6.0, relief=0.15)
+    textured(M["roof"], "concrete_wall_008", 6.0)
     return M, walls
 
 
@@ -323,6 +311,15 @@ def smooth(a, b, x):
 # ---------------------------------------------------------------- street (morning + storm)
 def buildings(M, walls, lit, ymax=420):
     fac = [facade("f%d" % i, w, 0.08 + 0.05 * i, lit) for i, w in enumerate(walls)]
+    for m in fac:
+        weather(m, 1.0, 0.0, 0.0, 0.01, 8)
+    solid = [weather(mat("wall%d" % i, w, 0.82), 1.0, 0.3, 0.1, 0.012, 14) for i, w in enumerate(walls)]
+    for m, (name, metres) in zip(solid, (("beige_wall_001", 3.0), ("red_brick_03", 2.2), ("grey_plaster_02", 3.0), ("concrete_wall_008", 3.0), ("brick_wall_001", 2.4))):
+        textured(m, name, metres)
+    trims = [weather(mat("trim%d" % i, tuple(min(c * 1.5 + 0.04, 0.8) for c in w), 0.6), 2.0, 0.2, 0.1) for i, w in enumerate(walls)]
+    frames = [mat("frame_dark", (0.02, 0.022, 0.025), 0.35, 0.8), mat("frame_light", (0.45, 0.45, 0.43), 0.4, 0.6)]
+    styles = [dict(wall=solid[i], trim=trims[i], frame=frames[i % 2], floor=(3.3, 3.5, 3.2, 3.6, 3.4)[i], bay=(2.6, 2.2, 3.0, 1.9, 3.4)[i],
+                   spandrel=(0.34, 0.40, 0.30, 0.18, 0.24)[i], pier=(0.55, 0.75, 0.45, 0.16, 0.30)[i]) for i in range(len(walls))]
     made = []
     for side in (-1, 1):
         y = -40.0
@@ -330,14 +327,18 @@ def buildings(M, walls, lit, ymax=420):
             w, depth = rng.uniform(11, 22), rng.uniform(10, 18)
             h = rng.uniform(13, 34) if y < 120 else rng.uniform(20, 85)
             x = side * (15.5 + depth / 2)
-            f = rng.choice(fac)
-            obj("cube", f, (x, y + w / 2, h / 2), (depth, w - 0.6, h), bevel=0.12)
-            obj("cube", M["roof"], (x, y + w / 2, h + 0.35), (depth + 0.5, w - 0.2, 0.7), bevel=0.1)
-            obj("cube", M["metal"], (x + rng.uniform(-3, 3), y + w / 2 + rng.uniform(-3, 3), h + 1.6), (3, 3, 2), bevel=0.2)
-            if y < 150:
-                inner = side * 15.45
-                obj("cube", M["carglass"], (inner, y + w / 2, 1.8), (0.25, w - 2, 3.2))
-                made.append(obj("cube", rng.choice(M["cloth"]), (inner - side * 0.8, y + w / 2, 3.75), (1.8, w - 3, 0.18), (0, side * 0.22, 0)))
+            near = -20 < y < 135
+            k = rng.randrange(len(walls))
+            if near:
+                h = built_facade(M, side * 15.5, side, y + 0.3, w - 0.6, h, styles[k])
+                obj("cube", solid[k], (x + side * 0.3, y + w / 2, h / 2), (depth - 0.6, w - 0.62, h))
+            else:
+                obj("cube", fac[k], (x, y + w / 2, h / 2), (depth, w - 0.6, h), bevel=0.12)
+            obj("cube", M["roof"], (x + side * 0.2, y + w / 2, h + 0.35), (depth, w - 0.2, 0.7), bevel=0.1)
+            roof_clutter(M, x, y + w / 2, w, depth, h)
+            if near and rng.random() < 0.6:
+                inner = side * 15.3
+                made.append(obj("cube", rng.choice(M["cloth"]), (inner - side * 0.8, y + w / 2, 3.75), (1.8, w - 3, 0.07), (0, side * 0.22, 0), bevel=0.02))
             y += w
     for _ in range(90):                                     # skyline behind the street
         h = rng.uniform(30, 150)
@@ -359,6 +360,7 @@ def street(M, walls, lit=0.0):
     for x in range(-7, 8, 2):
         obj("cube", M["line"], (x + 0.1, 17, 0.006), (0.9, 3.6, 0.01))
     awnings = buildings(M, walls, lit)
+    street_furniture(M)
     crowns, lamps = [], []
     for side in (-1, 1):
         for y in range(-4, 230, 15):
@@ -391,14 +393,13 @@ def walkers(S, t):
     for p, legs, x, y, d, v, ph in S["people"]:
         k = t * v * 3.4 + ph
         p.location = (x, y + d * v * t, abs(math.sin(k)) * 0.04)
-        for i, hip in enumerate(legs):
-            hip.rotation_euler = (math.sin(k + i * math.pi) * 0.42, 0, 0)
+        stride(legs, k)
 
 
 def build_morning():
     M, walls = materials()
     sdir = (0.34, 0.78, 0.30)
-    sky((0.95, 0.66, 0.46), (0.11, 0.27, 0.62), (2.6, 1.4, 0.6), sdir, cloud=0.45, strength=0.9)
+    photo_sky("kloofendal_48d_partly_cloudy_puresky", 0.9, (1.05, 0.98, 0.92), turn=2.2)
     sun((0.22, -0.62, 0.62), (1.0, 0.78, 0.55), 5.0)
     sdir_fill = sun((-0.7, 0.3, 0.6), (0.55, 0.68, 1.0), 1.1)
     S = street(M, walls)
@@ -414,7 +415,8 @@ def build_morning():
         for i, cr in enumerate(S["crowns"]):
             cr.rotation_euler = (0.025 * math.sin(t * 1.3 + i), 0.03 * math.sin(t * 1.1 + i * 2), 0)
         k = smooth(5.0, 13.0, t)                           # pavement level, then crane up over the street
-        pos = Vector((-9.6, -1.0 + 1.3 * t, 1.65)).lerp(Vector((-3.0, -14 + t, 27.0)), k)
+        pos = Vector((-12.7, -1.0 + 1.3 * t, 1.65)).lerp(Vector((-3.0, -14 + t, 27.0)), k)
+        pos.x = -12.7 + 9.7 * smooth(8.0, 13.0, t)              # leave the pavement only once above the tree crowns
         tgt = Vector((-4.0, 30, 2.6)).lerp(Vector((1.0, 130, 14.0)), k)
         aim(cam, pos, tgt)
         cam.data.dof.focus_distance = 12 + 90 * k
@@ -425,7 +427,7 @@ def build_morning():
 def build_storm():
     M, walls = materials()
     sdir = (0.5, 0.6, 0.25)
-    sky((0.42, 0.20, 0.08), (0.06, 0.05, 0.055), (1.4, 0.55, 0.16), sdir, cloud=0.95, strength=0.8)
+    photo_sky("kloofendal_overcast_puresky", 0.55, (1.0, 0.55, 0.28))
     sun((0.65, -0.1, 0.30), (1.0, 0.55, 0.25), 3.0, 3)
     S = street(M, walls)
     dust = haze((0.55, 0.30, 0.14), 0.001, (500, 700, 70))
@@ -509,29 +511,27 @@ def ocean(deep, choppiness, wave_scale, foam_bias):
 
 
 def towers(M, walls, n, y0, y1, ruined=False, lit=0.0):
-    fac = [facade("g%d" % i, w, 0.1, lit) for i, w in enumerate(walls)]
+    M["towerglass"] = [weather(mat("tglass%d" % i, c, 0.06, 0.8), 0.4, 0.0, 0.04) for i, c in enumerate([(0.05, 0.09, 0.12), (0.10, 0.09, 0.07), (0.025, 0.035, 0.05)])]
+    M["towerframe"] = [weather(mat("tframe%d" % i, c, 0.6, 0.3), 0.8, 0.35, 0.15, 0.02, 3) for i, c in enumerate([(0.30, 0.29, 0.26), (0.09, 0.09, 0.10), (0.42, 0.33, 0.24)])]
+    for m in M["towerframe"]:
+        textured(m, "concrete_wall_008", 5.0)
     for _ in range(n):
         h = rng.uniform(18, 95)
         x, y = rng.uniform(-260, 260), rng.uniform(y0, y1)
         if abs(x) < 24:
             x += math.copysign(30, x or 1)
         w = rng.uniform(12, 24)
-        rot = (rng.uniform(-0.09, 0.09), rng.uniform(-0.12, 0.12), rng.random()) if ruined else (0, 0, 0)
-        sink = rng.uniform(4, 16) if ruined else 0
-        obj("cube", rng.choice(fac), (x, y, h / 2 - sink), (w, w, h), rot, bevel=0.4)
-        if ruined:
-            for _ in range(7):
-                obj("cube", M["rock"], (x + rng.uniform(-w / 2, w / 2), y + rng.uniform(-w / 2, w / 2), h - sink + rng.uniform(-1.5, 1.0)),
-                    (rng.uniform(.6, 3), rng.uniform(.6, 3), rng.uniform(1, 7)), (rng.random() * .3, rng.random() * .3, rng.random()))
-            for _ in range(9):
-                obj("rough", M["leaf%d" % rng.randrange(3)], (x + rng.uniform(-w / 2, w / 2), y - w / 2, rng.uniform(1, h * 0.5)),
-                    (rng.uniform(2, 6), 1.6, rng.uniform(2, 9)))
+        lean = (rng.uniform(-0.07, 0.07), rng.uniform(-0.10, 0.10)) if ruined else (0.0, 0.0)
+        sink = rng.uniform(4, 16) if ruined else 0.0
+        tower(M, x, y, w, h, rng.uniform(-0.4, 0.4) if ruined else 0.0, lean, sink, ruined, rng.randrange(3))
+        if ruined and y < 260:
+            growth(M, x, y - w * 0.56, 0.5, (h - sink) * 0.65, w, 45)
 
 
 def build_surge():
     M, walls = materials()
     sdir = (-0.35, 0.8, 0.2)
-    sky((0.55, 0.36, 0.24), (0.05, 0.07, 0.11), (2.0, 1.0, 0.45), sdir, cloud=0.9, strength=0.85)
+    photo_sky("kloofendal_48d_partly_cloudy_puresky", 0.4, (0.95, 0.72, 0.55), turn=4.2)
     sun((-0.6, 0.2, 0.3), (1.0, 0.66, 0.4), 3.6, 2)
     mod = ocean((0.010, 0.045, 0.055), 1.1, 3.2, 0.05)
     towers(M, walls, 110, 170, 520)
@@ -556,7 +556,7 @@ def build_surge():
         p.material_index = 1 if (p.index // nx) > nz * 0.80 else 0
     link(bpy.data.objects.new("wave", me))
     spray = [(obj("rough", foam, (0, 0, -30), (s, s, s)), rng.uniform(-230, 230), rng.random(), rng.uniform(0.6, 1.8))
-             for s in (rng.uniform(0.15, 1.1) for _ in range(1300))]
+             for s in (rng.uniform(0.06, 0.42) for _ in range(2600))]
     cam = camera(28)
 
     def height_at(x, t):
@@ -584,18 +584,28 @@ def build_surge():
 def build_ruins():
     M, walls = materials()
     sdir = (0.18, 0.92, 0.07)
-    sky((1.0, 0.50, 0.22), (0.05, 0.12, 0.30), (3.0, 1.5, 0.5), sdir, cloud=0.35, strength=0.9)
+    photo_sky("qwantani_dusk_2_puresky", 0.55, (1.0, 0.68, 0.45), turn=1.6)
     sun((0.3, 0.9, 0.12), (1.0, 0.6, 0.32), 3.2, 1)
+    sun((-0.5, -0.7, 0.5), (0.55, 0.68, 1.0), 1.3)
     mod = ocean((0.012, 0.050, 0.052), 0.5, 0.35, 0.6)
     towers(M, walls, 46, 80, 420, ruined=True)
     for _ in range(420):
         x, y = rng.uniform(-70, 70), rng.uniform(2, 90)
         s = rng.uniform(0.3, 3.2)
         obj("rough", M["rock"], (x, y, rng.uniform(-1.0, 0.1)), (s, s * rng.uniform(0.6, 1.8), s * 0.6), (rng.random(), rng.random(), rng.random()))
-    road = mat("oldroad", (0.04, 0.04, 0.045), 0.3)
-    for i in range(14):                                      # our roads, breaking the shallows
-        obj("cube", road, (-3 + i * 0.5 + rng.uniform(-1, 1), 8 + i * 9, 0.30 + 0.2 * rng.random()), (11, 8.2, 0.3), (rng.uniform(-0.04, 0.04), rng.uniform(-0.05, 0.05), -0.05))
-        obj("cube", M["line"], (-3 + i * 0.5, 8 + i * 9, 0.58), (0.3, 4, 0.02), (0, 0, -0.05))
+    road = weather(mat("oldroad", (0.05, 0.048, 0.045), 0.6), 1.0, 0.55, 0.3, 0.05, 6)
+    textured(road, "cracked_concrete", 3.0, relief=0.04)
+    for i in range(14):                                      # our roads, cracked and breaking the shallows
+        for px in range(4):
+            for py in range(3):
+                x = -3 + i * 0.5 - 4.1 + px * 2.75 + rng.uniform(-0.12, 0.12)
+                y = 8 + i * 9 - 2.7 + py * 2.7 + rng.uniform(-0.12, 0.12)
+                obj("cube", road, (x, y, 0.33 + rng.uniform(-0.12, 0.14)), (rng.uniform(2.45, 2.7), rng.uniform(2.35, 2.65), 0.3),
+                    (rng.uniform(-0.06, 0.06), rng.uniform(-0.06, 0.06), rng.uniform(-0.09, 0.02)), bevel=0.07)
+        obj("cube", M["line"], (-3 + i * 0.5, 8 + i * 9, 0.62), (0.22, 3.4, 0.02), (0, 0, -0.05))
+        for _ in range(16):
+            r = rng.uniform(0.08, 0.45)
+            obj("rough", M["rock"], (-3 + i * 0.5 + rng.uniform(-6, 6), 8 + i * 9 + rng.uniform(-4.5, 4.5), 0.45), (r, r, r * 0.6), (rng.random(), rng.random(), rng.random()))
     a, _ = person(M["cloth"][2], M)
     a.location = (-2.0, 24, 0.6)
     b, _ = person(M["cloth"][1], M, 0.7)
@@ -681,8 +691,7 @@ def build_settlement():
             k = t * 3.6 + ph
             xx, yy = x - 0.33 * t, y + 1.1 * t
             p.location = (xx, yy, ground(xx, yy) + abs(math.sin(k)) * 0.04)
-            for i, hip in enumerate(legs):
-                hip.rotation_euler = (math.sin(k + i * math.pi) * 0.4, 0, 0)
+            stride(legs, k, 0.4)
         k = smooth(4.5, 12, t)
         pos = Vector((8.6, -1 + 1.1 * t, 2.1)).lerp(Vector((20, -8 + t, 17)), k)
         tgt = Vector((-3, 34, 2.4)).lerp(Vector((-14, 90, 3)), k)
@@ -714,7 +723,7 @@ def main():
     sc.render.use_persistent_data = True
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Medium High Contrast"
-    sc.view_settings.exposure = {"morning": 0.7, "storm": 1.5, "surge": 0.15, "ruins": 0.45, "settlement": 0.25}[a.shot]
+    sc.view_settings.exposure = {"morning": 0.7, "storm": 2.3, "surge": 0.15, "ruins": 0.45, "settlement": 0.25}[a.shot]
     out = ROOT / "renders" / "frames" / a.shot
     out.mkdir(parents=True, exist_ok=True)
     total = int(DUR[a.shot] * a.fps)
