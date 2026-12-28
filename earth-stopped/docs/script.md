@@ -120,7 +120,7 @@ Somebody is pouring coffee. A train pulls away from a platform. Above the city, 
 
 [H] A walking pace.
 
-[S] A people could live in permanent evening, moving east to west behind the Sun, never letting the night catch them. Though between them and that dream would lie mountains, and seas.
+[S] A people could live in permanent evening, moving west to east behind the Sun, never letting the night catch them. Though between them and that dream would lie mountains, and seas.
 
 [S] Nations might become caravans. A home might be something you carry.
 

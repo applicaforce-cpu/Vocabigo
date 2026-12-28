@@ -80,8 +80,9 @@ void main(){
       bed=mix(bed, vec3(0.62,0.56,0.45), smoothstep(-250.,0.,raw)*0.5);
       ground=mix(dm, bed*(0.75+0.5*fbm(g*330.)), smoothstep(5.,-60.,raw));
     }
-    if(green>0.) ground=mix(ground, vec3(0.045,0.13,0.045)*(0.6+0.9*fbm(g*45.)),
-                            green*smoothstep(0.42,0.62,fbm(g*7.+3.))*(1.-smoothstep(0.9,1.3,abs(lat))));
+    if(green>0.){ float veg=smoothstep(0.30,0.72, 0.55*fbm(g*7.+3.)+0.45*fbm(g*27.+11.));
+      vec3 leaf=mix(vec3(0.075,0.145,0.060), vec3(0.20,0.22,0.11), fbm(g*60.))*(0.75+0.5*fbm(g*180.));
+      ground=mix(ground, leaf, green*(0.30+0.45*veg)*(1.-smoothstep(0.9,1.3,abs(lat)))); }
     // hill shading from the elevation data
     float e=1./float(textureSize(elev,0).x);
     float hx=textureLod(elev,st+vec2(e,0.),0.).r-textureLod(elev,st-vec2(e,0.),0.).r;

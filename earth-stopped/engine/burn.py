@@ -1,4 +1,4 @@
-"""Burned-in subtitles: one line per narrated sentence, moved to the top while a graphic fills the bottom."""
+"""Burned-in subtitles: one line per narrated sentence, always at the bottom; titles keep clear of them."""
 import json, re
 from engine.core import ROOT
 
@@ -8,9 +8,14 @@ def stamp(t):
     return f"{cs // 360000}:{cs // 6000 % 60:02}:{cs // 100 % 60:02}.{cs % 100:02}"
 
 
-NUMERALS = {"one thousand six hundred and seventy": "1,670", "twenty-one kilometres": "21 kilometres",
+NUMERALS = {"one thousand six hundred and seventy": "1,670", "twenty-one kilometres": "21~kilometres",
             "twenty-four hour": "24-hour"}
 LINE = 52
+WEAK = {"a", "an", "the", "of", "from", "to", "and", "or", "in", "on", "at", "that", "than", "is"}
+
+
+def weak(a):
+    return 14 if a.split()[-1].lower() in WEAK else 0
 
 
 def two_lines(words):
@@ -20,7 +25,7 @@ def two_lines(words):
         return [text]
     def cost(i):
         a, b = " ".join(words[:i]), " ".join(words[i:])
-        return max(len(a), len(b)) - (9 if re.search(r"[,.:;?]$", a) else 0)
+        return max(len(a), len(b)) + weak(a) - (9 if re.search(r"[,.:;?]$", a) else 0)
     i = min(range(1, len(words)), key=cost)
     return [" ".join(words[:i]), " ".join(words[i:])]
 
@@ -32,16 +37,13 @@ def pages(text):
         return [two_lines(words)]
     def cost(i):
         a = " ".join(words[:i])
-        return abs(len(a) - len(text) / 2) - (22 if re.search(r"[,.:;?]$", a) else 0)
+        return abs(len(a) - len(text) / 2) + weak(a) - (22 if re.search(r"[,.:;?]$", a) else 0)
     i = min(range(2, len(words) - 1), key=cost)
     return pages(" ".join(words[:i])) + pages(" ".join(words[i:]))
 
 
 def build(film):
     sentences = json.loads((ROOT / "timing.json").read_text())["sentences"]
-    busy = [(t["in"], t["out"]) for t in film["titles"] if t["pos"][1] > 620]
-    high = [(t["in"], t["out"]) for t in film["titles"] if t["pos"][1] < 300 and t["pos"][0] > 600]
-    maps = [(s["start"], s["end"]) for s in film["scenes"] if s["type"] == "map"]
     events = []
     for s in sentences[:-1]:                          # the closing question is already on screen as a title
         text = s["text"]
@@ -52,15 +54,8 @@ def build(film):
         a = s["start"]
         for page in screens:
             b = a + (s["end"] - s["start"]) * len(" ".join(page)) / total
-            over = lambda spans: any(a < y and b > x for x, y in spans)
-            top, margin = "", 0
-            if over(maps):                            # the map carries labels top and bottom: sit just above them
-                margin = 230 if over(high) else 100 if over(busy) else 170
-            elif over(busy) and not over(high):
-                top = "{\\an8}"
-            elif over(busy):
-                margin = 280
-            events.append(f"Dialogue: 0,{stamp(a)},{stamp(b)},S,,0,0,{margin},,{top}" + "\\N".join(page))
+            line = "\\N".join(page).replace("~", " ")
+            events.append(f"Dialogue: 0,{stamp(a)},{stamp(b)},S,,0,0,0,,{line}")
             a = b
     head = """[Script Info]
 ScriptType: v4.00+

@@ -2,7 +2,7 @@
  "width": 1920,
  "height": 1080,
  "fps": 30,
- "duration": 662.79,
+ "duration": 659.79,
  "scenes": [
   {
    "type": "photo",
@@ -3566,11 +3566,11 @@
     "sun_lon": [
      [
       0,
-      104
+      92
      ],
      [
       1,
-      92
+      104
      ]
     ],
     "sun_lat": 0,
@@ -4539,7 +4539,7 @@
    "end": 648.387,
    "id": "s42",
    "t0": 642.053,
-   "t1": 662.79
+   "t1": 659.79
   },
   {
    "type": "globe",
@@ -4631,10 +4631,10 @@
     ]
    },
    "fade_out": 1.2,
-   "end": 662.79,
+   "end": 659.79,
    "id": "s42b",
    "t0": 642.053,
-   "t1": 662.79
+   "t1": 659.79
   }
  ],
  "titles": [
@@ -4710,7 +4710,7 @@
    "text": "1,670 km/h",
    "pos": [
     470,
-    670
+    660
    ],
    "size": 110,
    "in": 48.51,
@@ -4727,7 +4727,7 @@
    "text": "ground speed at the equator",
    "pos": [
     470,
-    760
+    750
    ],
    "size": 30,
    "in": 48.81,
@@ -4761,7 +4761,7 @@
    "text": "the ground stops",
    "pos": [
     960,
-    930
+    845
    ],
    "size": 46,
    "in": 75.03,
@@ -4778,7 +4778,7 @@
    "text": "faster than sound at sea level (about 1,225 km/h)",
    "pos": [
     960,
-    900
+    845
    ],
    "size": 34,
    "in": 77.49,
@@ -4795,7 +4795,7 @@
    "text": "~1,040 km/h",
    "pos": [
     440,
-    790
+    755
    ],
    "size": 110,
    "in": 91.45,
@@ -4812,7 +4812,7 @@
    "text": "London \u00b7 51.5\u00b0 N",
    "pos": [
     440,
-    880
+    845
    ],
    "size": 30,
    "in": 91.75,
@@ -4829,7 +4829,7 @@
    "text": "~840 km/h",
    "pos": [
     440,
-    790
+    755
    ],
    "size": 110,
    "in": 96.09,
@@ -4846,7 +4846,7 @@
    "text": "Oslo \u00b7 60\u00b0 N",
    "pos": [
     440,
-    880
+    845
    ],
    "size": 30,
    "in": 96.39,
@@ -4863,7 +4863,7 @@
    "text": "~0 km/h",
    "pos": [
     440,
-    790
+    755
    ],
    "size": 110,
    "in": 98.91,
@@ -4880,7 +4880,7 @@
    "text": "the poles",
    "pos": [
     440,
-    880
+    845
    ],
    "size": 30,
    "in": 99.21,
@@ -4897,7 +4897,7 @@
    "text": "speed \u00d7 cos(latitude)",
    "pos": [
     680,
-    790
+    755
    ],
    "size": 110,
    "in": 102.53,
@@ -4914,7 +4914,7 @@
    "text": "where you stand decides what hits you",
    "pos": [
     680,
-    880
+    845
    ],
    "size": 30,
    "in": 102.83,
@@ -4931,7 +4931,7 @@
    "text": "0.46 km/s",
    "pos": [
     390,
-    780
+    755
    ],
    "size": 110,
    "in": 109.34,
@@ -4948,7 +4948,7 @@
    "text": "speed at the equator",
    "pos": [
     390,
-    870
+    845
    ],
    "size": 30,
    "in": 109.64,
@@ -4965,7 +4965,7 @@
    "text": "11.2 km/s",
    "pos": [
     1530,
-    780
+    755
    ],
    "size": 110,
    "in": 111.38,
@@ -4982,7 +4982,7 @@
    "text": "needed to escape Earth",
    "pos": [
     1530,
-    870
+    845
    ],
    "size": 30,
    "in": 111.68,
@@ -4999,7 +4999,7 @@
    "text": "friction slows the wind: how fast is not precisely known",
    "pos": [
     960,
-    900
+    845
    ],
    "size": 34,
    "in": 165.63,
@@ -5016,7 +5016,7 @@
    "text": "WEST-FACING COASTS TAKE THE SEA FIRST",
    "pos": [
     960,
-    900
+    845
    ],
    "size": 40,
    "in": 184.42,
@@ -5033,7 +5033,7 @@
    "text": "near the poles the ground was barely moving",
    "pos": [
     960,
-    930
+    845
    ],
    "size": 36,
    "in": 206.73,
@@ -5050,7 +5050,7 @@
    "text": "+21 km",
    "pos": [
     390,
-    830
+    755
    ],
    "size": 110,
    "in": 245.97,
@@ -5067,7 +5067,7 @@
    "text": "equatorial radius minus polar radius",
    "pos": [
     390,
-    920
+    845
    ],
    "size": 30,
    "in": 246.27,
@@ -5083,8 +5083,8 @@
   {
    "text": "bulge exaggerated for visibility",
    "pos": [
-    1620,
-    1000
+    1600,
+    130
    ],
    "size": 26,
    "in": 242.14,
@@ -5118,7 +5118,7 @@
    "text": "SOUTHERN OCEAN",
    "pos": [
     960,
-    920
+    865
    ],
    "size": 44,
    "in": 283.33,
@@ -5151,8 +5151,8 @@
   {
    "text": "model after W. Fraczek, Esri (2010) \u00b7 rigid Earth, today's water volume",
    "pos": [
-    960,
-    1020
+    500,
+    66
    ],
    "size": 26,
    "in": 278.78,
@@ -5169,7 +5169,7 @@
    "text": "former sea floor",
    "pos": [
     960,
-    930
+    845
    ],
    "size": 38,
    "in": 311.04,
@@ -5186,7 +5186,7 @@
    "text": "solar tide \u2248 half the lunar tide",
    "pos": [
     960,
-    930
+    845
    ],
    "size": 36,
    "in": 322.09,
@@ -5203,7 +5203,7 @@
    "text": "it spins \u00b7 and it orbits",
    "pos": [
     960,
-    920
+    845
    ],
    "size": 40,
    "in": 342.8,
@@ -5220,7 +5220,7 @@
    "text": "ONLY THE SPIN STOPS",
    "pos": [
     960,
-    920
+    845
    ],
    "size": 46,
    "in": 346.25,
@@ -5237,7 +5237,7 @@
    "text": "WEST",
    "pos": [
     1700,
-    900
+    845
    ],
    "size": 40,
    "in": 355.49,
@@ -5254,7 +5254,7 @@
    "text": "EAST",
    "pos": [
     220,
-    900
+    845
    ],
    "size": 40,
    "in": 355.49,
@@ -5271,7 +5271,7 @@
    "text": "1 year",
    "pos": [
     960,
-    830
+    755
    ],
    "size": 110,
    "in": 360.99,
@@ -5288,7 +5288,7 @@
    "text": "from one sunrise to the next",
    "pos": [
     960,
-    920
+    845
    ],
    "size": 30,
    "in": 361.29,
@@ -5305,7 +5305,7 @@
    "text": "the marked city faces the same stars all year: day, then night",
    "pos": [
     960,
-    960
+    130
    ],
    "size": 34,
    "in": 376.31,
@@ -5321,8 +5321,8 @@
   {
    "text": "schematic, not a climate simulation",
    "pos": [
-    1620,
-    1000
+    1600,
+    130
    ],
    "size": 26,
    "in": 383.02,
@@ -5339,7 +5339,7 @@
    "text": "possible circulation: day side to night side",
    "pos": [
     960,
-    960
+    845
    ],
    "size": 34,
    "in": 421.66,
@@ -5356,7 +5356,7 @@
    "text": "the yearly track of the overhead Sun",
    "pos": [
     960,
-    970
+    845
    ],
    "size": 34,
    "in": 433.72,
@@ -5373,7 +5373,7 @@
    "text": "underground  \u00b7  near the new coasts  \u00b7  middle latitudes",
    "pos": [
     960,
-    940
+    845
    ],
    "size": 36,
    "in": 457.35,
@@ -5390,7 +5390,7 @@
    "text": "4.6 km/h",
    "pos": [
     640,
-    790
+    755
    ],
    "size": 110,
    "in": 498.89,
@@ -5407,7 +5407,7 @@
    "text": "speed of the sunset line at the equator: 40,075 km in one year",
    "pos": [
     640,
-    880
+    845
    ],
    "size": 30,
    "in": 499.19,
@@ -5424,7 +5424,7 @@
    "text": "THOUSANDS OF YEARS LATER",
    "pos": [
     960,
-    880
+    845
    ],
    "size": 56,
    "in": 529.66,
@@ -5441,7 +5441,7 @@
    "text": "the mantle flows: land under vanished ice sheets is still rising",
    "pos": [
     960,
-    980
+    845
    ],
    "size": 34,
    "in": 558.32,
@@ -5458,7 +5458,7 @@
    "text": "timescale unknown",
    "pos": [
     960,
-    940
+    845
    ],
    "size": 34,
    "in": 590.41,
@@ -5496,7 +5496,7 @@
    ],
    "size": 54,
    "in": 650.99,
-   "out": 662.79,
+   "out": 659.79,
    "weight": "InterDisplay-Bold",
    "color": [
     245,
@@ -5513,7 +5513,7 @@
    ],
    "size": 54,
    "in": 652.19,
-   "out": 662.79,
+   "out": 659.79,
    "weight": "InterDisplay-Bold",
    "color": [
     255,
@@ -5789,17 +5789,6 @@
    "out": 602.2
   },
   {
-   "tag": "H",
-   "text": "HYPOTHETICAL PHYSICS",
-   "color": [
-    255,
-    180,
-    90
-   ],
-   "in": 603.8,
-   "out": 615.59
-  },
-  {
    "tag": "F",
    "text": "ESTABLISHED SCIENCE",
    "color": [
@@ -5809,17 +5798,6 @@
    ],
    "in": 615.79,
    "out": 642.2
-  },
-  {
-   "tag": "H",
-   "text": "HYPOTHETICAL PHYSICS",
-   "color": [
-    255,
-    180,
-    90
-   ],
-   "in": 642.4,
-   "out": 651.24
   }
  ]
 }

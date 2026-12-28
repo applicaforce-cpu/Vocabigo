@@ -34,6 +34,7 @@ void main(){
     if(raw<0.){ vec3 bed=mix(vec3(0.22,0.16,0.11), vec3(0.50,0.40,0.27), smoothstep(-5500.,-200.,raw)+0.3*(fbm(vec3(st*180.,1.))-0.5));
       ground=mix(dm,bed,smoothstep(5.,-60.,raw)); }
     ground=pow(ground,vec3(1.35))*(0.45+1.25*sh);
+    ground*=1.-0.34*smoothstep(0.55,0.95,dot(ground,vec3(0.3,0.55,0.15)));
     float water=flood<0.001 ? smoothstep(20.,-20.,raw) : smoothstep(30.,-30.,h);
     float depth=flood<0.001 ? -raw : -h;
     vec3 sea=mix(vec3(0.02,0.17,0.25), vec3(0.004,0.022,0.085), smoothstep(0.,6000.,depth));
