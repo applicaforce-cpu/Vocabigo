@@ -37,6 +37,13 @@ def build(film_path):
         total = sum(len(" ".join(p)) for p in pages)
         a = s["start"]
         for page in pages:
+            if len(page) == 2:                       # balance the two lines, no lonely last word
+                joined = " ".join(page)
+                for width in range(len(joined) // 2, 47):
+                    even = textwrap.wrap(joined, width)
+                    if len(even) == 2:
+                        page = even
+                        break
             b = a + (s["end"] - s["start"]) * len(" ".join(page)) / total
             top = any(a < y and b > x for x, y in busy)
             events.append(f"Dialogue: 0,{stamp(a)},{stamp(b)},S,,0,0,0,,{'{' + chr(92) + 'an8}' if top else ''}"

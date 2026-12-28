@@ -107,7 +107,7 @@ shots = [
     # ---- Part 5: the same roads, a different owner
     ("More than eighty per cent", atlas("routes", [[0, 0, -4, 27, 0, 0], [1, 6, -11, 22, 3, 1]], morph=[0, 1], morph_at=[0.0, 0.3], flow_at=[0.25, 0.95]), "dip"),
     ("Under one government", photo("p15_ship", atlas("routes", [[0, 10, -9, 13, 8, 2], [1, -1, -8, 14, 2, 2]], morph=[1, 1], flow_at=[-1, -0.5])), "cut"),
-    ("Picture the capital", city([[0, 5, 30, 46, -6, 6, -60, 56], [0.3, 3, 14, 6, -6, 5, -75, 53], [0.6, 0, 7.5, -36, -11, 9, -130, 50], [1, -5, 17, -96, -20, 16, -165, 48]], rise=True, roll=0.07), "rush"),
+    ("Picture the capital", city([[0, 5, 30, 46, -6, 6, -60, 56], [0.3, 3, 14, 6, -6, 5, -75, 53], [0.6, 0, 7.5, -36, -11, 9, -130, 50], [1, -5, 17, -96, -20, 16, -165, 48]], rise=True, roll=0.07), "dip"),
     ("It might be the richest", photo("p17_greencity", city([[0, 22, 17, -118, -20, 12, -165, 50], [1, -2, 21, -122, -22, 10, -170, 50]])), "cut"),
     ("A single currency has a catch", atlas("capital", [[0, 0, -10, 24, 1, 1], [1, 4, -8, 20, 3, 2]], morph=[1, 1]), "dip"),
     ("So when a drought hits", atlas("drought", [[0, 9, -9, 19, 5, 2], [1, 7, -7, 13, 6, 3]], morph=[1, 1]), "cut"),
@@ -117,13 +117,13 @@ shots = [
     ("There is one network", photo("p11_control", crowd([[0, "crowd", "slate"], [0.3, "enclosed", "ring"]], [[0, -4, 14, 17, 0], [1, 4, 10, 14, 0]], glow=[0.05, 0.008, 0.005])), "cut"),
     ("No neighbouring state", photo("p07_dystopia", city([[0, 2, 5, -30, -8, 6, -110, 50], [1, -3, 9, -74, -20, 9, -165, 48]], alarm=1.0, blackout_at=[0.05, 0.9])), "cut"),
     ("That is the uncomfortable heart", earth([[0, 34, 30, 0.9, 0.05, 0], [1, 30, 18, 1.5, 0.02, 0]], borders="ignite", ignite_at=[0.15, 0.8]), "dip"),
-    ("The brighter version is real", photo("p12_observatory", city([[0, -8, 12, 30, -4, 8, -60, 54], [1, 4, 34, -10, -16, 10, -150, 52]])), "dip"),
+    ("The brighter version is real", photo("p12_observatory", city([[0, -8, 12, 30, -4, 8, -60, 54], [1, 4, 34, -10, -16, 10, -150, 52]])), "cut"),
     ("anywhere as a failure", photo("p13_seedvault", city([[0, -8, 12, 30, -4, 8, -60, 54], [1, 4, 34, -10, -16, 10, -150, 52]])), "cut"),
     ("Which one you get", chamber([[0, 8, 7, 10, 1, -8], [1, -8, 11, 12, 0, -9]], fill=(-2, -2, -2, -2)), "cut"),
     ("Today, if you cannot live", earth([[0, 30, 5, 1.7, 0.05, 0], [1, 34, 30, 1.25, 0.06, 0]], borders="static", arcs_at=[0.15, 0.85], heat=0.5), "dip"),
     ("In a world with one country, you could", earth([[0, 20, 40, 1.3, 0.06, 0], [1, 10, -5, 1.8, 0.03, 0]], borders="gone", unity=1.0, arcs_at=[0.05, 0.6], heat=0.7), "cut"),
     ("So a well-meaning government", city([[0, 14, 19, -108, -20, 12, -165, 50], [1, -8, 13, -124, -20, 14, -168, 48]], alarm_at=[0.45, 0.95]), "dip"),
-    ("If humanity became one country", earth([[0, 10, -25, 3.0, 0.0, -0.16], [1, 8, -48, 4.4, 0.0, -0.26]], borders="gone", unity=1.0, heat=0.35, sun=-140), "dip"),
+    ("If humanity became one country", earth([[0, 10, -25, 3.6, -0.17, -0.16], [1, 8, -48, 4.6, -0.21, -0.26]], borders="gone", unity=1.0, heat=0.35, sun=-140), "dip"),
 ]
 
 starts = [0.0] + [round(max(at(s[0]) - 0.3, 0) * FPS) / FPS for s in shots[1:]]
@@ -177,7 +177,7 @@ add("ledger", at("In your new chamber") + 0.6, at("Entire nations") + 4.5, title
     source="Calculated from UN World Population Prospects 2024")
 stat("In 2025, the world spent", "eleventh annual rise", value=2.887, decimals=3, prefix="$", suffix=" tn", label="world military spending, 2025", source="SIPRI, April 2026")
 stat("It comes to roughly", value=350, prefix="≈ $", label="for every person alive", source="$2.887 tn ÷ 8.2 bn people")
-add("bars", *span("According to the World Inequality", "Inside a single country", 1.5), top=True, title="SHARE OF GLOBAL WEALTH",
+add("bars", *span("According to the World Inequality", "Inside a single country", 1.5), top=True, x=1150, width=730, title="SHARE OF GLOBAL WEALTH",
     rows=[["Richest 10%", 75, "≈ 75%"], ["Middle 40%", 23, "≈ 23%"], ["Poorest 50%", 2, "≈ 2%"]], source="World Inequality Report 2026")
 stat("Already, about three hundred", "under four per cent", value=304, suffix=" m", label="international migrants: about 3.7% of humanity", source="United Nations, mid-2024 estimate")
 stat("More than eighty per cent", value=80, prefix="> ", suffix="%", label="of world trade by volume travels by sea", source="UNCTAD · routes shown are illustrative")

@@ -34,7 +34,7 @@ void main(){
   float cl=fbm(vec3(d.x/(d.y+0.12),d.z/(d.y+0.12),time*0.03)*1.4);
   c+=vec3(0.10,0.055,0.045)*smoothstep(0.48,0.85,cl)*smoothstep(0.0,0.1,d.y)*(1.-smoothstep(0.2,0.6,d.y));
   // moon
-  vec3 m=normalize(vec3(-0.42,0.30,-1.0)); float md=distance(d,m);
+  vec3 m=normalize(vec3(-0.42,0.21,-1.0)); float md=distance(d,m);
   c+=vec3(1.0,0.93,0.85)*smoothstep(0.0262,0.0250,md)*(0.55+0.45*fbm(d*90.))*1.1;
   c+=vec3(0.5,0.45,0.45)*exp(-md*26.)*0.25;
   // searchlights

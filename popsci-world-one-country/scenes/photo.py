@@ -48,7 +48,7 @@ def depth_of(path):
     d = s.run(None, {s.get_inputs()[0].name: x.transpose(2, 0, 1)[None].astype("f4")})[0][0]
     d = ((d - d.min()) / (np.ptp(d) + 1e-6) * 255).astype(np.uint8)
     from PIL import ImageFilter
-    res = Image.fromarray(d).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(3))
+    res = Image.fromarray(d).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(9))
     res.save(out)
     return res
 
@@ -76,9 +76,9 @@ class Scene:
         r.scene_fbo.use()
         r.ctx.disable(moderngl.BLEND | moderngl.DEPTH_TEST)
         e = ease(u, -0.15, 1.15) - 0.5
-        dx = p.get("pan", 0.045) * e
-        put = dict(shift=(dx, 0.012 * np.sin(u * 3.1)), zoom=1.07 + p.get("push", 0.10) * (e + 0.5), time=t,
-                   rain=p.get("rain", 0.0), dust=p.get("dust", 1.0), img_aspect=a.width / a.height, aspect=r.w / r.h)
+        dx = p.get("pan", 0.011) * e
+        put = dict(shift=(dx, 0.003 * np.sin(u * 3.1)), zoom=1.07 + p.get("push", 0.10) * (e + 0.5), time=t,
+                   rain=p.get("rain", 0.0), dust=p.get("dust", 0.3), img_aspect=a.width / a.height, aspect=r.w / r.h)
         for k, v in put.items():
             if k in self.prog:
                 self.prog[k].value = v

@@ -133,5 +133,5 @@ class Scene:
         alpha = 0.55 + 0.25 * np.sin(t * 2.0 + self.phase * 3)
         self.stage.points(cam, pos, np.column_stack([rgb, alpha]), 0.095)
         refl = pos * (1, -1, 1)
-        self.stage.points(cam, refl[::2], np.column_stack([rgb, alpha * 0.12])[::2], 0.16)
+        self.stage.points(cam, refl[::2], np.column_stack([rgb, alpha * 0.12 * np.clip(1 - pos[:, 1] / 2.5, 0, 1)])[::2], 0.16)
         return 0.0
