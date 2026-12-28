@@ -95,6 +95,8 @@ shots = [
     ("According to the World Inequality", ("wealth", {"split_at": [0.25, 0.75]}), "dip"),
     ("Inside a single country", ("wealth", {"split_at": [-2, -1], "cam": [[0, 14, 6, 14, 2.5], [1, -2, 11, 19, 2]]}), "cut"),
     ("A world tax is proposed", atlas("tax", [[0, -6, -10, 24, 0, 2], [1, 5, -7, 21, 2, 1]], morph=[1, 1]), "dip"),
+    ("Richer regions would pay", photo("p14_powerplant", atlas("tax", [[0, -6, -10, 24, 0, 2], [1, 5, -7, 21, 2, 1]], morph=[1, 1])), "cut"),
+    ("In the old North", atlas("tax", [[0, -6, -10, 24, 0, 2], [1, 5, -7, 21, 2, 1]], morph=[1, 1]), "cut"),
     ("There is a real promise", photo("p05_queue", city([[0, 10, 7, -20, 1, 5, -70, 50], [0.5, 5, 9, -48, -8, 6, -110, 50], [1, -2, 13, -74, -16, 8, -140, 50]])), "cut"),
     ("And then people start to move", atlas("migration", [[0, 0, -3, 28, 0, 0], [1, -3, -9, 23, 0, 0]], morph=[0, 1], morph_at=[0.05, 0.45], flow_at=[0.4, 0.95]), "dip"),
     ("Now remove every border", earth([[0, 8, 20, 1.6, 0.0, 0], [1, 40, 8, 0.8, 0.08, 0.06]], borders="gone", unity=1.0, arcs_at=[0.1, 0.8], heat=0.8), "cut"),
