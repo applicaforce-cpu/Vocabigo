@@ -1695,10 +1695,10 @@
    "end": 481.4,
    "transition": "cut",
    "params": {
-    "image": "12_caravan",
-    "gain": 0.85,
+    "image": "14_new_continent",
+    "gain": 1.05,
     "pan": 0.045,
-    "push": 0.12,
+    "push": 0.14,
     "dust": 0.25
    }
   },
