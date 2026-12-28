@@ -78,6 +78,7 @@
     <div id="settings"><div id="setTitle" style="font-size:22px;margin-bottom:6px">Settings</div>
       <button class="tg" data-s="sound">Sound: on</button>
       <button class="tg" data-s="vib">Vibration: on</button>
+      <button class="tg" data-s="nums">Hit numbers: on</button>
       <button class="tg" id="rst">↻ Restart level</button>
       <button class="tg" data-s-open="privacy" id="prvBtn" style="background:linear-gradient(180deg,rgba(80,100,135,.5),rgba(22,32,52,.78));color:#fff;border:2px solid color-mix(in srgb,var(--acc2) 60%,transparent);min-width:230px;font-weight:600;font-size:16px">🔒 Privacy Policy</button>
       <button class="tg" id="wipe" style="background:linear-gradient(180deg,#ff6b6b,#b3261e);color:#fff">🗑 Erase game data</button>
@@ -543,7 +544,7 @@ const sfx={
   win(){ [523,659,784,1047].forEach((f,i)=>tone(f,f,0.14,'square',0.08,i*0.11)); },
   finish(){ [523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,f,0.16,'square',0.08,i*0.12)); }
 };
-const settings={sound:true,vib:true,shake:true};
+const settings={sound:true,vib:true,shake:true,nums:true};
 try{ Object.assign(settings,JSON.parse(localStorage.getItem('bz_set')||'{}')); }catch(e){}
 function saveSettings(){ try{ localStorage.setItem('bz_set',JSON.stringify(settings)); }catch(e){} }
 function vibrate(ms){ if(!settings.vib) return;
@@ -704,7 +705,7 @@ document.getElementById('lvl').addEventListener('click',()=>{ audio(); buildLeve
 document.getElementById('lvClose').addEventListener('click',()=>{ lvEl.style.display='none'; });
 const setEl=document.getElementById('settings');
 (function(){ let n=0,tm=0; document.getElementById('setTitle').addEventListener('click',()=>{ n++; clearTimeout(tm); tm=setTimeout(()=>{ n=0; },1500); if(n>=7){ n=0; dev=!dev; try{ localStorage.setItem('bz_dev',dev?'1':'0'); }catch(e){} const t=document.getElementById('setTitle'); t.textContent=dev?'Secret level unlocked':'Secret level locked'; setTimeout(()=>{ t.textContent='Settings'; },1800); } }); })();
-function labels(){ document.querySelectorAll('.tg[data-s]').forEach(b=>{ const k=b.dataset.s; const n={sound:'Sound',vib:'Vibration',shake:'Screen shake'}[k]; b.textContent=n+': '+(settings[k]?'on':'off'); }); }
+function labels(){ document.querySelectorAll('.tg[data-s]').forEach(b=>{ const k=b.dataset.s; const n={sound:'Sound',vib:'Vibration',shake:'Screen shake',nums:'Hit numbers'}[k]; b.textContent=n+': '+(settings[k]?'on':'off'); }); }
 document.getElementById('setBtn').addEventListener('click',()=>{ audio(); labels(); setEl.style.display='flex'; if(state==='play'&&!paused) setPaused(true); });
 document.querySelectorAll('.tg[data-s]').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.s; settings[k]=!settings[k]; saveSettings(); labels(); if(k==='vib'&&settings.vib) vibrate(30); }));
 document.getElementById('setClose').addEventListener('click',()=>{ setEl.style.display='none'; });
@@ -979,6 +980,7 @@ function draw(now){
       ctx.drawImage(spr,x*cell-off,y*cell-off); ctx.globalAlpha=1;
       if(isX){ ctx.fillStyle='#FFE082'; ctx.font='900 '+Math.round(cell*0.78)+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('×3',x*cell+cell/2,y*cell+cell*0.55); }
       if(isB){ ctx.fillStyle=(Math.sin(now/120+x)>0)?'#FFB300':'#FF5722'; ctx.beginPath(); ctx.arc(x*cell+cell/2,y*cell+cell*0.55,cell*0.26,0,6.283); ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=Math.max(1,cell*0.07); ctx.beginPath(); ctx.moveTo(x*cell+cell*0.6,y*cell+cell*0.32); ctx.lineTo(x*cell+cell*0.75,y*cell+cell*0.18); ctx.stroke(); }
+      if(settings.nums&&hp[y][x]>=2&&!isX&&!isB){ const fs=Math.round(cell*0.58); ctx.font='900 '+fs+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; const tx=x*cell+cell/2, ty=y*cell+cell*0.54; ctx.lineWidth=Math.max(2,cell*0.14); ctx.strokeStyle='rgba(0,0,0,0.75)'; ctx.strokeText(hp[y][x],tx,ty); ctx.fillStyle=f?'#222':'#fff'; ctx.fillText(hp[y][x],tx,ty); }
       if(o>hp[y][x]&&!f){ ctx.fillStyle='rgba(0,0,0,'+(0.2*(o-hp[y][x]))+')'; const g=Math.max(1,cell*0.08); shapePath(ctx,x*cell+g,y*cell+g,cell-2*g,cell-2*g); ctx.fill(); }
       if(neon&&!f&&Math.sin(now/90+x*13.7+y*7.1)>0.96){ ctx.strokeStyle='rgba(255,255,255,0.9)'; ctx.lineWidth=Math.max(1,cell*0.07); ctx.beginPath(); const bx=x*cell,by=y*cell; ctx.moveTo(bx+cell*0.2,by+cell*0.3); ctx.lineTo(bx+cell*0.45,by+cell*0.55); ctx.lineTo(bx+cell*0.35,by+cell*0.6); ctx.lineTo(bx+cell*0.8,by+cell*0.8); ctx.stroke(); }
     }
