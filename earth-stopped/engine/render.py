@@ -67,7 +67,8 @@ def frame(cfg, r, objs, text, i, n):
     if sc["type"] not in objs:
         objs[sc["type"]] = importlib.import_module(f"scenes.{sc['type']}").Scene(r)
     obj = objs[sc["type"]]
-    local, dur = t - sc["start"], sc["end"] - sc["start"]
+    t0 = sc.get("t0", sc["start"])              # a shot cut in two keeps one timeline for its keyframes
+    local, dur = t - t0, sc.get("t1", sc["end"]) - t0
     direct = getattr(obj, "direct", False)
     if direct:
         img, flash = obj.frame(local, sc["params"], dur), 0.0

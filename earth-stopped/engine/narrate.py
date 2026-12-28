@@ -12,7 +12,7 @@ from engine.core import ROOT
 from engine.audio import SR, filt, load_voice
 
 VOICE, SPEED = "bm_george", 0.965
-SAY = {}
+SAY = {"Witold Fraczek": "Veetold Frahnchek"}   # spoken form only
 # deliberate silences after these sentences (seconds added)
 PAUSE = {"Not slows.": 0.6, "Stops.": 2.2, "You.": 1.6, "They won't.": 1.8, "Look up.": 1.6, "A walking pace.": 1.4}
 

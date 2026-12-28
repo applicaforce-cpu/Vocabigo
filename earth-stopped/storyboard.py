@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 S = json.loads((ROOT / "timing.json").read_text())
 T = [s["start"] for s in S["sentences"]]
-END = S["duration"]
+END = round(T[-1] + 11.8, 2)        # the closing question stays up as a ~12 s end screen
 
 shots, titles = [], []
 
@@ -61,7 +61,7 @@ shot(12, "globe", {"lon": k((0, -70), (1, 10)), "lat": k((0, 30), (1, 12)), "dis
 titles.append({"text": "WHAT IF EARTH STOPPED SPINNING?", "pos": [960, 870], "size": 66, "in": round(T[12] - 2.4, 2),
                "out": round(T[12] + 0.6, 2), "weight": "InterDisplay-Bold", "color": [245, 238, 228], "track": 9})
 title("WEST  →  EAST", 13, 13, (390, 560), 44, color=BLUE, track=10)
-figure("1,670 km/h", "rotational speed of the ground at the equator", 13, 15, 400, 670, dt=4.5)
+figure("1,670 km/h", "ground speed at the equator", 13, 15, 470, 670, dt=4.5)
 
 # ---- inertia
 shot(14, "photo", photo(4, pan=0.03, push=0.11), transition="dip")
@@ -76,10 +76,10 @@ title("faster than sound at sea level (about 1,225 km/h)", 20, 20, (960, 900), 3
 shot(21, "globe", {"lon": k((0, 8), (1, -4)), "lat": k((0, 8), (0.3, 42), (0.6, 56), (0.85, 74), (1, 60)),
                    "dist": k((0, 3.2), (0.35, 2.35), (0.85, 2.5), (1, 3.4)), "sun_lon": 25, "bands": k((0, 0), (0.12, 1), (1, 1)),
                    "tx": 0.22, "cloud": k((0, 0), (1, 6))})
-figure("~1,040 km/h", "London · 51.5° N", 23, 23, 380)
-figure("~835 km/h", "Oslo · 60° N", 24, 24, 380)
-figure("~0 km/h", "the poles", 25, 25, 380)
-figure("speed × cos(latitude)", "where you stand decides what hits you", 26, 26, 560)
+figure("~1,040 km/h", "London · 51.5° N", 23, 23, 440)
+figure("~840 km/h", "Oslo · 60° N", 24, 24, 440)
+figure("~0 km/h", "the poles", 25, 25, 440)
+figure("speed × cos(latitude)", "where you stand decides what hits you", 26, 26, 680)
 shot(27, "globe", {"lon": k((0, 70), (1, 96)), "lat": 8, "dist": k((0, 2.7), (0.5, 4.4), (1, 3.6)), "sun_lon": 40,
                    "wind": k((0, 0.5), (1, 0.9)), "fov": 40, "ty": k((0, -0.3), (1, 0.05)), "cloud": k((0, 5), (1, 20))})
 figure("0.46 km/s", "speed at the equator", 27, 29, 390, 780, dt=1.0)
@@ -105,7 +105,7 @@ shot(50, "globe", {"lon": k((0, -30), (1, -5)), "lat": k((0, 25), (1, 18)), "dis
 # ---- the oceans
 shot(55, "globe", {"lon": 0, "lat": 0, "dist": 4.0, "fov": 34, "sun_lon": -35, "sun_lat": 8, "bulge": k((0, 0), (0.18, 0), (0.45, 0.10), (1, 0.10)),
                    "refcircle": k((0, 0), (0.12, 1), (1, 1)), "cloud": k((0, 0), (1, 14))}, transition="dip")
-figure("+21 km", "equatorial radius minus polar radius", 57, 59, 330, 830, dt=1.5)
+figure("+21 km", "equatorial radius minus polar radius", 57, 59, 390, 830, dt=1.5)
 title("bulge exaggerated for visibility", 56, 60, (1620, 1000), 26, track=1)
 shot(61, "map", {"flood": k((0, 0), (0.08, 0), (0.62, 1), (1, 1)), "tilt": k((0, 12), (0.5, 36), (1, 26)), "zoom": k((0, 0.9), (0.4, 1.0), (1, 1.12))},
      transition="dip")
@@ -181,9 +181,13 @@ shot(140, "globe", {"lon": k((0, -20), (1, 20)), "lat": k((0, 20), (1, 12)), "di
                     "spin": k((0, -20), (1, 14)), "cloud": k((0, -17), (1, 17))}, transition="dip")
 shot(143, "globe", {"lon": 0, "lat": k((0, 2), (1, 6)), "dist": k((0, 2.2), (0.6, 3.4), (1, 4.6)), "fov": 40,
                     "sun_lon": k((0, 137), (0.5, 122), (1, 100)), "sun_lat": k((0, 14), (1, 10)), "spin": k((0, 0), (1, 16)),
-                    "cloud": k((0, 0), (1, 16)), "ty": k((0, -0.5), (0.6, 0.12), (1, 0.18))}, fade_out=2.4)
-title("IF YOU ONLY HAD ONE SUNRISE A YEAR,", 146, 146, (960, 850), 54, "InterDisplay-Bold", track=7, hold=2.6)
-title("WHO WOULD YOU WANT BESIDE YOU?", 146, 146, (960, 930), 54, "InterDisplay-Bold", AMBER, 7, dt=1.2, hold=2.6)
+                    "cloud": k((0, 0), (1, 16)), "ty": k((0, -0.5), (0.6, 0.12), (1, 0.18))}, fade_out=1.2)
+title("IF YOU ONLY HAD ONE SUNRISE A YEAR,", 146, 146, (960, 850), 54, "InterDisplay-Bold", track=7, hold=END - S["sentences"][146]["end"])
+title("WHO WOULD YOU WANT BESIDE YOU?", 146, 146, (960, 930), 54, "InterDisplay-Bold", AMBER, 7, dt=1.2, hold=END - S["sentences"][146]["end"])
+
+# one extra angle on the greenhouses so the settlement never sits for more than 15 s
+shot(110, "photo", photo(8, pan=0.03, push=0.08, zoom=1.3, centre=(0.10, 0.02)), id="s31c")
+shots.sort(key=lambda s: s["start"])
 
 n = 0
 for i, s in enumerate(shots):
@@ -191,6 +195,66 @@ for i, s in enumerate(shots):
     if "id" not in s:                     # inserted shots carry their own id, so cached neighbours keep theirs
         s["id"] = f"s{n:02d}"
         n += 1
+
+
+
+def scaled(v, f=1.0, add=0.0):
+    return [[u, x * f + add] for u, x in v] if isinstance(v, list) else v * f + add
+
+
+def cut(sentence, lead=0.35, **change):
+    """Hard cut to a new framing inside a long shot. key=(factor, offset)."""
+    t = round(at(sentence, lead), 3)
+    i = next(j for j, s in enumerate(shots) if s["start"] < t < s["end"])
+    a = shots[i]
+    b = dict(a, start=t, id=a["id"] + "b", params=dict(a["params"]))
+    b.pop("transition", None)
+    b.pop("fade_in", None)
+    a.pop("fade_out", None)
+    a.setdefault("t0", a["start"])
+    a.setdefault("t1", a["end"])
+    b["t0"], b["t1"] = a["t0"], a["t1"]
+    a["end"] = t
+    for key, (f, add) in change.items():
+        default = {"dist": 3.2, "zoom": 1.0}.get(key, 0.0)
+        b["params"][key] = scaled(b["params"].get(key, default), f, add)
+    shots.insert(i + 1, b)
+
+
+def give(shot_id, **params):
+    for s in shots:
+        if s["id"] == shot_id:
+            s["params"] = dict(s["params"], **params)
+
+
+# a planet that no longer turns cannot keep drawing cyclones
+for s in shots:
+    if s["type"] == "globe" and T[68] - 1 <= s["start"] <= T[128]:
+        s["params"]["calm"] = 1.0
+give("s16", calm=k((0, 0), (0.25, 0), (0.8, 1), (1, 1)))     # "the winds die down"
+give("s27", calm=k((0, 0), (0.15, 0), (0.55, 1), (1, 1)))    # "hurricanes could not form"
+
+cut(13, dist=(0.74, 0), lon=(1, 14))
+cut(23, dist=(0.82, 0), lon=(1, 8))
+cut(26, dist=(1.25, 0))
+cut(33, dist=(1.35, 0), lon=(1, 16))
+cut(40, dist=(0.76, 0), lon=(1, -18))
+cut(44, dist=(0.8, 0))
+cut(53, dist=(0.72, 0), lon=(1, 14))
+cut(58, dist=(1.22, 0))
+cut(62, zoom=(1.22, 0))
+cut(63, zoom=(0.82, 0))
+cut(65, zoom=(1.2, 0))
+cut(82, pan=(1, 0.45))
+cut(89, dist=(1.3, 0), lon=(1, -12))
+cut(95, dist=(0.76, 0))
+cut(99, dist=(0.75, 0))
+cut(106, dist=(0.8, 0), lon=(1, -10))
+cut(123, pan=(1, 0.5))
+cut(127, dist=(0.78, 0), lon=(1, 14))
+cut(130, lead=-0.1, dist=(0.8, 0))
+cut(142, dist=(0.72, 0), lon=(1, 12))
+cut(145, dist=(1.0, 0), lon=(1, 0))
 
 LABEL = {"F": ["ESTABLISHED SCIENCE", [110, 215, 190]], "H": ["HYPOTHETICAL PHYSICS", [255, 180, 90]],
          "S": ["SPECULATIVE RECONSTRUCTION", [205, 150, 255]]}

@@ -21,7 +21,7 @@ D_M = 21385.0
 
 BAKE_FS = """
 #version 410
-in vec2 uv; out vec4 o;
+in vec2 uv; out vec4 o; uniform float swirl;
 """ + NOISE_GLSL + """
 const float PI=3.14159265;
 void main(){
@@ -32,7 +32,7 @@ void main(){
   for(int i=0;i<14;i++){
     float a=hash(vec3(float(i),2.,5.))*6.2832, b=(hash(vec3(float(i),7.,1.))-0.5)*2.2;
     vec3 c=vec3(cos(b)*sin(a), sin(b), cos(b)*cos(a));
-    float d=distance(n,c), t=5.0*exp(-d*d*22.)*sign(b+0.001);
+    float d=distance(n,c), t=swirl*5.0*exp(-d*d*22.)*sign(b+0.001);
     p=p*cos(t)+cross(c,p)*sin(t)+c*dot(c,p)*(1.-cos(t));
   }
   vec3 w=vec3(fbm(p*3.1),fbm(p*3.1+5.2),fbm(p*3.1+9.7));
@@ -47,7 +47,8 @@ void main(){
 PLANET_FS = """
 #version 410
 in vec2 uv; out vec4 o;
-uniform sampler2D day, night, elev, clouds;
+uniform sampler2D day, night, elev, clouds, calmclouds;
+uniform float calm;
 uniform vec3 cam_pos, cam_r, cam_u, cam_f, sun, moonpos;
 uniform float tanf, aspect, time, spin, cloudrot, flood, sealevel, squash, bands, path, moon, green, westcoast, resy, heat;
 uniform vec2 shift;
@@ -67,7 +68,8 @@ float height(vec2 st, float lat){ float c=cos(lat); return textureLod(elev,st,0.
 float cloudAt(vec3 n){
   float a=-cloudrot; n.xz=mat2(cos(a),sin(a),-sin(a),cos(a))*n.xz;
   vec2 st=vec2(atan(n.x,n.z)/(2.*PI)+0.5, 0.5-asin(clamp(n.y,-1.,1.))/PI);
-  return textureLod(clouds,st,max(0.,log2(length(cam_pos)-0.98)+0.6)).r;
+  float l=max(0.,log2(length(cam_pos)-0.98)+0.6);
+  return mix(textureLod(clouds,st,l).r, textureLod(calmclouds,st,l).r, calm);
 }
 void main(){
   vec2 p=(uv*2.-1.-shift)*vec2(aspect,1.)*tanf;
@@ -230,7 +232,8 @@ class Scene:
         self.elev.filter = (moderngl.LINEAR, moderngl.LINEAR)
         self.elev.repeat_y = False
         self.sea = np.load(HI / "sea_levels.npy")
-        self.clouds = self.bake()
+        self.clouds = self.bake(1.0)
+        self.calmclouds = self.bake(0.0)   # no rotation, no cyclones
         self.line = r.program(LINE_VS, LINE_FS)
         corner = ctx.buffer(np.array([0, -1, 1, -1, 0, 1, 1, 1], "f4").tobytes())
         self.lbuf = ctx.buffer(reserve=40000 * 40)
@@ -242,12 +245,13 @@ class Scene:
         self.w_h = rng.uniform(1.012, 1.075, n)
         self.w_ph = rng.random(n)
 
-    def bake(self):
+    def bake(self, swirl):
         ctx = self.r.ctx
         prog = self.r.program(FULLSCREEN_VS, BAKE_FS)
         tex = ctx.texture((4096, 2048), 3)
         fbo = ctx.framebuffer([tex])
         fbo.use()
+        prog["swirl"].value = swirl
         ctx.disable(moderngl.BLEND | moderngl.DEPTH_TEST)
         self.r.fullscreen(prog)
         tex.build_mipmaps()
@@ -289,13 +293,13 @@ class Scene:
         ctx.disable(moderngl.BLEND | moderngl.DEPTH_TEST)
         uni = dict(cam, sun=tuple(sun), time=t, spin=np.radians(g("spin", 0)), cloudrot=np.radians(g("cloud", 0)),
                    flood=flood, sealevel=sealevel, squash=g("bulge", 0), bands=g("bands", 0), path=g("path", 0),
-                   moon=g("moon", 0), green=g("green", 0), westcoast=g("westcoast", 0), heat=g("heat", 0), resy=float(r.h),
+                   calm=g("calm", 0), moon=g("moon", 0), green=g("green", 0), westcoast=g("westcoast", 0), heat=g("heat", 0), resy=float(r.h),
                    moonpos=tuple(xyz(g("moon_lon", 60), 8) * 2.1))
         for k, v in uni.items():
             if k in pr:
                 pr[k].value = v
         for i, (name, tex) in enumerate((("day", self.day), ("night", self.night), ("elev", self.elev),
-                                         ("clouds", self.clouds))):
+                                         ("clouds", self.clouds), ("calmclouds", self.calmclouds))):
             tex.use(i)
             pr[name].value = i
         r.fullscreen(pr)
