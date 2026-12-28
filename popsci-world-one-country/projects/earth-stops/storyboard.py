@@ -113,7 +113,7 @@ shots = [
     ("Now travel forward", globe(move([75, 0, 5.0, 0, 0], [75, 0, 3.6, 0, 0]), drain=move([1], [1])), "dip", IMG),
     ("No science can tell us", globe(move([75, 0, 3.6, 0, 0], [80, -8, 2.6, 0, 0]), drain=move([1], [1])), "cut", IMG),
     ("There are roads across", photo("14_new_continent", gain=1.05, push=0.14), "cut", IMG),
-    ("There are songs", photo("10_underground", gain=1.1, pan=0.04, push=0.06), "dip", IMG),
+    ("There are songs", photo("15_ceremony", gain=1.2, pan=0.03, push=0.12), "dip", IMG),
     ("A child asks", photo("07_balcony_sun", gain=0.6, pan=0.05, push=0.18), "cut", IMG),
     ("It meant, she explains", photo("09_frozen_dark", gain=1.2, pan=0.04, push=0.1), "cut", IMG),
     ("The child does not quite", photo("13_evening_camp", gain=0.8, pan=-0.05, push=0.1), "cut", IMG),

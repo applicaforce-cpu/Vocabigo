@@ -1709,10 +1709,10 @@
    "end": 487.03333333333336,
    "transition": "dip",
    "params": {
-    "image": "10_underground",
-    "gain": 1.1,
-    "pan": 0.04,
-    "push": 0.06,
+    "image": "15_ceremony",
+    "gain": 1.2,
+    "pan": 0.03,
+    "push": 0.12,
     "dust": 0.25
    }
   },
