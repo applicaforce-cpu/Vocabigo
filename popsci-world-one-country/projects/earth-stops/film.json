@@ -1879,8 +1879,22 @@
   },
   {
    "id": "s73",
-   "type": "globe",
+   "type": "photo",
    "start": 541.3,
+   "end": 545.4333333333333,
+   "transition": "dip",
+   "params": {
+    "image": "17_window_morning",
+    "gain": 1.1,
+    "pan": 0.035,
+    "push": 0.12,
+    "dust": 0.5
+   }
+  },
+  {
+   "id": "s74",
+   "type": "globe",
+   "start": 545.4333333333333,
    "end": 562.5,
    "transition": "dip",
    "params": {
@@ -3413,6 +3427,12 @@
    "at": 540.65,
    "gain": 0.09,
    "pan": -0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 544.7833333333333,
+   "gain": 0.09,
+   "pan": 0.4
   },
   {
    "fx": "pings",

@@ -124,10 +124,12 @@ shots = [
     ("And the Sun is rising", photo("n1_orbital_sunrise", gain=1.3, pan=0.03, push=0.05, dust=0.0), "cut", "NASA · EARTH FROM THE SPACE STATION"),
     ("In truth, the ground", globe(move([0, 20, 3.0, 0, 0], [0, 20, 3.6, 0, 0]), sun=move([75, 10], [75, 10]), spin=move([-40], [30])), "dip", None),
     ("It gives us our mornings", photo("01_city_dawn", gain=1.15, pan=0.05, push=0.18), "dip", None),
-    ("So tomorrow", globe(move([0, 15, 3.6, 0, 0], [15, 12, 5.0, 0, 0.12]), sun=move([70, 8], [70, 8]), spin=move([-20], [25])), "dip", None),
+    ("So tomorrow", photo("17_window_morning", gain=1.1, pan=0.035, push=0.12, dust=0.5), "dip", None),
+    (("So tomorrow", 0.6), globe(move([0, 15, 3.6, 0, 0], [15, 12, 5.0, 0, 0.12]), sun=move([70, 8], [70, 8]), spin=move([-20], [25])), "dip", None),
 ]
 
-starts = [0.0] + [round(max(at(s[0]) - 0.3, 0) * FPS) / FPS for s in shots[1:]]
+starts = [0.0] + [round(max(at(*s[0]) - 0.3, 0) * FPS) / FPS if isinstance(s[0], tuple)
+                  else round(max(at(s[0]) - 0.3, 0) * FPS) / FPS for s in shots[1:]]
 ends = starts[1:] + [DURATION]
 scenes, overlays = [], []
 
