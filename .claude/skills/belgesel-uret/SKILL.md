@@ -29,6 +29,13 @@ Referans kalite, `popsci-world-one-country/` motoruyla üretilen "What If the En
 ## 2. Görsel araştırma ve plan
 Tarz: **National Geographic**; gerçekçi, sinematik, derinlikli. Koyu ama boğucu değil: lacivert gölgeler, sıcak amber ışık. Çizgi film, neon, "yapay zekâ havası" yok.
 
+**Gerçekçilik zorunlu.** Sahneler çekilmiş bir belgesel gibi görünmeli:
+- İnsan, mekân, doğa ve olay anlatan planlar **gerçek video ya da gerçekçi fotoğraf** olur. Işık noktaları, parçacık figürleri, nokta haritalar ve basit 3B bloklar bunların yerine geçmez; yalnız veri ve harita anlatımında kullanılır.
+- Soyut grafik planları toplam sürenin yaklaşık üçte birini geçmesin; art arda ikiden fazla soyut plan koyma.
+- Fotoğraf gerçekliği: doğal ışık ve gölge, doğru ölçek, atmosfer derinliği, ön-orta-arka plan, gerçek doku. Plastik yüzey, tekrar eden bina, bozuk yüz ya da el varsa plan reddedilir.
+- Görsel prompt'ları "photorealistic documentary photograph, National Geographic style, natural light, 35mm lens" kalıbıyla yaz.
+- Önizlemede her plana sor: "Bu gerçek bir belgesel karesi gibi mi?" Değilse arşivden bul ya da kullanıcıdan iste. Gerçekçi karşılığı bulunamayan planları onaya giderken açıkça listele; sessizce şemayla doldurma.
+
 Her plan için sırayla dene:
 1. **Ücretsiz arşiv:** NASA, Wikimedia Commons (PD, CC0, CC BY), Pexels. Önce gerçek video, sonra yüksek çözünürlüklü fotoğraf (en az 1920 px). Her dosyanın bağlantısı, yazarı ve lisansı `sources.md`'ye. Belirsiz lisans yok; CC BY atfı açıklamaya girer.
 2. **Motorla üret:** 3B Dünya, harita ve veri, meclis, parçacık, şehir. Yalnız gerçekçi duruyorsa; yapay duracaksa üretme.
