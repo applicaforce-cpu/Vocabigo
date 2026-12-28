@@ -1,5 +1,6 @@
 """A supplied still turned into a moving shot: estimated depth, real parallax, rain/dust and light."""
 import numpy as np
+from scipy import ndimage
 import moderngl
 from PIL import Image
 from engine.core import ROOT, FULLSCREEN_VS, NOISE_GLSL, ease
@@ -132,14 +133,23 @@ def masks(path, spec, dep):
     def soft(a, radius):
         return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius))
 
-    leaves = ((g - b > spec.get("gb", 0.035)) & (g > r * spec.get("gr", 0.90)) & (g < 0.80)).astype(np.float32)
+    # foliage is far more saturated than stone, even when it turns olive or gold
+    leaves = (((g - b) > spec.get("sat", 0.30) * np.maximum(g, 0.05)) & (g > r * spec.get("gr", 0.88))
+              & (g < 0.80)).astype(np.float32)
     leaves = leaves * (area(spec["leaves"]) if spec.get("leaves") else 1.0)
     if spec.get("still"):
         leaves = leaves * (1 - area(spec["still"]))
     water = area(spec.get("water", [])) * ((b - g > -0.035) | (r + g + b > 1.55)) if spec.get("water") else np.zeros((h, w))
     far = np.asarray(dep.resize((w, h)), np.float32) / 255
-    sky = ((far < 0.06) & (r + g + b > 0.9)).astype(np.float32)
-    sky[int(h * spec.get("horizon", 0.55)):] = 0
+    # sky: smooth, distant and connected to the top edge. Far-off buildings have windows, so they fail "smooth".
+    lum = x @ (0.299, 0.587, 0.114)
+    mean = ndimage.uniform_filter(lum, 7)
+    rough = np.sqrt(np.maximum(ndimage.uniform_filter(lum * lum, 7) - mean * mean, 0))
+    open_air = (far < 0.06) & (rough < spec.get("rough", 0.035))
+    open_air[int(h * spec.get("horizon", 0.55)):] = False
+    lab, _ = ndimage.label(open_air)
+    sky = np.isin(lab, np.unique(lab[0][lab[0] > 0])).astype(np.float32)
+    sky = ndimage.minimum_filter(sky, 9)          # keep clear of roof lines
     return Image.merge("RGB", [soft(leaves, 2.5), soft(water, 3.0), soft(sky, 4.0)])
 
 
