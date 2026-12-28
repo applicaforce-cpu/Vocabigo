@@ -117,11 +117,9 @@ shots = [
     ("That is the uncomfortable heart", earth([[0, 34, 30, 0.9, 0.05, 0], [1, 30, 18, 1.5, 0.02, 0]], borders="ignite", ignite_at=[0.15, 0.8]), "dip"),
     ("The brighter version is real", city([[0, -8, 12, 30, -4, 8, -60, 54], [1, 4, 34, -10, -16, 10, -150, 52]]), "dip"),
     ("Which one you get", chamber([[0, 8, 7, 10, 1, -8], [1, -8, 11, 12, 0, -9]], fill=(-2, -2, -2, -2)), "cut"),
-    ("Seen from orbit", earth([[0, 30, 25, 1.2, 0.05, 0], [1, 10, -25, 3.4, 0.0, -0.18]], borders="dissolve", dissolve_at=[0.1, 0.45], unity=0.0, heat=0.2, sun=-140), "dip"),
     ("Today, if you cannot live", earth([[0, 30, 5, 1.7, 0.05, 0], [1, 34, 30, 1.25, 0.06, 0]], borders="static", arcs_at=[0.15, 0.85], heat=0.5), "dip"),
     ("In a world with one country, you could", earth([[0, 20, 40, 1.3, 0.06, 0], [1, 10, -5, 1.8, 0.03, 0]], borders="gone", unity=1.0, arcs_at=[0.05, 0.6], heat=0.7), "cut"),
     ("So a well-meaning government", city([[0, 14, 19, -108, -20, 12, -165, 50], [1, -8, 13, -124, -20, 14, -168, 48]], alarm_at=[0.45, 0.95]), "dip"),
-    ("One last question", chamber([[0, 0, 5, 12, 1.5, -8], [1, 0, 9, 17, 0.5, -8]], fill=(-2, -2, -2, -2), dim=0.3), "dip"),
     ("If humanity became one country", earth([[0, 10, -25, 3.0, 0.0, -0.16], [1, 8, -48, 4.4, 0.0, -0.26]], borders="gone", unity=1.0, heat=0.35, sun=-140), "dip"),
 ]
 

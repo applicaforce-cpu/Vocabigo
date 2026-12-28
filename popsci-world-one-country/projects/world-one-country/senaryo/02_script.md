@@ -62,10 +62,7 @@ For the family already waiting three years for a flat in Munich, it may not be. 
 [I] That is the uncomfortable heart of this experiment. Borders divide us, and people die at them. But they also mean that no single government's mistake has to become everyone's.
 [S] The brighter version is real too. A planet that pools its science, treats a famine anywhere as a failure at home, and stops buying weapons to point at itself.
 [I] Which one you get would not depend on drawing the map. It would depend on what you could still do after voting, losing, and disagreeing: appeal, protest, leave.
-[F] Seen from orbit, the lines were never very visible.
-[I] The question is whether we want the thing they protect, more than we hate the thing they cause.
 [I] Today, if you cannot live with your government, there is, at least in principle, somewhere else to go.
 [I] In a world with one country, you could move to another city, or another continent. You would never leave the same authority.
 [I] So a well-meaning government is not enough. When it gets something badly wrong, who is there to stop it?
-One last question.
 [I] If humanity became one country, where would you go if you disagreed with the government?

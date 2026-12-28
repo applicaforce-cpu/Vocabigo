@@ -483,38 +483,26 @@ Which one you get would not depend on drawing the map.
 It would depend on what you could still do after voting, losing, and disagreeing: appeal, protest, leave.
 
 122
-00:08:51,940 --> 00:08:55,076
-Seen from orbit, the lines were never very visible.
-
-123
-00:08:55,826 --> 00:09:00,818
-The question is whether we want the thing they protect, more than we hate the thing they cause.
-
-124
-00:09:01,568 --> 00:09:07,755
+00:08:51,940 --> 00:08:58,127
 Today, if you cannot live with your government, there is, at least in principle, somewhere else to go.
 
-125
-00:09:08,505 --> 00:09:13,540
+123
+00:08:58,877 --> 00:09:03,912
 In a world with one country, you could move to another city, or another continent.
 
-126
-00:09:13,860 --> 00:09:16,079
+124
+00:09:04,232 --> 00:09:06,451
 You would never leave the same authority.
 
-127
-00:09:16,829 --> 00:09:19,538
+125
+00:09:07,201 --> 00:09:09,910
 So a well-meaning government is not enough.
 
-128
-00:09:19,858 --> 00:09:23,186
+126
+00:09:10,230 --> 00:09:13,558
 When it gets something badly wrong, who is there to stop it?
 
-129
-00:09:23,936 --> 00:09:25,237
-One last question.
-
-130
-00:09:25,987 --> 00:09:31,107
+127
+00:09:14,308 --> 00:09:19,428
 If humanity became one country, where would you go if you disagreed with the government?
 

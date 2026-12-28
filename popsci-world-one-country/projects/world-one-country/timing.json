@@ -1,5 +1,5 @@
 {
- "duration": 575.11,
+ "duration": 563.43,
  "sentences": [
   {
    "part": 1,
@@ -972,74 +972,50 @@
   {
    "part": 6,
    "para": 51,
-   "tag": "F",
-   "text": "Seen from orbit, the lines were never very visible.",
+   "tag": "I",
+   "text": "Today, if you cannot live with your government, there is, at least in principle, somewhere else to go.",
    "start": 531.94,
-   "end": 535.076
+   "end": 538.127
   },
   {
    "part": 6,
    "para": 52,
    "tag": "I",
-   "text": "The question is whether we want the thing they protect, more than we hate the thing they cause.",
-   "start": 535.826,
-   "end": 540.818
+   "text": "In a world with one country, you could move to another city, or another continent.",
+   "start": 538.877,
+   "end": 543.912
+  },
+  {
+   "part": 6,
+   "para": 52,
+   "tag": "I",
+   "text": "You would never leave the same authority.",
+   "start": 544.232,
+   "end": 546.451
   },
   {
    "part": 6,
    "para": 53,
    "tag": "I",
-   "text": "Today, if you cannot live with your government, there is, at least in principle, somewhere else to go.",
-   "start": 541.568,
-   "end": 547.755
-  },
-  {
-   "part": 6,
-   "para": 54,
-   "tag": "I",
-   "text": "In a world with one country, you could move to another city, or another continent.",
-   "start": 548.505,
-   "end": 553.54
-  },
-  {
-   "part": 6,
-   "para": 54,
-   "tag": "I",
-   "text": "You would never leave the same authority.",
-   "start": 553.86,
-   "end": 556.079
-  },
-  {
-   "part": 6,
-   "para": 55,
-   "tag": "I",
    "text": "So a well-meaning government is not enough.",
-   "start": 556.829,
-   "end": 559.538
+   "start": 547.201,
+   "end": 549.91
   },
   {
    "part": 6,
-   "para": 55,
+   "para": 53,
    "tag": "I",
    "text": "When it gets something badly wrong, who is there to stop it?",
-   "start": 559.858,
-   "end": 563.186
+   "start": 550.23,
+   "end": 553.558
   },
   {
    "part": 6,
-   "para": 56,
-   "tag": "",
-   "text": "One last question.",
-   "start": 563.936,
-   "end": 565.237
-  },
-  {
-   "part": 6,
-   "para": 57,
+   "para": 54,
    "tag": "I",
    "text": "If humanity became one country, where would you go if you disagreed with the government?",
-   "start": 565.987,
-   "end": 571.107
+   "start": 554.308,
+   "end": 559.428
   }
  ]
 }
