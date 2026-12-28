@@ -8,6 +8,12 @@ description: YouTube kanalı için National Geographic tarzında sinematik popü
 Kullanıcıyla **Türkçe** konuş; video **İngilizce (British)**. Bir video = bir oturum.
 Bu skill, belgesellerde `youtube/CLAUDE.md` ile çeliştiği yerde (süre, motor, görsel kaynağı) önceliklidir.
 
+## Ücretsiz olma zorunluluğu (istisnasız)
+- **Ses:** seslendirme Kokoro (yerel); müzik ve efektler motorun kendi ürettikleri ya da lisansı açık (PD, CC0, CC BY) dosyalar.
+- **Görsel:** motorun ürettikleri, NASA, Wikimedia Commons, Pexels ya da kullanıcının yüklediği dosyalar. Filigranlı, ücretli stok ya da lisansı belirsiz hiçbir şey yok.
+- Oturuma bağlı olsalar bile **HeyGen, ElevenLabs, Google seslendirme/görsel üretimi, Canva üretimi** gibi kredi ya da ücret harcayabilen servisler kullanılmaz. "Zaten bağlı" izin sayılmaz; gerekiyorsa önce sor ve maliyeti söyle.
+- Kullanıcıya görsel prompt'u verirken ücretsiz bir araçla üretebileceğini ve aracın kullanım koşullarının YouTube'da yayına izin verdiğini kontrol etmesini söyle.
+
 ## 0. Motor: sıfırdan yazma
 Referans kalite, `popsci-world-one-country/` motoruyla üretilen "What If the Entire World Was One Country?" filmidir.
 - **Her video bu motorla yapılır.** Slayt, Ken Burns, "resim + yazı" montajı ya da başka bir hızlı yol kabul edilmez.
