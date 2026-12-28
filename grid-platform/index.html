@@ -549,7 +549,7 @@ const CARD_HUES=[0,200,120,320,260];
 let TH=makeTheme(0);
 function brickColor(y,og){ return og>=4?'#9FB0C8': og===3?TH.n3: og===2?TH.n2 : 'hsl('+(((TH.h+y*TH.hs)%360+360)%360)+','+TH.s+'%,'+TH.l+'%)'; }
 const PIPE = { w:7, base:7, top:NY-4, speed:27 };
-const BALL = { r:0.38, speed:22, speedPerLevel:1, sub:1/240, heat:0.006, heatWall:0.003, heatPipe:0.008, maxHeat:2.4 };
+const BALL = { r:0.38, speed:22, speedPerLevel:1, sub:1/240, heat:0.002, heatWall:0.001, heatPipe:0.008, maxHeat:2.4 };
 
 /* ---------------- Ses (Web Audio) ---------------- */
 let actx=null;
