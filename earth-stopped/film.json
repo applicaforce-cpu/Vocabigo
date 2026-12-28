@@ -5,17 +5,29 @@
  "duration": 659.59,
  "scenes": [
   {
-   "type": "clip",
+   "type": "photo",
    "start": 0.0,
    "params": {
-    "shot": "morning",
-    "t0": 0.0,
-    "t1": 13.0,
-    "push": 0.0
+    "image": "assets/reference/ai/3.jpg",
+    "dust": 0.25,
+    "pan": 0.035,
+    "push": 0.09
    },
    "fade_in": 1.6,
-   "end": 14.67,
+   "end": 7.184,
    "id": "s00"
+  },
+  {
+   "type": "photo",
+   "start": 7.184,
+   "params": {
+    "image": "assets/reference/ai/1.jpg",
+    "dust": 0.25,
+    "pan": -0.04,
+    "push": 0.1
+   },
+   "id": "s00b",
+   "end": 14.67
   },
   {
    "type": "globe",
@@ -284,13 +296,13 @@
    "id": "s04"
   },
   {
-   "type": "clip",
+   "type": "photo",
    "start": 54.468,
    "params": {
-    "shot": "morning",
-    "t0": 1.0,
-    "t1": 7.0,
-    "push": 0.06
+    "image": "assets/reference/ai/4.jpg",
+    "dust": 0.25,
+    "pan": 0.03,
+    "push": 0.11
    },
    "transition": "dip",
    "end": 65.282,
@@ -1959,17 +1971,29 @@
    "id": "s38"
   },
   {
-   "type": "clip",
+   "type": "photo",
    "start": 602.85,
    "params": {
-    "shot": "morning",
-    "t0": 0.0,
-    "t1": 9.0,
-    "push": 0.01
+    "image": "assets/reference/ai/3.jpg",
+    "dust": 0.25,
+    "pan": -0.03,
+    "push": 0.07
    },
    "transition": "dip",
-   "end": 617.009,
+   "end": 609.685,
    "id": "s39"
+  },
+  {
+   "type": "photo",
+   "start": 609.685,
+   "params": {
+    "image": "assets/reference/ai/2.jpg",
+    "dust": 0.25,
+    "pan": 0.035,
+    "push": 0.09
+   },
+   "id": "s39b",
+   "end": 617.009
   },
   {
    "type": "orbit",

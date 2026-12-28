@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from engine.core import ROOT, Renderer, Text, ease
-from engine import qc
+from engine import burn, qc
 
 
 def transition(cfg, i):
@@ -104,6 +104,8 @@ def cache_key(cfg, i):
         deps.append(ROOT / "scenes" / "globe.py")
     for f in deps:
         h.update(f.read_bytes())
+    if sc["type"] == "photo":
+        h.update((ROOT / sc["params"]["image"]).read_bytes())
     if sc["type"] == "clip":
         h.update(str((ROOT / "renders/frames" / sc["params"]["shot"] / "0000.png").stat().st_mtime_ns).encode())
     return h.hexdigest()[:12]
@@ -133,7 +135,10 @@ def main():
         for s in a.stills.split(","):
             t = float(s)
             i = next(k for k, x in enumerate(cfg["scenes"]) if x["start"] <= t < x["end"])
-            Image.fromarray(frame(cfg, r, objs, text, i, round(t * fps))).save(cache / f"still_{s}.jpg", quality=90)
+            Image.fromarray(frame(cfg, r, objs, text, i, round(t * fps))).save(cache / f"still_{s}.png")
+            vf = f"setpts=PTS+{t}/TB," + burn.build(cfg)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(cache / f"still_{s}.png"), "-vf", vf,
+                            "-frames:v", "1", "-q:v", "2", str(cache / f"still_{s}.jpg")], check=True)
             print(s, cfg["scenes"][i]["id"], cfg["scenes"][i]["type"])
         return
 
@@ -169,7 +174,7 @@ def main():
                     "-i", str(cache / "film-audio.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac",
                     "-b:a", "256k", "-ar", "48000", "-c:v", "libx264", "-preset", "slow", "-crf", "19",
                     "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-                    "-shortest", str(out)], check=True)
+                    "-shortest", "-vf", burn.build(cfg), str(out)], check=True)
     print("done", out)
     qc.report(out, cfg)
 

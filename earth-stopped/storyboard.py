@@ -41,7 +41,12 @@ def k(*pairs):
 AMBER, BLUE = (255, 190, 100), (140, 200, 255)
 
 # ---- cold open
-shot(0, "clip", {"shot": "morning", "t0": 0.0, "t1": 13.0, "push": 0.0}, lead=2.0, fade_in=1.6)
+def photo(n, **kw):
+    return dict(image=f"assets/reference/ai/{n}.jpg", dust=0.25, **kw)
+
+
+shot(0, "photo", photo(3, pan=0.035, push=0.09), lead=2.0, fade_in=1.6)
+shot(2, "photo", photo(1, pan=-0.04, push=0.10), id="s00b")
 title("07:58", 0, 0, (210, 150), 58, "InterDisplay-Bold", track=8)
 shot(4, "globe", {"lon": k((0, -52), (1, -34)), "lat": k((0, 22), (1, 14)), "dist": k((0, 4.6), (0.68, 3.35), (1, 3.05)),
                   "sun_lon": -62, "spin": k((0, -30), (0.5, -8), (0.68, 0), (1, 0)), "cloud": k((0, -20), (0.68, 0), (1, 11)),
@@ -59,7 +64,7 @@ title("WEST  →  EAST", 13, 13, (390, 560), 44, color=BLUE, track=10)
 figure("1,670 km/h", "rotational speed of the ground at the equator", 13, 15, 400, 670, dt=4.5)
 
 # ---- inertia
-shot(14, "clip", {"shot": "morning", "t0": 1.0, "t1": 7.0, "push": 0.06}, transition="dip")
+shot(14, "photo", photo(4, pan=0.03, push=0.11), transition="dip")
 shot(16, "inertia", {"stop": round((T[19] - at(16)) / (at(20) - at(16)), 4)}, transition="dip", events={"halt": T[19]})
 title("INERTIA", 16, 17, (960, 170), 76, "InterDisplay-Bold", track=22)
 title("the ground stops", 19, 19, (960, 930), 46, color=AMBER)
@@ -166,7 +171,8 @@ title("timescale unknown", 131, 131, (960, 940), 34, color=AMBER)
 shot(132, "clip", {"shot": "ruins", "t0": 0.0, "t1": 8.0, "push": 0.02}, transition="dip")
 
 # ---- home
-shot(133, "clip", {"shot": "morning", "t0": 0.0, "t1": 9.0, "push": 0.01}, lead=0.8, transition="dip")
+shot(133, "photo", photo(3, pan=-0.03, push=0.07), lead=0.8, transition="dip")
+shot(136, "photo", photo(2, pan=0.035, push=0.09), id="s39b")
 title("08:00", 134, 134, (210, 150), 58, "InterDisplay-Bold", track=8)
 shot(139, "orbit", {"year": k((0, 0.05), (1, 0.2)), "elev": k((0, 24), (1, 40)), "dist": k((0, 9), (1, 30)), "galaxy": k((0, 0), (0.45, 0), (0.8, 1))})
 shot(140, "globe", {"lon": k((0, -20), (1, 20)), "lat": k((0, 20), (1, 12)), "dist": k((0, 2.3), (1, 3.3)), "sun_lon": k((0, -75), (1, -45)),
@@ -177,9 +183,12 @@ shot(143, "globe", {"lon": 0, "lat": k((0, 2), (1, 6)), "dist": k((0, 2.2), (0.6
 title("IF YOU ONLY HAD ONE SUNRISE A YEAR,", 146, 146, (960, 850), 54, "InterDisplay-Bold", track=7, hold=2.6)
 title("WHO WOULD YOU WANT BESIDE YOU?", 146, 146, (960, 930), 54, "InterDisplay-Bold", AMBER, 7, dt=1.2, hold=2.6)
 
+n = 0
 for i, s in enumerate(shots):
     s["end"] = shots[i + 1]["start"] if i + 1 < len(shots) else round(END, 3)
-    s["id"] = f"s{i:02d}"
+    if "id" not in s:                     # inserted shots carry their own id, so cached neighbours keep theirs
+        s["id"] = f"s{n:02d}"
+        n += 1
 
 LABEL = {"F": ["ESTABLISHED SCIENCE", [110, 215, 190]], "H": ["HYPOTHETICAL PHYSICS", [255, 180, 90]],
          "S": ["SPECULATIVE RECONSTRUCTION", [205, 150, 255]]}
