@@ -150,11 +150,13 @@ shot(101, "sky", {"day": k((0, 0.62), (0.6, 0.9), (1, 1.02)), "pan": k((0, 0.2),
 shot(104, "globe", {"lon": k((0, -20), (1, 75)), "lat": k((0, 18), (1, 38)), "dist": k((0, 3.6), (1, 2.25)), "flood": 1.0,
                     "sun_lon": k((0, -75), (1, -5)), "cloud": k((0, 0), (1, 12))})
 title("underground  ·  near the new coasts  ·  middle latitudes", 104, 106, (960, 940), 36)
-shot(107, "clip", {"shot": "settlement", "t0": 6.0, "t1": 16.0, "push": 0.02}, transition="dip")
+shot(107, "photo", photo(8, pan=0.035, push=0.08), transition="dip")
+shot(109, "photo", photo(8, pan=-0.03, push=0.10, zoom=1.55, centre=(-0.05, 0.05)), id="s31b")
 shot(111, "globe", {"lon": k((0, 28), (1, 14)), "lat": k((0, 6), (1, 2)), "dist": k((0, 2.5), (1, 1.75)), "sun_lon": k((0, 104), (1, 92)),
                     "sun_lat": 0, "bands": 0, "cloud": k((0, 0), (1, 3))})
 figure("4.6 km/h", "speed of the sunset line at the equator: 40,075 km in one year", 111, 112, 640, 790, dt=1.5, hold=0.6)
-shot(113, "clip", {"shot": "settlement", "t0": 0.0, "t1": 12.0, "push": 0.03}, transition="dip")
+shot(113, "photo", photo(9, pan=0.035, push=0.09), transition="dip")
+shot(115, "photo", photo(9, pan=-0.03, push=0.08, zoom=1.5, centre=(-0.11, 0.02)), id="s33b")
 
 # ---- thousands of years later
 shot(117, "globe", {"lon": k((0, -60), (1, 60)), "lat": k((0, 30), (1, 8)), "dist": k((0, 5.0), (0.4, 3.0), (1, 2.4)), "flood": 1.0,
