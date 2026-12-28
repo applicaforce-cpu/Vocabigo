@@ -53,3 +53,10 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# Cloud cover: Solar System Scope, CC BY 4.0 (attribution required)
+CLOUDS = "https://www.solarsystemscope.com/textures/download/8k_earth_clouds.jpg"
+_out = Path(__file__).resolve().parent.parent / "assets" / "hires" / "clouds_8k.jpg"
+if not _out.exists():
+    urllib.request.urlretrieve(CLOUDS, _out)

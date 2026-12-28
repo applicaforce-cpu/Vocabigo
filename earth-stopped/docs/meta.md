@@ -23,6 +23,7 @@ Sources
 
 Credits
 - Earth imagery: NASA Earth Observatory (Blue Marble Next Generation; Black Marble 2016). No NASA endorsement implied.
+- Cloud layer: Solar System Scope, CC BY 4.0, https://www.solarsystemscope.com/textures/ (colour and brightness adjusted).
 - Elevation: Terrain Tiles on AWS Open Data; ETOPO1 courtesy NOAA; SRTM courtesy USGS.
 - Street, coast, ruin and settlement scenes: AI-generated images.
 - Narration: synthetic voice (Kokoro-82M). Music and sound: synthesised for this film.

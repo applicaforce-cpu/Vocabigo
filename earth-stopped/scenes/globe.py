@@ -19,35 +19,10 @@ from engine.stage import keys
 HI = ROOT / "assets" / "hires"
 D_M = 21385.0
 
-BAKE_FS = """
-#version 410
-in vec2 uv; out vec4 o; uniform float swirl;
-""" + NOISE_GLSL + """
-const float PI=3.14159265;
-void main(){
-  float lon=(uv.x-0.5)*2.*PI, lat=(0.5-uv.y)*PI;
-  vec3 n=vec3(cos(lat)*sin(lon), sin(lat), cos(lat)*cos(lon));
-  // swirl systems: twist the sample point around a handful of storm centres
-  vec3 p=n;
-  for(int i=0;i<14;i++){
-    float a=hash(vec3(float(i),2.,5.))*6.2832, b=(hash(vec3(float(i),7.,1.))-0.5)*2.2;
-    vec3 c=vec3(cos(b)*sin(a), sin(b), cos(b)*cos(a));
-    float d=distance(n,c), t=swirl*5.0*exp(-d*d*22.)*sign(b+0.001);
-    p=p*cos(t)+cross(c,p)*sin(t)+c*dot(c,p)*(1.-cos(t));
-  }
-  vec3 w=vec3(fbm(p*3.1),fbm(p*3.1+5.2),fbm(p*3.1+9.7));
-  float v=fbm(p*vec3(3.2,6.5,3.2)+w*3.0);
-  v+=0.45*(fbm(p*14.+w*5.)-0.5)+0.25*(fbm(p*52.+w*9.)-0.5);
-  float L=abs(lat)*180./PI;                                   // cloudy tropics and storm tracks, clear subtropics
-  v+=0.07*exp(-pow((L-6.)/9.,2.))+0.09*exp(-pow((L-52.)/14.,2.))-0.07*exp(-pow((L-25.)/10.,2.));
-  o=vec4(vec3(smoothstep(0.47,0.80,v)),1.);
-}
-"""
-
 PLANET_FS = """
 #version 410
 in vec2 uv; out vec4 o;
-uniform sampler2D day, night, elev, clouds, calmclouds;
+uniform sampler2D day, night, elev, clouds;
 uniform float calm;
 uniform vec3 cam_pos, cam_r, cam_u, cam_f, sun, moonpos;
 uniform float tanf, aspect, time, spin, cloudrot, flood, sealevel, squash, bands, path, moon, green, westcoast, resy, heat;
@@ -65,11 +40,17 @@ vec3 stars(vec3 d){
   return col;
 }
 float height(vec2 st, float lat){ float c=cos(lat); return textureLod(elev,st,0.).r + flood*D*c*c - sealevel; }
-float cloudAt(vec3 n){
+float cloudAt(vec3 n){                                      // real satellite cloud cover
   float a=-cloudrot; n.xz=mat2(cos(a),sin(a),-sin(a),cos(a))*n.xz;
   vec2 st=vec2(atan(n.x,n.z)/(2.*PI)+0.5, 0.5-asin(clamp(n.y,-1.,1.))/PI);
-  float l=max(0.,log2(length(cam_pos)-0.98)+0.6);
-  return mix(textureLod(clouds,st,l).r, textureLod(calmclouds,st,l).r, calm);
+  float l=max(0.,log2(length(cam_pos)-0.98)+0.4);
+  float c=textureLod(clouds,st,l).r;
+  // without rotation there are no mid-latitude cyclones: spread the low-latitude weather over the globe
+  if(calm>0.){                  // overlaying the mirrored hemisphere turns the spirals into broad, unorganised cloud
+    float m=textureLod(clouds,vec2(st.x+0.27, 1.-st.y),l+1.2).r, e=textureLod(clouds,vec2(st.x+0.61, st.y),l+1.2).r;
+    c=mix(c, mix(c,max(m,e),0.55)*0.9, calm);
+  }
+  return smoothstep(0.02,0.92,c);
 }
 void main(){
   vec2 p=(uv*2.-1.-shift)*vec2(aspect,1.)*tanf;
@@ -109,13 +90,14 @@ void main(){
     vec3 nl=normalize(n-(east*hx+north*hy)*0.000022*(1.-water));
     float sd=dot(n,sun), sl=max(dot(nl,sun),0.);
     float dayk=smoothstep(-0.10,0.22,sd);
-    vec3 lit=pow(ground,vec3(1.6))*sl*1.75*vec3(1.05,1.0,0.94);
+    vec3 alb=mix(vec3(dot(ground,vec3(0.3,0.55,0.15))), ground, 0.82);
+    vec3 lit=pow(alb,vec3(1.7))*sl*1.30*vec3(1.02,1.0,0.97);
     if(water>0.001){
       vec3 sea=mix(vec3(0.012,0.085,0.12), vec3(0.0035,0.014,0.050), smoothstep(0.,3500.,depth));
       if(flood<0.001) sea=pow(dm,vec3(1.5))*0.75;
       vec3 wn=normalize(n+0.012*(vec3(noise(g*900.+time*0.4),noise(g*900.+7.),noise(g*900.-time*0.4))-0.5));
       vec3 hv=normalize(sun-rd);
-      float spec=pow(max(dot(wn,hv),0.),260.)*0.75+pow(max(dot(wn,hv),0.),30.)*0.06;
+      float spec=pow(max(dot(wn,hv),0.),420.)*0.16+pow(max(dot(wn,hv),0.),24.)*0.05;
       vec3 wcol=sea*max(sd,0.)*2.2+vec3(1.0,0.86,0.66)*spec*dayk;
       lit=mix(lit,wcol,water);
       if(flood>0.001) lit+=vec3(0.10,0.45,0.60)*exp(-abs(h)/90.)*0.22*dayk;
@@ -127,9 +109,9 @@ void main(){
     // clouds with a soft shadow
     float cl=cloudAt(n), sh=cloudAt(normalize(n+sun*0.010));
     col*=1.-0.42*sh*dayk;
-    vec3 term=mix(vec3(1.35,0.62,0.32),vec3(1.0,0.98,0.96),smoothstep(0.0,0.35,sd));
-    vec3 cc=term*max(sd+0.04,0.)*1.15+vec3(0.006,0.010,0.022)+lights*0.12;
-    col=mix(col,cc,cl*0.88*(1.-green*0.2));
+    vec3 term=mix(vec3(1.10,0.72,0.52),vec3(1.0,0.98,0.96),smoothstep(0.0,0.35,sd));
+    vec3 cc=term*max(sd+0.04,0.)*0.86+vec3(0.006,0.010,0.022)+lights*0.12;
+    col=mix(col,cc,cl*0.90*(1.-green*0.2));
     // tropical-to-polar surface speed bands
     if(bands>0.){
       float v=cos(lat);
@@ -144,9 +126,9 @@ void main(){
       col+=vec3(0.15,0.9,1.2)*k*westcoast*(0.7+0.5*sin(time*5.-lon*60.));
     }
     float fres=pow(1.-max(dot(n,-rd),0.),3.0);
-    vec3 atm=mix(vec3(0.07,0.22,0.68),vec3(1.2,0.45,0.15),smoothstep(0.34,0.0,abs(sd))*0.8);
-    col+=atm*fres*(0.12+1.25*smoothstep(-0.2,0.4,sd));
-    col+=vec3(0.03,0.09,0.22)*(1.-max(dot(n,-rd),0.))*dayk*0.5;
+    vec3 atm=mix(vec3(0.16,0.32,0.62),vec3(0.75,0.40,0.22),smoothstep(0.22,0.0,abs(sd))*0.45);
+    col+=atm*fres*(0.05+0.70*smoothstep(-0.2,0.4,sd));
+    col+=vec3(0.05,0.11,0.22)*(1.-max(dot(n,-rd),0.))*dayk*0.45;
     if(heat>0.){                                           // schematic: hot under the Sun, cold opposite
       float sh=dot(n,sun);
       vec3 hc=mix(vec3(0.05,0.20,0.75), vec3(0.45,0.55,0.75), smoothstep(-1.,-0.15,sh));
@@ -161,8 +143,8 @@ void main(){
     float hh=max(closest-1.0,0.);
     if(b<0.){
       vec3 n=normalize(cam_pos-rd*b); float sd=dot(n,sun);
-      vec3 atm=mix(vec3(0.05,0.20,0.66),vec3(1.4,0.52,0.16),smoothstep(0.45,0.0,abs(sd))*0.8);
-      col+=atm*(exp(-hh*75.)*0.85+exp(-hh*16.)*0.13)*(0.10+1.5*smoothstep(-0.3,0.4,sd));
+      vec3 atm=mix(vec3(0.12,0.28,0.62),vec3(0.85,0.42,0.20),smoothstep(0.30,0.0,abs(sd))*0.5);
+      col+=atm*(exp(-hh*110.)*0.60+exp(-hh*28.)*0.05)*(0.06+1.0*smoothstep(-0.3,0.4,sd));
     }
     float sg=max(dot(rd,sun),0.);
     col+=vec3(1.0,0.84,0.62)*(smoothstep(0.99986,0.99994,sg)*14.+pow(sg,1500.)*2.2+pow(sg,60.)*0.16);
@@ -232,8 +214,8 @@ class Scene:
         self.elev.filter = (moderngl.LINEAR, moderngl.LINEAR)
         self.elev.repeat_y = False
         self.sea = np.load(HI / "sea_levels.npy")
-        self.clouds = self.bake(1.0)
-        self.calmclouds = self.bake(0.0)   # no rotation, no cyclones
+        self.clouds = r.image_texture(HI / "clouds_8k.jpg")
+        self.clouds.repeat_y = False
         self.line = r.program(LINE_VS, LINE_FS)
         corner = ctx.buffer(np.array([0, -1, 1, -1, 0, 1, 1, 1], "f4").tobytes())
         self.lbuf = ctx.buffer(reserve=40000 * 40)
@@ -244,20 +226,6 @@ class Scene:
         self.w_lon = rng.uniform(-180, 180, n)
         self.w_h = rng.uniform(1.012, 1.075, n)
         self.w_ph = rng.random(n)
-
-    def bake(self, swirl):
-        ctx = self.r.ctx
-        prog = self.r.program(FULLSCREEN_VS, BAKE_FS)
-        tex = ctx.texture((4096, 2048), 3)
-        fbo = ctx.framebuffer([tex])
-        fbo.use()
-        prog["swirl"].value = swirl
-        ctx.disable(moderngl.BLEND | moderngl.DEPTH_TEST)
-        self.r.fullscreen(prog)
-        tex.build_mipmaps()
-        tex.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR)
-        tex.repeat_y = False
-        return tex
 
     def draw_lines(self, a, b, col, width):
         n = min(len(a), 40000)
@@ -299,7 +267,7 @@ class Scene:
             if k in pr:
                 pr[k].value = v
         for i, (name, tex) in enumerate((("day", self.day), ("night", self.night), ("elev", self.elev),
-                                         ("clouds", self.clouds), ("calmclouds", self.calmclouds))):
+                                         ("clouds", self.clouds))):
             tex.use(i)
             pr[name].value = i
         r.fullscreen(pr)
@@ -319,9 +287,9 @@ class Scene:
             lons = head[:, None] - (1 - s[None, :]) * (4 + 26 * c[:, None])
             pts = xyz(lons, np.repeat(self.w_lat[:, None], seg + 1, 1)) * self.w_h[:, None, None]
             tint = np.stack([0.25 + 1.1 * c ** 3, 0.55 + 0.05 * c, 1.0 - 0.75 * c ** 2], 1)
-            alpha = wind * (0.10 + 0.42 * c ** 2)[:, None] * (s[:-1] ** 1.6)[None, :]
+            alpha = wind * (0.05 + 0.20 * c ** 2)[:, None] * (s[:-1] ** 1.6)[None, :]
             col = np.concatenate([np.repeat(tint[:, None, :], seg, 1), alpha[..., None]], 2)
-            self.draw_lines(pts[:, :-1].reshape(-1, 3), pts[:, 1:].reshape(-1, 3), col.reshape(-1, 4), 3.2)
+            self.draw_lines(pts[:, :-1].reshape(-1, 3), pts[:, 1:].reshape(-1, 3), col.reshape(-1, 4), 2.2)
         flow = g("flow", 0)
         if flow > 0.001:              # schematic air currents: day side to night side, aloft
             e1 = np.cross(sun, [0, 1, 0]); e1 /= np.linalg.norm(e1); e2 = np.cross(sun, e1)
