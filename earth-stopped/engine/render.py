@@ -15,10 +15,6 @@ from engine.core import ROOT, Renderer, Text, ease
 from engine import burn, qc
 
 
-def transition(cfg, i):
-    return cfg["scenes"][i].get("transition", "cut") if 0 < i < len(cfg["scenes"]) else "cut"
-
-
 _grade = {}
 
 
@@ -61,32 +57,94 @@ def draw_tag(img, tag, t):
     roi[:] = (roi * (1 - al) + layer[..., :3] * al).astype(np.uint8)
 
 
-def frame(cfg, r, objs, text, i, n):
+DEFAULTS = {"lon": 0, "lat": 15, "dist": 3.2, "fov": 34, "tx": 0, "ty": 0, "roll": 0, "spin": 0, "cloud": 0, "sun_lon": -40,
+            "sun_lat": 12, "flood": 0, "bulge": 0, "wind": 0, "flow": 0, "bands": 0, "path": 0, "path_draw": 1, "moon": 0,
+            "moon_lon": 60, "green": 0, "westcoast": 0, "heat": 0, "refcircle": 0, "calm": 0, "zoom": 1.0, "tilt": 30,
+            "panx": 0, "pany": 0, "day": 0.1, "pan": 0}
+ANGLES = ("lon", "spin", "cloud", "sun_lon")
+GLIDE, MIX = 2.4, 0.9          # seconds: camera flight between two views of the same thing / cross-dissolve
+
+
+def value(params, key, u):
+    from scenes.globe import val
+    return val(params, key, u, DEFAULTS[key])
+
+
+def progress(sc, t):
+    t0 = sc.get("t0", sc["start"])
+    return min(max((t - t0) / (sc.get("t1", sc["end"]) - t0), 0.0), 1.0)
+
+
+def joins(cfg, i):
+    """How shot i arrives: "glide" (one continuous camera), "mix" (dissolve) or None (first shot)."""
+    if not 0 < i < len(cfg["scenes"]):
+        return None
+    a, b = cfg["scenes"][i - 1], cfg["scenes"][i]
+    if a["type"] != b["type"]:
+        return "mix"
+    at, pa, pb = b["start"], a["params"], b["params"]
+    diff = lambda k: abs((value(pb, k, progress(b, at)) - value(pa, k, progress(a, at)) + 180) % 360 - 180)
+    if a["type"] == "globe":
+        return "glide" if diff("lon") <= 85 and diff("sun_lon") <= 70 else "mix"
+    if a["type"] == "map":
+        return "glide"
+    if a["type"] == "photo":
+        return "glide" if pa["image"] == pb["image"] else "mix"
+    return "mix"
+
+
+def glide_params(cfg, i, t):
+    a, b = cfg["scenes"][i - 1], cfg["scenes"][i]
+    k = ease(t, b["start"], b["start"] + GLIDE)
+    pa, pb = a["params"], b["params"]
+    out = dict(pb)
+    if b["type"] == "photo":
+        for key, d in (("zoom", 1.07), ("push", 0.10), ("pan", 0.045)):
+            out[key] = pa.get(key, d) * (1 - k) + pb.get(key, d) * k
+        ca, cb = pa.get("centre", (0, 0)), pb.get("centre", (0, 0))
+        out["centre"] = (ca[0] * (1 - k) + cb[0] * k, ca[1] * (1 - k) + cb[1] * k)
+        return out
+    for key in DEFAULTS:
+        if key in pa or key in pb:
+            x, y = value(pa, key, progress(a, t)), value(pb, key, progress(b, t))
+            if key in ANGLES:
+                y = x + (y - x + 180) % 360 - 180
+            out[key] = x * (1 - k) + y * k
+    return out
+
+
+def shot_image(cfg, r, objs, i, t):
+    """One shot's own picture at film time t (no captions)."""
     sc = cfg["scenes"][i]
-    t = n / cfg["fps"]
     if sc["type"] not in objs:
         objs[sc["type"]] = importlib.import_module(f"scenes.{sc['type']}").Scene(r)
     obj = objs[sc["type"]]
     t0 = sc.get("t0", sc["start"])              # a shot cut in two keeps one timeline for its keyframes
     local, dur = t - t0, sc.get("t1", sc["end"]) - t0
+    params = sc["params"]
+    if joins(cfg, i) == "glide" and sc["start"] <= t < sc["start"] + GLIDE:
+        params = glide_params(cfg, i, t)
     direct = getattr(obj, "direct", False)
-    if direct:
-        img, flash = obj.frame(local, sc["params"], dur), 0.0
-    else:
-        flash = obj.render(local, sc["params"], dur)
-    fade, rush = 1.0, 0.0
+    img, flash = (obj.frame(local, params, dur), 0.0) if direct else (None, obj.render(local, params, dur))
+    fade = 1.0
     if "fade_in" in sc:
         fade *= ease(t, sc["start"], sc["start"] + sc["fade_in"])
     if "fade_out" in sc:
         fade *= 1 - ease(t, sc["end"] - sc["fade_out"], sc["end"] - 0.05)
-    for kind, at, side in ((transition(cfg, i), sc["start"], "in"), (transition(cfg, i + 1), sc["end"], "out")):
-        if kind == "rush":
-            k = 1 - ease(t, at, at + 0.7) if side == "in" else ease(t, at - 0.8, at - 0.03)
-            rush = max(rush, k)
-            flash += 0.20 * (1 - ease(t, at, at + 0.6) if side == "in" else ease(t, at - 0.35, at))
-        elif kind == "dip":
-            fade *= ease(t, at, at + 0.45) if side == "in" else 1 - ease(t, at - 0.45, at)
-    img = grade_direct(img, t, fade, flash) if direct else r.post(t, fade, flash, rush)
+    return grade_direct(img, t, fade, flash) if direct else r.post(t, fade, flash, 0.0)
+
+
+def frame(cfg, r, objs, text, i, n):
+    t = n / cfg["fps"]
+    img = None
+    for edge, other in ((i, i - 1), (i + 1, i + 1)):           # incoming edge, outgoing edge
+        if joins(cfg, edge) == "mix" and abs(t - cfg["scenes"][edge]["start"]) < MIX / 2:
+            a, b = shot_image(cfg, r, objs, edge - 1, t), shot_image(cfg, r, objs, edge, t)
+            k = ease(t, cfg["scenes"][edge]["start"] - MIX / 2, cfg["scenes"][edge]["start"] + MIX / 2)
+            img = (a.astype(np.float32) * (1 - k) + b.astype(np.float32) * k + 0.5).astype(np.uint8)
+            break
+    if img is None:
+        img = shot_image(cfg, r, objs, i, t)
     for tag in cfg["tags"]:
         draw_tag(img, tag, t)
     for tl in cfg["titles"]:
@@ -98,17 +156,15 @@ def frame(cfg, r, objs, text, i, n):
 def cache_key(cfg, i):
     sc = cfg["scenes"][i]
     span = lambda items: [x for x in items if x["in"] < sc["end"] and x["out"] > sc["start"]]
-    h = hashlib.sha1(json.dumps([cfg["width"], cfg["height"], cfg["fps"], sc, transition(cfg, i), transition(cfg, i + 1),
-                                 span(cfg["titles"]), span(cfg["tags"])], sort_keys=True).encode())
-    deps = [ROOT / "scenes" / f"{sc['type']}.py", ROOT / "engine" / "core.py"]
-    if sc["type"] in ("map", "globe"):
-        deps.append(ROOT / "scenes" / "globe.py")
-    for f in deps:
+    near = cfg["scenes"][max(i - 1, 0):i + 2]          # dissolves and glides use the neighbouring shots too
+    h = hashlib.sha1(json.dumps([cfg["width"], cfg["height"], cfg["fps"], sc, near, span(cfg["titles"]), span(cfg["tags"])],
+                                sort_keys=True).encode())
+    deps = {ROOT / "engine" / "core.py", ROOT / "scenes" / "globe.py"} | {ROOT / "scenes" / f"{x['type']}.py" for x in near}
+    for f in sorted(deps):
         h.update(f.read_bytes())
-    if sc["type"] == "photo":
-        h.update((ROOT / sc["params"]["image"]).read_bytes())
-    if sc["type"] == "clip":
-        h.update(str((ROOT / "renders/frames" / sc["params"]["shot"] / "0000.png").stat().st_mtime_ns).encode())
+    for x in near:
+        if x["type"] == "photo":
+            h.update((ROOT / x["params"]["image"]).read_bytes())
     return h.hexdigest()[:12]
 
 
@@ -124,6 +180,7 @@ def main():
     ap.add_argument("config")
     ap.add_argument("--stills")
     ap.add_argument("--only")
+    ap.add_argument("--sample", help="a-b,c-d seconds: a short preview video with sound")
     a = ap.parse_args()
     cfg = json.loads(Path(a.config).read_text())
     W, H, fps = cfg["width"], cfg["height"], cfg["fps"]
@@ -141,6 +198,32 @@ def main():
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(cache / f"still_{s}.png"), "-vf", vf,
                             "-frames:v", "1", "-q:v", "2", str(cache / f"still_{s}.jpg")], check=True)
             print(s, cfg["scenes"][i]["id"], cfg["scenes"][i]["type"])
+        return
+
+    if a.sample:
+        r = Renderer(W, H)
+        vf = burn.build(cfg)
+        parts = []
+        for k, span in enumerate(a.sample.split(",")):
+            x, y = map(float, span.split("-"))
+            out = cache / f"sample{k}.mp4"
+            parts.append(out)
+            ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                                   "-r", str(fps), "-i", "-", "-ss", str(x), "-t", str(y - x), "-i", str(cache / "film-audio.wav"),
+                                   "-vf", f"setpts=PTS+{x}/TB,{vf},setpts=PTS-STARTPTS,scale=1280:720", "-c:v", "libx264",
+                                   "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+                                   "-shortest", str(out)], stdin=subprocess.PIPE)
+            for n in range(round(x * fps), round(y * fps)):
+                t = n / fps
+                i = next(j for j, s in enumerate(cfg["scenes"]) if s["start"] <= t < s["end"])
+                ff.stdin.write(frame(cfg, r, objs, text, i, n).tobytes())
+            ff.stdin.close()
+            ff.wait()
+        lst = cache / "sample-list.txt"
+        lst.write_text("".join(f"file '{p}'\n" for p in parts))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
+                        str(cache / "sample.mp4")], check=True)
+        print("sample", cache / "sample.mp4")
         return
 
     clips, t0 = [], time.time()

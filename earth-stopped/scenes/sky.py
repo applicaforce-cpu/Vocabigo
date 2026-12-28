@@ -17,7 +17,7 @@ const float PI=3.14159265;
 float ridge(float x,float s,float a){ float v=0.,k=1.; for(int i=0;i<6;i++){ v+=k*noise(vec3(x*s,float(i)*7.,a)); s*=2.1; k*=0.48;} return v/1.9; }
 void main(){
   vec2 q=(uv*2.-1.)*vec2(aspect,1.);
-  float yaw=q.x*0.82+pan, alt=(q.y+0.42)*0.62;
+  float yaw=q.x*0.82+pan+time*0.012, alt=(q.y+0.42)*0.62;
   float a=phase*2.*PI;
   // sun: rises on the right (west), culminates ahead (south), sets on the left (east)
   vec2 sp=vec2(cos(a)*1.20, sin(a)*0.78);
@@ -34,7 +34,7 @@ void main(){
   vec2 st=vec2(yaw+phase*0.8, alt)*140.; float h=hash(vec3(floor(st),9.));
   if(h>0.975) col+=vec3(0.8,0.85,1.)*smoothstep(0.3,0.,length(fract(st)-0.5))*(h-0.975)*90.*(1.-day)*(0.7+0.3*sin(time*2.+h*700.))*(1.-dusk);
   float mw=exp(-pow((alt-0.34-0.28*sin(yaw*1.3+1.0))*6.,2.)); col+=vec3(0.035,0.035,0.06)*mw*fbm(vec3(yaw*7.,alt*14.,2.))*(1.-day)*(1.-dusk);
-  float cl=fbm(vec3(yaw*1.6+time*0.02, alt*11., 4.)); float cm=smoothstep(0.52,0.82,cl)*smoothstep(0.02,0.12,alt)*smoothstep(0.55,0.25,alt);
+  float cl=fbm(vec3(yaw*1.6+time*0.11, alt*11.+time*0.012, 4.)); float cm=smoothstep(0.52,0.82,cl)*smoothstep(0.02,0.12,alt)*smoothstep(0.55,0.25,alt);
   vec3 cc=mix(vec3(0.060,0.085,0.170), vec3(0.85,0.85,0.9), day); cc=mix(cc, vec3(1.4,0.45,0.18), dusk*0.85);
   col=mix(col,cc,cm*0.75);
   // layered mountains with aerial perspective
