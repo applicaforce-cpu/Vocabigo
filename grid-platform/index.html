@@ -122,10 +122,27 @@ function diffOf(i){
     rules: reward?[]:pickRules(i), wind: 0 };
 }
 /* Kanal bölümü: yoğun tuğla kütlesi içinde oyulmuş T biçimli koridorlar + iç içe metal çerçeve */
-const MAZE_AT=[100,101,102,103,104,105,106,107,108,109]; // gizli 101. bölüm
+const MAZE_AT=[100,101,102,103,104,105,106,107,108,109,110]; // gizli 101. bölüm
 function sprinkleX(g,n,seed){
   const rng=mulberry(seed), cells=[]; for(let y=1;y<LNY;y++) for(let x=1;x<LNX-1;x++) if(g[y][x]==='2'||g[y][x]==='1') cells.push([x,y]);
   for(let k=0;k<n&&cells.length;k++){ const j=Math.floor(rng()*cells.length), [x,y]=cells.splice(j,1)[0]; g[y][x]='X'; }
+}
+/* 111. bölüm: sayılı (vuruş puanlı) tuğlalar; ayrıntılı tarif için bkz. ekran görüntüsü tarzı: tarak şekli, yatay bantlar, altta renkli dolgu */
+function hpLevel(i){
+  const D=diffOf(i); D.desc=0; D.rules=[]; D.cap=0.12; D.wind=0; D.dmg=50; D.nums=true;
+  const rng=mulberry(i*7919+907), g=[], fh=[], fcm=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); fh.push(new Array(LNX).fill(0)); fcm.push(new Array(LNX).fill(null)); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
+  const hue=y=>((y-3)*17+330)%360;
+  const put=(x,y,ch,h)=>{ if(x<1||x>22) return; g[y][x]=ch; fh[y][x]=h; fcm[y][x]='hsl('+hue(y)+',70%,'+(ch==='V'?'40%':'52%')+')'; };
+  const V=(x,y)=>put(x,y,'V',999);                       // sert duvar (kazanmak için gerekmez)
+  const H=(x,y,a,b)=>put(x,y,'H',Math.round((a+rng()*(b-a))/10)*10);
+  for(let x=1;x<=22;x++) V(x,3);                          // üst sıra
+  for(let y=4;y<=13;y++){ V(1,y); V(22,y); }              // yan duvarlar
+  for(const tx of [4,8,12,16,20]) for(let y=4;y<=9;y++) H(tx,y,300,450);   // sarkan "diş"ler
+  for(const tx of [6,10,14,18]) for(let y=6;y<=9;y++) H(tx,y,250,400);
+  for(let x=1;x<=22;x++) if(x!==11&&x!==12) V(x,11);      // orta bant (ortada geçit)
+  for(let x=1;x<=22;x++) if(!(x>=3&&x<=4)&&!(x>=19&&x<=20)) V(x,13);   // ikinci bant (iki geçit)
+  for(let y=14;y<=19;y++) for(let x=2;x<=21;x++) H(x,y,100+(19-y)*0+ (y-14)*0, 100+(y===14?350:y===15?300:y===16?250:y===17?200:y===18?150:100));
+  return { name:'Hit Points', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], fh, fcm, rows:g.map(r=>r.join('')) };
 }
 /* 110. bölüm: labirent (tek girişli, 1 genişlikli koridorlar; duvarlar 400 vuruşluk) */
 function labyrinthLevel(i){
@@ -349,6 +366,7 @@ function mazeLevel(i){
   if(i===107) return starLevel(i);
   if(i===108) return numbersLevel(i);
   if(i===109) return labyrinthLevel(i);
+  if(i===110) return hpLevel(i);
   const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
   const rng=mulberry(i*7919+77), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
   const p2=0.14+0.25*t, p3=0.02+0.03*t, pB=0.012; let n3=0;
@@ -644,6 +662,7 @@ function loadLevel(i){ pkEl.style.display='none'; lvEl.style.display='none'; set
       else if(c==='X'){ grid[y][x]=2; hp[y][x]=2; og[y][x]=2; xm[y][x]=true; left++; }
       else if(FLAGC[c]||(c>='a'&&c<='z'&&FLAGC[c.toUpperCase()])){ const hd=c>='a', fh=LV.fh&&LV.fh[y]&&LV.fh[y][x]; grid[y][x]=2; hp[y][x]=fh||(hd?2:1); og[y][x]=(fh||hd)?2:1; fc[y][x]=FLAGC[c.toUpperCase()]; left++; }
       else if(c==='B'){ grid[y][x]=2; hp[y][x]=1; og[y][x]=1; bm[y][x]=true; left++; }
+      else if(c==='H'||c==='V'){ const wl=c==='V'; grid[y][x]=2; hp[y][x]=(LV.fh&&LV.fh[y]&&LV.fh[y][x])||100; og[y][x]=wl?7:2; fc[y][x]=(LV.fcm&&LV.fcm[y]&&LV.fcm[y][x])||null; if(!wl) left++; }
       else if(c==='Z'){ grid[y][x]=2; hp[y][x]=400; og[y][x]=7; fc[y][x]='#7E8CA8'; }   // 400 vuruşluk duvar tuğlası (kazanmak için gerekmez)
       else if(c==='%'){ grid[y][x]=1; fc[y][x]=FLAGC.W; }
       else if(c==='o') grid[y][x]=5;
@@ -785,7 +804,7 @@ function tripleBalls(x,y){
 }
 function damage(cx,cy,force){
   if(cx<0||cx>=NX||cy<0||cy>=NY||grid[cy][cx]!==2) return false;
-  hp[cy][cx]=(force&&og[cy][cx]!==7)?0:hp[cy][cx]-1; flash[cy][cx]=0.12; if(og[cy][cx]!==7) idleT=0;
+  hp[cy][cx]=(force&&og[cy][cx]!==7)?0:hp[cy][cx]-(CUR.dmg||1); flash[cy][cx]=0.12; if(og[cy][cx]!==7) idleT=0;
   if(hp[cy][cx]<=0){
     const orig=og[cy][cx], hard=orig===3, isBomb=bm[cy][cx];
     if(RULES.has('crack')){ for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=cx+dx, ny=cy+dy; if(grid[ny]&&grid[ny][nx]===2&&hp[ny][nx]>=2&&Math.random()<0.4){ hp[ny][nx]--; flash[ny][nx]=0.2; } } }
@@ -1024,8 +1043,8 @@ function draw(now){
       ctx.drawImage(spr,x*cell-off,y*cell-off); ctx.globalAlpha=1;
       if(isX){ ctx.fillStyle='#FFE082'; ctx.font='900 '+Math.round(cell*0.78)+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('×3',x*cell+cell/2,y*cell+cell*0.55); }
       if(isB){ ctx.fillStyle=(Math.sin(now/120+x)>0)?'#FFB300':'#FF5722'; ctx.beginPath(); ctx.arc(x*cell+cell/2,y*cell+cell*0.55,cell*0.26,0,6.283); ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=Math.max(1,cell*0.07); ctx.beginPath(); ctx.moveTo(x*cell+cell*0.6,y*cell+cell*0.32); ctx.lineTo(x*cell+cell*0.75,y*cell+cell*0.18); ctx.stroke(); }
-      if(o===7&&hp[y][x]<400){ const fs=Math.round(cell*0.5); ctx.font='900 '+fs+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; const tx=x*cell+cell/2, ty=y*cell+cell*0.54; ctx.lineWidth=Math.max(2,cell*0.12); ctx.strokeStyle='rgba(0,0,0,0.8)'; ctx.strokeText(hp[y][x],tx,ty); ctx.fillStyle='#fff'; ctx.fillText(hp[y][x],tx,ty); }
-      if(o>hp[y][x]&&!f&&o<7){ ctx.fillStyle='rgba(0,0,0,'+(0.2*(o-hp[y][x]))+')'; const g=Math.max(1,cell*0.08); shapePath(ctx,x*cell+g,y*cell+g,cell-2*g,cell-2*g); ctx.fill(); }
+      if(((CUR.nums&&hp[y][x]>0)||(o===7&&hp[y][x]<400))){ const fs=Math.round(cell*(CUR.nums?0.46:0.5)); ctx.font='900 '+fs+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; const tx=x*cell+cell/2, ty=y*cell+cell*0.54; ctx.lineWidth=Math.max(2,cell*0.12); ctx.strokeStyle='rgba(0,0,0,0.8)'; ctx.strokeText(hp[y][x],tx,ty); ctx.fillStyle='#fff'; ctx.fillText(hp[y][x],tx,ty); }
+      if(o>hp[y][x]&&!f&&o<7&&!CUR.nums){ ctx.fillStyle='rgba(0,0,0,'+(0.2*(o-hp[y][x]))+')'; const g=Math.max(1,cell*0.08); shapePath(ctx,x*cell+g,y*cell+g,cell-2*g,cell-2*g); ctx.fill(); }
       if(neon&&!f&&Math.sin(now/90+x*13.7+y*7.1)>0.96){ ctx.strokeStyle='rgba(255,255,255,0.9)'; ctx.lineWidth=Math.max(1,cell*0.07); ctx.beginPath(); const bx=x*cell,by=y*cell; ctx.moveTo(bx+cell*0.2,by+cell*0.3); ctx.lineTo(bx+cell*0.45,by+cell*0.55); ctx.lineTo(bx+cell*0.35,by+cell*0.6); ctx.lineTo(bx+cell*0.8,by+cell*0.8); ctx.stroke(); }
     }
     if(flash[y][x]>0) flash[y][x]=Math.max(0,flash[y][x]-0.016);
