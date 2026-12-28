@@ -533,6 +533,7 @@ def build_surge():
     sdir = (-0.35, 0.8, 0.2)
     photo_sky("kloofendal_48d_partly_cloudy_puresky", 0.4, (0.95, 0.72, 0.55), turn=4.2)
     sun((-0.6, 0.2, 0.3), (1.0, 0.66, 0.4), 3.6, 2)
+    sun((0.35, -0.8, 0.45), (0.72, 0.80, 1.0), 1.7)
     mod = ocean((0.010, 0.045, 0.055), 1.1, 3.2, 0.05)
     towers(M, walls, 110, 170, 520)
     wm = mat("surgewater", (0.02, 0.085, 0.10), 0.09)
