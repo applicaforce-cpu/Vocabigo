@@ -1723,10 +1723,10 @@
    "end": 493.73333333333335,
    "transition": "cut",
    "params": {
-    "image": "07_balcony_sun",
-    "gain": 0.6,
-    "pan": 0.05,
-    "push": 0.18,
+    "image": "16_child_globe",
+    "gain": 1.2,
+    "pan": 0.03,
+    "push": 0.12,
     "dust": 0.25
    }
   },
@@ -1751,10 +1751,10 @@
    "end": 510.9,
    "transition": "cut",
    "params": {
-    "image": "13_evening_camp",
-    "gain": 0.8,
-    "pan": -0.05,
-    "push": 0.1,
+    "image": "16_child_globe",
+    "gain": 1.05,
+    "pan": -0.04,
+    "push": 0.2,
     "dust": 0.25
    }
   },
