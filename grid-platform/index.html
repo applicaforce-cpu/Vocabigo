@@ -122,10 +122,33 @@ function diffOf(i){
     rules: reward?[]:pickRules(i), wind: 0 };
 }
 /* Kanal bölümü: yoğun tuğla kütlesi içinde oyulmuş T biçimli koridorlar + iç içe metal çerçeve */
-const MAZE_AT=[100,101,102,103,104,105,106,107,108]; // gizli 101. bölüm
+const MAZE_AT=[100,101,102,103,104,105,106,107,108,109]; // gizli 101. bölüm
 function sprinkleX(g,n,seed){
   const rng=mulberry(seed), cells=[]; for(let y=1;y<LNY;y++) for(let x=1;x<LNX-1;x++) if(g[y][x]==='2'||g[y][x]==='1') cells.push([x,y]);
   for(let k=0;k<n&&cells.length;k++){ const j=Math.floor(rng()*cells.length), [x,y]=cells.splice(j,1)[0]; g[y][x]='X'; }
+}
+/* 110. bölüm: labirent (tek girişli, 1 genişlikli koridorlar; duvarlar 400 vuruşluk) */
+function labyrinthLevel(i){
+  const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
+  const rng=mulberry(i*7919+733), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
+  for(let y=2;y<=22;y++) for(let x=1;x<=22;x++) g[y][x]='Z';
+  const CW=11, CH=10, seen=[]; for(let j=0;j<CH;j++) seen.push(new Array(CW).fill(false));
+  const px=k=>1+2*k, py=j=>3+2*j, deg={}, key=(k,j)=>k+','+j;
+  const carve=(k,j)=>{ g[py(j)][px(k)]='.'; };
+  const st=[[5,CH-1]]; seen[CH-1][5]=true; carve(5,CH-1);
+  while(st.length){ const [k,j]=st[st.length-1];
+    const nb=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[k+a,j+b,a,b]).filter(([a,b])=>a>=0&&a<CW&&b>=0&&b<CH&&!seen[b][a]);
+    if(!nb.length){ st.pop(); continue; }
+    const [a,b,dx,dy]=nb[Math.floor(rng()*nb.length)]; seen[b][a]=true; carve(a,b);
+    g[py(j)+dy][px(k)+dx]='.'; deg[key(k,j)]=(deg[key(k,j)]||0)+1; deg[key(a,b)]=(deg[key(a,b)]||0)+1; st.push([a,b]); }
+  g[22][11]='.';   // tek giriş (altta)
+  // çıkmaz sokaklara ve koridorlara tuğla
+  for(let j=0;j<CH;j++) for(let k=0;k<CW;k++){ if(k===5&&j===CH-1) continue; const x=px(k), y=py(j), dead=deg[key(k,j)]===1, r=rng();
+    if(dead) g[y][x]=r<0.35?'3':r<0.6?'X':'2';
+    else if(r<0.55) g[y][x]=rng()<0.2+0.2*t?'2':'1'; }
+  for(let y=3;y<=21;y++) for(let x=1;x<=22;x++){ if(g[y][x]==='.'&&(x%2===0||y%2===0)&&rng()<0.3) g[y][x]='1'; }
+  g[21][11]='.';
+  return { name:'Labyrinth', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
 }
 /* 109. bölüm: sadece rakamlardan oluşan bölüm (3x5 piksel rakamlar, 3 basamaklı yüzlük sayılar) */
 const DIG={'0':['###','#.#','#.#','#.#','###'],'1':['.#.','##.','.#.','.#.','###'],'2':['###','..#','###','#..','###'],'3':['###','..#','###','..#','###'],'4':['#.#','#.#','###','..#','..#'],'5':['###','#..','###','..#','###'],'6':['###','#..','###','#.#','###'],'7':['###','..#','.#.','.#.','.#.'],'8':['###','#.#','###','#.#','###'],'9':['###','#.#','###','..#','###']};
@@ -321,6 +344,7 @@ function mazeLevel(i){
   if(i===106) return roomsLevel(i);
   if(i===107) return starLevel(i);
   if(i===108) return numbersLevel(i);
+  if(i===109) return labyrinthLevel(i);
   const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
   const rng=mulberry(i*7919+77), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
   const p2=0.14+0.25*t, p3=0.02+0.03*t, pB=0.012; let n3=0;
@@ -616,6 +640,7 @@ function loadLevel(i){ pkEl.style.display='none'; lvEl.style.display='none'; set
       else if(c==='X'){ grid[y][x]=2; hp[y][x]=2; og[y][x]=2; xm[y][x]=true; left++; }
       else if(FLAGC[c]||(c>='a'&&c<='z'&&FLAGC[c.toUpperCase()])){ const hd=c>='a', fh=LV.fh&&LV.fh[y]&&LV.fh[y][x]; grid[y][x]=2; hp[y][x]=fh||(hd?2:1); og[y][x]=(fh||hd)?2:1; fc[y][x]=FLAGC[c.toUpperCase()]; left++; }
       else if(c==='B'){ grid[y][x]=2; hp[y][x]=1; og[y][x]=1; bm[y][x]=true; left++; }
+      else if(c==='Z'){ grid[y][x]=2; hp[y][x]=400; og[y][x]=7; fc[y][x]='#7E8CA8'; }   // 400 vuruşluk duvar tuğlası (kazanmak için gerekmez)
       else if(c==='%'){ grid[y][x]=1; fc[y][x]=FLAGC.W; }
       else if(c==='o') grid[y][x]=5;
       else if(c==='/') grid[y][x]=3;
@@ -754,19 +779,19 @@ function tripleBalls(x,y){
 }
 function damage(cx,cy,force){
   if(cx<0||cx>=NX||cy<0||cy>=NY||grid[cy][cx]!==2) return false;
-  hp[cy][cx]=force?0:hp[cy][cx]-1; flash[cy][cx]=0.12; idleT=0;
+  hp[cy][cx]=(force&&og[cy][cx]!==7)?0:hp[cy][cx]-1; flash[cy][cx]=0.12; if(og[cy][cx]!==7) idleT=0;
   if(hp[cy][cx]<=0){
     const orig=og[cy][cx], hard=orig===3, isBomb=bm[cy][cx];
     if(RULES.has('crack')){ for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=cx+dx, ny=cy+dy; if(grid[ny]&&grid[ny][nx]===2&&hp[ny][nx]>=2&&Math.random()<0.4){ hp[ny][nx]--; flash[ny][nx]=0.2; } } }
     if(RULES.has('regrow')&&!hard&&!isBomb&&state==='play'&&Math.random()<0.3) regrows.push({x:cx,y:cy,t:8+Math.random()*4});
-    const isX=xm[cy][cx]; grid[cy][cx]=0; bm[cy][cx]=false; xm[cy][cx]=false; left--; combo++;
+    const isX=xm[cy][cx]; grid[cy][cx]=0; bm[cy][cx]=false; xm[cy][cx]=false; if(orig!==7) left--; combo++;
     if(isX) tripleBalls(cx+0.5,cy+0.5);
-    const gain=orig*10*Math.max(1,Math.floor(combo/3)+1); score+=gain;
+    const gain=orig===7?0:orig*10*Math.max(1,Math.floor(combo/3)+1); score+=gain;
     burst(cx+0.5,cy+0.5,hard?18:8,isBomb?'#FFB300':(fc[cy][cx]||brickColor(cy,orig)));
     if(combo>=5&&combo%5===0){ comboPop=1; flashA=Math.max(flashA,0.2); addTrauma(0.25); burst(cx+0.5,cy+0.5,26,TH.acc2); sfx.combo(); vibrate(30); }
     if(hard){ if(spare<MAX_SPARE){ spare++; texts.push({x:cx+0.5,y:cy-1,t:1,s:'+1 ●'}); } else { score+=500; texts.push({x:cx+0.5,y:cy-1,t:1,s:'MAX +500'}); } sfx.bonus(); addTrauma(0.35); freezeUntil=performance.now()+55; vibrate(25); }
     else if(!isBomb){ sfx.break(combo); addTrauma(0.1); }
-    if(orig>=2&&(orig===3||Math.random()<CUR.cap)){ const ks=['W','W','S','S','M','M','L','L','P','P','F']; let k=ks[(Math.random()*ks.length)|0]; if(k==='F'){ if(fireMade>=1) k='M'; else fireMade++; } capsMade++; caps.push({x:cx+0.5,y:cy+0.5,k}); }
+    if(orig>=2&&orig<7&&(orig===3||Math.random()<CUR.cap)){ const ks=['W','W','S','S','M','M','L','L','P','P','F']; let k=ks[(Math.random()*ks.length)|0]; if(k==='F'){ if(fireMade>=1) k='M'; else fireMade++; } capsMade++; caps.push({x:cx+0.5,y:cy+0.5,k}); }
     setHud();
     if(isBomb) explode(cx,cy);
   } else sfx.hit();
@@ -992,7 +1017,8 @@ function draw(now){
       ctx.drawImage(spr,x*cell-off,y*cell-off); ctx.globalAlpha=1;
       if(isX){ ctx.fillStyle='#FFE082'; ctx.font='900 '+Math.round(cell*0.78)+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('×3',x*cell+cell/2,y*cell+cell*0.55); }
       if(isB){ ctx.fillStyle=(Math.sin(now/120+x)>0)?'#FFB300':'#FF5722'; ctx.beginPath(); ctx.arc(x*cell+cell/2,y*cell+cell*0.55,cell*0.26,0,6.283); ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=Math.max(1,cell*0.07); ctx.beginPath(); ctx.moveTo(x*cell+cell*0.6,y*cell+cell*0.32); ctx.lineTo(x*cell+cell*0.75,y*cell+cell*0.18); ctx.stroke(); }
-      if(o>hp[y][x]&&!f){ ctx.fillStyle='rgba(0,0,0,'+(0.2*(o-hp[y][x]))+')'; const g=Math.max(1,cell*0.08); shapePath(ctx,x*cell+g,y*cell+g,cell-2*g,cell-2*g); ctx.fill(); }
+      if(o===7&&hp[y][x]<400){ const fs=Math.round(cell*0.5); ctx.font='900 '+fs+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; const tx=x*cell+cell/2, ty=y*cell+cell*0.54; ctx.lineWidth=Math.max(2,cell*0.12); ctx.strokeStyle='rgba(0,0,0,0.8)'; ctx.strokeText(hp[y][x],tx,ty); ctx.fillStyle='#fff'; ctx.fillText(hp[y][x],tx,ty); }
+      if(o>hp[y][x]&&!f&&o<7){ ctx.fillStyle='rgba(0,0,0,'+(0.2*(o-hp[y][x]))+')'; const g=Math.max(1,cell*0.08); shapePath(ctx,x*cell+g,y*cell+g,cell-2*g,cell-2*g); ctx.fill(); }
       if(neon&&!f&&Math.sin(now/90+x*13.7+y*7.1)>0.96){ ctx.strokeStyle='rgba(255,255,255,0.9)'; ctx.lineWidth=Math.max(1,cell*0.07); ctx.beginPath(); const bx=x*cell,by=y*cell; ctx.moveTo(bx+cell*0.2,by+cell*0.3); ctx.lineTo(bx+cell*0.45,by+cell*0.55); ctx.lineTo(bx+cell*0.35,by+cell*0.6); ctx.lineTo(bx+cell*0.8,by+cell*0.8); ctx.stroke(); }
     }
     if(flash[y][x]>0) flash[y][x]=Math.max(0,flash[y][x]-0.016);
