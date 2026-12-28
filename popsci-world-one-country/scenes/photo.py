@@ -7,7 +7,7 @@ from engine.core import ROOT, FULLSCREEN_VS, NOISE_GLSL, ease
 FS = """
 #version 410
 in vec2 uv; out vec4 o;
-uniform sampler2D img, depth; uniform vec2 shift; uniform float zoom, time, rain, dust, img_aspect, aspect;
+uniform sampler2D img, depth; uniform vec2 shift; uniform float gain, zoom, time, rain, dust, img_aspect, aspect;
 """ + NOISE_GLSL + """
 void main(){
   vec2 p=uv-0.5; p.y=-p.y;
@@ -23,7 +23,7 @@ void main(){
       float h=hash(vec3(floor(s),fi)); if(h>0.93) c+=vec3(1.0,0.75,0.45)*smoothstep(0.10,0.,length(fract(s)-0.5))*dust*(h-0.93)*5.; } }
   if(rain>0.){ vec2 s=vec2(uv.x*240.+uv.y*26., uv.y*9.+time*11.); float h=hash(vec3(floor(s.x),floor(s.y+hash(vec3(floor(s.x)))*7.),1.));
       c+=vec3(0.45,0.55,0.75)*step(0.90,h)*smoothstep(0.5,0.,abs(fract(s.x)-0.5))*0.10*rain; }
-  o=vec4(c*1.25,1.);
+  o=vec4(c*gain,1.);
 }
 """
 MODEL = "https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model.onnx"
@@ -61,7 +61,7 @@ class Scene:
 
     def load(self, name):
         if name not in self.tex:
-            path = next((ROOT / "projects").glob(f"*/images/{name}.*"))
+            path = next(p for p in (ROOT / "projects").glob(f"*/images/{name}.*") if not p.name.endswith(".depth.png"))
             a = self.r.image_texture(path)
             d = depth_of(path)
             b = self.r.ctx.texture(d.size, 1, d.tobytes())
@@ -78,7 +78,7 @@ class Scene:
         e = ease(u, -0.15, 1.15) - 0.5
         dx = p.get("pan", 0.045) * e
         put = dict(shift=(dx, 0.012 * np.sin(u * 3.1)), zoom=1.07 + p.get("push", 0.10) * (e + 0.5), time=t,
-                   rain=p.get("rain", 0.0), dust=p.get("dust", 1.0), img_aspect=a.width / a.height, aspect=r.w / r.h)
+                   rain=p.get("rain", 0.0), dust=p.get("dust", 1.0), img_aspect=a.width / a.height, aspect=r.w / r.h, gain=p.get("gain", 1.25))
         for k, v in put.items():
             if k in self.prog:
                 self.prog[k].value = v

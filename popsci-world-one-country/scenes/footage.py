@@ -9,8 +9,8 @@ from engine.core import ROOT, FULLSCREEN_VS
 
 FS = """
 #version 410
-in vec2 uv; out vec4 o; uniform sampler2D img;
-void main(){ vec3 c=pow(texture(img,vec2(uv.x,1.-uv.y)).rgb,vec3(1.7)); o=vec4(c*1.25,1.); }
+in vec2 uv; out vec4 o; uniform sampler2D img; uniform float gain;
+void main(){ vec3 c=pow(texture(img,vec2(uv.x,1.-uv.y)).rgb,vec3(1.7)); o=vec4(c*gain,1.); }
 """
 
 
@@ -49,6 +49,7 @@ class Scene:
         self.tex.write(self.last if self.last else bytes(size))
         self.tex.use(0)
         self.prog["img"] = 0
+        self.prog["gain"] = float(p.get("gain", 0.85))
         self.r.scene_fbo.use()
         self.r.ctx.disable(moderngl.BLEND | moderngl.DEPTH_TEST)
         self.r.fullscreen(self.prog)

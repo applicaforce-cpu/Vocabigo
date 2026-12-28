@@ -1,0 +1,3448 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "duration": 562.5,
+ "scenes": [
+  {
+   "id": "s00",
+   "type": "photo",
+   "start": 0.0,
+   "end": 2.9,
+   "transition": "cut",
+   "params": {
+    "image": "01_city_dawn",
+    "gain": 1.05,
+    "pan": 0.045,
+    "push": 0.12,
+    "dust": 0.25
+   },
+   "fade_in": 1.6
+  },
+  {
+   "id": "s01",
+   "type": "photo",
+   "start": 2.9,
+   "end": 5.166666666666667,
+   "transition": "cut",
+   "params": {
+    "image": "02_bus_runner",
+    "gain": 1.05,
+    "pan": 0.045,
+    "push": 0.12,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s02",
+   "type": "photo",
+   "start": 5.166666666666667,
+   "end": 11.633333333333333,
+   "transition": "cut",
+   "params": {
+    "image": "03_baker",
+    "gain": 1.2,
+    "pan": 0.045,
+    "push": 0.09,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s03",
+   "type": "globe",
+   "start": 11.633333333333333,
+   "end": 20.566666666666666,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      0,
+      18,
+      4.4,
+      0,
+      0
+     ],
+     [
+      1,
+      20,
+      18,
+      3.6,
+      0,
+      0
+     ]
+    ],
+    "spin": [
+     [
+      0,
+      -50
+     ],
+     [
+      0.55,
+      -4
+     ],
+     [
+      0.75,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "type": "globe",
+   "start": 20.566666666666666,
+   "end": 32.53333333333333,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      -40,
+      8,
+      3.2,
+      0,
+      0
+     ],
+     [
+      1,
+      -10,
+      12,
+      3.6,
+      0,
+      0
+     ]
+    ],
+    "wind": [
+     [
+      0,
+      0.2
+     ],
+     [
+      1,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "type": "globe",
+   "start": 32.53333333333333,
+   "end": 39.5,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      10,
+      20,
+      3.9,
+      0,
+      0
+     ],
+     [
+      1,
+      30,
+      14,
+      3.5,
+      0,
+      0
+     ]
+    ],
+    "spin": [
+     [
+      0,
+      -25
+     ],
+     [
+      1,
+      20
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s06",
+   "type": "globe",
+   "start": 39.5,
+   "end": 49.56666666666667,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      20,
+      12,
+      3.4,
+      0.28,
+      0
+     ],
+     [
+      1,
+      30,
+      12,
+      3.3,
+      0.28,
+      0
+     ]
+    ],
+    "ring": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0.25,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "spin": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      30
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "type": "globe",
+   "start": 49.56666666666667,
+   "end": 57.96666666666667,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      10,
+      28,
+      3.3,
+      0.28,
+      0
+     ],
+     [
+      1,
+      10,
+      55,
+      3.3,
+      0.28,
+      0
+     ]
+    ],
+    "ring": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0.3,
+      0,
+      1
+     ],
+     [
+      0.8,
+      51.5,
+      1
+     ],
+     [
+      1,
+      51.5,
+      1
+     ]
+    ],
+    "spin": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      40
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "type": "globe",
+   "start": 57.96666666666667,
+   "end": 61.733333333333334,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      0,
+      78,
+      3.2,
+      0,
+      0
+     ],
+     [
+      1,
+      20,
+      86,
+      3.0,
+      0,
+      0
+     ]
+    ],
+    "spin": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      35
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "type": "photo",
+   "start": 61.733333333333334,
+   "end": 69.8,
+   "transition": "dip",
+   "params": {
+    "image": "01_city_dawn",
+    "gain": 1.05,
+    "pan": -0.05,
+    "push": 0.06,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s10",
+   "type": "photo",
+   "start": 69.8,
+   "end": 80.6,
+   "transition": "cut",
+   "params": {
+    "image": "04_coffee_train",
+    "gain": 1.15,
+    "pan": 0.045,
+    "push": 0.14,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s11",
+   "type": "globe",
+   "start": 80.6,
+   "end": 90.73333333333333,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      30,
+      20,
+      3.8,
+      0,
+      0
+     ],
+     [
+      1,
+      50,
+      15,
+      3.4,
+      0,
+      0
+     ]
+    ],
+    "spin": [
+     [
+      0,
+      -40
+     ],
+     [
+      0.45,
+      -4
+     ],
+     [
+      0.62,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "type": "photo",
+   "start": 90.73333333333333,
+   "end": 97.73333333333333,
+   "transition": "cut",
+   "params": {
+    "image": "02_bus_runner",
+    "gain": 1.05,
+    "pan": -0.04,
+    "push": 0.16,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s13",
+   "type": "photo",
+   "start": 97.73333333333333,
+   "end": 100.76666666666667,
+   "transition": "dip",
+   "params": {
+    "image": "05_wind_city",
+    "gain": 1.05,
+    "pan": 0.045,
+    "push": 0.04,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s14",
+   "type": "globe",
+   "start": 100.76666666666667,
+   "end": 105.63333333333334,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      -55,
+      5,
+      3.4,
+      0,
+      0
+     ],
+     [
+      1,
+      -35,
+      8,
+      3.2,
+      0,
+      0
+     ]
+    ],
+    "wind": [
+     [
+      0,
+      0.6
+     ],
+     [
+      1,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "type": "footage",
+   "start": 105.63333333333334,
+   "end": 109.03333333333333,
+   "transition": "cut",
+   "params": {
+    "clip": "hurricane",
+    "start": 128,
+    "speed": 2.0,
+    "zoom": 1.04
+   }
+  },
+  {
+   "id": "s16",
+   "type": "photo",
+   "start": 109.03333333333333,
+   "end": 121.4,
+   "transition": "cut",
+   "params": {
+    "image": "05_wind_city",
+    "gain": 1.05,
+    "pan": -0.05,
+    "push": 0.18,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s17",
+   "type": "globe",
+   "start": 121.4,
+   "end": 132.06666666666666,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      -78,
+      2,
+      2.7,
+      0,
+      0
+     ],
+     [
+      1,
+      37,
+      0,
+      2.7,
+      0,
+      0
+     ]
+    ],
+    "wind": [
+     [
+      0,
+      0.8
+     ],
+     [
+      1,
+      0.8
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s18",
+   "type": "photo",
+   "start": 132.06666666666666,
+   "end": 142.8,
+   "transition": "dip",
+   "params": {
+    "image": "06_harbour_wave",
+    "gain": 1.05,
+    "pan": 0.045,
+    "push": 0.1,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s19",
+   "type": "photo",
+   "start": 142.8,
+   "end": 147.1,
+   "transition": "cut",
+   "params": {
+    "image": "06_harbour_wave",
+    "gain": 1.05,
+    "pan": -0.06,
+    "push": 0.2,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s20",
+   "type": "globe",
+   "start": 147.1,
+   "end": 155.7,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      -20,
+      20,
+      3.4,
+      0,
+      0
+     ],
+     [
+      1,
+      -20,
+      35,
+      3.4,
+      0,
+      0
+     ]
+    ],
+    "wind": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s21",
+   "type": "globe",
+   "start": 155.7,
+   "end": 165.46666666666667,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      0,
+      -72,
+      2.9,
+      0,
+      0
+     ],
+     [
+      1,
+      30,
+      -82,
+      2.7,
+      0,
+      0
+     ]
+    ],
+    "wind": [
+     [
+      0,
+      0.8
+     ],
+     [
+      1,
+      0.5
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      20,
+      -35
+     ],
+     [
+      1,
+      40,
+      -35
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s22",
+   "type": "globe",
+   "start": 165.46666666666667,
+   "end": 171.96666666666667,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      60,
+      15,
+      3.5,
+      0,
+      0
+     ],
+     [
+      1,
+      80,
+      10,
+      3.7,
+      0,
+      0
+     ]
+    ],
+    "wind": [
+     [
+      0,
+      0.8
+     ],
+     [
+      1,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s23",
+   "type": "globe",
+   "start": 171.96666666666667,
+   "end": 182.13333333333333,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      70,
+      20,
+      3.7,
+      0,
+      0
+     ],
+     [
+      1,
+      50,
+      25,
+      3.3,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s24",
+   "type": "globe",
+   "start": 182.13333333333333,
+   "end": 189.73333333333332,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      15,
+      8,
+      3.7,
+      0,
+      0
+     ],
+     [
+      1,
+      25,
+      5,
+      3.5,
+      0,
+      0
+     ]
+    ],
+    "flat": [
+     [
+      0,
+      0.0034
+     ],
+     [
+      0.4,
+      0.0034
+     ],
+     [
+      0.9,
+      0.13
+     ],
+     [
+      1,
+      0.13
+     ]
+    ],
+    "spin": [
+     [
+      0,
+      -20
+     ],
+     [
+      1,
+      25
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s25",
+   "type": "globe",
+   "start": 189.73333333333332,
+   "end": 199.6,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      25,
+      3,
+      3.4,
+      0.25,
+      0
+     ],
+     [
+      1,
+      35,
+      3,
+      3.3,
+      0.25,
+      0
+     ]
+    ],
+    "flat": [
+     [
+      0,
+      0.13
+     ],
+     [
+      1,
+      0.13
+     ]
+    ],
+    "ring": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s26",
+   "type": "globe",
+   "start": 199.6,
+   "end": 204.66666666666666,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      80,
+      5,
+      3.4,
+      0,
+      0
+     ],
+     [
+      1,
+      95,
+      2,
+      3.2,
+      0,
+      0
+     ]
+    ],
+    "spin": [
+     [
+      0,
+      -15
+     ],
+     [
+      1,
+      15
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s27",
+   "type": "globe",
+   "start": 204.66666666666666,
+   "end": 216.26666666666668,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      20,
+      10,
+      3.6,
+      0,
+      0
+     ],
+     [
+      1,
+      20,
+      30,
+      3.3,
+      0,
+      0
+     ]
+    ],
+    "drain": [
+     [
+      0,
+      0
+     ],
+     [
+      0.45,
+      0
+     ],
+     [
+      1,
+      0.12
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s28",
+   "type": "globe",
+   "start": 216.26666666666668,
+   "end": 223.43333333333334,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      15,
+      35,
+      3.5,
+      0,
+      0
+     ],
+     [
+      1,
+      30,
+      30,
+      3.3,
+      0,
+      0
+     ]
+    ],
+    "drain": [
+     [
+      0,
+      0.12
+     ],
+     [
+      1,
+      0.55
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s29",
+   "type": "globe",
+   "start": 223.43333333333334,
+   "end": 230.63333333333333,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      90,
+      2,
+      3.4,
+      0,
+      0
+     ],
+     [
+      1,
+      150,
+      0,
+      3.6,
+      0,
+      0
+     ]
+    ],
+    "drain": [
+     [
+      0,
+      0.55
+     ],
+     [
+      1,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s30",
+   "type": "globe",
+   "start": 230.63333333333333,
+   "end": 234.33333333333334,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      0,
+      70,
+      3.6,
+      0,
+      0
+     ],
+     [
+      1,
+      10,
+      -65,
+      3.6,
+      0,
+      0
+     ]
+    ],
+    "drain": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s31",
+   "type": "globe",
+   "start": 234.33333333333334,
+   "end": 240.03333333333333,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      10,
+      52,
+      3.0,
+      0,
+      0
+     ],
+     [
+      1,
+      60,
+      58,
+      2.8,
+      0,
+      0
+     ]
+    ],
+    "drain": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s32",
+   "type": "globe",
+   "start": 240.03333333333333,
+   "end": 251.9,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      -90,
+      25,
+      3.5,
+      0,
+      0
+     ],
+     [
+      1,
+      -60,
+      10,
+      3.3,
+      0,
+      0
+     ]
+    ],
+    "drain": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s33",
+   "type": "globe",
+   "start": 251.9,
+   "end": 256.1666666666667,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      30,
+      8,
+      3.2,
+      0,
+      0
+     ],
+     [
+      1,
+      70,
+      5,
+      4.2,
+      0,
+      0
+     ]
+    ],
+    "drain": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s34",
+   "type": "photo",
+   "start": 256.1666666666667,
+   "end": 262.3333333333333,
+   "transition": "dip",
+   "params": {
+    "image": "n1_orbital_sunrise",
+    "gain": 1.3,
+    "pan": 0.045,
+    "push": 0.14,
+    "dust": 0.0
+   }
+  },
+  {
+   "id": "s35",
+   "type": "orbit",
+   "start": 262.3333333333333,
+   "end": 269.43333333333334,
+   "transition": "dip",
+   "params": {
+    "year": [
+     0.02,
+     0.22
+    ]
+   }
+  },
+  {
+   "id": "s36",
+   "type": "orbit",
+   "start": 269.43333333333334,
+   "end": 277.8666666666667,
+   "transition": "cut",
+   "params": {
+    "year": [
+     0.22,
+     0.62
+    ]
+   }
+  },
+  {
+   "id": "s37",
+   "type": "orbit",
+   "start": 277.8666666666667,
+   "end": 285.1,
+   "transition": "cut",
+   "params": {
+    "year": [
+     0.62,
+     0.92
+    ],
+    "tilt_cam": 58
+   }
+  },
+  {
+   "id": "s38",
+   "type": "globe",
+   "start": 285.1,
+   "end": 291.56666666666666,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      0,
+      10,
+      3.6,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      10,
+      3.5,
+      0,
+      0
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      -100,
+      5
+     ],
+     [
+      0.5,
+      40,
+      0
+     ],
+     [
+      1,
+      140,
+      -5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s39",
+   "type": "globe",
+   "start": 291.56666666666666,
+   "end": 300.6333333333333,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      40,
+      15,
+      3.4,
+      0,
+      0
+     ],
+     [
+      1,
+      40,
+      15,
+      3.2,
+      0,
+      0
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      -90,
+      0
+     ],
+     [
+      1,
+      180,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s40",
+   "type": "photo",
+   "start": 300.6333333333333,
+   "end": 310.0,
+   "transition": "dip",
+   "params": {
+    "image": "07_balcony_sun",
+    "gain": 1.05,
+    "pan": 0.045,
+    "push": 0.08,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s41",
+   "type": "photo",
+   "start": 310.0,
+   "end": 318.5,
+   "transition": "cut",
+   "params": {
+    "image": "07_balcony_sun",
+    "gain": 0.75,
+    "pan": -0.04,
+    "push": 0.14,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s42",
+   "type": "photo",
+   "start": 318.5,
+   "end": 322.03333333333336,
+   "transition": "dip",
+   "params": {
+    "image": "08_parched_field",
+    "gain": 1.0,
+    "pan": 0.045,
+    "push": 0.09,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s43",
+   "type": "photo",
+   "start": 322.03333333333336,
+   "end": 326.3333333333333,
+   "transition": "cut",
+   "params": {
+    "image": "09_frozen_dark",
+    "gain": 1.3,
+    "pan": 0.045,
+    "push": 0.09,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s44",
+   "type": "globe",
+   "start": 326.3333333333333,
+   "end": 341.3666666666667,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      20,
+      15,
+      3.4,
+      0,
+      0
+     ],
+     [
+      1,
+      50,
+      20,
+      3.3,
+      0,
+      0
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      5,
+      10
+     ],
+     [
+      1,
+      25,
+      10
+     ]
+    ],
+    "wind": [
+     [
+      0,
+      0.35
+     ],
+     [
+      1,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s45",
+   "type": "photo",
+   "start": 341.3666666666667,
+   "end": 351.4,
+   "transition": "cut",
+   "params": {
+    "image": "08_parched_field",
+    "gain": 1.05,
+    "pan": -0.05,
+    "push": 0.16,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s46",
+   "type": "globe",
+   "start": 351.4,
+   "end": 361.4,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      -140,
+      0,
+      3.4,
+      0,
+      0
+     ],
+     [
+      1,
+      -115,
+      5,
+      3.2,
+      0,
+      0
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      -100,
+      10
+     ],
+     [
+      1,
+      -80,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s47",
+   "type": "photo",
+   "start": 361.4,
+   "end": 368.3333333333333,
+   "transition": "cut",
+   "params": {
+    "image": "06_harbour_wave",
+    "gain": 0.8,
+    "pan": 0.03,
+    "push": 0.04,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s48",
+   "type": "photo",
+   "start": 368.3333333333333,
+   "end": 375.7,
+   "transition": "dip",
+   "params": {
+    "image": "09_frozen_dark",
+    "gain": 1.3,
+    "pan": -0.05,
+    "push": 0.16,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s49",
+   "type": "photo",
+   "start": 375.7,
+   "end": 386.1333333333333,
+   "transition": "dip",
+   "params": {
+    "image": "10b_bunker_door",
+    "gain": 1.05,
+    "pan": 0.045,
+    "push": 0.09,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s50",
+   "type": "photo",
+   "start": 386.1333333333333,
+   "end": 391.1,
+   "transition": "cut",
+   "params": {
+    "image": "10_underground",
+    "gain": 1.3,
+    "pan": 0.045,
+    "push": 0.14,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s51",
+   "type": "photo",
+   "start": 391.1,
+   "end": 402.43333333333334,
+   "transition": "cut",
+   "params": {
+    "image": "11_grow_hall",
+    "gain": 1.15,
+    "pan": 0.02,
+    "push": 0.08,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s52",
+   "type": "photo",
+   "start": 402.43333333333334,
+   "end": 409.1,
+   "transition": "dip",
+   "params": {
+    "image": "13_evening_camp",
+    "gain": 1.05,
+    "pan": -0.04,
+    "push": 0.05,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s53",
+   "type": "photo",
+   "start": 409.1,
+   "end": 413.1666666666667,
+   "transition": "cut",
+   "params": {
+    "image": "12_caravan",
+    "gain": 1.15,
+    "pan": 0.045,
+    "push": 0.06,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s54",
+   "type": "globe",
+   "start": 413.1666666666667,
+   "end": 426.3666666666667,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      30,
+      5,
+      3.3,
+      0.25,
+      0
+     ],
+     [
+      1,
+      45,
+      5,
+      3.2,
+      0.25,
+      0
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      -20,
+      0
+     ],
+     [
+      1,
+      130,
+      0
+     ]
+    ],
+    "ring": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s55",
+   "type": "photo",
+   "start": 426.3666666666667,
+   "end": 436.93333333333334,
+   "transition": "dip",
+   "params": {
+    "image": "12_caravan",
+    "gain": 1.15,
+    "pan": -0.05,
+    "push": 0.16,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s56",
+   "type": "photo",
+   "start": 436.93333333333334,
+   "end": 445.9,
+   "transition": "cut",
+   "params": {
+    "image": "13_evening_camp",
+    "gain": 1.1,
+    "pan": 0.045,
+    "push": 0.14,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s57",
+   "type": "photo",
+   "start": 445.9,
+   "end": 451.03333333333336,
+   "transition": "cut",
+   "params": {
+    "image": "12_caravan",
+    "gain": 1.0,
+    "pan": 0.05,
+    "push": 0.2,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s58",
+   "type": "photo",
+   "start": 451.03333333333336,
+   "end": 455.46666666666664,
+   "transition": "cut",
+   "params": {
+    "image": "13_evening_camp",
+    "gain": 0.9,
+    "pan": 0.05,
+    "push": 0.22,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s59",
+   "type": "photo",
+   "start": 455.46666666666664,
+   "end": 464.4,
+   "transition": "cut",
+   "params": {
+    "image": "10_underground",
+    "gain": 1.2,
+    "pan": -0.05,
+    "push": 0.2,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s60",
+   "type": "globe",
+   "start": 464.4,
+   "end": 471.0,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      75,
+      0,
+      5.0,
+      0,
+      0
+     ],
+     [
+      1,
+      75,
+      0,
+      3.6,
+      0,
+      0
+     ]
+    ],
+    "drain": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s61",
+   "type": "globe",
+   "start": 471.0,
+   "end": 477.06666666666666,
+   "transition": "cut",
+   "params": {
+    "cam": [
+     [
+      0,
+      75,
+      0,
+      3.6,
+      0,
+      0
+     ],
+     [
+      1,
+      80,
+      -8,
+      2.6,
+      0,
+      0
+     ]
+    ],
+    "drain": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s62",
+   "type": "photo",
+   "start": 477.06666666666666,
+   "end": 481.4,
+   "transition": "cut",
+   "params": {
+    "image": "12_caravan",
+    "gain": 0.85,
+    "pan": 0.045,
+    "push": 0.12,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s63",
+   "type": "photo",
+   "start": 481.4,
+   "end": 487.03333333333336,
+   "transition": "dip",
+   "params": {
+    "image": "10_underground",
+    "gain": 1.1,
+    "pan": 0.04,
+    "push": 0.06,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s64",
+   "type": "photo",
+   "start": 487.03333333333336,
+   "end": 493.73333333333335,
+   "transition": "cut",
+   "params": {
+    "image": "07_balcony_sun",
+    "gain": 0.6,
+    "pan": 0.05,
+    "push": 0.18,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s65",
+   "type": "photo",
+   "start": 493.73333333333335,
+   "end": 500.8333333333333,
+   "transition": "cut",
+   "params": {
+    "image": "09_frozen_dark",
+    "gain": 1.2,
+    "pan": 0.04,
+    "push": 0.1,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s66",
+   "type": "photo",
+   "start": 500.8333333333333,
+   "end": 510.9,
+   "transition": "cut",
+   "params": {
+    "image": "13_evening_camp",
+    "gain": 0.8,
+    "pan": -0.05,
+    "push": 0.1,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s67",
+   "type": "photo",
+   "start": 510.9,
+   "end": 512.6333333333333,
+   "transition": "dip",
+   "params": {
+    "image": "01_city_dawn",
+    "gain": 1.15,
+    "pan": 0.045,
+    "push": 0.1,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s68",
+   "type": "photo",
+   "start": 512.6333333333333,
+   "end": 514.6666666666666,
+   "transition": "cut",
+   "params": {
+    "image": "02_bus_runner",
+    "gain": 1.15,
+    "pan": -0.03,
+    "push": 0.05,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s69",
+   "type": "photo",
+   "start": 514.6666666666666,
+   "end": 516.5333333333333,
+   "transition": "cut",
+   "params": {
+    "image": "03_baker",
+    "gain": 1.25,
+    "pan": -0.04,
+    "push": 0.15,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s70",
+   "type": "photo",
+   "start": 516.5333333333333,
+   "end": 522.7,
+   "transition": "cut",
+   "params": {
+    "image": "n1_orbital_sunrise",
+    "gain": 1.3,
+    "pan": 0.03,
+    "push": 0.05,
+    "dust": 0.0
+   }
+  },
+  {
+   "id": "s71",
+   "type": "globe",
+   "start": 522.7,
+   "end": 530.8333333333334,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      0,
+      20,
+      3.0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      20,
+      3.6,
+      0,
+      0
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      75,
+      10
+     ],
+     [
+      1,
+      75,
+      10
+     ]
+    ],
+    "spin": [
+     [
+      0,
+      -40
+     ],
+     [
+      1,
+      30
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s72",
+   "type": "photo",
+   "start": 530.8333333333334,
+   "end": 541.3,
+   "transition": "dip",
+   "params": {
+    "image": "01_city_dawn",
+    "gain": 1.15,
+    "pan": 0.05,
+    "push": 0.18,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "s73",
+   "type": "globe",
+   "start": 541.3,
+   "end": 562.5,
+   "transition": "dip",
+   "params": {
+    "cam": [
+     [
+      0,
+      0,
+      15,
+      3.6,
+      0,
+      0
+     ],
+     [
+      1,
+      15,
+      12,
+      5.0,
+      0,
+      0.12
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      70,
+      8
+     ],
+     [
+      1,
+      70,
+      8
+     ]
+    ],
+    "spin": [
+     [
+      0,
+      -20
+     ],
+     [
+      1,
+      25
+     ]
+    ]
+   },
+   "fade_out": 2.0
+  }
+ ],
+ "titles": [
+  {
+   "text": "WHAT IF EARTH",
+   "pos": [
+    960,
+    830
+   ],
+   "size": 70,
+   "in": 13.933,
+   "out": 19.433
+  },
+  {
+   "text": "STOPPED SPINNING?",
+   "pos": [
+    960,
+    925
+   ],
+   "size": 70,
+   "in": 14.433,
+   "out": 19.433,
+   "color": [
+    255,
+    171,
+    92
+   ]
+  }
+ ],
+ "overlays": [
+  {
+   "kind": "note",
+   "in": 11.883,
+   "out": 20.467,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 20.817,
+   "out": 32.433,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 80.85,
+   "out": 90.633,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 90.983,
+   "out": 97.633,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 97.983,
+   "out": 100.667,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 101.017,
+   "out": 105.533,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 105.883,
+   "out": 108.933,
+   "text": "NASA · HURRICANE ERIN FROM THE SPACE STATION"
+  },
+  {
+   "kind": "note",
+   "in": 109.283,
+   "out": 121.3,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 121.65,
+   "out": 131.967,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 132.317,
+   "out": 142.7,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 143.05,
+   "out": 147.0,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 147.35,
+   "out": 155.6,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 155.95,
+   "out": 165.367,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 165.717,
+   "out": 171.867,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 172.217,
+   "out": 182.033,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 182.383,
+   "out": 189.633,
+   "text": "BULGE EXAGGERATED"
+  },
+  {
+   "kind": "note",
+   "in": 189.983,
+   "out": 199.5,
+   "text": "BULGE EXAGGERATED"
+  },
+  {
+   "kind": "note",
+   "in": 204.917,
+   "out": 216.167,
+   "text": "SIMPLE MODEL · ROCK KEEPS ITS SHAPE"
+  },
+  {
+   "kind": "note",
+   "in": 216.517,
+   "out": 223.333,
+   "text": "SIMPLE MODEL · NASA ELEVATION DATA"
+  },
+  {
+   "kind": "note",
+   "in": 223.683,
+   "out": 230.533,
+   "text": "SIMPLE MODEL · NASA ELEVATION DATA"
+  },
+  {
+   "kind": "note",
+   "in": 230.883,
+   "out": 234.233,
+   "text": "SIMPLE MODEL · NASA ELEVATION DATA"
+  },
+  {
+   "kind": "note",
+   "in": 234.583,
+   "out": 239.933,
+   "text": "SIMPLE MODEL · NASA ELEVATION DATA"
+  },
+  {
+   "kind": "note",
+   "in": 240.283,
+   "out": 251.8,
+   "text": "SIMPLE MODEL · NASA ELEVATION DATA"
+  },
+  {
+   "kind": "note",
+   "in": 252.15,
+   "out": 256.067,
+   "text": "SIMPLE MODEL · NASA ELEVATION DATA"
+  },
+  {
+   "kind": "note",
+   "in": 256.417,
+   "out": 262.233,
+   "text": "NASA · EARTH FROM THE SPACE STATION"
+  },
+  {
+   "kind": "note",
+   "in": 262.583,
+   "out": 269.333,
+   "text": "SCHEMATIC · NOT TO SCALE"
+  },
+  {
+   "kind": "note",
+   "in": 269.683,
+   "out": 277.767,
+   "text": "SCHEMATIC · THE RED PIN ALWAYS FACES THE SAME STARS"
+  },
+  {
+   "kind": "note",
+   "in": 278.117,
+   "out": 285.0,
+   "text": "SCHEMATIC · NOT TO SCALE"
+  },
+  {
+   "kind": "note",
+   "in": 285.35,
+   "out": 291.467,
+   "text": "ONE YEAR IN A FEW SECONDS"
+  },
+  {
+   "kind": "note",
+   "in": 291.817,
+   "out": 300.533,
+   "text": "ONE YEAR IN A FEW SECONDS"
+  },
+  {
+   "kind": "note",
+   "in": 300.883,
+   "out": 309.9,
+   "text": "ILLUSTRATION"
+  },
+  {
+   "kind": "note",
+   "in": 310.25,
+   "out": 318.4,
+   "text": "ILLUSTRATION"
+  },
+  {
+   "kind": "note",
+   "in": 318.75,
+   "out": 321.933,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 322.283,
+   "out": 326.233,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 326.583,
+   "out": 341.267,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 341.617,
+   "out": 351.3,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 361.65,
+   "out": 368.233,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 368.583,
+   "out": 375.6,
+   "text": "HYPOTHETICAL SCENARIO"
+  },
+  {
+   "kind": "note",
+   "in": 375.95,
+   "out": 386.033,
+   "text": "IMAGINED FUTURE"
+  },
+  {
+   "kind": "note",
+   "in": 386.383,
+   "out": 391.0,
+   "text": "IMAGINED FUTURE"
+  },
+  {
+   "kind": "note",
+   "in": 391.35,
+   "out": 402.333,
+   "text": "IMAGINED FUTURE"
+  },
+  {
+   "kind": "note",
+   "in": 402.683,
+   "out": 409.0,
+   "text": "IMAGINED FUTURE"
+  },
+  {
+   "kind": "note",
+   "in": 409.35,
+   "out": 413.067,
+   "text": "IMAGINED FUTURE"
+  },
+  {
+   "kind": "note",
+   "in": 413.417,
+   "out": 426.267,
+   "text": "ONE YEAR IN A FEW SECONDS"
+  },
+  {
+   "kind": "note",
+   "in": 426.617,
+   "out": 436.833,
+   "text": "IMAGINED FUTURE"
+  },
+  {
+   "kind": "note",
+   "in": 437.183,
+   "out": 445.8,
+   "text": "IMAGINED FUTURE"
+  },
+  {
+   "kind": "note",
+   "in": 446.15,
+   "out": 450.933,
+   "text": "IMAGINED FUTURE"
+  },
+  {
+   "kind": "note",
+   "in": 451.283,
+   "out": 455.367,
+   "text": "IMAGINED FUTURE"
+  },
+  {
+   "kind": "note",
+   "in": 455.717,
+   "out": 464.3,
+   "text": "IMAGINED FUTURE"
+  },
+  {
+   "kind": "note",
+   "in": 464.65,
+   "out": 470.9,
+   "text": "IMAGINED FUTURE"
+  },
+  {
+   "kind": "note",
+   "in": 471.25,
+   "out": 476.967,
+   "text": "IMAGINED FUTURE"
+  },
+  {
+   "kind": "note",
+   "in": 477.317,
+   "out": 481.3,
+   "text": "IMAGINED FUTURE"
+  },
+  {
+   "kind": "note",
+   "in": 481.65,
+   "out": 486.933,
+   "text": "IMAGINED FUTURE"
+  },
+  {
+   "kind": "note",
+   "in": 487.283,
+   "out": 493.633,
+   "text": "IMAGINED FUTURE"
+  },
+  {
+   "kind": "note",
+   "in": 493.983,
+   "out": 500.733,
+   "text": "IMAGINED FUTURE"
+  },
+  {
+   "kind": "note",
+   "in": 501.083,
+   "out": 510.8,
+   "text": "IMAGINED FUTURE"
+  },
+  {
+   "kind": "note",
+   "in": 516.783,
+   "out": 522.6,
+   "text": "NASA · EARTH FROM THE SPACE STATION"
+  },
+  {
+   "kind": "chapter",
+   "in": 31.326,
+   "out": 34.426,
+   "number": "PART 1",
+   "title": "THE RIDE YOU NEVER NOTICE"
+  },
+  {
+   "kind": "chapter",
+   "in": 96.542,
+   "out": 99.642,
+   "number": "PART 2",
+   "title": "THE FIRST MINUTES"
+  },
+  {
+   "kind": "chapter",
+   "in": 180.948,
+   "out": 184.048,
+   "number": "PART 3",
+   "title": "WATER GOES DOWNHILL"
+  },
+  {
+   "kind": "chapter",
+   "in": 261.143,
+   "out": 264.243,
+   "number": "PART 4",
+   "title": "ONE SUNRISE A YEAR"
+  },
+  {
+   "kind": "chapter",
+   "in": 374.504,
+   "out": 377.604,
+   "number": "PART 5",
+   "title": "WALKING WITH THE EVENING"
+  },
+  {
+   "kind": "chapter",
+   "in": 463.216,
+   "out": 466.316,
+   "number": "PART 6",
+   "title": "MANY YEARS LATER"
+  },
+  {
+   "kind": "stat",
+   "in": 40.106,
+   "out": 46.95,
+   "value": 1670,
+   "prefix": "≈ ",
+   "suffix": " km/h",
+   "label": "Earth's surface at the equator",
+   "source": "From NASA: 12,756 km diameter, 23.9 h rotation"
+  },
+  {
+   "kind": "stat",
+   "in": 54.36,
+   "out": 58.943,
+   "value": 1000,
+   "prefix": "≈ ",
+   "suffix": " km/h",
+   "label": "at the latitude of London",
+   "source": "Equatorial speed × cos 51.5°"
+  },
+  {
+   "kind": "stat",
+   "in": 190.346,
+   "out": 199.126,
+   "value": 21,
+   "prefix": "≈ ",
+   "suffix": " km",
+   "label": "farther from Earth's centre than the poles",
+   "source": "NASA NSSDC: radii 6,378 and 6,357 km"
+  },
+  {
+   "kind": "stat",
+   "in": 418.43,
+   "out": 421.765,
+   "value": 110,
+   "prefix": "≈ ",
+   "suffix": " km a day",
+   "label": "the edge of night at the equator",
+   "source": "40,075 km ÷ 365 days"
+  },
+  {
+   "kind": "stat",
+   "in": 422.615,
+   "out": 426.427,
+   "value": 5,
+   "prefix": "< ",
+   "suffix": " km/h",
+   "label": "a walking pace",
+   "source": ""
+  },
+  {
+   "kind": "question",
+   "in": 545.11,
+   "out": 561.7,
+   "text": "DID THE SUN COME UP,|OR DID YOU COME ROUND TO MEET IT?"
+  }
+ ],
+ "narration_wav": "cache/narration.wav",
+ "spans": [
+  [
+   1.2,
+   2.885
+  ],
+  [
+   3.205,
+   5.146
+  ],
+  [
+   5.466,
+   11.183
+  ],
+  [
+   11.933,
+   15.517
+  ],
+  [
+   16.267,
+   17.611
+  ],
+  [
+   17.931,
+   20.128
+  ],
+  [
+   20.878,
+   28.473
+  ],
+  [
+   28.793,
+   30.926
+  ],
+  [
+   32.826,
+   33.957
+  ],
+  [
+   34.277,
+   39.056
+  ],
+  [
+   39.806,
+   45.95
+  ],
+  [
+   46.27,
+   49.107
+  ],
+  [
+   49.857,
+   53.74
+  ],
+  [
+   54.06,
+   57.943
+  ],
+  [
+   58.263,
+   61.271
+  ],
+  [
+   62.021,
+   69.338
+  ],
+  [
+   70.088,
+   72.029
+  ],
+  [
+   72.349,
+   74.888
+  ],
+  [
+   75.208,
+   80.136
+  ],
+  [
+   80.886,
+   84.491
+  ],
+  [
+   84.811,
+   90.272
+  ],
+  [
+   91.022,
+   92.835
+  ],
+  [
+   93.155,
+   96.142
+  ],
+  [
+   98.042,
+   99.066
+  ],
+  [
+   99.386,
+   100.303
+  ],
+  [
+   101.053,
+   105.597
+  ],
+  [
+   105.917,
+   108.584
+  ],
+  [
+   109.334,
+   113.942
+  ],
+  [
+   114.262,
+   115.841
+  ],
+  [
+   116.161,
+   120.94
+  ],
+  [
+   121.69,
+   124.698
+  ],
+  [
+   125.018,
+   131.61
+  ],
+  [
+   132.36,
+   133.853
+  ],
+  [
+   134.173,
+   141.192
+  ],
+  [
+   141.942,
+   142.774
+  ],
+  [
+   143.094,
+   146.635
+  ],
+  [
+   147.385,
+   149.902
+  ],
+  [
+   150.222,
+   155.257
+  ],
+  [
+   156.007,
+   160.316
+  ],
+  [
+   160.636,
+   165.031
+  ],
+  [
+   165.781,
+   168.704
+  ],
+  [
+   169.024,
+   171.52
+  ],
+  [
+   172.27,
+   175.598
+  ],
+  [
+   175.918,
+   179.353
+  ],
+  [
+   179.673,
+   180.548
+  ],
+  [
+   182.448,
+   184.283
+  ],
+  [
+   184.603,
+   189.296
+  ],
+  [
+   190.046,
+   196.126
+  ],
+  [
+   196.446,
+   199.134
+  ],
+  [
+   199.884,
+   204.215
+  ],
+  [
+   204.965,
+   212.005
+  ],
+  [
+   212.325,
+   215.802
+  ],
+  [
+   216.552,
+   223.4
+  ],
+  [
+   223.72,
+   230.184
+  ],
+  [
+   230.934,
+   234.305
+  ],
+  [
+   234.625,
+   239.574
+  ],
+  [
+   240.324,
+   242.585
+  ],
+  [
+   242.905,
+   251.46
+  ],
+  [
+   252.21,
+   256.135
+  ],
+  [
+   256.455,
+   259.698
+  ],
+  [
+   260.018,
+   260.743
+  ],
+  [
+   262.643,
+   266.184
+  ],
+  [
+   266.504,
+   268.979
+  ],
+  [
+   269.729,
+   273.377
+  ],
+  [
+   273.697,
+   277.43
+  ],
+  [
+   278.18,
+   279.759
+  ],
+  [
+   280.079,
+   284.666
+  ],
+  [
+   285.416,
+   291.133
+  ],
+  [
+   291.883,
+   295.126
+  ],
+  [
+   295.446,
+   297.793
+  ],
+  [
+   298.113,
+   300.182
+  ],
+  [
+   300.932,
+   307.161
+  ],
+  [
+   307.481,
+   309.977
+  ],
+  [
+   310.297,
+   315.801
+  ],
+  [
+   316.121,
+   318.062
+  ],
+  [
+   318.812,
+   322.012
+  ],
+  [
+   322.332,
+   325.895
+  ],
+  [
+   326.645,
+   330.464
+  ],
+  [
+   330.784,
+   340.917
+  ],
+  [
+   341.667,
+   344.398
+  ],
+  [
+   344.718,
+   347.065
+  ],
+  [
+   347.385,
+   350.948
+  ],
+  [
+   351.698,
+   354.109
+  ],
+  [
+   354.429,
+   360.957
+  ],
+  [
+   361.707,
+   367.872
+  ],
+  [
+   368.622,
+   371.715
+  ],
+  [
+   372.035,
+   374.104
+  ],
+  [
+   376.004,
+   380.74
+  ],
+  [
+   381.06,
+   384.132
+  ],
+  [
+   384.452,
+   385.689
+  ],
+  [
+   386.439,
+   391.09
+  ],
+  [
+   391.41,
+   401.97
+  ],
+  [
+   402.72,
+   406.219
+  ],
+  [
+   406.539,
+   408.651
+  ],
+  [
+   409.401,
+   411.705
+  ],
+  [
+   412.025,
+   412.729
+  ],
+  [
+   413.479,
+   417.81
+  ],
+  [
+   418.13,
+   421.565
+  ],
+  [
+   422.315,
+   424.427
+  ],
+  [
+   424.747,
+   425.92
+  ],
+  [
+   426.67,
+   431.619
+  ],
+  [
+   431.939,
+   436.483
+  ],
+  [
+   437.233,
+   439.494
+  ],
+  [
+   439.814,
+   445.873
+  ],
+  [
+   446.193,
+   450.588
+  ],
+  [
+   451.338,
+   453.066
+  ],
+  [
+   453.386,
+   455.434
+  ],
+  [
+   455.754,
+   460.661
+  ],
+  [
+   460.981,
+   462.816
+  ],
+  [
+   464.716,
+   466.103
+  ],
+  [
+   466.423,
+   468.322
+  ],
+  [
+   468.642,
+   470.562
+  ],
+  [
+   471.312,
+   474.704
+  ],
+  [
+   475.024,
+   476.603
+  ],
+  [
+   477.353,
+   481.385
+  ],
+  [
+   481.705,
+   486.59
+  ],
+  [
+   487.34,
+   490.433
+  ],
+  [
+   490.753,
+   493.27
+  ],
+  [
+   494.02,
+   500.377
+  ],
+  [
+   501.127,
+   503.26
+  ],
+  [
+   503.58,
+   506.865
+  ],
+  [
+   507.185,
+   509.297
+  ],
+  [
+   511.197,
+   512.626
+  ],
+  [
+   512.946,
+   514.631
+  ],
+  [
+   514.951,
+   516.508
+  ],
+  [
+   516.828,
+   520.348
+  ],
+  [
+   521.098,
+   522.677
+  ],
+  [
+   522.997,
+   528.053
+  ],
+  [
+   528.803,
+   530.382
+  ],
+  [
+   531.132,
+   540.86
+  ],
+  [
+   541.61,
+   548.501
+  ]
+ ],
+ "audio": [
+  {
+   "fx": "pad",
+   "at": 0.0,
+   "dur": 33.726,
+   "freqs": [
+    36.7,
+    73.4,
+    110,
+    146.8
+   ],
+   "gain": 0.28,
+   "attack": 3.0,
+   "release": 3.0,
+   "bright": 800
+  },
+  {
+   "fx": "melody",
+   "at": 4.0,
+   "dur": 25.226,
+   "freqs": [
+    293.6,
+    440,
+    587.2
+   ],
+   "gain": 0.09,
+   "seed": 0
+  },
+  {
+   "fx": "boom",
+   "at": 0.6,
+   "gain": 0.5
+  },
+  {
+   "fx": "pad",
+   "at": 31.226,
+   "dur": 67.71600000000001,
+   "freqs": [
+    43.65,
+    87.3,
+    130.8,
+    174.6
+   ],
+   "gain": 0.28,
+   "attack": 3.0,
+   "release": 3.0,
+   "bright": 800
+  },
+  {
+   "fx": "melody",
+   "at": 35.226,
+   "dur": 59.21600000000001,
+   "freqs": [
+    349.2,
+    523.2,
+    698.4
+   ],
+   "gain": 0.09,
+   "seed": 1
+  },
+  {
+   "fx": "boom",
+   "at": 31.226,
+   "gain": 0.5
+  },
+  {
+   "fx": "pad",
+   "at": 96.44200000000001,
+   "dur": 86.906,
+   "freqs": [
+    32.7,
+    65.4,
+    98,
+    155.6
+   ],
+   "gain": 0.28,
+   "attack": 3.0,
+   "release": 3.0,
+   "bright": 800
+  },
+  {
+   "fx": "melody",
+   "at": 100.44200000000001,
+   "dur": 78.406,
+   "freqs": [
+    261.6,
+    392,
+    622.4
+   ],
+   "gain": 0.09,
+   "seed": 2
+  },
+  {
+   "fx": "boom",
+   "at": 96.44200000000001,
+   "gain": 0.5
+  },
+  {
+   "fx": "pad",
+   "at": 180.848,
+   "dur": 82.69499999999994,
+   "freqs": [
+    49,
+    98,
+    146.8,
+    233.1
+   ],
+   "gain": 0.28,
+   "attack": 3.0,
+   "release": 3.0,
+   "bright": 800
+  },
+  {
+   "fx": "melody",
+   "at": 184.848,
+   "dur": 74.19499999999994,
+   "freqs": [
+    392,
+    587.2,
+    932.4
+   ],
+   "gain": 0.09,
+   "seed": 3
+  },
+  {
+   "fx": "boom",
+   "at": 180.848,
+   "gain": 0.5
+  },
+  {
+   "fx": "pad",
+   "at": 261.04299999999995,
+   "dur": 115.86100000000005,
+   "freqs": [
+    43.65,
+    87.3,
+    174.6,
+    220,
+    261.6
+   ],
+   "gain": 0.28,
+   "attack": 3.0,
+   "release": 3.0,
+   "bright": 800
+  },
+  {
+   "fx": "melody",
+   "at": 265.04299999999995,
+   "dur": 107.36100000000005,
+   "freqs": [
+    349.2,
+    698.4,
+    880,
+    1046.4
+   ],
+   "gain": 0.09,
+   "seed": 4
+  },
+  {
+   "fx": "boom",
+   "at": 261.04299999999995,
+   "gain": 0.5
+  },
+  {
+   "fx": "pad",
+   "at": 374.404,
+   "dur": 91.21199999999999,
+   "freqs": [
+    36.7,
+    73.4,
+    110,
+    174.6
+   ],
+   "gain": 0.28,
+   "attack": 3.0,
+   "release": 3.0,
+   "bright": 800
+  },
+  {
+   "fx": "melody",
+   "at": 378.404,
+   "dur": 82.71199999999999,
+   "freqs": [
+    293.6,
+    440,
+    698.4
+   ],
+   "gain": 0.09,
+   "seed": 5
+  },
+  {
+   "fx": "boom",
+   "at": 374.404,
+   "gain": 0.5
+  },
+  {
+   "fx": "pad",
+   "at": 463.116,
+   "dur": 101.88400000000001,
+   "freqs": [
+    32.7,
+    65.4,
+    130.8,
+    196
+   ],
+   "gain": 0.28,
+   "attack": 3.0,
+   "release": 3.0,
+   "bright": 800
+  },
+  {
+   "fx": "melody",
+   "at": 467.116,
+   "dur": 93.38400000000001,
+   "freqs": [
+    261.6,
+    523.2,
+    784
+   ],
+   "gain": 0.09,
+   "seed": 6
+  },
+  {
+   "fx": "boom",
+   "at": 463.116,
+   "gain": 0.5
+  },
+  {
+   "fx": "ambience",
+   "at": 0.0,
+   "dur": 13.933,
+   "gain": 0.07
+  },
+  {
+   "fx": "boom",
+   "at": 14.533,
+   "gain": 0.8
+  },
+  {
+   "fx": "whoosh",
+   "at": 10.983333333333333,
+   "gain": 0.09,
+   "pan": 0.4
+  },
+  {
+   "fx": "ambience",
+   "at": 20.566666666666666,
+   "dur": 11.966666666666665,
+   "gain": 0.09
+  },
+  {
+   "fx": "whoosh",
+   "at": 31.883333333333333,
+   "gain": 0.09,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 61.083333333333336,
+   "gain": 0.09,
+   "pan": -0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 79.94999999999999,
+   "gain": 0.09,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 97.08333333333333,
+   "gain": 0.09,
+   "pan": -0.4
+  },
+  {
+   "fx": "ambience",
+   "at": 97.73333333333333,
+   "dur": 3.0333333333333314,
+   "gain": 0.09
+  },
+  {
+   "fx": "ambience",
+   "at": 100.76666666666667,
+   "dur": 4.866666666666674,
+   "gain": 0.09
+  },
+  {
+   "fx": "ambience",
+   "at": 109.03333333333333,
+   "dur": 12.366666666666674,
+   "gain": 0.09
+  },
+  {
+   "fx": "whoosh",
+   "at": 120.75,
+   "gain": 0.09,
+   "pan": -0.4
+  },
+  {
+   "fx": "ambience",
+   "at": 121.4,
+   "dur": 10.666666666666657,
+   "gain": 0.09
+  },
+  {
+   "fx": "whoosh",
+   "at": 131.41666666666666,
+   "gain": 0.09,
+   "pan": -0.4
+  },
+  {
+   "fx": "ambience",
+   "at": 132.06666666666666,
+   "dur": 10.733333333333348,
+   "gain": 0.09
+  },
+  {
+   "fx": "ambience",
+   "at": 142.8,
+   "dur": 4.299999999999983,
+   "gain": 0.09
+  },
+  {
+   "fx": "whoosh",
+   "at": 146.45,
+   "gain": 0.09,
+   "pan": 0.4
+  },
+  {
+   "fx": "ambience",
+   "at": 147.1,
+   "dur": 8.599999999999994,
+   "gain": 0.09
+  },
+  {
+   "fx": "ambience",
+   "at": 155.7,
+   "dur": 9.76666666666668,
+   "gain": 0.09
+  },
+  {
+   "fx": "ambience",
+   "at": 165.46666666666667,
+   "dur": 6.5,
+   "gain": 0.09
+  },
+  {
+   "fx": "whoosh",
+   "at": 171.31666666666666,
+   "gain": 0.09,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 181.48333333333332,
+   "gain": 0.09,
+   "pan": -0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 204.01666666666665,
+   "gain": 0.09,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 239.38333333333333,
+   "gain": 0.09,
+   "pan": -0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 255.51666666666668,
+   "gain": 0.09,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 261.68333333333334,
+   "gain": 0.09,
+   "pan": -0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 284.45000000000005,
+   "gain": 0.09,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 299.98333333333335,
+   "gain": 0.09,
+   "pan": -0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 317.85,
+   "gain": 0.09,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 325.68333333333334,
+   "gain": 0.09,
+   "pan": -0.4
+  },
+  {
+   "fx": "ambience",
+   "at": 326.3333333333333,
+   "dur": 15.03333333333336,
+   "gain": 0.09
+  },
+  {
+   "fx": "whoosh",
+   "at": 350.75,
+   "gain": 0.09,
+   "pan": -0.4
+  },
+  {
+   "fx": "ambience",
+   "at": 361.4,
+   "dur": 6.933333333333337,
+   "gain": 0.09
+  },
+  {
+   "fx": "whoosh",
+   "at": 367.68333333333334,
+   "gain": 0.09,
+   "pan": -0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 375.05,
+   "gain": 0.09,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 401.78333333333336,
+   "gain": 0.09,
+   "pan": -0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 412.5166666666667,
+   "gain": 0.09,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 425.7166666666667,
+   "gain": 0.09,
+   "pan": -0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 463.75,
+   "gain": 0.09,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 480.75,
+   "gain": 0.09,
+   "pan": -0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 510.25,
+   "gain": 0.09,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 522.0500000000001,
+   "gain": 0.09,
+   "pan": -0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 530.1833333333334,
+   "gain": 0.09,
+   "pan": 0.4
+  },
+  {
+   "fx": "whoosh",
+   "at": 540.65,
+   "gain": 0.09,
+   "pan": -0.4
+  },
+  {
+   "fx": "pings",
+   "at": 40.306000000000004,
+   "count": 4,
+   "gain": 0.035
+  },
+  {
+   "fx": "pings",
+   "at": 54.56,
+   "count": 4,
+   "gain": 0.035
+  },
+  {
+   "fx": "pings",
+   "at": 190.546,
+   "count": 4,
+   "gain": 0.035
+  },
+  {
+   "fx": "pings",
+   "at": 418.63,
+   "count": 4,
+   "gain": 0.035
+  },
+  {
+   "fx": "pings",
+   "at": 422.815,
+   "count": 4,
+   "gain": 0.035
+  }
+ ]
+}

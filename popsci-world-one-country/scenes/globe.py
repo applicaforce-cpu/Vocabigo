@@ -84,7 +84,7 @@ void main(){
     vec3 nl=textureLod(night,st,lod).rgb;
     col+=vec3(1.0,0.55,0.2)*pow(max(nl.r-nl.b*0.55-0.045,0.),1.25)*2.6*(1.-dayk)*(1.-w);
     vec3 rf=reflect(rd,n);
-    col+=sunc*w*(pow(max(dot(rf,sun),0.),90.)*0.55+pow(max(dot(rf,sun),0.),12.)*0.05)*dayk;
+    col+=sunc*w*(pow(max(dot(rf,sun),0.),90.)*0.22+pow(max(dot(rf,sun),0.),12.)*0.04)*dayk;
     // cloud deck, drifting with the surface
     vec3 cm=roty(m,time*0.004);
     vec3 wv=vec3(fbm(cm*3.),fbm(cm*3.+5.),fbm(cm*3.+9.));

@@ -89,3 +89,6 @@ def draw(text, frame, w, t):
         x = 1920 - 64 - (lay.shape[1] - 80)
         box(frame, x - 28, 62, x - 16, 74, colour, k)
         left(text, frame, label, x, 68, 21, t, a, b, weight="Inter-SemiBold", color=colour, track=3)
+    elif kind == "note":                         # small provenance line, top left
+        box(frame, 48, 50, 62 + text.layer(w["text"], 20, "Inter-SemiBold", DIM, 2.5)[0].shape[1] - 62, 88, (4, 8, 20), 0.45 * k)
+        left(text, frame, w["text"], 64, 68, 20, t, a, b, weight="Inter-SemiBold", color=DIM, track=2.5)
