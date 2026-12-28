@@ -2395,14 +2395,10 @@
    "source": "40,075 km ÷ 365 days"
   },
   {
-   "kind": "stat",
-   "in": 422.615,
+   "kind": "lower",
+   "in": 422.515,
    "out": 426.427,
-   "value": 5,
-   "prefix": "< ",
-   "suffix": " km/h",
-   "label": "a walking pace",
-   "source": ""
+   "text": "Under 5 km/h · a walking pace"
   },
   {
    "kind": "question",
@@ -3455,12 +3451,6 @@
   {
    "fx": "pings",
    "at": 418.63,
-   "count": 4,
-   "gain": 0.035
-  },
-  {
-   "fx": "pings",
-   "at": 422.815,
    "count": 4,
    "gain": 0.035
   }

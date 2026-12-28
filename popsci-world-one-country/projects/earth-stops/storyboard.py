@@ -161,7 +161,7 @@ stat("At the equator, the surface", value=1670, prefix="≈ ", suffix=" km/h", l
 stat("In London", value=1000, prefix="≈ ", suffix=" km/h", label="at the latitude of London", source="Equatorial speed × cos 51.5°")
 stat("A point on the equator", tail=3.0, value=21, prefix="≈ ", suffix=" km", label="farther from Earth's centre than the poles", source="NASA NSSDC: radii 6,378 and 6,357 km")
 stat("That is about one hundred and ten", tail=0.2, value=110, prefix="≈ ", suffix=" km a day", label="the edge of night at the equator", source="40,075 km ÷ 365 days")
-stat("Under five kilometres", tail=2.0, value=5, prefix="< ", suffix=" km/h", label="a walking pace", source="")
+add("lower", at("Under five kilometres") + 0.2, sent("Under five kilometres")["end"] + 2.0, text="Under 5 km/h · a walking pace")
 add("question", at("So tomorrow") + 3.5, DURATION - 0.8, text="DID THE SUN COME UP,|OR DID YOU COME ROUND TO MEET IT?")
 
 a = at("Now imagine") + 2.0
