@@ -110,7 +110,8 @@ shots = [
     ("Picture the capital", city([[0, 5, 30, 46, -6, 6, -60, 56], [0.3, 3, 14, 6, -6, 5, -75, 53], [0.6, 0, 7.5, -36, -11, 9, -130, 50], [1, -5, 17, -96, -20, 16, -165, 48]], rise=True, roll=0.07), "rush"),
     ("It might be the richest", city([[0, 22, 17, -118, -20, 12, -165, 50], [1, -2, 21, -122, -22, 10, -170, 50]]), "cut"),
     ("A single currency has a catch", atlas("capital", [[0, 0, -10, 24, 1, 1], [1, 4, -8, 20, 3, 2]], morph=[1, 1]), "dip"),
-    ("So when a drought hits", atlas("drought", [[0, 9, -9, 19, 5, 2], [1, 7, -7, 13, 6, 3]], morph=[1, 1]), "cut"),
+    ("So when a drought hits", photo("p16_weatherlab", atlas("drought", [[0, 9, -9, 19, 5, 2], [1, 7, -7, 13, 6, 3]], morph=[1, 1])), "cut"),
+    ("It can only ask", atlas("drought", [[0, 9, -9, 19, 5, 2], [1, 7, -7, 13, 6, 3]], morph=[1, 1]), "cut"),
     # ---- Part 6: the switch
     ("In 1795", photo("p10_study", crowd([[0, "scatter", "slate"], [0.46, "text:1795", "amber"], [0.9, "crowd", "blue"]], [[0, -2, 4, 19, 3.8], [1, 2, 6, 17, 3.2]], jitter=0.02)), "dip"),
     ("Here is the darker version", city([[0, 6, 26, 20, -6, 6, -80, 52], [1, 1, 8, -40, -14, 10, -140, 50]], alarm_at=[0.15, 0.7]), "dip"),
