@@ -72,6 +72,16 @@ Render süresi (4 çekirdek, GPU yok): yaklaşık 2,5-3 saat, altyazı +40 dk. B
 - `meta.md`: 3 başlık, açıklama, etiketler, atıflar.
 - Videoların üzerine yazma ve silme. YouTube'a yükleme ve ücretli servis yok.
 
+## 5. Teslimden önce kendi denetimin (zorunlu)
+Kullanıcı "test et" demeden yap, bulduğunu düzelt:
+- Bitmiş videodan **her 4 saniyede bir kare** al, kontak sayfalarını tek tek incele.
+- Bölüm kartı grafikle ya da rakamla çakışmıyor; kart bölümün ilk cümlesinde kayboluyor.
+- Sayaçlar hızlı döner (≤0,6 sn): yarım sayılmış rakam yanlış bilgi gibi görünür.
+- Ekrandaki her kelime en az 2,5 sn okunur halde kalır.
+- Karanlık, boş ya da 12 saniyeden uzun tekdüze plan yok.
+- Seslendirmeyi yerel `faster-whisper` ile yazıya döküp metinle karşılaştır (telaffuz ve eksik cümle kontrolü). Müzik dengesi yine kullanıcının kulağına kalır.
+- Ses tepe değeri -1 dB altında.
+
 ## Kullanıcının öğrettikleri (her videoda uygula)
 İlk filmde verilen geri bildirimler. Yeni bir geri bildirim gelirse bu listeye ekle.
 
