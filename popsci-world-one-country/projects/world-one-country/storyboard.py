@@ -108,7 +108,7 @@ shots = [
     ("More than eighty per cent", atlas("routes", [[0, 0, -4, 27, 0, 0], [1, 6, -11, 22, 3, 1]], morph=[0, 1], morph_at=[0.0, 0.3], flow_at=[0.25, 0.95]), "dip"),
     ("Under one government", photo("p15_ship", atlas("routes", [[0, 10, -9, 13, 8, 2], [1, -1, -8, 14, 2, 2]], morph=[1, 1], flow_at=[-1, -0.5])), "cut"),
     ("Picture the capital", city([[0, 5, 30, 46, -6, 6, -60, 56], [0.3, 3, 14, 6, -6, 5, -75, 53], [0.6, 0, 7.5, -36, -11, 9, -130, 50], [1, -5, 17, -96, -20, 16, -165, 48]], rise=True, roll=0.07), "rush"),
-    ("It might be the richest", city([[0, 22, 17, -118, -20, 12, -165, 50], [1, -2, 21, -122, -22, 10, -170, 50]]), "cut"),
+    ("It might be the richest", photo("p17_greencity", city([[0, 22, 17, -118, -20, 12, -165, 50], [1, -2, 21, -122, -22, 10, -170, 50]])), "cut"),
     ("A single currency has a catch", atlas("capital", [[0, 0, -10, 24, 1, 1], [1, 4, -8, 20, 3, 2]], morph=[1, 1]), "dip"),
     ("So when a drought hits", photo("p16_weatherlab", atlas("drought", [[0, 9, -9, 19, 5, 2], [1, 7, -7, 13, 6, 3]], morph=[1, 1])), "cut"),
     ("It can only ask", atlas("drought", [[0, 9, -9, 19, 5, 2], [1, 7, -7, 13, 6, 3]], morph=[1, 1]), "cut"),
