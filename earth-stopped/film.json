@@ -192,13 +192,13 @@
    "id": "s02"
   },
   {
-   "type": "clip",
+   "type": "photo",
    "start": 32.475,
    "params": {
-    "shot": "storm",
-    "t0": 1.2,
-    "t1": 5.2,
-    "push": 0.04
+    "image": "assets/reference/ai/5.jpg",
+    "dust": 0.25,
+    "pan": 0.05,
+    "push": 0.14
    },
    "transition": "rush",
    "end": 37.506,
@@ -591,13 +591,13 @@
    "id": "s10"
   },
   {
-   "type": "clip",
+   "type": "photo",
    "start": 141.265,
    "params": {
-    "shot": "storm",
-    "t0": 2.4,
-    "t1": 11.0,
-    "push": 0.05
+    "image": "assets/reference/ai/5b.jpg",
+    "dust": 0.9,
+    "pan": 0.055,
+    "push": 0.16
    },
    "transition": "rush",
    "end": 155.318,
@@ -765,13 +765,13 @@
    "id": "s13"
   },
   {
-   "type": "clip",
+   "type": "photo",
    "start": 195.494,
    "params": {
-    "shot": "surge",
-    "t0": 0.0,
-    "t1": 9.0,
-    "push": 0.03
+    "image": "assets/reference/ai/6.jpg",
+    "dust": 0.25,
+    "pan": -0.035,
+    "push": 0.11
    },
    "transition": "rush",
    "end": 206.38,
@@ -1958,13 +1958,13 @@
    "id": "s37"
   },
   {
-   "type": "clip",
+   "type": "photo",
    "start": 595.788,
    "params": {
-    "shot": "ruins",
-    "t0": 0.0,
-    "t1": 8.0,
-    "push": 0.02
+    "image": "assets/reference/ai/7.jpg",
+    "dust": 0.25,
+    "pan": 0.04,
+    "push": 0.1
    },
    "transition": "dip",
    "end": 602.85,

@@ -16,14 +16,14 @@ void main(){
   vec2 q=p+0.5;
   for(int i=0;i<12;i++){ float d=texture(depth,q).r; q=p+0.5+shift*(d-0.45); }   // near moves more than far
   float d=texture(depth,q).r;
-  vec3 c=pow(texture(img,q).rgb,vec3(1.7));
+  vec3 c=texture(img,q).rgb;
   c=mix(c, c*vec3(0.75,0.85,1.15), (1.-d)*0.35);
   c*=1.0+0.10*sin(time*1.7)*smoothstep(0.35,0.9,max(c.r,c.g));
   if(dust>0.){ for(int i=0;i<3;i++){ float fi=float(i); vec2 s=(uv+vec2(time*0.006*(fi+1.),time*0.012*(fi+1.))+shift*fi)*vec2(48.,27.)/(1.+fi*0.6);
       float h=hash(vec3(floor(s),fi)); if(h>0.93) c+=vec3(1.0,0.75,0.45)*smoothstep(0.10,0.,length(fract(s)-0.5))*dust*(h-0.93)*5.; } }
   if(rain>0.){ vec2 s=vec2(uv.x*240.+uv.y*26., uv.y*9.+time*11.); float h=hash(vec3(floor(s.x),floor(s.y+hash(vec3(floor(s.x)))*7.),1.));
       c+=vec3(0.45,0.55,0.75)*step(0.90,h)*smoothstep(0.5,0.,abs(fract(s.x)-0.5))*0.10*rain; }
-  o=vec4(c*1.25,1.);
+  o=vec4(clamp(c,0.,1.),1.);
 }
 """
 MODEL = "https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model.onnx"
@@ -54,8 +54,11 @@ def depth_of(path):
 
 
 class Scene:
+    direct = True                      # already tone-mapped: the renderer only adds grain and vignette
+
     def __init__(self, r):
         self.r = r
+        self.fbo = r.ctx.simple_framebuffer((r.w, r.h), components=3)
         self.prog = r.program(FULLSCREEN_VS, FS)
         self.tex = {}
 
@@ -69,11 +72,11 @@ class Scene:
             self.tex[name] = (a, b)
         return self.tex[name]
 
-    def render(self, t, p, dur):
+    def frame(self, t, p, dur):
         u = t / dur
         a, b = self.load(p["image"])
         r = self.r
-        r.scene_fbo.use()
+        self.fbo.use()
         r.ctx.disable(moderngl.BLEND | moderngl.DEPTH_TEST)
         e = ease(u, -0.15, 1.15) - 0.5
         dx = p.get("pan", 0.045) * e
@@ -86,4 +89,4 @@ class Scene:
         self.prog["img"] = 0
         self.prog["depth"] = 1
         r.fullscreen(self.prog)
-        return 0.0
+        return np.flipud(np.frombuffer(self.fbo.read(components=3), np.uint8).reshape(r.h, r.w, 3)).copy()

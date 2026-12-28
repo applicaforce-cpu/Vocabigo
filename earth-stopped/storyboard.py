@@ -54,7 +54,7 @@ shot(4, "globe", {"lon": k((0, -52), (1, -34)), "lat": k((0, 22), (1, 14)), "dis
 title("08:00", 6, 6, (210, 150), 58, "InterDisplay-Bold", AMBER, 8, hold=1.8)
 shot(7, "globe", {"lon": k((0, -34), (1, -12)), "lat": k((0, 6), (1, 10)), "dist": k((0, 2.25), (1, 2.6)), "tx": k((0, 0.25), (1, 0.05)),
                   "sun_lon": -62, "cloud": k((0, 11), (1, 40)), "wind": k((0, 0), (0.35, 0.3), (1, 1.0))})
-shot(9, "clip", {"shot": "storm", "t0": 1.2, "t1": 5.2, "push": 0.04}, lead=0.2, transition="rush")
+shot(9, "photo", photo(5, pan=0.05, push=0.14), lead=0.2, transition="rush")
 shot(12, "globe", {"lon": k((0, -70), (1, 10)), "lat": k((0, 30), (1, 12)), "dist": k((0, 5.2), (0.2, 3.9), (1, 2.9)),
                    "sun_lon": k((0, -40), (1, 30)), "spin": k((0, -100), (1, 0)), "cloud": k((0, -100), (1, 4)),
                    "tx": k((0, 0), (0.2, 0), (0.35, 0.34), (1, 0.34))}, lead=2.4, transition="dip")
@@ -88,14 +88,14 @@ figure("11.2 km/s", "needed to escape Earth", 28, 29, 1530, 780)
 # ---- first minutes
 shot(30, "globe", {"lon": k((0, -95), (1, -60)), "lat": k((0, 30), (1, 20)), "dist": k((0, 1.75), (1, 2.1)), "ty": k((0, -0.35), (1, -0.1)),
                    "sun_lon": -45, "wind": k((0, 0.5), (1, 1.0)), "cloud": k((0, 0), (1, 45))}, transition="rush")
-shot(34, "clip", {"shot": "storm", "t0": 2.4, "t1": 11.0, "push": 0.05}, transition="rush")
+shot(34, "photo", dict(photo("5b", pan=0.055, push=0.16), dust=0.9), transition="rush")
 shot(38, "globe", {"lon": k((0, -20), (1, 50)), "lat": k((0, 46), (1, 26)), "dist": k((0, 3.5), (1, 2.6)), "sun_lon": k((0, -10), (1, 10)),
                    "wind": 1.0, "cloud": k((0, 0), (1, 75)), "roll": k((0, 10), (1, 2))})
 title("friction slows the wind: how fast is not precisely known", 40, 41, (960, 900), 34)
 shot(42, "globe", {"lon": k((0, -150), (0.45, -105), (0.62, -40), (1, -8)), "lat": k((0, 10), (1, 25)), "dist": k((0, 3.0), (0.4, 2.35), (0.65, 3.1), (1, 2.3)),
                    "sun_lon": k((0, -130), (1, -30)), "westcoast": k((0, 0), (0.2, 1), (1, 1)), "wind": k((0, 0.7), (0.3, 0.2), (1, 0.15))})
 title("WEST-FACING COASTS TAKE THE SEA FIRST", 44, 44, (960, 900), 40, color=BLUE, track=6)
-shot(45, "clip", {"shot": "surge", "t0": 0.0, "t1": 9.0, "push": 0.03}, transition="rush")
+shot(45, "photo", photo(6, pan=-0.035, push=0.11), transition="rush")
 shot(48, "globe", {"lon": k((0, 20), (1, 70)), "lat": k((0, -72), (1, -62)), "dist": k((0, 2.2), (1, 3.2)), "sun_lon": 80, "sun_lat": -18,
                    "cloud": k((0, 0), (1, 25)), "wind": 0.25}, transition="dip")
 title("near the poles the ground was barely moving", 48, 49, (960, 930), 36)
@@ -168,7 +168,7 @@ shot(128, "globe", {"lon": k((0, 0), (1, 30)), "lat": k((0, 0), (1, 18)), "dist"
                     "flood": k((0, 1), (0.3, 1), (0.95, 0.12), (1, 0.12)), "bulge": k((0, 0.09), (0.7, 0.0), (1, 0.0)),
                     "refcircle": k((0, 1), (0.7, 0.6), (0.9, 0)), "sun_lon": -30, "cloud": k((0, 10), (1, 24))})
 title("timescale unknown", 131, 131, (960, 940), 34, color=AMBER)
-shot(132, "clip", {"shot": "ruins", "t0": 0.0, "t1": 8.0, "push": 0.02}, transition="dip")
+shot(132, "photo", photo(7, pan=0.04, push=0.10), transition="dip")
 
 # ---- home
 shot(133, "photo", photo(3, pan=-0.03, push=0.07), lead=0.8, transition="dip")
