@@ -73,7 +73,7 @@ void main(){
     col=mix(col,cloudcol,cl*0.62*(1.+cloud_boost));
     float fres=pow(1.-max(dot(n,-rd),0.),3.0);
     vec3 atm=mix(vec3(0.05,0.17,0.55),vec3(1.3,0.45,0.14),smoothstep(0.35,0.0,abs(sd))*0.8);
-    col+=atm*fres*(0.55+1.2*day);
+    col+=atm*fres*(0.85+0.9*day);
   } else {
     col=stars(rd);
     float h=max(closest-1.0,0.);
@@ -81,7 +81,7 @@ void main(){
       vec3 n=normalize(cam_pos-rd*b); float sd=dot(n,sun);
       vec3 atm=mix(vec3(0.04,0.15,0.55),vec3(1.5,0.5,0.14),smoothstep(0.45,0.0,abs(sd))*0.8);
       float g=exp(-h*55.)*0.75+exp(-h*11.)*0.16;
-      col+=atm*g*(0.5+1.6*smoothstep(-0.3,0.4,sd));
+      col+=atm*g*(1.1+1.0*smoothstep(-0.3,0.4,sd));
     }
     float sg=max(dot(rd,sun),0.);
     col+=vec3(1.0,0.62,0.3)*(pow(sg,900.)*3.+pow(sg,40.)*0.12);
@@ -96,7 +96,7 @@ LINE_VS = """
 in vec2 corner;            // x: 0..1 along, y: -1..1 across
 in vec3 a, b; in float seed; in float wave;
 uniform vec3 cam_pos, cam_r, cam_u, cam_f;
-uniform float tanf, aspect, width, reveal, dissolve, radius, time;
+uniform float tanf, aspect, width, reveal, dissolve, radius, time, limb;
 uniform vec2 res;
 out float side; out float vis; out float hot;
 vec4 proj(vec3 p){ vec3 q=p-cam_pos; float z=dot(q,cam_f);
@@ -117,7 +117,7 @@ void main(){
   gl_Position=P;
   side=corner.y;
   float facing=dot(m,normalize(cam_pos-m));
-  vis=smoothstep(0.0,0.22,facing)*r*(1.-d*d)*step(0.05,A.w);
+  vis=smoothstep(0.0,0.22,facing)*mix(1.0,0.12+0.88*smoothstep(0.05,0.60,facing),limb)*r*(1.-d*d)*step(0.05,A.w);
   float front=exp(-pow((reveal-wave)*14.,2.))+exp(-pow((dissolve-wave-0.08)*9.,2.))*step(0.001,dissolve);
   hot=front;
 }
@@ -302,7 +302,7 @@ class Scene:
         put(self.line, **cam, res=(float(r.w), float(r.h)), time=t)
 
         coast_on = ramp("coast_at", 1.0) * p.get("coast", 1.0)
-        put(self.line, color=(1.0, 0.36, 0.07), gain=(0.30 + 1.0 * unity) * fade_near * coast_on,
+        put(self.line, limb=1.0, color=(1.0, 0.36, 0.07), gain=(0.30 + 0.6 * unity) * fade_near * coast_on,
             width=1.6 + 0.9 * unity, reveal=1.3, dissolve=0.0, radius=1.0015)
         self.coast[0].render(moderngl.TRIANGLE_STRIP, instances=self.coast[1])
         if mode in ("static", "ignite", "dissolve"):
@@ -312,7 +312,7 @@ class Scene:
 
         arc_reveal = ramp("arcs_at") * 1.05
         if arc_reveal > 0:
-            put(self.line, color=(0.16, 0.42, 1.0), gain=0.85 * fade_near, width=1.7,
+            put(self.line, limb=0.0, color=(0.16, 0.42, 1.0), gain=0.85 * fade_near, width=1.7,
                 reveal=arc_reveal, dissolve=0.0, radius=1.0)
             self.arcs[0].render(moderngl.TRIANGLE_STRIP, instances=self.arcs[1])
 

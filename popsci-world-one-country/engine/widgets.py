@@ -48,8 +48,8 @@ def draw(text, frame, w, t):
             left(text, frame, w["source"], 134, 985, 22, t, a + 0.6, b, weight="Inter-Regular", color=DIM, track=1)
     elif kind == "bars":                         # labelled horizontal bars
         scrim(frame, 0.0 if w.get("top") else 0.45 * k)
-        x, y = 130, 200 if w.get("top") else 700 - (len(w["rows"]) - 3) * 60
-        box(frame, x - 40, y - 90, x + 800, y + len(w["rows"]) * 74 + 50, (4, 8, 20), 0.62 * k)
+        x, y = w.get("x", 130), 200 if w.get("top") else 700 - (len(w["rows"]) - 3) * 60
+        box(frame, x - 40, y - 90, x + w.get("width", 800), y + len(w["rows"]) * 74 + 50, (4, 8, 20), 0.62 * k)
         left(text, frame, w["title"], x, y - 45, 30, t, a, b, weight="Inter-SemiBold", track=1)
         top = max(r[1] for r in w["rows"])
         for i, (label, val, shown) in enumerate(w["rows"]):
@@ -63,14 +63,14 @@ def draw(text, frame, w, t):
                  weight="Inter-Regular", color=DIM, track=1)
     elif kind == "ledger":                       # a list that builds line by line with the narration
         x, y = 130, 1000 - len(w["rows"]) * 66
-        box(frame, x - 40, y - 100, x + 720, y + len(w["rows"]) * 66 - 6, (4, 8, 20), 0.66 * k)
+        box(frame, x - 40, y - 100, x + 720, y + len(w["rows"]) * 66 + 22, (4, 8, 20), 0.66 * k)
         left(text, frame, w["title"], x, y - 58, 26, t, a, b, weight="Inter-SemiBold", color=DIM, track=2)
         for i, (label, value, at) in enumerate(w["rows"]):
             yy = y + 12 + i * 66
             left(text, frame, label, x, yy, 32, t, at, b, weight="Inter-SemiBold", track=0)
             left(text, frame, value, x + 400, yy, 32, t, at + 0.2, b, color=AMBER, track=0)
         if "source" in w:
-            left(text, frame, w["source"], x, y + len(w["rows"]) * 66 - 22, 18, t, a + 0.8, b,
+            left(text, frame, w["source"], x, y + len(w["rows"]) * 66 - 2, 18, t, a + 0.8, b,
                  weight="Inter-Regular", color=DIM, track=1)
     elif kind == "lower":                        # one-line caption
         scrim(frame, 0.5 * k)

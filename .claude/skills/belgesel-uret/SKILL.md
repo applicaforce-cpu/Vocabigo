@@ -103,3 +103,16 @@ Kullanıcı "test et" demeden yap, bulduğunu düzelt:
 - Videoyla birlikte, istenirse içeriğin Türkçe prompt'unu da ver (konu, ton, bölüm bölüm akış, kapanış sorusu, görsel dil).
 - Kullanıcıdan bir şey gerekiyorsa açıkça yaz: ne, kaç tane, zorunlu mu, ne yapacak. Gerekmiyorsa "sizden bir şey gerekmiyor" de.
 - Görsel gerekiyorsa beklemeden prompt'unu hazır ver.
+
+**Görüntü hataları (teslimden önce tek tek ara)**
+Kullanıcı yamukluk, kırpılma ve sahne kaymasını hemen fark ediyor. Her planın başından, ortasından ve sonundan kare al ve bak:
+- Fotoğraf parallaksında insan, korkuluk ve bina çizgileri bükülmesin; hareket çok hafif olsun (`scenes/photo.py` değerlerini büyütme).
+- İç mekânda uçuşan toz, kar gibi görünmesin.
+- Küre yuvarlak görünsün: kenardaki kıyı ve atmosfer parlaması şekli bozmasın; küre yazının altında kalmasın.
+- Ay, büyük yazı ve yansımalar kare kenarında kesilmesin.
+- Grafik paneli sahnedeki ana nesnenin üstüne binmesin; kaynak satırı sıkışmasın.
+- Altyazıda ikinci satıra tek kelime düşmesin.
+- Hızlı bulanık geçiş hata gibi görünüyorsa yumuşak kararma kullan; kısa ve önemli planı kararmayla yeme.
+
+**Kullanıcının görselleri**
+- Gelen her görseli yalnız anlatılan cümleyle gerçekten örtüşüyorsa kullan; örtüşmeyeni ekleme ve nedenini söyle.
