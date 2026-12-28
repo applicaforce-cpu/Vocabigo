@@ -142,13 +142,13 @@ function labyrinthLevel(i){
     if(!nb.length){ st.pop(); continue; }
     const [a,b,dx,dy]=nb[Math.floor(rng()*nb.length)]; seen[b][a]=true; carve(a,b);
     g[py(j)+dy][px(k)+dx]='.'; deg[key(k,j)]=(deg[key(k,j)]||0)+1; deg[key(a,b)]=(deg[key(a,b)]||0)+1; st.push([a,b]); }
-  g[22][11]='.';   // tek giriş (altta)
+  g[22][11]='.'; g[22][12]='.'; g[21][12]='.';   // tek giriş (altta, 2 tuğla genişliğinde)
   // çıkmaz sokaklara ve koridorlara tuğla
   for(let j=0;j<CH;j++) for(let k=0;k<CW;k++){ if(k===5&&j===CH-1) continue; const x=px(k), y=py(j), dead=deg[key(k,j)]===1, r=rng();
     if(dead) g[y][x]=r<0.35?'3':r<0.6?'X':'2';
-    else if(r<0.55) g[y][x]=rng()<0.2+0.2*t?'2':'1'; }
-  for(let y=3;y<=21;y++) for(let x=1;x<=22;x++){ if(g[y][x]==='.'&&(x%2===0||y%2===0)&&rng()<0.3) g[y][x]='1'; }
-  g[21][11]='.';
+    else if(r<0.88) g[y][x]=rng()<0.2+0.2*t?'2':'1'; }
+  for(let y=3;y<=21;y++) for(let x=1;x<=22;x++){ if(g[y][x]==='.'&&(x%2===0||y%2===0)&&rng()<0.65) g[y][x]='1'; }
+  g[21][11]='.'; g[21][12]='.';
   return { name:'Labyrinth', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], rows:g.map(r=>r.join('')) };
 }
 /* 109. bölüm: sadece rakamlardan oluşan bölüm (3x5 piksel rakamlar, 3 basamaklı yüzlük sayılar) */
