@@ -208,7 +208,6 @@ function mazeHpLevel(i){
     const [nx,ny,d]=nb[Math.floor(rng()*nb.length)]; seen[ny][nx]=true; open(nx,ny); g[Y0+1+2*cy+d[1]][X0+1+2*cx+d[0]]='.';
     deg[cx+','+cy]=(deg[cx+','+cy]||0)+1; deg[nx+','+ny]=(deg[nx+','+ny]||0)+1; stack.push([nx,ny]); }
   for(let x=2;x<=4;x++) g[Y0][x]='.';                      // tek giriş: sol üst köşe
-  for(let y=Y0+1;y<=Y0+2*CH-1;y++){ g[y][X0+2*CW]='.'; g[y][X0+2*CW+1]='.'; fh[y][X0+2*CW]=0; fh[y][X0+2*CW+1]=0; }   // sağda boş koridor
   let n=0; const HU=y=>((y-4)*13+200)%360;
   for(let cy=0;cy<CH;cy++) for(let cx=0;cx<CW;cx++){ if(cx+cy===0||cx===CW-1) continue; const leaf=(deg[cx+','+cy]||0)===1;
     if(leaf||rng()<0.3){ const x=X0+1+2*cx, y=Y0+1+2*cy; g[y][x]='H'; fh[y][x]=cy>=CH-3?(cy===CH-1?40000:30000):10000; fcm[y][x]='hsl('+HU(y)+',72%,48%)'; n++; } }
