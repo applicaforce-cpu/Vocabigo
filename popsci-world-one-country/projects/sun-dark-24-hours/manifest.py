@@ -10,13 +10,13 @@ CH = ["01-the-last-sunrise", "02-the-last-eight-minutes", "03-a-world-without-da
       "05-what-happens-to-nature", "06-can-humanity-adapt", "07-the-sun-returns"]
 PEXELS = "Pexels License (https://www.pexels.com/license/)"
 DATE = "2026-12-28"
-LATER = {"20660754": "2026-12-29", "38779108": "2026-12-29"}
+LATER = dict.fromkeys(["20660754", "38779108", "34506423", "5330915", "26986481", "3569286", "29473220", "4310050", "4334551", "4805275", "29639924", "27114631", "7668952", "5102418", "6554025"], "2026-12-29")
 folder = lambda t: CH[next(i for i in range(7) if t < BOUNDS[i + 1])]
 used, types = {}, {}
 for s in FILM["scenes"]:
     mid = (s["start"] + s["end"]) / 2
     if s["type"] == "footage":
-        used.setdefault(s["params"]["clip"], []).append((mid, s["id"]))
+        used.setdefault(s["params"]["clip"].split("-")[0], []).append((mid, s["id"]))
     else:
         types.setdefault(s["type"], []).append(s["id"])
 rows, missing = [], []

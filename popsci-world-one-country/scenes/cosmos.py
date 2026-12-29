@@ -2,7 +2,7 @@
 
 cam rows: [u, ex, ey, ez, tx, ty, tz, fov]; Sun at the origin, orbit radius 10 in the xz plane.
 earth: [phase0, phase1] radians across the shot; escape_at: seconds when Earth leaves on a tangent (gravity gone)
-sun: brightness 0..1, or off_at [a, b] seconds; wave_at [a, b]: edge of the last light travelling outwards
+sun: brightness 0..1, or off_at [a, b] seconds; earth_off_at [a, b]: when the last light reaches Earth (default: with the Sun); wave_at [a, b]: edge of the last light travelling outwards
 """
 import numpy as np
 import moderngl
@@ -13,7 +13,7 @@ FS = """
 #version 410
 in vec2 uv; out vec4 o;
 uniform sampler2D a304, a171, marble, night, cloudmap;
-uniform vec3 eye, R, U, F, earth; uniform float tanf, aspect, time, sunl, wave, er, sr, orbit, away; uniform vec3 dir;
+uniform vec3 eye, R, U, F, earth; uniform float tanf, aspect, time, sunl, earthl, wave, er, sr, orbit, away; uniform vec3 dir;
 """ + NOISE_GLSL + """
 const float PI=3.14159265;
 vec3 stars(vec3 d){
@@ -48,13 +48,13 @@ void main(){
     col=b*sunl+vec3(0.012,0.004,0.002)*g; }
   else if(te<1e8){ vec3 n=normalize(eye+rd*te-earth); float a=time*0.05+2.2; vec3 m=n; m.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*m.xz;
     vec2 st=vec2(atan(m.x,m.z)/(2.*PI)+0.5,0.5-asin(clamp(m.y,-1.,1.))/PI); float lod=log2(te*tanf/540./er/max(dot(n,-rd),0.25)/(2.*PI)*4096.);
-    float sd=dot(n,normalize(-earth)); float lit=sunl; if(wave>0.) lit=smoothstep(10.2,9.8,wave)>0.5?1.:0.;
+    float sd=dot(n,normalize(-earth)); float lit=earthl; if(wave>0.) lit=smoothstep(10.2,9.8,wave)>0.5?1.:0.;
     vec3 al=pow(textureLod(marble,st,max(lod+2.,0.)).rgb,vec3(1.6)); float cl=smoothstep(0.22,0.75,textureLod(cloudmap,st,max(lod,0.)).r);
     al=mix(al,vec3(0.85),cl*0.9); float dayw=smoothstep(-0.05,0.25,sd);
     vec3 nt=textureLod(night,st,max(lod+1.7,0.)).rgb; float lum=max(nt.r-nt.b*0.55-0.045,0.);
     col=al*max(sd,0.)*2.0*lit+al*vec3(0.10,0.14,0.24)+vec3(1.0,0.55,0.2)*lum*2.2*(1.-dayw*lit);
     col+=vec3(0.10,0.28,0.80)*pow(1.-max(dot(n,-rd),0.),2.6)*(0.10+1.1*lit*smoothstep(-0.2,0.4,sd)); }
-  if(te>1e8 && ts>1e8){ vec3 be=eye+rd*max(dot(earth-eye,rd),0.); float d=length(be-earth)/er; if(d>1.) col+=vec3(0.10,0.30,0.85)*exp(-(d-1.)*16.)*0.55*(0.08+sunl*smoothstep(-0.5,0.5,dot(normalize(be-earth),normalize(-earth)))); }
+  if(te>1e8 && ts>1e8){ vec3 be=eye+rd*max(dot(earth-eye,rd),0.); float d=length(be-earth)/er; if(d>1.) col+=vec3(0.10,0.30,0.85)*exp(-(d-1.)*16.)*0.55*(0.08+earthl*smoothstep(-0.5,0.5,dot(normalize(be-earth),normalize(-earth)))); }
   if(ts>1e8){ float h=max(ds-1.,0.); col+=smoothstep(-0.15,0.75,dot(rd,normalize(-eye)))*step(1e8,te)*(vec3(1.5,0.66,0.22)*exp(-h*3.4)*0.9*mix(0.25,1.,smoothstep(1.5,9.,length(eye)-sr))+vec3(1.0,0.5,0.2)*exp(-h*0.8)*0.10+vec3(0.8,0.5,0.35)*exp(-h*0.16)*0.018)*sunl; }
   o=vec4(col,1.);
 }
@@ -91,6 +91,7 @@ class Scene:
             sunl *= 1 - ease(t, *p["off_at"])
         if "on_at" in p:
             sunl = ease(t, *p["on_at"])
+        earthl = 1 - ease(t, *p["earth_off_at"]) if "earth_off_at" in p else sunl
         wave = 0.0
         if "wave_at" in p:
             x = (t - p["wave_at"][0]) / (p["wave_at"][1] - p["wave_at"][0])
@@ -98,7 +99,7 @@ class Scene:
             if x > 1:
                 wave = 10 * x
         put = dict(eye=tuple(eye), R=tuple(R), U=tuple(U), F=tuple(F), earth=tuple(pos), dir=tuple(d), away=float(away),
-                   tanf=float(np.tan(np.radians(k[6]) / 2)), aspect=r.w / r.h, time=t, sunl=float(sunl), wave=wave,
+                   tanf=float(np.tan(np.radians(k[6]) / 2)), aspect=r.w / r.h, time=t, sunl=float(sunl), earthl=float(earthl), wave=wave,
                    er=float(p.get("er", 0.55)), sr=float(p.get("sr", 1.9)) if sunl > 0.002 else 0.001, orbit=float(p.get("orbit", 1.0)),
                    a304=0, a171=1, marble=2, night=3, cloudmap=4)
         r.scene_fbo.use()
