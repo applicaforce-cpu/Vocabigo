@@ -1,7 +1,7 @@
 # StuckFlow k01 (Seri 3 · DEHB kavramları #1): Task Paralysis / Görev felci
 
 **Gizlilik seviyesi:** Tier 1 — Saf otorite. Seslendirmede uygulamanın adı geçmez. Arayüz yalnızca yöntemi gösteren sessiz bir diyagram olarak görünür. Sonda 2 sn sessiz, küçük logo kartı yer alır.
-**Süre:** video 33,6 sn + 0,5 sn kapak karesi = 34,1 sn. **Ses:** Chirp3-HD Achird, hız 1.18. **Yazı tipi:** Inter. **Palet:** seri 3 sabit paleti (#0B1012 / #131C1E / #2DD4BF / #F4A261 / #DCE6E4).
+**Süre:** video 34,1 sn + 0,5 sn kapak karesi = 34,6 sn. **Ses:** Chirp3-HD Achird, hız 1.18. **Yazı tipi:** Inter. **Palet:** seri 3 sabit paleti (#0B1012 / #131C1E / #2DD4BF / #F4A261 / #DCE6E4).
 
 ## 1. YouTube Shorts başlıkları
 1. Why a 5-Minute Task Triggers a Full Freeze (5 dakikalık bir iş neden seni tamamen dondurur)
