@@ -109,6 +109,7 @@ Kullanıcı "test et" demeden yap, bulduğunu düzelt:
 - Kullanıcı "sabaha kadar çalış, soru sorma" dediyse onay kartı gönderme; varsayımlarını teslimde kısaca yaz.
 - Her klibin sahibi ve lisansı kendi sayfasından okunur (`https://www.pexels.com/video/video-<kimlik>/`) ve `credits.txt` ile `asset_manifest.csv` dosyasına yazılır.
 - Klibin içinde gizli kesme olabilir: kullanılan aralığı ffmpeg `scene` filtresiyle tara.
+- Müzik yatağı konuşmanın en az 10 dB altında kalsın: `music_gain` (film.json) ile ayarla, cümle aralarını ve konuşmayı ayrı ayrı ölç. `loudnorm` tek geçişte sessizlikleri yükseltir; son sesi sabit kazanç + limiter ile ver ve videoya `-c:v copy` ile ekle.
 - Render `python -m tools.prerender ... --workers 2-3` ile paralel; bellek 16 GB ise aynı anda en fazla iki uzay sahnesi işçisi.
 
 **Görüntü hataları (teslimden önce tek tek ara)**
