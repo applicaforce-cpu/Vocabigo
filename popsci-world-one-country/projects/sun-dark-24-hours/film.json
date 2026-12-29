@@ -1137,11 +1137,13 @@
    "end": 300.0,
    "transition": "cut",
    "params": {
-    "clip": "10906676",
-    "start": 0.0,
-    "light": 0.0,
-    "speed": 0.85,
-    "exposure": 3.2
+    "clip": "20660754",
+    "start": 2.6,
+    "exposure": 0.75,
+    "sat": 0.45,
+    "warm": 0.05,
+    "contrast": 0.72,
+    "gain": 0.85
    }
   },
   {
@@ -1677,9 +1679,15 @@
    "end": 450.26666666666665,
    "transition": "dip",
    "params": {
-    "clip": "4069295",
+    "clip": "38779108",
     "start": 6.0,
-    "exposure": 1.5
+    "exposure": 0.42,
+    "sat": 0.6,
+    "warm": 0.4,
+    "push": [
+     1.1,
+     1.15
+    ]
    }
   },
   {

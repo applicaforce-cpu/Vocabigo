@@ -10,6 +10,7 @@ CH = ["01-the-last-sunrise", "02-the-last-eight-minutes", "03-a-world-without-da
       "05-what-happens-to-nature", "06-can-humanity-adapt", "07-the-sun-returns"]
 PEXELS = "Pexels License (https://www.pexels.com/license/)"
 DATE = "2026-12-28"
+LATER = {"20660754": "2026-12-29", "38779108": "2026-12-29"}
 folder = lambda t: CH[next(i for i in range(7) if t < BOUNDS[i + 1])]
 used, types = {}, {}
 for s in FILM["scenes"]:
@@ -26,14 +27,14 @@ for c, uses in used.items():
         k = [c, "", "Pexels contributor (page not read)", ""]
     f = folder(uses[0][0])
     rows.append([f"{f}/{c}.mp4", " ".join(f"{i} ({folder(m)[:2]})" for m, i in uses), f"https://www.pexels.com/video/video-{c}/", k[2], PEXELS, "no",
-                 "allowed (monetised video)", DATE])
+                 "allowed (monetised video)", LATER.get(c, DATE)])
 NASA = "NASA media, not copyrighted (https://www.nasa.gov/nasa-brand-center/images-and-media/)"
 sun, earth = " ".join(types.get("sun", []) + types.get("disc", []) + types.get("cosmos", [])), " ".join(types.get("planet", []) + types.get("cosmos", []))
 for n in ("0171", "0304", "0193", "HMIIF"):
     rows.append([f"shared-nasa/{ {'0171': 'aia171', '0304': 'aia304', '0193': 'aia193', 'HMIIF': 'hmi'}[n] }.jpg", sun,
                  f"https://sdo.gsfc.nasa.gov/assets/img/latest/latest_4096_{n}.jpg", "NASA/SDO and the AIA, EVE, and HMI science teams",
                  "SDO: not copyrighted unless noted (https://sdo.gsfc.nasa.gov/data/rules.php)", "credit requested",
-                 "allowed: public domain; SDO page itself names non-commercial and educational use", DATE])
+                 "allowed: not copyrighted, credit given, no logo or endorsement (evidence in licence_records.txt)", DATE])
 rows += [
     ["shared-nasa/clouds_nasa.jpg", earth, "https://science.nasa.gov/svs/high-resolution-layers-from-monsoons-wet-dry-repeat-3/", "NASA's Scientific Visualization Studio", NASA, "credit requested", "allowed, no logo or endorsement", DATE],
     ["shared-nasa/day_16k.jpg", earth, "https://assets.science.nasa.gov/ (Blue Marble Next Generation)", "NASA Earth Observatory", NASA, "credit requested", "allowed, no logo or endorsement", DATE],
