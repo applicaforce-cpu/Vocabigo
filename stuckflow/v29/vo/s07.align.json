@@ -1,0 +1,29 @@
+{
+"words": [
+{
+"text": "One",
+"start": 0.0,
+"end": 0.2
+},
+{
+"text": "small",
+"start": 0.2,
+"end": 0.54
+},
+{
+"text": "move",
+"start": 0.54,
+"end": 0.88
+},
+{
+"text": "still",
+"start": 0.88,
+"end": 1.16
+},
+{
+"text": "counts.",
+"start": 1.16,
+"end": 1.5
+}
+]
+}

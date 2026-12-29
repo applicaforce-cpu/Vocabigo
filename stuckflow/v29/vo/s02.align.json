@@ -1,0 +1,84 @@
+{
+"words": [
+{
+"text": "You're",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "not",
+"start": 0.1,
+"end": 0.22
+},
+{
+"text": "lazy.",
+"start": 0.22,
+"end": 0.56
+},
+{
+"text": "Sometimes",
+"start": 0.92,
+"end": 1.2
+},
+{
+"text": "the",
+"start": 1.2,
+"end": 1.48
+},
+{
+"text": "tank",
+"start": 1.48,
+"end": 1.68
+},
+{
+"text": "is",
+"start": 1.68,
+"end": 1.8
+},
+{
+"text": "just",
+"start": 1.8,
+"end": 1.94
+},
+{
+"text": "empty,",
+"start": 1.94,
+"end": 2.3
+},
+{
+"text": "and",
+"start": 2.3,
+"end": 2.66
+},
+{
+"text": "pushing",
+"start": 2.66,
+"end": 2.9
+},
+{
+"text": "harder",
+"start": 2.9,
+"end": 3.2
+},
+{
+"text": "only",
+"start": 3.2,
+"end": 3.44
+},
+{
+"text": "drains",
+"start": 3.44,
+"end": 3.72
+},
+{
+"text": "it",
+"start": 3.72,
+"end": 3.88
+},
+{
+"text": "more.",
+"start": 3.88,
+"end": 4.08
+}
+]
+}

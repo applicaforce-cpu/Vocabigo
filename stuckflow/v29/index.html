@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; src: url(assets/fonts/pjs-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+      :root { --font: "Plus Jakarta Sans", sans-serif; --bg: #131316; --fg: #efe9df; --a1: #a9b4ff; --a2: #efe9df; --card: #1c1c22; --line: #2d2d36; --mute: #9895a3; --frame: rgba(239,233,223,.22); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: var(--bg); color: var(--fg); }
+      .clip { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .big { left: 70px; right: 70px; font-weight: 800; line-height: 1; letter-spacing: -0.045em; opacity: 0; }
+      .big em { font-style: normal; color: var(--a1); }
+      .big u { text-decoration: none; color: var(--a2); }
+      #appt { left: 70px; right: 70px; top: 160px; font-size: 76px; font-weight: 800; letter-spacing: -0.04em; opacity: 0; }
+      #appt em { font-style: normal; color: var(--a1); }
+      #app { left: 150px; width: 780px; top: 270px; height: 1190px; border-radius: 36px; overflow: hidden; border: 2px solid var(--frame); box-shadow: 0 40px 90px rgba(0,0,0,.5); background: #071113; opacity: 0; }
+      #app img { position: absolute; left: 0; top: 0; width: 780px; max-width: none; opacity: 0; }
+      #app img.f { opacity: 1; }
+      .tp { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: rgba(255,255,255,.32); border: 5px solid #fff; box-shadow: 0 0 34px rgba(255,255,255,.75); opacity: 0; }
+      .hl { position: absolute; border-radius: 22px; border: 6px solid var(--a2); opacity: 0; }
+      #ask { top: 380px; font-size: 150px; }
+      #cbox { left: 70px; right: 70px; top: 1060px; height: 160px; border-radius: 26px; background: var(--card); border: 2px solid var(--a1); opacity: 0; padding: 0 50px; display: flex; align-items: center; gap: 22px; font-size: 52px; font-weight: 700; color: var(--mute); }
+      #cbox i { width: 22px; height: 22px; border-radius: 50%; background: var(--a1); display: inline-block; flex: none; }
+      #h1 { top: 230px; font-size: 100px; line-height: 1.02; }
+      #todo { position: absolute; left: 150px; top: 640px; width: 780px; padding: 40px 50px; border-radius: 34px; background: var(--card); border: 3px solid var(--line); opacity: 0; }
+      #todo .tt { font-size: 40px; font-weight: 800; color: var(--mute); letter-spacing: .18em; margin-bottom: 20px; }
+      #todo .it { display: flex; align-items: center; gap: 30px; height: 110px; font-size: 58px; font-weight: 800; color: var(--fg); }
+      #todo .it i { width: 58px; height: 58px; border-radius: 16px; border: 6px solid var(--a1); flex: none; }
+      #todo .it.fun { border-top: 3px dashed var(--line); }
+      #h2 { top: 230px; font-size: 104px; line-height: 1.02; }
+      #bat { position: absolute; left: 300px; top: 720px; width: 420px; height: 640px; border-radius: 50px; border: 14px solid var(--fg); opacity: 0; }
+      #bat::before { content: ""; position: absolute; left: 130px; top: -64px; width: 140px; height: 50px; border-radius: 16px 16px 0 0; background: var(--fg); }
+      #bat .lv { position: absolute; left: 22px; right: 22px; bottom: 22px; height: 120px; border-radius: 24px; background: var(--a1); }
+      #pct { position: absolute; left: 0; right: 0; top: 1400px; text-align: center; font-size: 70px; font-weight: 800; color: var(--mute); opacity: 0; }
+      #push { position: absolute; left: 740px; top: 990px; font-size: 64px; font-weight: 800; color: var(--a1); opacity: 0; }
+      #h3 { top: 230px; font-size: 96px; line-height: 1.04; }
+      #blk { position: absolute; left: 240px; top: 680px; width: 600px; height: 600px; border-radius: 40px; background: var(--card); border: 4px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 80px; font-weight: 800; color: var(--mute); opacity: 0; }
+      #stp { position: absolute; left: 470px; top: 1230px; width: 140px; height: 60px; border-radius: 16px; background: var(--a1); box-shadow: 0 0 50px rgba(169,180,255,.7); opacity: 0; }
+      #stl { position: absolute; left: 0; right: 0; top: 1320px; text-align: center; font-size: 46px; font-weight: 800; color: var(--a1); opacity: 0; }
+      #app { left: 232px; width: 616px; top: 230px; height: 1332px; }
+      #app img { width: 616px; }
+      #appt { top: 120px; }
+      #h7 { top: 230px; font-size: 110px; line-height: 1.02; }
+      #bar { position: absolute; left: 190px; top: 820px; width: 700px; height: 150px; border-radius: 34px; border: 8px solid var(--line); display: flex; gap: 14px; padding: 16px; opacity: 0; }
+      #bar b { flex: 1; border-radius: 16px; background: transparent; border: 3px dashed var(--line); }
+      #bar b.on { background: var(--a1); border: none; box-shadow: 0 0 30px rgba(169,180,255,.6); opacity: 0; }
+      #ok { position: absolute; left: 0; right: 0; top: 1040px; text-align: center; font-size: 60px; font-weight: 800; color: var(--fg); opacity: 0; }
+      #endcard { background: #131316; opacity: 0; color: var(--fg); }
+      #endcard .s { position: absolute; border-radius: 18px; background: var(--card); border: 3px solid var(--line); }
+      #endcard .s.hi { background: var(--a1); border: none; box-shadow: 0 0 40px rgba(169,180,255,.5); }
+      #endcard .lg { position: absolute; left: 850px; top: 1150px; width: 170px; height: 170px; border-radius: 40px; background: url(assets/endcard/logo.png) center/cover; box-shadow: 0 14px 36px rgba(0,0,0,.5); }
+      #endcard .w { position: absolute; left: 90px; top: 330px; font-size: 80px; font-weight: 800; letter-spacing: -0.05em; }
+      #endcard .w b { color: var(--a1); font-weight: 800; }
+      #endcard .tg { position: absolute; left: 90px; right: 80px; top: 450px; font-size: 110px; font-weight: 800; line-height: 1.0; letter-spacing: -0.05em; }
+      #endcard .tg b { color: var(--a1); font-weight: 800; }
+      #endcard .badges { position: absolute; left: 90px; top: 730px; display: flex; gap: 22px; }
+      #endcard .as { width: 420px; height: 140px; display: block; }
+      #endcard .gp { width: 400px; height: 140px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .fs { position: absolute; left: 90px; top: 910px; font-size: 42px; font-weight: 800; color: var(--fg); }
+      #endcard .d { position: absolute; left: 90px; top: 980px; font-size: 30px; font-weight: 600; color: var(--mute); }
+      #caps { position: absolute; left: 60px; right: 60px; top: 1580px; height: 220px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; font-size: 90px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
+      .cap b { display: inline-block; padding: 8px 30px 14px; border-radius: 18px; background: rgba(19,19,22,.92); border: 2px solid #2d2d36; font-weight: 800; }
+      .cap span { display: inline-block; margin: 0 .1em; }
+      .cap span.on { color: var(--a1); }
+      .vid { position: absolute; left: 232px; top: 230px; width: 616px; height: 1332px; border-radius: 36px; border: 2px solid var(--frame); }
+      #ov2 .tp { z-index: 2; }
+      .hl { position: absolute; border-radius: 26px; border: 6px solid #fff; box-shadow: 0 0 30px rgba(169,180,255,.9); opacity: 0; z-index: 2; }
+      #appt2, #appt3 { position: absolute; left: 70px; right: 70px; top: 120px; font-size: 76px; font-weight: 800; letter-spacing: -0.04em; color: var(--fg); opacity: 0; }
+      #appt2 em, #appt3 em { font-style: normal; color: var(--a1); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="34.23" data-width="1080" data-height="1920">
+      <div id="scene" class="clip" data-start="0" data-duration="34.23" data-track-index="0">
+        <div class="big abs" id="h1">You don't want to do <em>anything.</em></div>
+        <div id="todo"><div class="tt">TODAY</div><div class="it"><i></i>Reply to emails</div><div class="it"><i></i>Pay the bill</div><div class="it"><i></i>Tidy your desk</div><div class="it fun"><i></i>Call a friend</div><div class="it fun"><i></i>Watch a show</div></div>
+        <div class="big abs" id="h2">You're not <em>lazy.</em></div>
+        <div id="bat"><div class="lv"></div></div>
+        <div id="pct">tank: almost empty</div>
+        <div id="push">&#8592; push</div>
+        <div class="big abs" id="h3">Skip the task.<br/>Start with the <em>smallest move.</em></div>
+        <div id="blk">THE TASK</div>
+        <div id="stp"></div>
+        <div id="stl">one small move</div>
+        <div id="appt" class="abs">Tap: <em>no energy.</em></div>
+        <div id="app" class="abs"><img class="f" src="assets/app/a0.jpg" alt="" /></div>
+        <div class="big abs" id="h7">One small move <em>still counts.</em></div>
+        <div id="bar"><b class="on"></b><b></b><b></b><b></b><b></b></div>
+        <div id="ok">+1 small move</div>
+      </div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="34.23" data-track-index="1" data-volume="1"></audio>
+      <video id="vA" class="vid" src="assets/app/energy.mp4" muted playsinline data-start="12.7" data-duration="13.63" data-media-start="3.15" data-track-index="3"></video>
+      <div id="ov2" class="clip" data-start="0" data-duration="34.23" data-track-index="6">
+        <div class="tp" id="t1" style="left:684px;top:507px"></div>
+        <div class="tp" id="t2" style="left:540px;top:1167px"></div>
+        <div class="tp" id="t3" style="left:540px;top:529px"></div>
+        <div class="tp" id="t4" style="left:540px;top:705px"></div>
+        <div class="tp" id="t5" style="left:406px;top:919px"></div>
+        <div class="hl" id="hls" style="left:254px;top:414px;width:572px;height:240px"></div>
+        <div class="hl" id="hlf" style="left:254px;top:504px;width:540px;height:130px"></div>
+        <div id="appt2" class="ovx">Something <em>light.</em></div>
+        <div id="appt3" class="ovx">Just the <em>first step.</em></div>
+      </div>
+      <div id="endcard" class="clip" data-start="29.37" data-duration="4.86" data-track-index="2">
+        <div class="s hi" style="left:90px;top:1680px;width:170px;height:60px"></div><div class="s" style="left:280px;top:1590px;width:170px;height:150px"></div><div class="s" style="left:470px;top:1500px;width:170px;height:240px"></div><div class="s" style="left:660px;top:1410px;width:170px;height:330px"></div><div class="s" style="left:850px;top:1320px;width:170px;height:420px"></div>
+        <div class="lg"></div>
+        <div class="w">Stuck<b>Flow</b></div>
+        <div class="tg">Your ADHD<br/><b>life assistant.</b></div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="fs">Free to start</div>
+        <div class="d">A focus tool. Not medical advice.</div>
+      </div>
+      <div id="capsw" class="clip" data-start="0" data-duration="29.37" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const C = window.T.C, $ = (s) => document.querySelector(s);
+      const hide = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.25 }, t);
+      const pop = (sel, t, from = {}) => tl.fromTo(sel, { opacity: 0, y: 60, ...from }, { opacity: 1, y: 0, x: 0, rotation: 0, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, t);
+      const dot = (sel, t) => { tl.fromTo(sel, { opacity: 0, scale: 0.45 }, { opacity: 1, scale: 0.7, duration: 0.14, ease: "power2.out", immediateRender: false }, t - 0.14); tl.to(sel, { opacity: 0, scale: 1.9, duration: 0.65, ease: "power2.out" }, t); };
+      const show = (id, t) => tl.to(id, { opacity: 1, duration: 0.06 }, t);
+      tl.set([".big", "#appt", "#app", "#ov2", ".ovx", "#todo", "#bat", "#pct", "#push", "#blk", "#stp", "#stl", "#bar", "#ok", "#bar b.on"], { opacity: 0 }, 0);
+      // s01: liste orada, ama hiçbir şey çekmiyor; eğlenceli şeyler bile soluk
+      tl.fromTo("#todo", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, C.s01 + 0.05);
+      pop("#h1", C.s01 + 0.1);
+      tl.to("#todo .it:not(.fun)", { opacity: 0.3, duration: 0.5, stagger: 0.08 }, C.anything1 - 0.1);
+      tl.to("#todo .it.fun", { opacity: 0.3, duration: 0.5, stagger: 0.1 }, C.fun1 - 0.1);
+      tl.to("#todo .it i", { borderColor: "#2d2d36", duration: 0.4 }, C.fun1);
+      // s02: tembellik değil, depo boş; zorlamak daha çok tüketir
+      hide(["#h1", "#todo"], C.s02 - 0.2);
+      pop("#h2", C.s02);
+      tl.fromTo("#bat", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, C.tank2 - 0.3);
+      tl.fromTo("#bat .lv", { height: 160 }, { height: 70, duration: 0.6, immediateRender: false }, C.empty2 - 0.2);
+      tl.fromTo("#pct", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, C.empty2);
+      tl.fromTo("#push", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.25, immediateRender: false }, C.push2 - 0.1);
+      tl.to("#bat", { x: -14, duration: 0.07, yoyo: true, repeat: 5 }, C.push2 + 0.15);
+      tl.to("#bat .lv", { height: 16, duration: 0.5, ease: "power2.in" }, C.drains2 - 0.1);
+      // s03: görev değil, en küçük adım
+      hide(["#h2", "#bat", "#pct", "#push"], C.s03 - 0.2);
+      pop("#h3", C.s03);
+      tl.fromTo("#blk", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, immediateRender: false }, C.s03 + 0.05);
+      tl.to("#blk", { opacity: 0.25, scale: 0.85, duration: 0.4 }, C.task3);
+      tl.fromTo("#stp", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)", immediateRender: false }, C.small3);
+      tl.fromTo("#stl", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, C.move3 - 0.1);
+      hide(["#h3", "#blk", "#stp", "#stl"], C.s04 - 0.45);
+      // s04-s06: gerçek ekran kaydı
+      const MK = {"qr": 1.373, "noen": 2.754, "q1": 4.054, "q2": 4.553, "close": 8.074, "sn": 10.344, "end": 13.828};
+      const vt = (id, src) => { const v = document.getElementById(id); return +v.dataset.start + (src + 3 - +v.dataset.mediaStart); };
+      tl.fromTo("#appt", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, C.s04 - 0.15);
+      tl.fromTo("#app", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, C.s04 - 0.2);
+      tl.set("#ov2", { opacity: 1 }, C.s04 - 0.15);
+      [["#t1", MK.qr], ["#t2", MK.noen], ["#t3", MK.q1], ["#t4", MK.q2], ["#t5", MK.sn]].forEach(([s, src]) => dot(s, vt("vA", src)));
+      const sw = (a, b, t) => { tl.to(a, { opacity: 0, duration: 0.2 }, t - 0.2); tl.fromTo(b, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, t - 0.05); };
+      sw("#appt", "#appt2", C.s05);
+      tl.fromTo("#hls", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, C.light5 - 0.1); tl.to("#hls", { opacity: 0, duration: 0.3 }, C.s06 - 0.3);
+      sw("#appt2", "#appt3", C.s06);
+      tl.fromTo("#hlf", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, C.first6 - 0.15);
+      tl.set(["#app", "#ov2"], { opacity: 0 }, C.s07 - 0.2);
+      // s07: küçük bir adım da sayılır
+      pop("#h7", C.s07 - 0.1);
+      tl.fromTo("#bar", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, C.s07);
+      tl.fromTo("#bar b.on", { opacity: 0, scaleY: 0.3 }, { opacity: 1, scaleY: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, C.small7);
+      tl.fromTo("#ok", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.counts7);
+      // kapanış
+      tl.to("#scene", { opacity: 0, duration: 0.3 }, C.end);
+      tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.3 }, C.end);
+      tl.from("#endcard .s", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.35, stagger: 0.12, ease: "power2.out" }, C.end);
+      tl.fromTo("#endcard .lg", { opacity: 0, y: -80 }, { opacity: 1, y: 0, duration: 0.45, ease: "bounce.out", immediateRender: false }, C.end + 0.7);
+      tl.from(["#endcard .w", "#endcard .tg"], { y: 30, opacity: 0, duration: 0.4, stagger: 0.12, ease: "power3.out" }, C.end + 0.2);
+      tl.from(["#endcard .badges", "#endcard .fs"], { y: 20, opacity: 0, duration: 0.4, ease: "power3.out" }, C.end + 0.8);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, C.end + 0.55);
+      tl.from("#endcard .d", { opacity: 0, duration: 0.3 }, C.end + 0.9);
+      // altyazı
+      const caps = $("#caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div"); el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = "<b>" + c.words.map((w, k) => `<span id="cw${i}_${k}">${w.t}</span>`).join(" ") + "</b>";
+        caps.appendChild(el);
+        tl.set(el, { opacity: 1 }, c.start); tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, k) => { const s = `#cw${i}_${k}`; tl.call(() => $(s).classList.add("on"), null, w.s); tl.call(() => $(s).classList.remove("on"), null, w.e); });
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

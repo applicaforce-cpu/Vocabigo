@@ -1,4 +1,4 @@
-# StuckFlow: tüm videolar (v01–v28), prompt formatında
+# StuckFlow: tüm videolar (v01–v29), prompt formatında
 
 Her blok tek başına bir prompt olarak kopyalanabilir (ör. ChatGPT'ye vererek benzer ama tekrarsız yeni bir video yazdırmak ya da başka dilde yeniden üretmek için).
 
@@ -910,4 +910,35 @@ Türkçe karşılığı:
 - Süre dolduğunda sana söyler: mola zamanı.
 - Ve Routines'te beş dakikalık bir hareket molası başlamaya hazır.
 - Derine dal. Sadece nefes almak için yüzeye çık.
+```
+
+## v29: Küçük bir adım da sayılır
+
+```
+StuckFlow için 9:16 dikey kısa video (v29), 30–35 sn.
+Başlık: Listen orada duruyor. Ve hiçbir şey yapmak istemiyorsun.
+Problem: İçinden hiçbir şey yapmak gelmemesi (enerji/motivasyon düşüklüğü)
+Uygulama özelliği: Quick Reset > I have no energy > Mentally tired > A light mental activity > Chromatic Harmony; Today > Start now > Current step
+Ses: Google Chirp3-HD Aoede, sıcak ve hafif hızlı
+Kapanış türü: Küçük kazanım
+Kapanış sloganı: StuckFlow, your ADHD life assistant.
+Kapak: son karede (v29/kapak/)
+
+İngilizce seslendirme:
+- Your list is right there. And you don't want to do anything. Not even the fun stuff.
+- You're not lazy. Sometimes the tank is just empty, and pushing harder only drains it more.
+- So don't start with the task. Start with the smallest possible move.
+- In StuckFlow, open Quick Reset and tap: I have no energy.
+- Two quick questions, and it suggests something light. No timer, no pressure.
+- Or pick one task and tap Start now. You only see the first small step.
+- One small move still counts.
+
+Türkçe karşılığı:
+- Listen orada duruyor. Ve hiçbir şey yapmak istemiyorsun. Eğlenceli şeyleri bile.
+- Tembel değilsin. Bazen depo sadece boştur ve daha çok zorlamak onu daha da tüketir.
+- O yüzden işin kendisiyle başlama. Mümkün olan en küçük adımla başla.
+- StuckFlow'da Quick Reset'i aç ve şuna dokun: Enerjim yok.
+- İki kısa soru ve sana hafif bir şey önerir. Zamanlayıcı yok, baskı yok.
+- Ya da bir iş seç ve Start now'a dokun. Sadece ilk küçük adımı görürsün.
+- Küçük bir adım da sayılır.
 ```
