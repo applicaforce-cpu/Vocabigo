@@ -1,0 +1,59 @@
+{
+"words": [
+{
+"text": "A",
+"start": 0.0,
+"end": 0.08
+},
+{
+"text": "thought",
+"start": 0.08,
+"end": 0.32
+},
+{
+"text": "pops",
+"start": 0.32,
+"end": 0.62
+},
+{
+"text": "up?",
+"start": 0.62,
+"end": 0.84
+},
+{
+"text": "Park",
+"start": 1.4,
+"end": 1.74
+},
+{
+"text": "it,",
+"start": 1.74,
+"end": 1.92
+},
+{
+"text": "and",
+"start": 1.92,
+"end": 2.1
+},
+{
+"text": "stay",
+"start": 2.1,
+"end": 2.3
+},
+{
+"text": "in",
+"start": 2.3,
+"end": 2.46
+},
+{
+"text": "the",
+"start": 2.46,
+"end": 2.52
+},
+{
+"text": "flow.",
+"start": 2.52,
+"end": 2.72
+}
+]
+}

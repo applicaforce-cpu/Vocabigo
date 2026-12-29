@@ -1,4 +1,4 @@
-# StuckFlow: tüm videolar (v01–v27), prompt formatında
+# StuckFlow: tüm videolar (v01–v28), prompt formatında
 
 Her blok tek başına bir prompt olarak kopyalanabilir (ör. ChatGPT'ye vererek benzer ama tekrarsız yeni bir video yazdırmak ya da başka dilde yeniden üretmek için).
 
@@ -877,4 +877,37 @@ Türkçe karşılığı:
 - Birkaç gün sonra sadece bugünkü fırtınayı değil, dalgaları görürsün.
 - Ve şu an fazla geldiğinde, Quick Reset ve bir dakikalık sakinleşme bir dokunuş uzağında.
 - Bir zor saat, bütün günün değildir.
+```
+
+## v28: Derine dal, nefes almaya çık
+
+```
+StuckFlow için 9:16 dikey kısa video (v28), 30–35 sn.
+Başlık: Saat 2'de oturdun. Başını kaldırdığında dışarısı kararmıştı.
+Problem: Hiperfokus (su, yemek, molayı unutmak)
+Uygulama özelliği: Mind > Focus > Start > Park it > mola uyarısı; Routines > 5-min movement break > Start 5 min
+Ses: Google Chirp3-HD Achird, sıcak ve hafif hızlı
+Kapanış türü: Geri çağrı
+Kapanış sloganı: StuckFlow, your ADHD life assistant.
+Kapak: son karede (v28/kapak/)
+
+İngilizce seslendirme:
+- You sat down at two. When you looked up, it was dark outside.
+- No water. No food. No breaks. Hyperfocus feels amazing, until your body sends the bill.
+- You don't need less focus. You need a gentle way back up.
+- In StuckFlow, open Mind and start a focus round.
+- A thought pops up? Park it, and stay in the flow.
+- When time's up, it tells you: time for a break.
+- And in Routines, a five minute movement break is ready to start.
+- Go deep. Just come up for air.
+
+Türkçe karşılığı:
+- Saat 2'de oturdun. Başını kaldırdığında dışarısı kararmıştı.
+- Su yok. Yemek yok. Mola yok. Hiperfokus harika hissettirir, ta ki bedenin faturayı yollayana kadar.
+- Daha az odağa ihtiyacın yok. Yukarı çıkmanın nazik bir yoluna ihtiyacın var.
+- StuckFlow'da Mind'ı aç ve bir odak turu başlat.
+- Aklına bir şey mi geldi? Park et ve akışta kal.
+- Süre dolduğunda sana söyler: mola zamanı.
+- Ve Routines'te beş dakikalık bir hareket molası başlamaya hazır.
+- Derine dal. Sadece nefes almak için yüzeye çık.
 ```

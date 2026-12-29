@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "When",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "time's",
+"start": 0.1,
+"end": 0.42
+},
+{
+"text": "up,",
+"start": 0.42,
+"end": 0.54
+},
+{
+"text": "it",
+"start": 0.66,
+"end": 0.74
+},
+{
+"text": "tells",
+"start": 0.74,
+"end": 0.92
+},
+{
+"text": "you:",
+"start": 0.92,
+"end": 1.18
+},
+{
+"text": "time",
+"start": 1.4,
+"end": 1.58
+},
+{
+"text": "for",
+"start": 1.58,
+"end": 1.74
+},
+{
+"text": "a",
+"start": 1.74,
+"end": 1.84
+},
+{
+"text": "break.",
+"start": 1.84,
+"end": 1.94
+}
+]
+}
