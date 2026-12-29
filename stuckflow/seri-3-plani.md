@@ -1,7 +1,7 @@
 # Seri 3 planı: DEHB kavramları (gizli uygulama tanıtımı)
 
 Kaynak: Kullanıcının Gemini'den aldığı prompt (2026-12-29). Prompt aşağıda birebir duruyor.
-Videolar `k01`, `k02`... klasörlerinde tutulur. Seri 1 (v01–v29) ve Seri 2 dosyalarına dokunulmaz.
+Videolar `k01`, `k02`... klasörlerinde tutulur. Bu seri bitince Seri 4 (bilimsel araştırmalar, `seri-4-plani.md`) başlar. Seri 1 (v01–v29) ve Seri 2 dosyalarına dokunulmaz.
 
 ## Çalışma kuralı
 - Sırayla ilerlenir: #1'den #20'ye.
