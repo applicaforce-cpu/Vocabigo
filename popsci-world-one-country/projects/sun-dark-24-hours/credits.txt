@@ -23,7 +23,6 @@
 15432968|A Full Moon Surrounded by Dark Clouds|Jozef Papp|jozef-papp-2504818
 13382270|Time Lapse of Milky Way in Night Sky|Dmitry Varennikov|dmitry-varennikov-1414666
 12182831|Time Lapse of the Milky Way over a Mountain Landscape|Luz Calor Som|luz-calor-som-99374650
-13423306|Stars in Night Sky over Mountain Lake|Dmitry Varennikov|dmitry-varennikov-1414666
 8088611|People using Smartphone|cottonbro studio|cottonbro
 8774553|Drone Footage of Sand Dunes|Michał Polak studio78|michal-polak-studio78-70315077
 7895581|Drone Footage of a Desert|RDNE Stock project|rdne
@@ -80,3 +79,4 @@
 5587009|Morning Sun Rays|Matthias Groeneveld|matthiasgroeneveld
 2711140|A Mist Covering The Surface Of A Lake|Kelly|kelly
 6507616|Scenic View of the Sunrise|Toni.063371 - Antonio Sáez|toni-063371-antonio-saez-3896352
+16542902|Milkyway Galaxy Over the Mountains 4K|Erhan Dayı|moments
