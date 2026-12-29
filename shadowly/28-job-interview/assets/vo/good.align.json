@@ -1,1 +1,49 @@
-{"words": [{"text": "I", "start": 0.0, "end": 0.127}, {"text": "have", "start": 0.127, "end": 0.446}, {"text": "five", "start": 0.446, "end": 0.764}, {"text": "years", "start": 0.764, "end": 1.147}, {"text": "of", "start": 1.147, "end": 1.338}, {"text": "experience", "start": 1.338, "end": 2.039}, {"text": "in", "start": 2.039, "end": 2.23}, {"text": "digital", "start": 2.23, "end": 2.739}, {"text": "campaigns.", "start": 2.739, "end": 3.44}]}
+{
+"words": [
+{
+"text": "I",
+"start": 0.0,
+"end": 0.16
+},
+{
+"text": "have",
+"start": 0.16,
+"end": 0.4
+},
+{
+"text": "five",
+"start": 0.4,
+"end": 0.8
+},
+{
+"text": "years",
+"start": 0.8,
+"end": 1.1
+},
+{
+"text": "of",
+"start": 1.1,
+"end": 1.4
+},
+{
+"text": "experience",
+"start": 1.4,
+"end": 2.04
+},
+{
+"text": "in",
+"start": 2.04,
+"end": 2.48
+},
+{
+"text": "digital",
+"start": 2.48,
+"end": 2.84
+},
+{
+"text": "campaigns.",
+"start": 2.84,
+"end": 3.32
+}
+]
+}
