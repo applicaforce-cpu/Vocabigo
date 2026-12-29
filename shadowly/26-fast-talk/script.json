@@ -1,0 +1,182 @@
+{
+ "cta": "echo",
+ "colors": {
+  "dark": "#0f1a2b",
+  "light": "#eafff5",
+  "ink": "#0b2b22",
+  "accent": "#ff8fc0"
+ },
+ "music": {
+  "bpm": 112,
+  "chords": [
+   [
+    262,
+    330,
+    392
+   ],
+   [
+    175,
+    220,
+    262
+   ],
+   [
+    220,
+    262,
+    330
+   ],
+   [
+    196,
+    247,
+    294
+   ]
+  ],
+  "arp": [
+   0,
+   1,
+   2,
+   1,
+   2,
+   1,
+   0,
+   1
+  ]
+ },
+ "lines": {
+  "n1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "You know every word. So why is it so hard to understand?"
+  ],
+  "n2": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "People don't say words one by one."
+  ],
+  "n3": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "They link them. Want to becomes wanna!"
+  ],
+  "bad": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.95,
+   "Do you want... see movie... in Sunday?",
+   "Du yu vant... si muvi... in sandey?"
+  ],
+  "m1": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Missing words. The app shows them."
+  ],
+  "s": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Shadow it, as one piece!"
+  ],
+  "model": [
+   "en-US-Chirp3-HD-Kore",
+   1.0,
+   "Do you want to see a movie on Sunday?"
+  ],
+  "good": [
+   "tr-TR-Chirp3-HD-Zephyr",
+   0.95,
+   "Do you want to see a movie on Sunday?",
+   "Du yu vant tu si e muvi on sandey?"
+  ],
+  "n4": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "Now you can hear the links!"
+  ],
+  "end": [
+   "en-US-Chirp3-HD-Orus",
+   1.12,
+   "But what about the phone, with no face to read? Watch the next one!"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "art": "surprise",
+   "say": [
+    "n1"
+   ],
+   "gap": 0.15
+  },
+  {
+   "type": "hook",
+   "tone": "light",
+   "art": "wave",
+   "say": [
+    "n2"
+   ]
+  },
+  {
+   "art": "strike",
+   "items": [
+    "want to",
+    "wanna"
+   ],
+   "type": "hook",
+   "say": [
+    "n3"
+   ],
+   "hold": 0.4
+  },
+  {
+   "type": "talk",
+   "tone": "light",
+   "title": "Your turn",
+   "say": [
+    "bad"
+   ],
+   "who": [
+    [
+     "YOU",
+     true
+    ]
+   ],
+   "tops": [
+    650
+   ]
+  },
+  {
+   "type": "screen",
+   "title": "Missed words",
+   "img": "bad",
+   "say": [
+    "m1"
+   ],
+   "y": 130,
+   "sfx": "wrong",
+   "hold": 0.5
+  },
+  {
+   "type": "shadow",
+   "say": "s",
+   "model": "model",
+   "you": "good"
+  },
+  {
+   "type": "screen",
+   "tone": "light",
+   "title": "Much better",
+   "img": "good",
+   "say": [
+    "n4"
+   ],
+   "y": 130,
+   "sfx": "right",
+   "hold": 0.5
+  },
+  {
+   "type": "hook",
+   "art": "mic",
+   "say": [
+    "end"
+   ]
+  }
+ ],
+ "bg": "26-bg"
+}
