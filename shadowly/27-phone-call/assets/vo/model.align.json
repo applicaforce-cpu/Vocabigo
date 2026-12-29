@@ -1,0 +1,44 @@
+{
+"words": [
+{
+"text": "Hello,",
+"start": 0.0,
+"end": 0.26
+},
+{
+"text": "could",
+"start": 0.92,
+"end": 1.14
+},
+{
+"text": "I",
+"start": 1.14,
+"end": 1.28
+},
+{
+"text": "speak",
+"start": 1.28,
+"end": 1.5
+},
+{
+"text": "to",
+"start": 1.5,
+"end": 1.74
+},
+{
+"text": "Ms.",
+"start": 1.74,
+"end": 1.86
+},
+{
+"text": "Lee,",
+"start": 2.0,
+"end": 2.18
+},
+{
+"text": "please?",
+"start": 2.18,
+"end": 2.5
+}
+]
+}

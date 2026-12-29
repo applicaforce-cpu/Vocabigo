@@ -1,0 +1,34 @@
+{
+"words": [
+{
+"text": "One",
+"start": 0.0,
+"end": 0.16
+},
+{
+"text": "line",
+"start": 0.16,
+"end": 0.4
+},
+{
+"text": "done.",
+"start": 0.4,
+"end": 0.66
+},
+{
+"text": "Two",
+"start": 1.04,
+"end": 1.2
+},
+{
+"text": "to",
+"start": 1.2,
+"end": 1.3
+},
+{
+"text": "go!",
+"start": 1.3,
+"end": 1.48
+}
+]
+}
