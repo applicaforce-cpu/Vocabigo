@@ -90,10 +90,12 @@ Her video tek bir konunun (ekonomi, küresel ısınma…) 4 kelimesini küçük 
 | 2 | Küresel ısınma | emission, greenhouse, drought, renewable | yapıldı (41-kuresel-isinma) |
 | 3 | Sağlık | symptom, diagnose, chronic, contagious | yapıldı (42-saglik-kelimeleri) |
 | 4 | Bilim | hypothesis, phenomenon, evidence, conduct | yapıldı (43-bilim-kelimeleri) |
-| 5 | (sıradaki konu: eğitim, teknoloji vb.) | | bekliyor |
+| 5 | Psikoloji | perception, anxiety, motivation, cognitive | yapıldı (44-psikoloji-kelimeleri) |
+| 6 | (sıradaki konu: eğitim, teknoloji vb.) | | bekliyor |
 emission, greenhouse, drought, renewable (41 - Küresel ısınma kelimeleri, Konuya özel seri 2)
 symptom, diagnose, chronic, contagious (42 - Sağlık kelimeleri, Konuya özel seri 3)
 hypothesis, phenomenon, evidence, conduct (43 - Bilim kelimeleri, Konuya özel seri 4)
+perception, anxiety, motivation, cognitive (44 - Psikoloji kelimeleri, Konuya özel seri 5)
 
 ## Ses kuralı (kullanıcı geri bildirimi, 25 Ara)
 - "ama/fakat" ile bağlanan karşıt cümleleri İKİ cümleye böl ("…tanıyorsun. Ama anlamını hatırlayamıyorsun."): tek cümlede TTS son kelimeyi "devam edecek" gibi okuyor. Kullanıcı bu okunuşu seçti.
