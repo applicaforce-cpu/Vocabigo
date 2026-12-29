@@ -161,7 +161,7 @@ const HPMAP2=[   /* 112: yılan (zikzak) bantlar, aralarda diş sıraları */
  "#...#...#...#...#.#",
  "#.#.#.#.#.#.#.#.#.#",
  "#.................#",
- "###################"];
+ "#...###############"];   /* sol altta 3 hücrelik giriş: girmesi kolay, çıkış için uzun yılan yolu gerekir */
 function hpLevel(i){
   const second=i===111, MAP=second?HPMAP2:HPMAP;
   const D=diffOf(i); D.desc=0; D.rules=[]; D.cap=0.12; D.wind=0; D.dmg=2000; D.nums=true;
