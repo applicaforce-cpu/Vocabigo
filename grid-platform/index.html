@@ -114,7 +114,7 @@ function diffOf(i){
   const t=Math.min(1,tb*[0.7,0.8,0.9,0.95,1,1.05,1.1,1.15,0.55,1.2][j]);
   return { t, boss, reward,
     speed: (20+8*t)*0.8*(reward?0.95:1),                       // başlangıç top hızı (hücre/sn)
-    maxHeat: 1.7+0.5*t,                  // ısınma tavanı
+    maxHeat: 1.35+0.25*t,                  // ısınma tavanı
     pw: 7-Math.floor(t*1.99),            // boru genişliği 8 → 6
     desc: i<2?0:(24-17*Math.pow(t,0.8))*0.85*(boss?1.3:1)*(reward?1.6:1), // tuğla inme aralığı (sn), 0 = kapalı
     cap: reward?0.5:0.27-0.12*t,                     // kapsül düşme şansı
@@ -640,7 +640,7 @@ let TH=makeTheme(0);
 const hpTxt=v=>v>=1000?(Math.floor(v/100)/10)+'k':''+v;
 function brickColor(y,og){ return og>=4?'#9FB0C8': og===3?TH.n3: og===2?TH.n2 : 'hsl('+(((TH.h+y*TH.hs)%360+360)%360)+','+TH.s+'%,'+TH.l+'%)'; }
 const PIPE = { w:7, base:7, top:NY-4, speed:27 };
-const BALL = { r:0.38, speed:22, speedPerLevel:1, sub:1/240, heat:0.002, heatWall:0.001, heatPipe:0.008, maxHeat:2.4 };
+const BALL = { r:0.38, speed:22, speedPerLevel:1, sub:1/240, heat:0.002, heatWall:0.001, heatPipe:0.008, maxHeat:1.6 };
 
 /* ---------------- Ses (Web Audio) ---------------- */
 let actx=null;
@@ -899,8 +899,8 @@ function damage(cx,cy,force){
   return true;
 }
 function bump(ball,cx,cy){
-  ball.m=Math.min(CUR.maxHeat,ball.m+0.18);
-  const base=(CUR.speed)*ball.m, sp=Math.hypot(ball.vx,ball.vy), ns=Math.min(Math.max(sp*1.55,base*1.25),base*2.1);
+  ball.m=Math.min(CUR.maxHeat,ball.m+0.07);
+  const base=(CUR.speed)*ball.m, sp=Math.hypot(ball.vx,ball.vy), ns=Math.min(Math.max(sp*1.2,base*1.1),base*1.5);
   ball.vx*=ns/sp; ball.vy*=ns/sp; flash[cy][cx]=0.2; score+=5; sfx.bump(); addTrauma(0.18); vibrate(18); flashA=Math.max(flashA,0.06);
   burst(cx+0.5,cy+0.5,10,TH.acc2);
 }
@@ -912,7 +912,7 @@ function hitCells(x0,x1,y0,y1,ball){ // çarpışan hücrelere hasar ver, çarp�
   }
   return hit;
 }
-function boost(ball,k,heat){ ball.m=Math.min(CUR.maxHeat,ball.m+heat); const base=CUR.speed*ball.m, sp=Math.hypot(ball.vx,ball.vy), ns=Math.min(Math.max(sp*k,base*1.15),base*1.9); ball.vx*=ns/sp; ball.vy*=ns/sp; }
+function boost(ball,k,heat){ ball.m=Math.min(CUR.maxHeat,ball.m+heat); const base=CUR.speed*ball.m, sp=Math.hypot(ball.vx,ball.vy), ns=Math.min(Math.max(sp*k,base*1.1),base*1.4); ball.vx*=ns/sp; ball.vy*=ns/sp; }
 function moveBall(ball,dt){
   const r=BALL.r; dt*=slowT>0?0.7:1;
   if(HOLE){ const dx=HOLE.x+0.5-ball.x, dy=HOLE.y+0.5-ball.y, d2=dx*dx+dy*dy+6, a=420/d2/Math.sqrt(d2); ball.vx+=dx*a*dt; ball.vy+=dy*a*dt; }
@@ -943,8 +943,8 @@ function moveBall(ball,dt){
     if(ball.def!==dcx+','+dcy){ ball.def=dcx+','+dcy;
       const vx=ball.vx, vy=ball.vy;
       if(dv===3){ ball.vx=-vy; ball.vy=-vx; } else { ball.vx=vy; ball.vy=vx; }
-      ball.m=Math.min(CUR.maxHeat,ball.m+0.1);
-      { const base=(CUR.speed)*ball.m, sp1=Math.hypot(ball.vx,ball.vy), ns1=Math.min(Math.max(sp1*1.4,base*1.15),base*1.9); ball.vx*=ns1/sp1; ball.vy*=ns1/sp1; }
+      ball.m=Math.min(CUR.maxHeat,ball.m+0.04);
+      { const base=(CUR.speed)*ball.m, sp1=Math.hypot(ball.vx,ball.vy), ns1=Math.min(Math.max(sp1*1.4,base*1.1),base*1.4); ball.vx*=ns1/sp1; ball.vy*=ns1/sp1; }
       flash[dcy][dcx]=0.2; sfx.deflect(); score+=2; addTrauma(0.1); burst(dcx+0.5,dcy+0.5,8,TH.acc2); vibrate(10); }
   } else ball.def=null;
   { const tgt=(CUR.speed)*ball.m, sp0=Math.hypot(ball.vx,ball.vy), ns=sp0+(tgt-sp0)*Math.min(1,(sp0>tgt?1.6:6)*dt); ball.vx*=ns/sp0; ball.vy*=ns/sp0; }
