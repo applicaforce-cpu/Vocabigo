@@ -942,3 +942,35 @@ Türkçe karşılığı:
 - Ya da bir iş seç ve Start now'a dokun. Sadece ilk küçük adımı görürsün.
 - Küçük bir adım da sayılır.
 ```
+
+# Seri 3: DEHB kavramları (k01–)
+
+Ortak kurallar: 9:16, en fazla 30–35 sn, sakin ve güvenilir anlatıcı, sabit palet (#0B1012 / #131C1E / #2DD4BF / #F4A261 / #DCE6E4), Inter. Gizli uygulama tanıtımı (Tier 1/2/3). Sonda sessiz küçük logo kartı ve "Educational content, not medical advice. Talk to a healthcare professional about your situation." uyarısı.
+
+## k01: Task Paralysis
+
+```
+StuckFlow seri 3 için 9:16 dikey kısa video (k01), 30–35 sn, Tier 1.
+Kavram: Task Paralysis (görev felci)
+Başlık: Why a 5-Minute Task Triggers a Full Freeze
+Sessiz arayüz: Today > Magic Split > ilk adım; Start now > Current step
+Ses: Google Chirp3-HD Achird, 1.18
+Kapanış: "You need a smaller door." + sessiz logo kartı
+Kapak: son karede (k01/kapak/)
+
+İngilizce seslendirme:
+- You think you're procrastinating. But your brain may be treating a five-minute task like a threat.
+- A word like "study" hides dozens of tiny decisions. Where to start. What first. Too many unmapped choices, and the system freezes.
+- So you scroll, and feel guilty. You clean the kitchen instead. And somehow, you're tired from doing nothing.
+- Try this. Shrink the entry to one almost silly physical move. Just put the book on the desk.
+- One visible step. Everything else, out of sight.
+- You don't need more motivation. You need a smaller door.
+
+Türkçe karşılığı:
+- Erteleme yaptığını sanıyorsun. Ama beynin beş dakikalık bir işi bir tehdit gibi algılıyor olabilir.
+- "Ders çalış" gibi bir kelime düzinelerce küçük kararı saklar. Nereden başlanacak. Önce ne. Haritası çıkarılmamış çok fazla seçenek ve sistem donar.
+- Sonra telefonda gezinir, suçluluk duyarsın. Onun yerine mutfağı temizlersin. Ve bir şekilde, hiçbir şey yapmadan yorulursun.
+- Şunu dene. Girişi neredeyse komik derecede küçük, fiziksel tek bir harekete indir. Sadece kitabı masaya koy.
+- Görünen tek bir adım. Geri kalan her şey, gözden uzak.
+- Daha fazla motivasyona ihtiyacın yok. Daha küçük bir kapıya ihtiyacın var.
+```

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/Inter-Regular.otf) format("opentype"); }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/Inter-Medium.otf) format("opentype"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/Inter-SemiBold.otf) format("opentype"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/Inter-Bold.otf) format("opentype"); }
+      @font-face { font-family: "Inter"; font-weight: 800; src: url(assets/fonts/Inter-ExtraBold.otf) format("opentype"); }
+      :root { --font: "Inter", sans-serif; --bg: #0B1012; --fg: #DCE6E4; --a1: #2DD4BF; --a2: #F4A261; --card: #131C1E; --line: rgba(255,255,255,0.08); --mute: #8A9A98; --frame: rgba(255,255,255,0.10); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: var(--bg); color: var(--fg); }
+      .clip { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .big { left: 70px; right: 70px; font-weight: 800; line-height: 1; letter-spacing: -0.045em; opacity: 0; }
+      .big em { font-style: normal; color: var(--a1); }
+      .big u { text-decoration: none; color: var(--a2); }
+      #appt { left: 70px; right: 70px; top: 160px; font-size: 76px; font-weight: 800; letter-spacing: -0.04em; opacity: 0; }
+      #appt em { font-style: normal; color: var(--a1); }
+      #app { left: 150px; width: 780px; top: 270px; height: 1190px; border-radius: 36px; overflow: hidden; border: 2px solid var(--frame); box-shadow: 0 40px 90px rgba(0,0,0,.5); background: #071113; opacity: 0; }
+      #app img { position: absolute; left: 0; top: 0; width: 780px; max-width: none; opacity: 0; }
+      #app img.f { opacity: 1; }
+      .tp { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: rgba(255,255,255,.32); border: 5px solid #fff; box-shadow: 0 0 34px rgba(255,255,255,.75); opacity: 0; }
+      .hl { position: absolute; border-radius: 22px; border: 6px solid var(--a2); opacity: 0; }
+      #ask { top: 380px; font-size: 150px; }
+      #cbox { left: 70px; right: 70px; top: 1060px; height: 160px; border-radius: 26px; background: var(--card); border: 2px solid var(--a1); opacity: 0; padding: 0 50px; display: flex; align-items: center; gap: 22px; font-size: 52px; font-weight: 700; color: var(--mute); }
+      #cbox i { width: 22px; height: 22px; border-radius: 50%; background: var(--a1); display: inline-block; flex: none; }
+      #root { background: radial-gradient(ellipse at 50% 40%, rgba(45,212,191,.06) 0%, rgba(45,212,191,0) 60%), #0B1012; }
+      .ey { position: absolute; left: 80px; top: 170px; font-size: 30px; font-weight: 600; letter-spacing: .32em; color: var(--a1); opacity: 0; }
+      .hd { position: absolute; left: 80px; right: 80px; top: 230px; font-size: 84px; font-weight: 700; line-height: 1.06; letter-spacing: -0.035em; color: var(--fg); opacity: 0; }
+      .hd em { font-style: normal; color: var(--a2); }
+      .hd i { font-style: normal; color: var(--a1); }
+      .gc { position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+      #task { left: 290px; top: 760px; width: 500px; height: 300px; display: flex; align-items: center; justify-content: center; font-size: 92px; font-weight: 700; letter-spacing: -0.03em; color: var(--fg); opacity: 0; }
+      #ring { position: absolute; left: 260px; top: 730px; width: 560px; height: 360px; border-radius: 44px; border: 3px solid var(--a2); opacity: 0; }
+      .tag { position: absolute; padding: 18px 30px; font-size: 38px; font-weight: 600; color: var(--fg); border-radius: 20px; white-space: nowrap; opacity: 0; }
+      .ms { position: absolute; top: 760px; width: 280px; height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 36px; opacity: 0; }
+      .ms svg { width: 150px; height: 150px; margin-bottom: 40px; overflow: visible; }
+      .ms b { font-size: 31px; font-weight: 600; color: var(--mute); text-align: center; line-height: 1.25; }
+      #mini { left: 300px; top: 860px; width: 480px; height: 150px; display: flex; align-items: center; gap: 24px; padding: 0 34px; font-size: 38px; font-weight: 600; color: var(--fg); border: 2px solid var(--a1); opacity: 0; }
+      #mini i { width: 40px; height: 40px; border-radius: 12px; border: 4px solid var(--a1); flex: none; }
+      #app { left: 280px; width: 520px; top: 230px; height: 1124px; }
+      #app img { width: 520px; }
+      #appt { top: 110px; font-size: 68px; font-weight: 700; letter-spacing: -0.03em; }
+      #door { position: absolute; left: 380px; top: 700px; width: 320px; height: 560px; border-radius: 160px 160px 0 0; border: 6px solid var(--a2); opacity: 0; }
+      #door2 { position: absolute; left: 490px; top: 1080px; width: 100px; height: 180px; border-radius: 50px 50px 0 0; border: 6px solid var(--a1); background: rgba(45,212,191,.12); box-shadow: 0 0 40px rgba(45,212,191,.4); opacity: 0; }
+      #floor { position: absolute; left: 200px; right: 200px; top: 1260px; height: 3px; background: var(--line); opacity: 0; }
+      #endcard { background: radial-gradient(ellipse at 50% 45%, rgba(45,212,191,.07) 0%, rgba(45,212,191,0) 55%), #0B1012; opacity: 0; color: var(--fg); }
+      #endcard .lg { position: absolute; left: 480px; top: 700px; width: 120px; height: 120px; border-radius: 30px; background: url(assets/endcard/logo.png) center/cover; }
+      #endcard .w { position: absolute; left: 0; right: 0; top: 845px; text-align: center; font-size: 50px; font-weight: 700; letter-spacing: -0.03em; }
+      #endcard .w b { color: var(--a1); font-weight: 700; }
+      #endcard .tg { position: absolute; left: 0; right: 0; top: 915px; text-align: center; font-size: 30px; font-weight: 500; color: var(--mute); }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 1010px; display: flex; gap: 16px; justify-content: center; }
+      #endcard .as { width: 270px; height: 90px; display: block; }
+      #endcard .gp { width: 258px; height: 90px; border-radius: 12px; border: 2px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .d { position: absolute; left: 120px; right: 120px; top: 1170px; text-align: center; font-size: 28px; font-weight: 500; line-height: 1.4; color: var(--mute); }
+      #caps { position: absolute; left: 60px; right: 60px; top: 1360px; height: 220px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; font-size: 90px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
+      .cap b { display: inline-block; padding: 8px 30px 14px; border-radius: 18px; background: rgba(11,16,18,.92); border: 2px solid rgba(255,255,255,0.08); font-weight: 800; }
+      .cap span { display: inline-block; margin: 0 .1em; }
+      .cap span.on { color: var(--a1); }
+      .vid { position: absolute; left: 280px; top: 230px; width: 520px; height: 1124px; border-radius: 30px; border: 1px solid var(--frame); }
+      #ov2 .tp { z-index: 2; }
+      .hl { position: absolute; border-radius: 20px; border: 5px solid #fff; box-shadow: 0 0 28px rgba(45,212,191,.9); opacity: 0; z-index: 2; }
+      #appt2 { position: absolute; left: 70px; right: 70px; top: 110px; font-size: 68px; font-weight: 700; letter-spacing: -0.03em; color: var(--fg); opacity: 0; }
+      #appt2 i { font-style: normal; color: var(--a1); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="34.12" data-width="1080" data-height="1920">
+      <div id="scene" class="clip" data-start="0" data-duration="34.12" data-track-index="0">
+        <div class="ey" id="ey">TASK PARALYSIS</div>
+        <div class="hd" id="h1">You think it's <em>procrastinating.</em></div>
+        <div class="hd" id="h1b">A five-minute task,<br/>read as a <em>threat.</em></div>
+        <div id="ring"></div>
+        <div class="gc" id="task">Study</div>
+        <div class="hd" id="h2">One word.<br/><em>Dozens</em> of hidden decisions.</div>
+        <div class="tag gc" id="g0" style="left:90px;top:560px">Where to start?</div><div class="tag gc" id="g1" style="left:660px;top:600px">What first?</div><div class="tag gc" id="g2" style="left:80px;top:1180px">Which notes?</div><div class="tag gc" id="g3" style="left:720px;top:1160px">How long?</div><div class="tag gc" id="g4" style="left:360px;top:760px">Which chapter?</div><div class="tag gc" id="g5" style="left:120px;top:900px">Phone off?</div><div class="tag gc" id="g6" style="left:700px;top:880px">Desk or bed?</div><div class="tag gc" id="g7" style="left:420px;top:1040px">Flashcards?</div><div class="tag gc" id="g8" style="left:90px;top:1040px">Now or later?</div><div class="tag gc" id="g9" style="left:680px;top:1030px">Highlighter?</div>
+        <div class="hd" id="h3">A freeze,<br/><i>not laziness.</i></div>
+        <div class="ms" id="m1" style="left:60px"><svg viewBox="0 0 150 150" fill="none" stroke="#DCE6E4" stroke-width="5" stroke-linecap="round"><rect x="40" y="8" width="70" height="134" rx="14"/><line class="sl" x1="56" y1="40" x2="94" y2="40"/><line class="sl" x1="56" y1="62" x2="94" y2="62"/><line class="sl" x1="56" y1="84" x2="94" y2="84"/><line class="sl" x1="56" y1="106" x2="94" y2="106"/></svg><b>guilt-<br/>scrolling</b></div>
+        <div class="ms" id="m2" style="left:400px"><svg viewBox="0 0 150 150" fill="none" stroke="#DCE6E4" stroke-width="5" stroke-linecap="round"><line x1="10" y1="100" x2="140" y2="100"/><rect x="22" y="100" width="106" height="40" rx="6"/><path class="sp" d="M75 30 L82 52 L104 60 L82 68 L75 90 L68 68 L46 60 L68 52 Z" stroke="#F4A261"/></svg><b>productive<br/>avoidance</b></div>
+        <div class="ms" id="m3" style="left:740px"><svg viewBox="0 0 150 150" fill="none" stroke="#DCE6E4" stroke-width="5" stroke-linecap="round"><rect x="18" y="45" width="104" height="60" rx="12"/><line x1="132" y1="64" x2="132" y2="86" stroke-width="8"/><rect class="bl" x="28" y="55" width="10" height="40" rx="4" fill="#F4A261" stroke="none"/></svg><b>tired from<br/>nothing</b></div>
+        <div class="hd" id="h4">Shrink the <i>entry.</i></div>
+        <div class="gc" id="mini"><i></i>Put the book on the desk</div>
+        <div id="appt" class="abs">One tiny <i style="font-style:normal;color:var(--a1)">move.</i></div>
+        <div id="app" class="abs"><img class="f" src="assets/app/a0.jpg" alt="" /></div>
+        <div class="hd" id="h6">Not more motivation.<br/>A <i>smaller door.</i></div>
+        <div id="door"></div><div id="floor"></div><div id="door2"></div>
+      </div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="34.12" data-track-index="1" data-volume="1"></audio>
+      <video id="vA" class="vid" src="assets/app/split.mp4" muted playsinline data-start="23.26" data-duration="6.28" data-media-start="3.77" data-track-index="3"></video>
+      <div id="ov2" class="clip" data-start="0" data-duration="34.12" data-track-index="6">
+        <div id="dim" style="position:absolute;left:281px;top:601px;width:518px;height:751px;border-radius:0 0 28px 28px;background:linear-gradient(rgba(11,16,18,0),rgba(11,16,18,.82) 22%);opacity:0"></div>
+        <div class="tp" id="t1" style="left:594px;top:755px"></div>
+        <div class="tp" id="t2" style="left:427px;top:840px"></div>
+        <div class="hl" id="hl1" style="left:354px;top:892px;width:413px;height:67px"></div>
+        <div class="hl" id="hl2" style="left:302px;top:467px;width:476px;height:101px"></div>
+        <div id="appt2" class="ovx">One <i>visible</i> step.</div>
+      </div>
+      <div id="endcard" class="clip" data-start="32.12" data-duration="2" data-track-index="2">
+        <div class="lg"></div>
+        <div class="w">Stuck<b>Flow</b></div>
+        <div class="tg">Your ADHD life assistant</div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="d">Educational content, not medical advice. Talk to a healthcare professional about your situation.</div>
+      </div>
+      <div id="capsw" class="clip" data-start="0" data-duration="32.12" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const C = window.T.C, $ = (s) => document.querySelector(s);
+      const hide = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.25 }, t);
+      const pop = (sel, t, from = {}) => tl.fromTo(sel, { opacity: 0, y: 60, ...from }, { opacity: 1, y: 0, x: 0, rotation: 0, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, t);
+      const dot = (sel, t) => { tl.fromTo(sel, { opacity: 0, scale: 0.45 }, { opacity: 1, scale: 0.7, duration: 0.14, ease: "power2.out", immediateRender: false }, t - 0.14); tl.to(sel, { opacity: 0, scale: 1.9, duration: 0.65, ease: "power2.out" }, t); };
+      const show = (id, t) => tl.to(id, { opacity: 1, duration: 0.06 }, t);
+      tl.set([".big", ".hd", ".ey", "#appt", "#app", "#ov2", ".ovx", "#task", "#ring", ".tag", ".ms", "#mini", "#door", "#door2", "#floor"], { opacity: 0 }, 0);
+      // s01: kanca: erteleme sandığın şey, tehdit gibi okunan küçük bir iş
+      tl.fromTo("#ey", { opacity: 0 }, { opacity: 0.9, duration: 0.4, immediateRender: false }, C.s01);
+      tl.fromTo("#h1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, C.s01 + 0.05);
+      tl.fromTo("#task", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, C.s01 + 0.2);
+      tl.to("#h1", { opacity: 0, duration: 0.2 }, C.but1 - 0.2);
+      tl.fromTo("#h1b", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, C.but1);
+      tl.fromTo("#ring", { opacity: 0, scale: 0.98 }, { opacity: 0.9, scale: 1.04, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, C.threat1 - 0.5);
+      tl.to("#task", { borderColor: "rgba(244,162,97,.6)", duration: 0.3 }, C.threat1 - 0.3);
+      // s02: tek kelime, onlarca gizli karar; çarpışan etiketler sonunda donar
+      tl.to(["#h1b", "#ring"], { opacity: 0, duration: 0.25 }, C.s02 - 0.2);
+      tl.fromTo("#h2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, immediateRender: false }, C.s02);
+      tl.to("#task", { scale: 1.06, duration: 0.15, yoyo: true, repeat: 1 }, C.study2);
+      tl.to("#task", { opacity: 0, scale: 0.9, duration: 0.4 }, C.dozens2 - 0.1);
+      const G = [...document.querySelectorAll(".tag")];
+      G.forEach((g, i) => { tl.fromTo(g, { opacity: 0, x: 540 - g.offsetLeft - 120, y: 910 - g.offsetTop, scale: 0.6 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.55, ease: "power3.out", immediateRender: false }, C.dozens2 + i * 0.07); });
+      const dr = [7, -6, 5, -8, 6, -5, 8, -7, 5, -6];
+      G.forEach((g, i) => tl.to(g, { x: dr[i], y: -dr[(i + 3) % 10], duration: 0.5, yoyo: true, repeat: 7, ease: "sine.inOut" }, C.dozens2 + 0.7 + i * 0.03));
+      tl.to("#g0", { borderColor: "#F4A261", color: "#F4A261", duration: 0.2 }, C.where2 - 0.05);
+      tl.to("#g1", { borderColor: "#F4A261", color: "#F4A261", duration: 0.2 }, C.what2 - 0.05);
+      tl.to(G, { x: 0, y: 0, duration: 0.25 }, C.freezes2 - 0.1);
+      tl.to(G, { color: "#6f7f86", borderColor: "rgba(160,190,210,.35)", backgroundColor: "#141c22", duration: 0.35 }, C.freezes2);
+      tl.to("#h2", { opacity: 0.5, duration: 0.3 }, C.freezes2 + 0.1);
+      // s03: tanıdık belirtiler
+      tl.to(["#h2", "#task", ".tag"], { opacity: 0, duration: 0.3 }, C.s03 - 0.25);
+      tl.fromTo("#h3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, immediateRender: false }, C.s03);
+      [["#m1", C.scroll3], ["#m2", C.kitchen3], ["#m3", C.tired3]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, t - 0.2));
+      tl.fromTo("#m1 .sl", { y: 0 }, { y: -16, duration: 0.35, repeat: 7, ease: "none", immediateRender: false }, C.scroll3);
+      tl.fromTo("#m2 .sp", { scale: 0.6, transformOrigin: "75px 60px" }, { scale: 1.1, duration: 0.5, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, C.kitchen3);
+      tl.fromTo("#m3 .bl", { opacity: 1 }, { opacity: 0.25, duration: 0.4, yoyo: true, repeat: 3, immediateRender: false }, C.tired3);
+      // s04: girişi küçült
+      tl.to(["#h3", ".ms"], { opacity: 0, duration: 0.3 }, C.s04 - 0.25);
+      tl.fromTo("#h4", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, immediateRender: false }, C.s04);
+      tl.set("#task", { opacity: 1, scale: 1.2, borderColor: "rgba(255,255,255,.08)" }, C.s04);
+      tl.to("#task", { scale: 0.4, opacity: 0, duration: 0.6, ease: "power3.in" }, C.shrink4);
+      tl.fromTo("#mini", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)", immediateRender: false }, C.shrink4 + 0.5);
+      tl.to(["#h4", "#mini", "#ey"], { opacity: 0, duration: 0.25 }, C.move4 - 0.75);
+      // s04 sonu - s05: gerçek ekran (seslendirmede uygulama adı yok)
+      const MK = {"magic": 1.369, "sn": 3.692, "end": 7.938};
+      const vt = (id, src) => { const v = document.getElementById(id); return +v.dataset.start + (src + 3 - +v.dataset.mediaStart); };
+      tl.fromTo("#appt", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.move4 - 0.6);
+      tl.fromTo("#app", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, C.move4 - 0.6);
+      tl.set("#ov2", { opacity: 1 }, C.move4 - 0.6);
+      [["#t1", MK.magic], ["#t2", MK.sn]].forEach(([s, src]) => dot(s, vt("vA", src)));
+      tl.fromTo("#hl1", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, C.book4 - 0.3); tl.to("#hl1", { opacity: 0, duration: 0.2 }, C.s05 - 0.2);
+      tl.to("#appt", { opacity: 0, duration: 0.2 }, C.s05 - 0.2);
+      tl.fromTo("#appt2", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, C.s05);
+      tl.fromTo("#hl2", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, C.visible5 + 0.1);
+      tl.fromTo("#dim", { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: false }, C.else5);
+      tl.set(["#app", "#ov2"], { opacity: 0 }, C.s06 - 0.2);
+      // s06: daha küçük bir kapı
+      tl.fromTo("#h6", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, immediateRender: false }, C.s06 - 0.1);
+      tl.fromTo(["#door", "#floor"], { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, C.s06);
+      tl.to("#door", { opacity: 0.25, scale: 0.96, duration: 0.4 }, C.smaller6 - 0.2);
+      tl.fromTo("#door2", { opacity: 0, scaleY: 0.2, transformOrigin: "50% 100%" }, { opacity: 1, scaleY: 1, duration: 0.45, ease: "back.out(1.8)", immediateRender: false }, C.smaller6);
+      // kapanış
+      tl.to("#scene", { opacity: 0, duration: 0.3 }, C.end);
+      tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.3 }, C.end);
+      tl.from("#endcard .lg", { opacity: 0, scale: 0.85, duration: 0.5, ease: "power2.out" }, C.end + 0.05);
+      tl.from(["#endcard .w", "#endcard .tg"], { opacity: 0, y: 12, duration: 0.45, stagger: 0.1, ease: "power2.out" }, C.end + 0.2);
+      tl.from(["#endcard .badges", "#endcard .d"], { opacity: 0, duration: 0.45, ease: "power2.out" }, C.end + 0.45);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, C.end + 0.55);
+      // altyazı
+      const caps = $("#caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div"); el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = "<b>" + c.words.map((w, k) => `<span id="cw${i}_${k}">${w.t}</span>`).join(" ") + "</b>";
+        caps.appendChild(el);
+        tl.set(el, { opacity: 1 }, c.start); tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, k) => { const s = `#cw${i}_${k}`; tl.call(() => $(s).classList.add("on"), null, w.s); tl.call(() => $(s).classList.remove("on"), null, w.e); });
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
