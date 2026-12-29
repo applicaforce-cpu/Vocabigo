@@ -280,7 +280,7 @@ for i, sc in enumerate(scenes[1:]):
         cue("whoosh", sc["start"] - 0.65, gain=0.06, pan=0.4 if i % 4 else -0.4)
 
 film = dict(fps=FPS, width=1920, height=1080, duration=DURATION, scenes=scenes, titles=titles, overlays=overlays,
-            narration_wav="cache/narration.wav", spans=[[x["start"], x["end"]] for x in S], audio=audio)
+            narration_wav="cache/narration.wav", music_gain=0.42, spans=[[x["start"], x["end"]] for x in S], audio=audio)
 if __name__ == "__main__":
     (HERE / "film.json").write_text(json.dumps(film, indent=1, ensure_ascii=False))
     lengths = [b - a for a, b in zip(starts, ends)]

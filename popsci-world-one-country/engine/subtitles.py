@@ -33,6 +33,13 @@ def build(film_path):
         if plain(s["text"]) in shown:
             continue
         lines = textwrap.wrap(s["text"], 46)
+        if len(lines) > 2:                           # spread long sentences evenly, no two-word last page
+            room = 2 * -(-len(lines) // 2)
+            for width in range(max(len(s["text"]) // room, 12), 47):
+                even = textwrap.wrap(s["text"], width)
+                if len(even) <= room and all(len(x) <= 46 for x in even):
+                    lines = even
+                    break
         pages = [lines[i:i + 2] for i in range(0, len(lines), 2)]
         total = sum(len(" ".join(p)) for p in pages)
         a = s["start"]
@@ -56,7 +63,7 @@ PlayResY: 1080
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
-Style: S,Inter,48,&H00F2F6F8,&H30100A08,&H80000000,0,1,2.6,1.2,2,240,240,48
+Style: S,Inter,48,&H00F2F6F8,&H18100A08,&H60000000,0,1,3.6,1.8,2,240,240,48
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

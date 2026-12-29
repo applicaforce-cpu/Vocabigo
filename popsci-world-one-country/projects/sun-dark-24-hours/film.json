@@ -2464,6 +2464,7 @@
   }
  ],
  "narration_wav": "cache/narration.wav",
+ "music_gain": 0.42,
  "spans": [
   [
    1.2,

@@ -196,7 +196,7 @@ def main(path):
         duck[int(max(a - 0.15, 0) * SR):int(min(b + 0.25, total) * SR)] = 0.5
     k = int(0.25 * SR)
     duck = fftconvolve(duck, np.ones(k) / k, "same")
-    mix = music * duck[:, None] * 0.75 + reverb(voice, rng, 1.4, 0.10)
+    mix = music * duck[:, None] * cfg.get("music_gain", 0.75) + reverb(voice, rng, 1.4, 0.10)
     mix *= env(N, 0.3, 0.9)[:, None]
     mix = np.tanh(mix / max(np.abs(mix).max(), 1e-9) * 1.3) * 0.85
     cache = Path(path).resolve().parent / "cache"
