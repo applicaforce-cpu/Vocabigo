@@ -7,7 +7,7 @@ window.CTA = function (tl, at, theme, slogan) {
     zipper: { bg: NAVY, fg: "#fff", acc: ORANGE, slogan: "Speak without thinking." },
     echo:   { bg: NAVY, fg: "#fff", acc: ORANGE, slogan: "Speak naturally." },
     chat:   { bg: NAVY, fg: "#fff", acc: ORANGE, slogan: "More practice.<br>More fluency." },
-    daily:  { bg: NAVY, fg: "#fff", acc: ORANGE, slogan: "Practice daily.<br>Speak fluently." },
+    daily:  { bg: NAVY, fg: "#fff", acc: ORANGE, slogan: "Speak fluently." },
   }[theme];
   const el = (css, html, parent = root) => { const d = document.createElement("div"); d.style.cssText = css; d.innerHTML = html || ""; parent.appendChild(d); return d; };
   root.innerHTML = ""; root.style.background = T.bg;

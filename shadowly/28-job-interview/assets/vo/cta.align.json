@@ -3,27 +3,17 @@
 {
 "text": "Shadowly.",
 "start": 0.0,
-"end": 0.6
-},
-{
-"text": "Practice",
-"start": 0.9,
-"end": 1.22
-},
-{
-"text": "daily.",
-"start": 1.22,
-"end": 1.64
+"end": 0.48
 },
 {
 "text": "Speak",
-"start": 2.42,
-"end": 2.82
+"start": 0.9,
+"end": 1.26
 },
 {
 "text": "fluently.",
-"start": 2.82,
-"end": 3.38
+"start": 1.26,
+"end": 1.72
 }
 ]
 }

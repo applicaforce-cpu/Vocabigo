@@ -2,7 +2,7 @@
 final/make.py sonunda çalışır.  Kullanım (shadowly/ içinde): python3 final/unify.py"""
 import json, os, re, subprocess
 W1, T2 = "Speak without thinking.", "Speak naturally."
-MF, PD, SF = "More practice.<br>More fluency.", "Practice daily.<br>Speak fluently.", "Speak fluently."
+MF, PD, SF = "More practice.<br>More fluency.", "Speak fluently.", "Speak fluently."
 WRONG = "Stop studying<br>the wrong way.<br>Try shadowing."
 # yayın adı: (zaman bilgisinin klasörü, tema, slogan)
 V = {
