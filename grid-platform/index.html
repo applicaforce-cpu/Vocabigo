@@ -200,6 +200,7 @@ function mazeHpLevel(i){
   const rng=mulberry(i*7919+31), g=[], fh=[], fcm=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); fh.push(new Array(LNX).fill(0)); fcm.push(new Array(LNX).fill(null)); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
   const CW=10, CH=12, X0=1, Y0=4;
   for(let y=Y0;y<=Y0+2*CH;y++) for(let x=X0;x<=X0+2*CW+1;x++){ g[y][x]='V'; fh[y][x]=99000; fcm[y][x]='#5b6b8c'; }
+  for(let y=Y0;y<=Y0+2*CH;y++){ g[y][X0+2*CW+1]='.'; fh[y][X0+2*CW+1]=0; fcm[y][X0+2*CW+1]=null; }   // en sağdaki fazladan duvar sütunu kaldırıldı
   const seen=[], dead=[]; for(let j=0;j<CH;j++) seen.push(new Array(CW).fill(false));
   const open=(cx,cy)=>{ g[Y0+1+2*cy][X0+1+2*cx]='.'; };
   const stack=[[0,0]]; seen[0][0]=true; open(0,0); const deg={};
