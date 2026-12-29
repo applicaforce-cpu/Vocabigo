@@ -122,7 +122,7 @@ function diffOf(i){
     rules: reward?[]:pickRules(i), wind: 0 };
 }
 /* Kanal bölümü: yoğun tuğla kütlesi içinde oyulmuş T biçimli koridorlar + iç içe metal çerçeve */
-const MAZE_AT=[100,101,102,103,104,105,106,107,108,109,110,111]; // gizli 101. bölüm
+const MAZE_AT=[100,101,102,103,104,105,106,107,108,109,110,111,112]; // gizli 101. bölüm
 function sprinkleX(g,n,seed){
   const rng=mulberry(seed), cells=[]; for(let y=1;y<LNY;y++) for(let x=1;x<LNX-1;x++) if(g[y][x]==='2'||g[y][x]==='1') cells.push([x,y]);
   for(let k=0;k<n&&cells.length;k++){ const j=Math.floor(rng()*cells.length), [x,y]=cells.splice(j,1)[0]; g[y][x]='X'; }
@@ -162,19 +162,36 @@ const HPMAP2=[   /* 112: yılan (zikzak) bantlar, aralarda diş sıraları */
  "#.#.#.#.#.#.#.#.#.#",
  "#.................#",
  "#...###############"];   /* sol altta 3 hücrelik giriş: girmesi kolay, çıkış için uzun yılan yolu gerekir */
+const HPMAP3=[   /* 113: giriş yukarıdan (sağ üstte açık), yılan koridor aşağı iner; en alttaki 3 sıra çok katı */
+ "###############...#",
+ "#.#.#.#.#.#.#.#.#.#",
+ "#.#.#.#.#.#.#.#.#.#",
+ "#.................#",
+ "#.#################",
+ "#.................#",
+ "#################.#",
+ "#.#.#.#.#.#.#.#.#.#",
+ "#.#.#.#.#.#.#.#.#.#",
+ "#.#################",
+ "#.................#",
+ "#################.#",
+ "#.................#",
+ "###################",
+ "###################",
+ "###################"];
 function hpLevel(i){
-  const second=i===111, MAP=second?HPMAP2:HPMAP;
+  const third=i===112, second=i===111||third, MAP=third?HPMAP3:i===111?HPMAP2:HPMAP;
   const D=diffOf(i); D.desc=0; D.rules=[]; D.cap=0.12; D.wind=0; D.dmg=2000; D.nums=true;
   const rng=mulberry(i*7919+907), g=[], fh=[], fcm=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); fh.push(new Array(LNX).fill(0)); fcm.push(new Array(LNX).fill(null)); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
-  const HUE=second?[190,195,200,205,262,268,150,145,140,135,35,30,320,325,10,15]:[12,14,305,300,295,290,222,220,216,214,142,140,136,134,288,30];
+  const HUE=third?[185,190,195,200,215,220,260,265,270,150,145,40,35,350,355,0]:second?[190,195,200,205,262,268,150,145,140,135,35,30,320,325,10,15]:[12,14,305,300,295,290,222,220,216,214,142,140,136,134,288,30];
   const cells=[];
   MAP.forEach((row,r)=>{ for(let c=0;c<19;c++) if(row[c]==='#'){ const x=2+c, y=4+r; g[y][x]='H'; cells.push([x,y,r]);
     const dmgd=(r>=11&&rng()<0.55)?10+Math.floor(rng()*12)*10:0;
-    fh[y][x]=second&&MAP[r].indexOf('.')>=0&&row.split('#').length>6&&r%3!==0?Math.round((5000+rng()*4500)/100)*100:10000-dmgd;   // 112'de dişler 5k–9.5k
+    fh[y][x]=third?(r>=13?40000:10000):second&&MAP[r].indexOf('.')>=0&&row.split('#').length>6&&r%3!==0?Math.round((5000+rng()*4500)/100)*100:10000-dmgd;   // 112'de dişler 5k–9.5k
     fcm[y][x]='hsl('+HUE[r]+',72%,46%)'; } });
   // ×3 tuğlaları (çok): rastgele hücreler, 2 vuruşta kırılır
-  const nx=second?22:18; for(let n=0,t=0;n<nx&&t<400;t++){ const [x,y,r]=cells[Math.floor(rng()*cells.length)]; if(r>=1&&r<=14&&g[y][x]==='H'){ g[y][x]='X'; fh[y][x]=4000; n++; } }
-  return { name:second?'Hit Points 2':'Hit Points', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], fh, fcm, rows:g.map(r=>r.join('')) };
+  const nx=third?20:second?22:18; for(let n=0,t=0;n<nx&&t<400;t++){ const [x,y,r]=cells[Math.floor(rng()*cells.length)]; if(r>=1&&r<=(third?11:14)&&g[y][x]==='H'){ g[y][x]='X'; fh[y][x]=4000; n++; } }
+  return { name:third?'Hit Points 3':second?'Hit Points 2':'Hit Points', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], fh, fcm, rows:g.map(r=>r.join('')) };
 }
 /* 110. bölüm: labirent (tek girişli, 1 genişlikli koridorlar; duvarlar 400 vuruşluk) */
 function labyrinthLevel(i){
@@ -398,7 +415,7 @@ function mazeLevel(i){
   if(i===107) return starLevel(i);
   if(i===108) return numbersLevel(i);
   if(i===109) return labyrinthLevel(i);
-  if(i===110||i===111) return hpLevel(i);
+  if(i===110||i===111||i===112) return hpLevel(i);
   const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
   const rng=mulberry(i*7919+77), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
   const p2=0.14+0.25*t, p3=0.02+0.03*t, pB=0.012; let n3=0;
