@@ -211,7 +211,7 @@ function mazeHpLevel(i){
   for(let x=2;x<=4;x++) g[Y0][x]='.';                      // tek giriş: sol üst köşe
   let n=0; const HU=y=>((y-4)*13+200)%360;
   for(let cy=0;cy<CH;cy++) for(let cx=0;cx<CW;cx++){ if(cx+cy===0||cx===CW-1) continue; const leaf=(deg[cx+','+cy]||0)===1;
-    if(leaf||rng()<0.3){ const x=X0+1+2*cx, y=Y0+1+2*cy; g[y][x]='H'; fh[y][x]=cy>=CH-3?(cy===CH-1?40000:30000):10000; fcm[y][x]='hsl('+HU(y)+',72%,48%)'; n++; } }
+    if(leaf){ const x=X0+1+2*cx, y=Y0+1+2*cy; g[y][x]='H'; fh[y][x]=cy>=CH-3?(cy===CH-1?40000:30000):10000; fcm[y][x]='hsl('+HU(y)+',72%,48%)'; n++; } }
   return { name:'Maze Hit Points', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], fh, fcm, rows:g.map(r=>r.join('')) };
 }
 /* 110. bölüm: labirent (tek girişli, 1 genişlikli koridorlar; duvarlar 400 vuruşluk) */
