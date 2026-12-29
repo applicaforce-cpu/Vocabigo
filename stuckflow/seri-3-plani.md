@@ -16,7 +16,7 @@ Videolar `k01`, `k02`... klasörlerinde tutulur. Bu seri bitince Seri 4 (bilimse
 ## Kavram sırası ve durum
 | # | Kavram | Gizlilik | Durum |
 |---|---|---|---|
-| 1 | Task Paralysis | (onayla belirlenecek) | sırada |
+| 1 | Task Paralysis | Tier 1 (öneri) | taslak onay bekliyor |
 | 2 | Executive Dysfunction | | |
 | 3 | Waiting Mode | | |
 | 4 | Transition Friction | | |
@@ -37,8 +37,29 @@ Videolar `k01`, `k02`... klasörlerinde tutulur. Bu seri bitince Seri 4 (bilimse
 | 19 | The Shame Spiral | | |
 | 20 | ADHD Burnout | | |
 
-## Açık sorular (kullanıcı yanıtı bekleniyor)
-Sohbette soruldu; yanıtlar gelince buraya karar olarak işlenecek.
+## Kararlar (kullanıcı, 2026-12-29)
+Bu kararlar promptun ilgili maddelerinin yerine geçer.
+1. **Süre:** en fazla 30–35 sn; kapak karesi dahil. Prompttaki 45–55 sn ve 6 bölüm buna sığacak şekilde sıkıştırılır.
+2. **Ses:** kendi seslerimiz; Chirp3 Achird ve Aoede sırayla, hız 1.18. v29 Aoede olduğu için k01 Achird ile başlar.
+3. **Slogan ve kapanış:** seslendirmede slogan ve uygulama adı yok (Tier 1). Son ~2 sn'de sessiz, küçük logo + "StuckFlow" yazısı + küçük App Store ve Google Play rozetleri görünür.
+4. **Palet:** seri boyunca sabit; prompttaki obsidyen #0B1012, cam kart #131C1E, teal #2DD4BF, şeftali-amber #F4A261, kırık beyaz #DCE6E4. Kapanış düzeni her videoda farklı.
+5. **Uygulama görüntüsü:** gerçek ekran kaydı; kısa ve sade kesitler.
+6. **Bilimsel dil:** promptun diline uyulur. Her videoda ekranda yazılı bir uyarı bulunur: "Educational content, not medical advice. Talk to a healthcare professional about your situation." (Türkçesi: "Eğitim amaçlıdır, tıbbi tavsiye değildir. Durumunuz için bir sağlık uzmanına danışın.") Açıklamada da aynı uyarı yer alır. Teşhis, tedavi ya da uydurma rakam yoktur.
+7. **Gizlilik seviyesi:** her taslakta seviyeyi Claude önerir, kullanıcı onaylar.
+8. **Sabitlenmiş yorum bağlantısı:** şimdilik `[link]` yer tutucusu.
+9. **Kare hızı:** 30 fps.
+10. **Yazı tipi:** Inter. Altyazılar kelime kelime ve YouTube arayüzünün üstünde kalır (bottom 340px).
+
+Seri 1'den aynen süren kurallar:
+- Pro, fiyat, limit ve deneme ifadesi yoktur.
+- Veda cümlesi yoktur; "indir" dili kullanılmaz.
+- Her yanıtta ve her videonun `turkce.md` dosyasında Türkçe karşılık bulunur.
+- Sesle anılan her düğmede belirgin dokunma halkası olur.
+- Görünmez, kırpılmış ya da üst üste binen yazı için her seferinde ekran görüntüsü kontrolü yapılır.
+- Kayıtta bilimsel kartlar ve acil yardım bağlantısı gizlenir.
+- Sesin dinlenmediği her seferinde belirtilir.
+- Her video için 3 kapak hazırlanır ve kapak son 0,5 sn olarak eklenir.
+- Zip güncellenir; videolar asla silinmez.
 
 ---
 
