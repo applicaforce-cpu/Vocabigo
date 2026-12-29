@@ -122,7 +122,7 @@ function diffOf(i){
     rules: reward?[]:pickRules(i), wind: 0 };
 }
 /* Kanal bölümü: yoğun tuğla kütlesi içinde oyulmuş T biçimli koridorlar + iç içe metal çerçeve */
-const MAZE_AT=[100,101,102,103,104,105,106,107,108,109,110,111,112,113,114]; // gizli 101. bölüm
+const MAZE_AT=[100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115]; // gizli 101. bölüm
 function sprinkleX(g,n,seed){
   const rng=mulberry(seed), cells=[]; for(let y=1;y<LNY;y++) for(let x=1;x<LNX-1;x++) if(g[y][x]==='2'||g[y][x]==='1') cells.push([x,y]);
   for(let k=0;k<n&&cells.length;k++){ const j=Math.floor(rng()*cells.length), [x,y]=cells.splice(j,1)[0]; g[y][x]='X'; }
@@ -470,7 +470,7 @@ function mazeLevel(i){
 }
 function genLevel(i){
   if(i>=FLAG_BASE) return flagLevel(i-FLAG_BASE);
-  if(MAZE_AT.indexOf(i)>=0) return mazeLevel(i);
+  if(MAZE_AT.indexOf(i)>=0&&i<115) return mazeLevel(i);
   const D=diffOf(i), t=D.t, boss=D.boss; if(D.rules.includes('wind')) D.wind=((i%2?1:-1)*(5+7*t));
   for(let attempt=0;attempt<12;attempt++){
     const rng=mulberry(i*7919+13+attempt*104729), R=(a,b)=>a+Math.floor(rng()*(b-a+1));
