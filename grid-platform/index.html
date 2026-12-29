@@ -122,7 +122,7 @@ function diffOf(i){
     rules: reward?[]:pickRules(i), wind: 0 };
 }
 /* Kanal bölümü: yoğun tuğla kütlesi içinde oyulmuş T biçimli koridorlar + iç içe metal çerçeve */
-const MAZE_AT=[100,101,102,103,104,105,106,107,108,109,110,111,112,113]; // gizli 101. bölüm
+const MAZE_AT=[100,101,102,103,104,105,106,107,108,109,110,111,112,113,114]; // gizli 101. bölüm
 function sprinkleX(g,n,seed){
   const rng=mulberry(seed), cells=[]; for(let y=1;y<LNY;y++) for(let x=1;x<LNX-1;x++) if(g[y][x]==='2'||g[y][x]==='1') cells.push([x,y]);
   for(let k=0;k<n&&cells.length;k++){ const j=Math.floor(rng()*cells.length), [x,y]=cells.splice(j,1)[0]; g[y][x]='X'; }
@@ -193,6 +193,25 @@ function hpLevel(i){
   // ×3 tuğlaları (çok): rastgele hücreler, 2 vuruşta kırılır
   const nx=third?20:second?22:18; for(let n=0,t=0;n<nx&&t<400;t++){ const [x,y,r]=cells[Math.floor(rng()*cells.length)]; if(r>=1&&r<=(third?11:14)&&g[y][x]==='H'){ g[y][x]='X'; fh[y][x]=4000; n++; } }
   return { name:fourth?'Hit Points 4':third?'Hit Points 3':second?'Hit Points 2':'Hit Points', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], fh, fcm, rows:g.map(r=>r.join('')) };
+}
+/* 115. bölüm: sol üstten tek girişli labirent, sayılı tuğlalar, çift dokunuşla yeni top */
+function mazeHpLevel(i){
+  const D=diffOf(i); D.desc=0; D.rules=[]; D.cap=0.1; D.wind=0; D.dmg=2000; D.nums=true; D.balls=20; D.multi=true;
+  const rng=mulberry(i*7919+31), g=[], fh=[], fcm=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); fh.push(new Array(LNX).fill(0)); fcm.push(new Array(LNX).fill(null)); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
+  const CW=10, CH=12, X0=1, Y0=4;
+  for(let y=Y0;y<=Y0+2*CH;y++) for(let x=X0;x<=X0+2*CW+1;x++){ g[y][x]='V'; fh[y][x]=99000; fcm[y][x]='#5b6b8c'; }
+  const seen=[], dead=[]; for(let j=0;j<CH;j++) seen.push(new Array(CW).fill(false));
+  const open=(cx,cy)=>{ g[Y0+1+2*cy][X0+1+2*cx]='.'; };
+  const stack=[[0,0]]; seen[0][0]=true; open(0,0); const deg={};
+  while(stack.length){ const [cx,cy]=stack[stack.length-1]; const nb=[[1,0],[-1,0],[0,1],[0,-1]].map(d=>[cx+d[0],cy+d[1],d]).filter(n=>n[0]>=0&&n[0]<CW&&n[1]>=0&&n[1]<CH&&!seen[n[1]][n[0]]);
+    if(!nb.length){ stack.pop(); continue; }
+    const [nx,ny,d]=nb[Math.floor(rng()*nb.length)]; seen[ny][nx]=true; open(nx,ny); g[Y0+1+2*cy+d[1]][X0+1+2*cx+d[0]]='.';
+    deg[cx+','+cy]=(deg[cx+','+cy]||0)+1; deg[nx+','+ny]=(deg[nx+','+ny]||0)+1; stack.push([nx,ny]); }
+  for(let x=2;x<=4;x++) g[Y0][x]='.';                      // tek giriş: sol üst köşe
+  let n=0; const HU=y=>((y-4)*13+200)%360;
+  for(let cy=0;cy<CH;cy++) for(let cx=0;cx<CW;cx++){ if(cx+cy===0) continue; const leaf=(deg[cx+','+cy]||0)===1;
+    if(leaf||rng()<0.3){ const x=X0+1+2*cx, y=Y0+1+2*cy; g[y][x]='H'; fh[y][x]=10000; fcm[y][x]='hsl('+HU(y)+',72%,48%)'; n++; } }
+  return { name:'Maze Hit Points', world:9, boss:false, D, balls:D.balls, movers:[], hole:{x:11,y:25}, strips:[22,26], fh, fcm, rows:g.map(r=>r.join('')) };
 }
 /* 110. bölüm: labirent (tek girişli, 1 genişlikli koridorlar; duvarlar 400 vuruşluk) */
 function labyrinthLevel(i){
@@ -417,6 +436,7 @@ function mazeLevel(i){
   if(i===108) return numbersLevel(i);
   if(i===109) return labyrinthLevel(i);
   if(i>=110&&i<=113) return hpLevel(i);
+  if(i===114) return mazeHpLevel(i);
   const D=diffOf(i), t=D.t; D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0;
   const rng=mulberry(i*7919+77), g=[]; for(let y=0;y<LNY;y++){ g.push(new Array(LNX).fill('.')); g[y][0]='#'; g[y][LNX-1]='#'; } g[0].fill('#');
   const p2=0.14+0.25*t, p3=0.02+0.03*t, pB=0.012; let n3=0;
@@ -776,7 +796,8 @@ stage.addEventListener('pointermove',e=>{
   const r=canvas.getBoundingClientRect(), dx=e.clientX-tLast; tLast=e.clientX; tStart.moved+=Math.abs(dx);
   dragTarget=Math.max(1,Math.min(NX-1-PIPE.w,(dragTarget===null?pipe.x:dragTarget)+dx/r.width*NX*1.4));
 });
-stage.addEventListener('pointerup',e=>{ if(e.pointerId!==tPid) return; tPid=null; if(aimTouch){ aimTouch=false; launch(); return; } if(performance.now()-tStart.t<400&&tStart.moved<12) launch(); });
+stage.addEventListener('pointerup',e=>{ if(e.pointerId!==tPid) return; tPid=null; if(aimTouch){ aimTouch=false; launch(); return; } if(performance.now()-tStart.t<400&&tStart.moved<12){ const nw=performance.now(); if(CUR.multi&&nw-lastTapT<350&&!orbs.some(o=>o.on)&&spare>0&&state==='play'&&!paused){ spare--; setHud(); const sp=CUR.speed, a=aimA+(Math.random()-0.5)*0.04, o=newOrb(false,pipe.x+PIPE.w/2,PIPE.top-BALL.r-0.01,Math.sin(a)*sp,-Math.cos(a)*sp); orbs.push(o); sfx.pipe(); lastTapT=0; } else { lastTapT=nw; launch(); } } });
+let lastTapT=0;
 stage.addEventListener('pointercancel',()=>{ tPid=null; aimTouch=false; });
 stage.addEventListener('wheel',e=>{ if(orbs.some(o=>o.on)){ aimA=Math.max(-0.95,Math.min(0.95,aimA+Math.sign(e.deltaY)*0.06)); } },{passive:true});
 document.addEventListener('contextmenu',e=>e.preventDefault());
@@ -983,7 +1004,7 @@ function step(dt){
     if(b.y<0||cellSolid(cx,cy)){ if(grid[cy]&&grid[cy][cx]===2){ damage(cx,cy); } bolts.splice(i,1); } }
   if(CUR.desc>0&&orbs.some(o=>!o.on)){ descT+=dt; if(descT>=CUR.desc) { descT=0; descend(); } }
   if(wideT>0){ wideT-=dt; if(wideT<=0){ PIPE.w=PIPE.base; pipe.x=Math.min(pipe.x,NX-1-PIPE.w); } }
-  if(!CUR.cannon&&spare===0&&orbs.length===1&&!orbs[0].on) idleT+=dt; else idleT=0;
+  if(!CUR.cannon&&!CUR.multi&&spare===0&&orbs.length===1&&!orbs[0].on) idleT+=dt; else idleT=0;
   if(idleT>=7&&state==='play'){ idleT=0; texts.push({x:NX/2,y:NY/2,t:1.5,s:'TIME UP!'}); left=0; }
   for(let k=orbs.length-1;k>=0;k--){
     const ball=orbs[k];
@@ -1098,7 +1119,7 @@ function draw(now){
       ctx.drawImage(spr,x*cell-off,y*cell-off); ctx.globalAlpha=1;
       if(isX){ ctx.fillStyle='#FFE082'; ctx.font='900 '+Math.round(cell*0.78)+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('×3',x*cell+cell/2,y*cell+cell*0.55); }
       if(isB){ ctx.fillStyle=(Math.sin(now/120+x)>0)?'#FFB300':'#FF5722'; ctx.beginPath(); ctx.arc(x*cell+cell/2,y*cell+cell*0.55,cell*0.26,0,6.283); ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=Math.max(1,cell*0.07); ctx.beginPath(); ctx.moveTo(x*cell+cell*0.6,y*cell+cell*0.32); ctx.lineTo(x*cell+cell*0.75,y*cell+cell*0.18); ctx.stroke(); }
-      if(((CUR.nums&&hp[y][x]>0&&!isX&&!isB)||(o===7&&hp[y][x]<400))){ const fs=Math.round(cell*(hp[y][x]>=1000?0.36:CUR.nums?0.46:0.5)); ctx.font='900 '+fs+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; const tx=x*cell+cell/2, ty=y*cell+cell*0.54; ctx.lineWidth=Math.max(2,cell*0.12); ctx.strokeStyle='rgba(0,0,0,0.8)'; const tt=hpTxt(hp[y][x]); ctx.strokeText(tt,tx,ty); ctx.fillStyle='#fff'; ctx.fillText(tt,tx,ty); }
+      if(((CUR.nums&&hp[y][x]>0&&hp[y][x]<50000&&!isX&&!isB)||(o===7&&hp[y][x]<400))){ const fs=Math.round(cell*(hp[y][x]>=1000?0.36:CUR.nums?0.46:0.5)); ctx.font='900 '+fs+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; const tx=x*cell+cell/2, ty=y*cell+cell*0.54; ctx.lineWidth=Math.max(2,cell*0.12); ctx.strokeStyle='rgba(0,0,0,0.8)'; const tt=hpTxt(hp[y][x]); ctx.strokeText(tt,tx,ty); ctx.fillStyle='#fff'; ctx.fillText(tt,tx,ty); }
       if(o>hp[y][x]&&!f&&o<7&&!CUR.nums){ ctx.fillStyle='rgba(0,0,0,'+(0.2*(o-hp[y][x]))+')'; const g=Math.max(1,cell*0.08); shapePath(ctx,x*cell+g,y*cell+g,cell-2*g,cell-2*g); ctx.fill(); }
       if(neon&&!f&&Math.sin(now/90+x*13.7+y*7.1)>0.96){ ctx.strokeStyle='rgba(255,255,255,0.9)'; ctx.lineWidth=Math.max(1,cell*0.07); ctx.beginPath(); const bx=x*cell,by=y*cell; ctx.moveTo(bx+cell*0.2,by+cell*0.3); ctx.lineTo(bx+cell*0.45,by+cell*0.55); ctx.lineTo(bx+cell*0.35,by+cell*0.6); ctx.lineTo(bx+cell*0.8,by+cell*0.8); ctx.stroke(); }
     }
