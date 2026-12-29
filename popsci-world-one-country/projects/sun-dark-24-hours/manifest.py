@@ -28,7 +28,7 @@ for c, uses in used.items():
     rows.append([f"{f}/{c}.mp4", " ".join(f"{i} ({folder(m)[:2]})" for m, i in uses), f"https://www.pexels.com/video/video-{c}/", k[2], PEXELS, "no",
                  "allowed (monetised video)", DATE])
 NASA = "NASA media, not copyrighted (https://www.nasa.gov/nasa-brand-center/images-and-media/)"
-sun, earth = " ".join(types.get("sun", []) + types.get("cosmos", [])), " ".join(types.get("planet", []) + types.get("cosmos", []))
+sun, earth = " ".join(types.get("sun", []) + types.get("disc", []) + types.get("cosmos", [])), " ".join(types.get("planet", []) + types.get("cosmos", []))
 for n in ("0171", "0304", "0193", "HMIIF"):
     rows.append([f"shared-nasa/{ {'0171': 'aia171', '0304': 'aia304', '0193': 'aia193', 'HMIIF': 'hmi'}[n] }.jpg", sun,
                  f"https://sdo.gsfc.nasa.gov/assets/img/latest/latest_4096_{n}.jpg", "NASA/SDO and the AIA, EVE, and HMI science teams",

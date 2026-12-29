@@ -10,3 +10,4 @@ projects/*/videos/film-v?-altyazili.mp4
 projects/*/videos/film-v?-altyazili-onizleme.mp4
 # derinlik haritaları yeniden üretilir
 projects/*/images/*.depth.png
+projects/*/footage

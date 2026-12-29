@@ -50,7 +50,7 @@ Her plan için sırayla dene:
 Kurallar:
 - Her videoya **konuya özel en az 3 yeni sahne ya da görünüm** tasarla (`scenes/<tür>.py`); önceki filmin kopyası olmasın.
 - Fotoğraflar `photo` sahnesiyle derinlik parallaksı alır; yüz ve bina bozuluyorsa hareketi azalt.
-- Motorda arşiv **video klibi** oynatan sahne henüz yok: ilk gerektiğinde `scenes/footage.py` olarak ekle ve dene.
+- Arşiv **video klibi** için `scenes/footage.py` kullan: `clip`, `start`, `speed`, `light` (0 = aynı yer, Güneş yok), `off_at` / `on_at`, `exposure`, `warm`, `push`. Klipler `projects/<ad>/footage/<kimlik>.mp4`; repoya girmez. Uzay planları için `sun`, `planet`, `cosmos` sahneleri hazır.
 - Arşiv görüntüsü ya da yapay görsel, gerçek bir olayın kaydı gibi sunulmaz.
 - Haritada ülkeler tek blok boyanmaz (ör. Afrika): ülkeler ayrı ayrı gösterilir, toplam kıta çerçevesiyle birleştirilir.
 - Bir plan 4-15 sn; 15 sn'yi geçerse içinde belirgin bir olay olsun.
@@ -103,6 +103,13 @@ Kullanıcı "test et" demeden yap, bulduğunu düzelt:
 - Videoyla birlikte, istenirse içeriğin Türkçe prompt'unu da ver (konu, ton, bölüm bölüm akış, kapanış sorusu, görsel dil).
 - Kullanıcıdan bir şey gerekiyorsa açıkça yaz: ne, kaç tane, zorunlu mu, ne yapacak. Gerekmiyorsa "sizden bir şey gerekmiyor" de.
 - Görsel gerekiyorsa beklemeden prompt'unu hazır ver.
+
+**Gerçekçilik ve tempo (Güneş filmi)**
+- 2D animasyon yok; görüntü sunum ya da slayt gibi durmasın. Filmin en az üçte ikisi gerçek çekim olsun, soyut grafik yalnız fizik ve veri anlatırken gelsin.
+- Kullanıcı "sabaha kadar çalış, soru sorma" dediyse onay kartı gönderme; varsayımlarını teslimde kısaca yaz.
+- Her klibin sahibi ve lisansı kendi sayfasından okunur (`https://www.pexels.com/video/video-<kimlik>/`) ve `credits.txt` ile `asset_manifest.csv` dosyasına yazılır.
+- Klibin içinde gizli kesme olabilir: kullanılan aralığı ffmpeg `scene` filtresiyle tara.
+- Render `python -m tools.prerender ... --workers 2-3` ile paralel; bellek 16 GB ise aynı anda en fazla iki uzay sahnesi işçisi.
 
 **Görüntü hataları (teslimden önce tek tek ara)**
 Kullanıcı yamukluk, kırpılma ve sahne kaymasını hemen fark ediyor. Her planın başından, ortasından ve sonundan kare al ve bak:
