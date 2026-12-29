@@ -3,17 +3,17 @@
 {
 "text": "Buy",
 "start": 0.0,
-"end": 0.22
+"end": 0.16
 },
 {
 "text": "yourself",
-"start": 0.22,
-"end": 0.5
+"start": 0.16,
+"end": 0.44
 },
 {
 "text": "time.",
-"start": 0.5,
-"end": 0.88
+"start": 0.44,
+"end": 0.84
 }
 ]
 }

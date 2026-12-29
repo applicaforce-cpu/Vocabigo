@@ -3,52 +3,52 @@
 {
 "text": "But",
 "start": 0.0,
-"end": 0.08
+"end": 0.2
 },
 {
 "text": "do",
-"start": 0.08,
-"end": 0.22
+"start": 0.2,
+"end": 0.72
 },
 {
 "text": "you",
-"start": 0.22,
-"end": 0.32
+"start": 0.72,
+"end": 0.84
 },
 {
 "text": "swallow",
-"start": 0.32,
-"end": 0.68
-},
-{
-"text": "the",
-"start": 0.68,
-"end": 0.86
-},
-{
-"text": "small",
-"start": 0.86,
+"start": 0.84,
 "end": 1.1
 },
 {
-"text": "words?",
+"text": "the",
 "start": 1.1,
-"end": 1.44
+"end": 1.32
+},
+{
+"text": "small",
+"start": 1.32,
+"end": 1.52
+},
+{
+"text": "words?",
+"start": 1.52,
+"end": 1.84
 },
 {
 "text": "That",
-"start": 2.08,
-"end": 2.26
+"start": 2.64,
+"end": 2.88
 },
 {
 "text": "is",
-"start": 2.26,
-"end": 2.36
+"start": 2.88,
+"end": 3.04
 },
 {
 "text": "next!",
-"start": 2.36,
-"end": 2.54
+"start": 3.04,
+"end": 3.28
 }
 ]
 }

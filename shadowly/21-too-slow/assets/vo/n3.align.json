@@ -3,27 +3,27 @@
 {
 "text": "Step",
 "start": 0.0,
-"end": 0.18
+"end": 0.24
 },
 {
 "text": "one.",
-"start": 0.18,
-"end": 0.48
+"start": 0.24,
+"end": 0.64
 },
 {
 "text": "Hear",
-"start": 0.82,
-"end": 1.1
+"start": 1.16,
+"end": 1.56
 },
 {
 "text": "it",
-"start": 1.1,
-"end": 1.22
+"start": 1.56,
+"end": 1.7
 },
 {
 "text": "slow.",
-"start": 1.22,
-"end": 1.44
+"start": 1.7,
+"end": 2.0
 }
 ]
 }

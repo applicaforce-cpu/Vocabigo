@@ -44,54 +44,54 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "How long until you speak fast, fluent English?"
   ],
   "n2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Honest answer: there is no magic date!"
   ],
   "n3": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Try ten minutes a day, for thirty days."
   ],
   "bad": [
    "tr-TR-Chirp3-HD-Zephyr",
    0.95,
    "I am working in customer service... since five year.",
-   "Ay em v\u00f6rking in kast\u0131m\u0131r s\u00f6rvis... sins fayv year."
+   "Ay em vörking in kastımır sörvis... sins fayv year."
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "The app shows the mistake."
   ],
   "s": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Shadow it!"
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   1.0,
+   0.85,
    "I've worked in customer service for five years."
   ],
   "good": [
    "tr-TR-Chirp3-HD-Zephyr",
    1.05,
    "I've worked in customer service for five years.",
-   "I have worked in kast\u0131m\u0131r s\u00f6rvis for fayv years."
+   "I have worked in kastımır sörvis for fayv years."
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Then compare your voice. Hear the change!"
   ],
   "end": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Start today. Your first line is waiting!"
   ]
  },

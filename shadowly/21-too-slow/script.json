@@ -46,7 +46,7 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "You know every word. So why are you so slow?"
   ],
   "bad": [
@@ -57,53 +57,53 @@
   ],
   "n2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Don't rush! Speed comes from copying."
   ],
   "n3": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Step one. Hear it slow."
   ],
   "slow": [
    "en-US-Chirp3-HD-Kore",
-   0.8,
-   "There's a nice caf\u00e9 around the corner."
+   0.78,
+   "There's a nice café around the corner."
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "See what you missed."
   ],
   "sh": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Now shadow it!"
   ],
   "fast": [
    "en-US-Chirp3-HD-Kore",
-   1.02,
-   "There's a nice caf\u00e9 around the corner."
+   0.87,
+   "There's a nice café around the corner."
   ],
   "good": [
    "tr-TR-Chirp3-HD-Zephyr",
    0.95,
-   "There's a nice caf\u00e9 around the corner.",
-   "Zerz a nays kafe araund d\u0131 korner."
+   "There's a nice café around the corner.",
+   "Zerz a nays kafe araund dı korner."
   ],
   "solo": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Your turn. Say it smoothly!"
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "But do you swallow the small words? That is next!"
   ],
   "cta1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "This video can't hear you. Shadowly shows the words you missed."
   ]
  },
@@ -121,7 +121,7 @@
   {
    "type": "talk",
    "tone": "light",
-   "title": "Where is the caf\u00e9?",
+   "title": "Where is the café?",
    "say": [
     "bad",
     "n2"
@@ -178,19 +178,11 @@
    "say": [
     "solo"
    ],
-   "text": "There's a nice caf\u00e9 around the corner.",
+   "text": "There's a nice café around the corner.",
    "gap": 0.1,
    "hold": 2.0,
    "chime": true,
    "tone": "light"
-  },
-  {
-   "type": "hook",
-   "art": "wave",
-   "say": [
-    "n4"
-   ],
-   "gap": 0.15
   },
   {
    "type": "hook",

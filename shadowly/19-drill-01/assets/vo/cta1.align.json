@@ -3,57 +3,57 @@
 {
 "text": "This",
 "start": 0.0,
-"end": 0.26
+"end": 0.32
 },
 {
 "text": "video",
-"start": 0.26,
-"end": 0.62
+"start": 0.32,
+"end": 0.76
 },
 {
 "text": "can't",
-"start": 0.62,
-"end": 1.32
+"start": 0.76,
+"end": 1.6
 },
 {
 "text": "hear",
-"start": 1.32,
-"end": 1.44
+"start": 1.6,
+"end": 1.76
 },
 {
 "text": "you.",
-"start": 1.44,
-"end": 1.62
+"start": 1.76,
+"end": 1.96
 },
 {
 "text": "Shadowly",
-"start": 2.04,
-"end": 2.54
+"start": 2.46,
+"end": 3.08
 },
 {
 "text": "shows",
-"start": 2.54,
-"end": 2.74
+"start": 3.08,
+"end": 3.34
 },
 {
 "text": "the",
-"start": 2.74,
-"end": 2.94
+"start": 3.34,
+"end": 3.58
 },
 {
 "text": "words",
-"start": 2.94,
-"end": 3.12
+"start": 3.58,
+"end": 3.82
 },
 {
 "text": "you",
-"start": 3.12,
-"end": 3.28
+"start": 3.82,
+"end": 4.0
 },
 {
 "text": "missed.",
-"start": 3.28,
-"end": 3.48
+"start": 4.0,
+"end": 4.22
 }
 ]
 }

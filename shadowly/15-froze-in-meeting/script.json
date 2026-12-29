@@ -46,12 +46,12 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Everyone went quiet. Then they looked at me."
   ],
   "n2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "My manager asked: any thoughts? I had a good idea. I froze."
   ],
   "um": [
@@ -62,22 +62,22 @@
   ],
   "n3": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Someone else spoke first."
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "The problem wasn't my idea. It was my first words."
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   1.0,
+   0.85,
    "Sorry to interrupt, but may I add something here?"
   ],
   "sh": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Shadow it!"
   ],
   "good": [
@@ -88,12 +88,12 @@
   ],
   "n5": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Buy yourself time."
   ],
   "cta1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "This video can't hear you. Shadowly shows the words you missed."
   ]
  },
@@ -127,17 +127,6 @@
     370,
     820
    ]
-  },
-  {
-   "type": "hook",
-   "art": "badge",
-   "items": [
-    "4.0 s"
-   ],
-   "say": [
-    "n3"
-   ],
-   "hold": 0.2
   },
   {
    "type": "screen",

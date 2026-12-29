@@ -3,47 +3,47 @@
 {
 "text": "You",
 "start": 0.0,
-"end": 0.12
+"end": 0.14
 },
 {
 "text": "know",
-"start": 0.12,
-"end": 0.26
+"start": 0.14,
+"end": 0.32
 },
 {
 "text": "these",
-"start": 0.26,
-"end": 0.42
+"start": 0.32,
+"end": 0.5
 },
 {
 "text": "words.",
-"start": 0.42,
-"end": 0.72
+"start": 0.5,
+"end": 0.88
 },
 {
 "text": "Words",
-"start": 1.24,
-"end": 1.56
+"start": 1.48,
+"end": 1.88
 },
 {
 "text": "are",
-"start": 1.56,
-"end": 1.84
+"start": 1.88,
+"end": 2.22
 },
 {
 "text": "not",
-"start": 1.84,
-"end": 1.96
+"start": 2.22,
+"end": 2.4
 },
 {
 "text": "the",
-"start": 1.96,
-"end": 2.1
+"start": 2.4,
+"end": 2.56
 },
 {
 "text": "problem!",
-"start": 2.1,
-"end": 2.46
+"start": 2.56,
+"end": 2.98
 }
 ]
 }

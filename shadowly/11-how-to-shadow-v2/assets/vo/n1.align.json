@@ -3,32 +3,32 @@
 {
 "text": "Stop!",
 "start": 0.0,
-"end": 0.24
+"end": 0.28
 },
 {
 "text": "You're",
-"start": 0.64,
-"end": 0.9
+"start": 0.88,
+"end": 1.1
 },
 {
 "text": "shadowing",
-"start": 0.9,
-"end": 1.32
+"start": 1.1,
+"end": 1.6
 },
 {
 "text": "the",
-"start": 1.32,
-"end": 1.4
+"start": 1.6,
+"end": 1.7
 },
 {
 "text": "wrong",
-"start": 1.4,
-"end": 1.58
+"start": 1.7,
+"end": 1.92
 },
 {
 "text": "way!",
-"start": 1.58,
-"end": 1.82
+"start": 1.92,
+"end": 2.22
 }
 ]
 }

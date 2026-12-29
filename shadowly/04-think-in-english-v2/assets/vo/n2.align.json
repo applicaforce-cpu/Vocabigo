@@ -3,27 +3,27 @@
 {
 "text": "Maybe",
 "start": 0.0,
-"end": 0.16
+"end": 0.26
 },
 {
 "text": "you",
-"start": 0.16,
-"end": 0.3
+"start": 0.26,
+"end": 0.46
 },
 {
 "text": "translate",
-"start": 0.3,
-"end": 0.68
+"start": 0.46,
+"end": 1.06
 },
 {
 "text": "every",
-"start": 0.68,
-"end": 0.96
+"start": 1.06,
+"end": 1.56
 },
 {
 "text": "word!",
-"start": 0.96,
-"end": 1.18
+"start": 1.56,
+"end": 1.94
 }
 ]
 }

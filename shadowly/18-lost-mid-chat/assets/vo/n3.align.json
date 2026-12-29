@@ -3,27 +3,27 @@
 {
 "text": "Use",
 "start": 0.0,
-"end": 0.12
+"end": 0.3
 },
 {
 "text": "one",
-"start": 0.12,
-"end": 0.36
+"start": 0.3,
+"end": 0.74
 },
 {
 "text": "repair",
-"start": 0.36,
-"end": 0.62
+"start": 0.74,
+"end": 1.1
 },
 {
 "text": "line",
-"start": 0.62,
-"end": 0.92
+"start": 1.1,
+"end": 1.5
 },
 {
 "text": "instead.",
-"start": 0.92,
-"end": 1.18
+"start": 1.5,
+"end": 1.82
 }
 ]
 }

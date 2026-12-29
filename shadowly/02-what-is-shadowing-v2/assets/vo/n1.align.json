@@ -3,27 +3,27 @@
 {
 "text": "Why",
 "start": 0.0,
-"end": 0.12
+"end": 0.2
 },
 {
 "text": "can't",
-"start": 0.12,
-"end": 0.34
+"start": 0.2,
+"end": 0.62
 },
 {
 "text": "you",
-"start": 0.34,
-"end": 0.4
+"start": 0.62,
+"end": 0.7
 },
 {
 "text": "speak",
-"start": 0.4,
-"end": 0.56
+"start": 0.7,
+"end": 0.94
 },
 {
 "text": "English?",
-"start": 0.56,
-"end": 0.84
+"start": 0.94,
+"end": 1.4
 }
 ]
 }

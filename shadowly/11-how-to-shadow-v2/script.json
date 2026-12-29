@@ -44,54 +44,54 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Stop! You're shadowing the wrong way!"
   ],
   "bad": [
    "tr-TR-Chirp3-HD-Zephyr",
    0.9,
    "I... visit... my grandmother... in Saturday.",
-   "Ay... vizit... may gren-mader... in sat\u0131rdey."
+   "Ay... vizit... may gren-mader... in satırdey."
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Just repeating after it is not enough."
   ],
   "s1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "One. Listen first."
   ],
   "s2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Two. Speak right behind the voice!"
   ],
   "s3": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Three. Copy the rhythm!"
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   1.0,
+   0.85,
    "I'm visiting my grandmother on Saturday."
   ],
   "good": [
    "tr-TR-Chirp3-HD-Zephyr",
    1.05,
    "I'm visiting my grandmother on Saturday.",
-   "Aym viziting may grandmader on sat\u0131rdey."
+   "Aym viziting may grandmader on satırdey."
   ],
   "s4": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
-   "Four. Loop it until it flows."
+   0.92,
+   "Three. Loop it until it flows."
   ],
   "end": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "How many minutes a day? Watch the next one!"
   ]
  },
@@ -154,15 +154,9 @@
    "you": "good"
   },
   {
-   "type": "shadow",
-   "say": "s3",
-   "model": "model",
-   "you": "good"
-  },
-  {
    "type": "screen",
    "tone": "light",
-   "step": "4",
+   "step": "3",
    "title": "Loop",
    "img": "loop",
    "say": [

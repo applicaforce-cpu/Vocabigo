@@ -8,17 +8,17 @@
 {
 "text": "start",
 "start": 0.24,
-"end": 0.36
+"end": 0.34
 },
 {
 "text": "with",
-"start": 0.36,
-"end": 0.52
+"start": 0.34,
+"end": 0.54
 },
 {
 "text": "movies!",
-"start": 0.52,
-"end": 0.74
+"start": 0.54,
+"end": 0.8
 }
 ]
 }

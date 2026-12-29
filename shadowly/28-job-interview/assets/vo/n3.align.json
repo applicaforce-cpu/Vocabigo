@@ -3,27 +3,27 @@
 {
 "text": "Shadow",
 "start": 0.0,
-"end": 0.32
+"end": 0.34
 },
 {
 "text": "three",
-"start": 0.32,
-"end": 0.58
+"start": 0.34,
+"end": 0.74
 },
 {
 "text": "short",
-"start": 0.58,
-"end": 0.86
+"start": 0.74,
+"end": 1.08
 },
 {
 "text": "lines",
-"start": 0.86,
-"end": 1.2
+"start": 1.08,
+"end": 1.44
 },
 {
 "text": "instead.",
-"start": 1.2,
-"end": 1.54
+"start": 1.44,
+"end": 1.82
 }
 ]
 }

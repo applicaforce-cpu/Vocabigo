@@ -3,17 +3,17 @@
 {
 "text": "Now",
 "start": 0.0,
-"end": 0.26
+"end": 0.3
 },
 {
 "text": "shadow",
-"start": 0.26,
-"end": 0.62
+"start": 0.3,
+"end": 0.72
 },
 {
 "text": "it.",
-"start": 0.62,
-"end": 0.92
+"start": 0.72,
+"end": 1.1
 }
 ]
 }

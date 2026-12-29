@@ -3,42 +3,42 @@
 {
 "text": "Rules",
 "start": 0.0,
-"end": 0.18
+"end": 0.2
 },
 {
 "text": "are",
-"start": 0.18,
-"end": 0.36
+"start": 0.2,
+"end": 0.42
 },
 {
 "text": "hard",
-"start": 0.36,
-"end": 0.56
+"start": 0.42,
+"end": 0.64
 },
 {
 "text": "to",
-"start": 0.56,
-"end": 0.74
+"start": 0.64,
+"end": 0.82
 },
 {
 "text": "use",
-"start": 0.74,
-"end": 0.96
+"start": 0.82,
+"end": 1.04
 },
 {
 "text": "while",
-"start": 0.96,
-"end": 1.2
+"start": 1.04,
+"end": 1.28
 },
 {
 "text": "you",
-"start": 1.2,
-"end": 1.32
+"start": 1.28,
+"end": 1.42
 },
 {
 "text": "talk.",
-"start": 1.32,
-"end": 1.54
+"start": 1.42,
+"end": 1.7
 }
 ]
 }

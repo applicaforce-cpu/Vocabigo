@@ -8,32 +8,32 @@
 {
 "text": "a",
 "start": 0.18,
-"end": 0.32
+"end": 0.34
 },
 {
 "text": "word?",
-"start": 0.32,
-"end": 0.52
+"start": 0.34,
+"end": 0.54
 },
 {
 "text": "The",
-"start": 0.98,
-"end": 1.08
+"start": 1.26,
+"end": 1.5
 },
 {
 "text": "app",
-"start": 1.08,
-"end": 1.28
+"start": 1.5,
+"end": 1.76
 },
 {
 "text": "shows",
-"start": 1.28,
-"end": 1.6
+"start": 1.76,
+"end": 2.08
 },
 {
 "text": "it.",
-"start": 1.6,
-"end": 1.82
+"start": 2.08,
+"end": 2.32
 }
 ]
 }

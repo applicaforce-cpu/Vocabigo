@@ -3,47 +3,47 @@
 {
 "text": "But",
 "start": 0.0,
-"end": 0.1
+"end": 0.12
 },
 {
 "text": "what",
-"start": 0.1,
-"end": 0.24
+"start": 0.12,
+"end": 0.28
 },
 {
 "text": "about",
-"start": 0.24,
-"end": 0.4
+"start": 0.28,
+"end": 0.46
 },
 {
 "text": "your",
-"start": 0.4,
-"end": 0.52
+"start": 0.46,
+"end": 0.62
 },
 {
 "text": "grammar",
-"start": 0.52,
-"end": 0.76
+"start": 0.62,
+"end": 0.92
 },
 {
 "text": "mistakes?",
-"start": 0.76,
-"end": 1.12
+"start": 0.92,
+"end": 1.4
 },
 {
 "text": "That",
-"start": 1.78,
-"end": 2.08
+"start": 2.16,
+"end": 2.52
 },
 {
 "text": "is",
-"start": 2.08,
-"end": 2.22
+"start": 2.52,
+"end": 2.68
 },
 {
 "text": "next!",
-"start": 2.22,
-"end": 2.44
+"start": 2.68,
+"end": 2.94
 }
 ]
 }

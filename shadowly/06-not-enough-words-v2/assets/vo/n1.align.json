@@ -3,32 +3,32 @@
 {
 "text": "Think",
 "start": 0.0,
-"end": 0.08
+"end": 0.1
 },
 {
 "text": "you",
-"start": 0.08,
-"end": 0.2
+"start": 0.1,
+"end": 0.22
 },
 {
 "text": "don't",
-"start": 0.2,
-"end": 0.42
+"start": 0.22,
+"end": 0.46
 },
 {
 "text": "know",
-"start": 0.42,
-"end": 0.44
+"start": 0.46,
+"end": 0.54
 },
 {
 "text": "enough",
-"start": 0.44,
-"end": 0.62
+"start": 0.54,
+"end": 0.76
 },
 {
 "text": "words?",
-"start": 0.62,
-"end": 0.88
+"start": 0.76,
+"end": 1.06
 }
 ]
 }

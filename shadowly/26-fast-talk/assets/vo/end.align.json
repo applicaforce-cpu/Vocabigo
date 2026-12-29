@@ -3,72 +3,72 @@
 {
 "text": "But",
 "start": 0.0,
-"end": 0.14
+"end": 0.1
 },
 {
 "text": "what",
-"start": 0.14,
-"end": 0.32
+"start": 0.1,
+"end": 0.22
 },
 {
 "text": "about",
-"start": 0.32,
-"end": 0.5
+"start": 0.22,
+"end": 0.4
 },
 {
 "text": "the",
-"start": 0.5,
-"end": 0.66
+"start": 0.4,
+"end": 0.56
 },
 {
 "text": "phone,",
-"start": 0.66,
-"end": 1.0
+"start": 0.56,
+"end": 0.88
 },
 {
 "text": "with",
-"start": 1.0,
+"start": 1.22,
 "end": 1.4
 },
 {
 "text": "no",
 "start": 1.4,
-"end": 1.56
+"end": 1.62
 },
 {
 "text": "face",
-"start": 1.56,
-"end": 1.82
+"start": 1.62,
+"end": 1.86
 },
 {
 "text": "to",
-"start": 1.82,
-"end": 2.0
+"start": 1.86,
+"end": 2.06
 },
 {
 "text": "read?",
-"start": 2.0,
-"end": 2.2
+"start": 2.06,
+"end": 2.28
 },
 {
 "text": "Watch",
-"start": 2.76,
-"end": 2.88
-},
-{
-"text": "the",
-"start": 2.88,
+"start": 2.86,
 "end": 3.08
 },
 {
-"text": "next",
+"text": "the",
 "start": 3.08,
 "end": 3.28
 },
 {
-"text": "one!",
+"text": "next",
 "start": 3.28,
 "end": 3.46
+},
+{
+"text": "one!",
+"start": 3.46,
+"end": 3.66
 }
 ]
 }

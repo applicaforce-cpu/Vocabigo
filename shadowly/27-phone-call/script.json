@@ -44,17 +44,17 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Phone calls in English are the hardest!"
   ],
   "n2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "No face. No hands. Only a voice."
   ],
   "n3": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "So practice your first line before you call."
   ],
   "bad": [
@@ -65,17 +65,17 @@
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Too direct. See the polite line."
   ],
   "s": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Shadow it!"
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   1.0,
+   0.85,
    "Hello, could I speak to Ms. Lee, please?"
   ],
   "good": [
@@ -86,12 +86,12 @@
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Now you sound ready!"
   ],
   "end": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "And when they say, tell me about yourself? Watch the next one!"
   ]
  },

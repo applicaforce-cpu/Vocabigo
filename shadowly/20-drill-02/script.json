@@ -46,47 +46,47 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Real shadowing drill. Two short lines. Shadow it!"
   ],
   "a": [
    "en-US-Chirp3-HD-Charon",
-   1.0,
+   0.85,
    "Are you free for lunch today?"
   ],
   "b": [
    "en-US-Chirp3-HD-Kore",
-   1.0,
+   0.85,
    "Yes, I have a meeting until noon."
   ],
   "nx": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Next line!"
   ],
   "sh": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Shadow it!"
   ],
   "both": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Faster!"
   ],
   "a2": [
    "en-US-Chirp3-HD-Charon",
-   1.1,
+   0.94,
    "Are you free for lunch today?"
   ],
   "b2": [
    "en-US-Chirp3-HD-Kore",
-   1.1,
+   0.94,
    "Yes, I have a meeting until noon."
   ],
   "cta1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "This video can't hear you. Shadowly shows the words you missed."
   ]
  },
@@ -113,7 +113,7 @@
   },
   {
    "type": "drill",
-   "title": "Line 1 \u00b7 Listen",
+   "title": "Line 1 · Listen",
    "wave": "A",
    "say": [
     "a"
@@ -132,7 +132,7 @@
   },
   {
    "type": "drill",
-   "title": "Line 2 \u00b7 Listen",
+   "title": "Line 2 · Listen",
    "wave": "B",
    "say": [
     "nx",
@@ -149,26 +149,6 @@
    "hold": 3.0,
    "chime": true,
    "tone": "light"
-  },
-  {
-   "type": "drill",
-   "title": "Faster",
-   "wave": "A",
-   "say": [
-    "both",
-    "a2"
-   ],
-   "chime": true
-  },
-  {
-   "type": "drill",
-   "title": "Faster",
-   "wave": "B",
-   "say": [
-    "b2"
-   ],
-   "hold": 0.8,
-   "chime": true
   },
   {
    "type": "hook",

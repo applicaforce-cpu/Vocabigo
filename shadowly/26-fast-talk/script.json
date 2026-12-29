@@ -44,17 +44,17 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "You know every word. So why is it so hard to understand?"
   ],
   "n2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "People don't say words one by one."
   ],
   "n3": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "They link them. Want to becomes wanna!"
   ],
   "bad": [
@@ -65,17 +65,17 @@
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Missing words. The app shows them."
   ],
   "s": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Shadow it, as one piece!"
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   1.0,
+   0.85,
    "Do you want to see a movie on Sunday?"
   ],
   "good": [
@@ -86,12 +86,12 @@
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Now you can hear the links!"
   ],
   "end": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "But what about the phone, with no face to read? Watch the next one!"
   ]
  },

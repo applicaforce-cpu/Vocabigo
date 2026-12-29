@@ -44,12 +44,12 @@
  "lines": {
   "boss": [
    "en-US-Chirp3-HD-Charon",
-   1.0,
+   0.85,
    "Let's start with last week's results."
   ],
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Why are you nervous in meetings?"
   ],
   "bad": [
@@ -60,17 +60,17 @@
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "The app shows the words you missed."
   ],
   "s": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Listen, and say it with me!"
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   0.98,
+   0.83,
    "We're on track, but the report is a bit late."
   ],
   "good": [
@@ -81,17 +81,17 @@
   ],
   "you": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Now you. Say it!"
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "With practice, it can feel automatic."
   ],
   "end": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "But can you think in English under stress? Next video!"
   ]
  },
@@ -133,7 +133,7 @@
    ],
    "y": 150,
    "zoom": 250,
-   "callout": "Missed: We're \u00b7 the \u00b7 a",
+   "callout": "Missed: We're · the · a",
    "sfx": "wrong",
    "hold": 0.8
   },

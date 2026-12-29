@@ -44,63 +44,63 @@
  "lines": {
   "w": [
    "en-US-Chirp3-HD-Charon",
-   1.0,
+   0.85,
    "Hello. Are you ready to order?"
   ],
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "You understand English. But can you speak it?"
   ],
   "n2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Try shadowing!"
   ],
   "s1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "First, listen."
   ],
   "s2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Now say it right behind the voice!"
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   0.98,
+   0.83,
    "Yes, I'd like a chicken salad, please."
   ],
   "good": [
    "tr-TR-Chirp3-HD-Zephyr",
    1.0,
    "Yes, I'd like a chicken salad, please.",
-   "Yes, ay\u0131d like a chicken salad, please."
+   "Yes, ayıd like a chicken salad, please."
   ],
   "you": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Your turn. Say it!"
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Practice a little every day!"
   ],
   "end": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "But what is shadowing? That is next!"
   ],
   "s3": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Again! Copy the rhythm!"
   ],
   "lp": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Loop it until it flows."
   ]
  },
@@ -145,7 +145,6 @@
   },
   {
    "type": "shadow",
-   "say": "s3",
    "model": "model",
    "you": "good"
   },

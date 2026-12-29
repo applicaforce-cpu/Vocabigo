@@ -3,32 +3,32 @@
 {
 "text": "Practice",
 "start": 0.0,
-"end": 0.2
+"end": 0.28
 },
 {
 "text": "today,",
-"start": 0.2,
-"end": 0.48
+"start": 0.28,
+"end": 0.62
 },
 {
 "text": "before",
-"start": 0.48,
-"end": 0.78
+"start": 0.86,
+"end": 1.16
 },
 {
 "text": "the",
-"start": 0.78,
-"end": 0.96
+"start": 1.16,
+"end": 1.38
 },
 {
 "text": "real",
-"start": 0.96,
-"end": 1.12
+"start": 1.38,
+"end": 1.66
 },
 {
 "text": "interview!",
-"start": 1.12,
-"end": 1.34
+"start": 1.66,
+"end": 2.08
 }
 ]
 }

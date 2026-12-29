@@ -8,52 +8,52 @@
 {
 "text": "what",
 "start": 0.1,
-"end": 0.24
+"end": 0.18
 },
 {
 "text": "if",
-"start": 0.24,
-"end": 0.36
+"start": 0.18,
+"end": 0.32
 },
 {
 "text": "you",
-"start": 0.36,
-"end": 0.46
+"start": 0.32,
+"end": 0.44
 },
 {
 "text": "speak",
-"start": 0.46,
-"end": 0.7
+"start": 0.44,
+"end": 0.68
 },
 {
 "text": "too",
-"start": 0.7,
-"end": 1.0
+"start": 0.68,
+"end": 0.88
 },
 {
 "text": "slowly?",
-"start": 1.0,
-"end": 1.44
+"start": 0.88,
+"end": 1.3
 },
 {
 "text": "Watch",
-"start": 1.9,
-"end": 2.06
+"start": 1.98,
+"end": 2.36
 },
 {
 "text": "the",
-"start": 2.06,
-"end": 2.26
+"start": 2.36,
+"end": 2.58
 },
 {
 "text": "next",
-"start": 2.26,
-"end": 2.42
+"start": 2.58,
+"end": 2.76
 },
 {
 "text": "one!",
-"start": 2.42,
-"end": 2.64
+"start": 2.76,
+"end": 2.98
 }
 ]
 }

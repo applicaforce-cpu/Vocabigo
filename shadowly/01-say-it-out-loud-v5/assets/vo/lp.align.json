@@ -3,27 +3,27 @@
 {
 "text": "Loop",
 "start": 0.0,
-"end": 0.2
+"end": 0.22
 },
 {
 "text": "it",
-"start": 0.2,
-"end": 0.34
+"start": 0.22,
+"end": 0.42
 },
 {
 "text": "until",
-"start": 0.34,
-"end": 0.56
-},
-{
-"text": "it",
-"start": 0.56,
+"start": 0.42,
 "end": 0.72
 },
 {
-"text": "flows.",
+"text": "it",
 "start": 0.72,
-"end": 0.94
+"end": 0.88
+},
+{
+"text": "flows.",
+"start": 0.88,
+"end": 1.12
 }
 ]
 }

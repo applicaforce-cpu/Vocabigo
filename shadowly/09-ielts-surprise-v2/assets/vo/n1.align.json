@@ -8,37 +8,37 @@
 {
 "text": "examiner",
 "start": 0.14,
-"end": 0.62
+"end": 0.72
 },
 {
 "text": "asks",
-"start": 0.62,
-"end": 0.94
+"start": 0.72,
+"end": 1.12
 },
 {
 "text": "a",
-"start": 0.94,
-"end": 1.14
+"start": 1.12,
+"end": 1.38
 },
 {
 "text": "question",
-"start": 1.14,
-"end": 1.42
-},
-{
-"text": "you",
-"start": 1.42,
-"end": 1.64
-},
-{
-"text": "never",
-"start": 1.64,
+"start": 1.38,
 "end": 1.8
 },
 {
-"text": "practiced!",
+"text": "you",
 "start": 1.8,
-"end": 2.2
+"end": 2.1
+},
+{
+"text": "never",
+"start": 2.1,
+"end": 2.42
+},
+{
+"text": "practiced!",
+"start": 2.42,
+"end": 2.96
 }
 ]
 }

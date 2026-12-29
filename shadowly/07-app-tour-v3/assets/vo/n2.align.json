@@ -3,22 +3,22 @@
 {
 "text": "So",
 "start": 0.0,
-"end": 0.16
+"end": 0.2
 },
 {
 "text": "what",
-"start": 0.16,
-"end": 0.38
+"start": 0.2,
+"end": 0.44
 },
 {
 "text": "is",
-"start": 0.38,
-"end": 0.52
+"start": 0.44,
+"end": 0.6
 },
 {
 "text": "missing?",
-"start": 0.52,
-"end": 0.78
+"start": 0.6,
+"end": 0.9
 }
 ]
 }

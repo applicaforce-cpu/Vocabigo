@@ -3,32 +3,32 @@
 {
 "text": "Are",
 "start": 0.0,
-"end": 0.52
+"end": 0.26
 },
 {
 "text": "you",
-"start": 0.52,
-"end": 0.62
+"start": 0.26,
+"end": 0.4
 },
 {
 "text": "free",
-"start": 0.62,
-"end": 0.78
+"start": 0.4,
+"end": 0.56
 },
 {
 "text": "for",
-"start": 0.78,
-"end": 0.9
+"start": 0.56,
+"end": 0.72
 },
 {
 "text": "lunch",
-"start": 0.9,
-"end": 1.04
+"start": 0.72,
+"end": 0.9
 },
 {
 "text": "today?",
-"start": 1.04,
-"end": 1.26
+"start": 0.9,
+"end": 1.14
 }
 ]
 }

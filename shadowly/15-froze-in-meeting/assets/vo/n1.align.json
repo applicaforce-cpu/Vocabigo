@@ -3,42 +3,42 @@
 {
 "text": "Everyone",
 "start": 0.0,
-"end": 0.24
+"end": 0.38
 },
 {
 "text": "went",
-"start": 0.24,
-"end": 0.44
+"start": 0.38,
+"end": 0.64
 },
 {
 "text": "quiet.",
-"start": 0.44,
-"end": 0.82
+"start": 0.64,
+"end": 1.06
 },
 {
 "text": "Then",
-"start": 1.16,
-"end": 1.42
+"start": 1.88,
+"end": 2.36
 },
 {
 "text": "they",
-"start": 1.42,
-"end": 1.54
+"start": 2.36,
+"end": 2.54
 },
 {
 "text": "looked",
-"start": 1.54,
-"end": 1.74
+"start": 2.54,
+"end": 2.76
 },
 {
 "text": "at",
-"start": 1.74,
-"end": 1.86
+"start": 2.76,
+"end": 2.94
 },
 {
 "text": "me.",
-"start": 1.86,
-"end": 2.02
+"start": 2.94,
+"end": 3.08
 }
 ]
 }

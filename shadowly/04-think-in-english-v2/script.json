@@ -44,12 +44,12 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Why can't you think in English?"
   ],
   "n2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Maybe you translate every word!"
   ],
   "bad": [
@@ -60,17 +60,17 @@
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "The app shows the words you missed."
   ],
   "s": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Learn it as one piece!"
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   0.92,
+   0.78,
    "Can I try it on?"
   ],
   "good": [
@@ -81,27 +81,27 @@
   ],
   "you": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Now you. Say it!"
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Repeat it, and it can come faster."
   ],
   "end": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "But what about your grammar mistakes? That is next!"
   ],
   "s3": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "One more time!"
   ],
   "sel": [
    "en-US-Chirp3-HD-Charon",
-   1.0,
+   0.85,
    "Of course. The fitting room is over there."
   ]
  },
@@ -150,12 +150,6 @@
   {
    "type": "shadow",
    "say": "s",
-   "model": "model",
-   "you": "good"
-  },
-  {
-   "type": "shadow",
-   "say": "s3",
    "model": "model",
    "you": "good"
   },

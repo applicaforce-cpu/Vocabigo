@@ -39,19 +39,19 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0d1730}
 #c1.clip{background:rgba(8,12,30,.15)!important;color:#fff}#c1 .pbar{background:rgba(255,255,255,.25)!important}#c1 .pbar i{background:#ffd479!important}#c2.clip{background:rgba(8,12,30,.15)!important;color:#fff}#c2 .pbar{background:rgba(255,255,255,.25)!important}#c2 .pbar i{background:#ffd479!important}#c5.clip{background:rgba(8,12,30,.15)!important;color:#fff}#c5 .pbar{background:rgba(255,255,255,.25)!important}#c5 .pbar i{background:#ffd479!important}#c6.clip{background:rgba(8,12,30,.15)!important;color:#fff}#c6 .pbar{background:rgba(255,255,255,.25)!important}#c6 .pbar i{background:#ffd479!important}</style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="29.66" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="34.07" data-width="1080" data-height="1920">
   <img id="bg" src="assets/bg.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:1920px">
   <img id="wave" src="assets/wave.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0">
-  <div id="c0" class="clip hook " data-start="0" data-duration="1.749" data-track-index="1"></div>
-  <div id="c1" class="clip talk " data-start="1.749" data-duration="1.652" data-track-index="1"></div>
-  <div id="c2" class="clip talk light" data-start="3.401" data-duration="4.634" data-track-index="1"></div>
-  <div id="c3" class="clip screen " data-start="8.035" data-duration="3.291" data-track-index="1"></div>
-  <div id="c4" class="clip screen " data-start="11.326" data-duration="2.552" data-track-index="1"></div>
-  <div id="c5" class="clip shadow " data-start="13.878" data-duration="5.953" data-track-index="1"></div>
-  <div id="c6" class="clip echo light" data-start="19.831" data-duration="3.693" data-track-index="1"></div>
-  <div id="c7" class="clip hook " data-start="23.524" data-duration="2.741" data-track-index="1"></div>
-  <div id="s5" class="clip" data-start="26.265" data-duration="3.395" data-track-index="1"></div>
-  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="29.66" data-track-index="2" data-volume="1"></audio>
+  <div id="c0" class="clip hook " data-start="0" data-duration="1.939" data-track-index="1"></div>
+  <div id="c1" class="clip talk " data-start="1.939" data-duration="2.865" data-track-index="1"></div>
+  <div id="c2" class="clip talk light" data-start="4.804" data-duration="5.225" data-track-index="1"></div>
+  <div id="c3" class="clip screen " data-start="10.029" data-duration="4.574" data-track-index="1"></div>
+  <div id="c4" class="clip screen " data-start="14.603" data-duration="2.94" data-track-index="1"></div>
+  <div id="c5" class="clip shadow " data-start="17.543" data-duration="6.311" data-track-index="1"></div>
+  <div id="c6" class="clip echo light" data-start="23.854" data-duration="3.935" data-track-index="1"></div>
+  <div id="c7" class="clip hook " data-start="27.789" data-duration="2.881" data-track-index="1"></div>
+  <div id="s5" class="clip" data-start="30.67" data-duration="3.4" data-track-index="1"></div>
+  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="34.07" data-track-index="2" data-volume="1"></audio>
 </div>
 <script>
 const T = window.T, C = T.colors;
@@ -96,7 +96,7 @@ T.scenes.forEach((sc, n) => {
       tl.to(row, { rotate: i % 2 ? 2 : -2, duration: 0.2 }, a + 0.5 + i * 0.45);
     });
     if (sc.art === "plan") sc.items.forEach(([min, txt], i) => {
-      const row = make(el, "div", "", `<span style="display:inline-block;width:250px;background:${C.accent};border-radius:28px;text-align:center;margin-right:40px;padding:14px 0">${min} min</span>${txt}`, `position:absolute;left:90px;right:90px;top:${380 + i * 200}px;background:#fff;color:${C.ink};border-radius:40px;padding:30px;font-size:60px;font-weight:800`);
+      const row = make(el, "div", "", `<span style="display:inline-block;width:250px;background:${C.accent};border-radius:28px;text-align:center;margin-right:40px;padding:14px 0">${min}${sc.unit ?? " min"}</span>${txt}`, `position:absolute;left:90px;right:90px;top:${380 + i * 200}px;background:#fff;color:${C.ink};border-radius:40px;padding:30px;font-size:60px;font-weight:800`);
       const at = sc.voice.at(-1).words.filter(w => w[0].startsWith("minutes"))[i];
       tl.fromTo(row, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, at ? at[1] - 0.35 : a + 0.3 + i);
     });
@@ -199,10 +199,10 @@ T.scenes.forEach((sc, n) => {
   }
 });
 window.CTA(tl, T.cta, T.theme, T.slogan);
-tl.set("#wave", { opacity: 1 }, 1.749); tl.set("#wave", { opacity: 0 }, 3.401);
-tl.set("#wave", { opacity: 1 }, 3.401); tl.set("#wave", { opacity: 0 }, 8.035);
-tl.set("#wave", { opacity: 1 }, 13.878); tl.set("#wave", { opacity: 0 }, 19.831);
-tl.set("#wave", { opacity: 1 }, 19.831); tl.set("#wave", { opacity: 0 }, 23.524);
+tl.set("#wave", { opacity: 1 }, 1.939); tl.set("#wave", { opacity: 0 }, 4.804);
+tl.set("#wave", { opacity: 1 }, 4.804); tl.set("#wave", { opacity: 0 }, 10.029);
+tl.set("#wave", { opacity: 1 }, 17.543); tl.set("#wave", { opacity: 0 }, 23.854);
+tl.set("#wave", { opacity: 1 }, 23.854); tl.set("#wave", { opacity: 0 }, 27.789);
 tl.fromTo("#bg", { scale: 1.02, x: -18 }, { scale: 1.12, x: 18, duration: T.duration, ease: "none" }, 0);
 window.__timelines = window.__timelines || {};
 window.__timelines["main"] = tl;

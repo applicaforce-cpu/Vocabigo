@@ -3,42 +3,42 @@
 {
 "text": "You",
 "start": 0.0,
-"end": 0.08
+"end": 0.12
 },
 {
 "text": "understand",
-"start": 0.08,
-"end": 0.42
+"start": 0.12,
+"end": 0.66
 },
 {
 "text": "English.",
-"start": 0.42,
-"end": 0.78
+"start": 0.66,
+"end": 1.2
 },
 {
 "text": "But",
-"start": 1.16,
-"end": 1.42
+"start": 1.98,
+"end": 2.28
 },
 {
 "text": "can",
-"start": 1.42,
-"end": 1.6
+"start": 2.28,
+"end": 2.52
 },
 {
 "text": "you",
-"start": 1.6,
-"end": 1.72
+"start": 2.52,
+"end": 2.66
 },
 {
 "text": "speak",
-"start": 1.72,
-"end": 1.94
+"start": 2.66,
+"end": 2.92
 },
 {
 "text": "it?",
-"start": 1.94,
-"end": 2.14
+"start": 2.92,
+"end": 3.18
 }
 ]
 }

@@ -3,47 +3,47 @@
 {
 "text": "It",
 "start": 0.0,
-"end": 0.1
+"end": 0.12
 },
 {
 "text": "make",
-"start": 0.1,
-"end": 0.3
+"start": 0.12,
+"end": 0.32
 },
 {
 "text": "contact",
-"start": 0.3,
-"end": 0.78
+"start": 0.32,
+"end": 0.86
 },
 {
 "text": "instant...",
-"start": 0.78,
-"end": 1.44
+"start": 0.86,
+"end": 1.52
 },
 {
 "text": "but",
-"start": 1.94,
-"end": 2.1
+"start": 2.12,
+"end": 2.28
 },
 {
 "text": "conversation",
-"start": 2.1,
-"end": 2.76
+"start": 2.28,
+"end": 2.98
 },
 {
 "text": "is",
-"start": 2.76,
-"end": 3.22
+"start": 2.98,
+"end": 3.48
 },
 {
 "text": "often",
-"start": 3.22,
-"end": 3.5
+"start": 3.48,
+"end": 3.78
 },
 {
 "text": "shallow.",
-"start": 3.5,
-"end": 3.98
+"start": 3.78,
+"end": 4.3
 }
 ]
 }

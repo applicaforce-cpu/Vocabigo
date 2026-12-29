@@ -46,12 +46,12 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Think you don't know enough words?"
   ],
   "n2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "You know these words. Words are not the problem!"
   ],
   "bad": [
@@ -62,22 +62,22 @@
   ],
   "n3": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Hear them together."
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   0.95,
+   0.81,
    "For here. Can I pay by card?"
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "The app shows the words you missed."
   ],
   "m2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Put the words together. Shadow it!"
   ],
   "good": [
@@ -88,17 +88,17 @@
   ],
   "solo": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Your turn. Say it!"
   ],
   "q": [
    "en-US-Chirp3-HD-Charon",
-   1.0,
+   0.85,
    "Is that for here or to go?"
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "So how does the app do all this? See it next!"
   ]
  },
@@ -115,7 +115,7 @@
   },
   {
    "type": "talk",
-   "title": "At the caf\u00e9",
+   "title": "At the café",
    "say": [
     "q"
    ],

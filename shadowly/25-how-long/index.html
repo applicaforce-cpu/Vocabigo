@@ -39,19 +39,19 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#1a1240}
 #c3.clip{background:rgba(8,12,30,.15)!important;color:#fff}#c3 .pbar{background:rgba(255,255,255,.25)!important}#c3 .pbar i{background:#ffd479!important}#c5.clip{background:rgba(8,12,30,.15)!important;color:#fff}#c5 .pbar{background:rgba(255,255,255,.25)!important}#c5 .pbar i{background:#ffd479!important}</style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="27.59" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="30.51" data-width="1080" data-height="1920">
   <img id="bg" src="assets/bg.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:1920px">
   <img id="wave" src="assets/wave.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0">
-  <div id="c0" class="clip hook " data-start="0" data-duration="2.303" data-track-index="1"></div>
-  <div id="c1" class="clip hook light" data-start="2.303" data-duration="2.216" data-track-index="1"></div>
-  <div id="c2" class="clip hook " data-start="4.519" data-duration="2.734" data-track-index="1"></div>
-  <div id="c3" class="clip talk light" data-start="7.253" data-duration="4.73" data-track-index="1"></div>
-  <div id="c4" class="clip screen " data-start="11.983" data-duration="2.388" data-track-index="1"></div>
-  <div id="c5" class="clip shadow " data-start="14.371" data-duration="4.592" data-track-index="1"></div>
-  <div id="c6" class="clip screen light" data-start="18.963" data-duration="3.002" data-track-index="1"></div>
-  <div id="c7" class="clip hook " data-start="21.965" data-duration="2.23" data-track-index="1"></div>
-  <div id="s5" class="clip" data-start="24.195" data-duration="3.395" data-track-index="1"></div>
-  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="27.59" data-track-index="2" data-volume="1"></audio>
+  <div id="c0" class="clip hook " data-start="0" data-duration="3.664" data-track-index="1"></div>
+  <div id="c1" class="clip hook light" data-start="3.664" data-duration="2.871" data-track-index="1"></div>
+  <div id="c2" class="clip hook " data-start="6.535" data-duration="3.149" data-track-index="1"></div>
+  <div id="c3" class="clip talk light" data-start="9.684" data-duration="4.73" data-track-index="1"></div>
+  <div id="c4" class="clip screen " data-start="14.414" data-duration="2.024" data-track-index="1"></div>
+  <div id="c5" class="clip shadow " data-start="16.438" data-duration="4.693" data-track-index="1"></div>
+  <div id="c6" class="clip screen light" data-start="21.131" data-duration="3.344" data-track-index="1"></div>
+  <div id="c7" class="clip hook " data-start="24.475" data-duration="2.631" data-track-index="1"></div>
+  <div id="s5" class="clip" data-start="27.106" data-duration="3.404" data-track-index="1"></div>
+  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="30.51" data-track-index="2" data-volume="1"></audio>
 </div>
 <script>
 const T = window.T, C = T.colors;
@@ -199,8 +199,8 @@ T.scenes.forEach((sc, n) => {
   }
 });
 window.CTA(tl, T.cta, T.theme, T.slogan);
-tl.set("#wave", { opacity: 1 }, 7.253); tl.set("#wave", { opacity: 0 }, 11.983);
-tl.set("#wave", { opacity: 1 }, 14.371); tl.set("#wave", { opacity: 0 }, 18.963);
+tl.set("#wave", { opacity: 1 }, 9.684); tl.set("#wave", { opacity: 0 }, 14.414);
+tl.set("#wave", { opacity: 1 }, 16.438); tl.set("#wave", { opacity: 0 }, 21.131);
 tl.fromTo("#bg", { scale: 1.02, x: -18 }, { scale: 1.12, x: 18, duration: T.duration, ease: "none" }, 0);
 window.__timelines = window.__timelines || {};
 window.__timelines["main"] = tl;

@@ -3,37 +3,37 @@
 {
 "text": "Repeat",
 "start": 0.0,
-"end": 0.3
+"end": 0.38
 },
 {
 "text": "it,",
-"start": 0.3,
-"end": 0.56
+"start": 0.38,
+"end": 0.68
 },
 {
 "text": "and",
-"start": 0.86,
-"end": 0.96
+"start": 1.0,
+"end": 1.18
 },
 {
 "text": "it",
-"start": 0.96,
-"end": 1.04
+"start": 1.18,
+"end": 1.26
 },
 {
 "text": "can",
-"start": 1.04,
-"end": 1.14
+"start": 1.26,
+"end": 1.38
 },
 {
 "text": "come",
-"start": 1.14,
-"end": 1.3
+"start": 1.38,
+"end": 1.58
 },
 {
 "text": "faster.",
-"start": 1.3,
-"end": 1.58
+"start": 1.58,
+"end": 1.94
 }
 ]
 }

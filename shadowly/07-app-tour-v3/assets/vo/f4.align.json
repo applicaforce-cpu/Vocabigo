@@ -3,42 +3,42 @@
 {
 "text": "Say",
 "start": 0.0,
-"end": 0.22
+"end": 0.26
 },
 {
 "text": "it,",
-"start": 0.22,
-"end": 0.44
+"start": 0.26,
+"end": 0.52
 },
 {
 "text": "and",
-"start": 0.44,
-"end": 0.7
+"start": 0.74,
+"end": 0.82
 },
 {
 "text": "see",
-"start": 0.7,
-"end": 0.9
+"start": 0.82,
+"end": 1.04
 },
 {
 "text": "the",
-"start": 0.9,
-"end": 1.02
+"start": 1.04,
+"end": 1.2
 },
 {
 "text": "words",
-"start": 1.02,
-"end": 1.26
-},
-{
-"text": "you",
-"start": 1.26,
+"start": 1.2,
 "end": 1.5
 },
 {
-"text": "missed.",
+"text": "you",
 "start": 1.5,
-"end": 1.7
+"end": 1.76
+},
+{
+"text": "missed.",
+"start": 1.76,
+"end": 2.0
 }
 ]
 }

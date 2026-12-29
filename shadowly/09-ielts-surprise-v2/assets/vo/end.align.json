@@ -3,57 +3,57 @@
 {
 "text": "But",
 "start": 0.0,
-"end": 0.16
+"end": 0.18
 },
 {
 "text": "are",
-"start": 0.16,
-"end": 0.22
+"start": 0.18,
+"end": 0.36
 },
 {
 "text": "you",
-"start": 0.22,
-"end": 0.3
+"start": 0.36,
+"end": 0.52
 },
 {
 "text": "studying",
-"start": 0.3,
-"end": 0.54
+"start": 0.52,
+"end": 0.9
 },
 {
 "text": "the",
-"start": 0.54,
-"end": 0.7
+"start": 0.9,
+"end": 1.12
 },
 {
 "text": "wrong",
-"start": 0.7,
-"end": 0.86
+"start": 1.12,
+"end": 1.4
 },
 {
 "text": "way?",
-"start": 0.86,
-"end": 1.08
+"start": 1.4,
+"end": 1.74
 },
 {
 "text": "Watch",
-"start": 1.54,
-"end": 1.86
+"start": 2.42,
+"end": 2.76
 },
 {
 "text": "the",
-"start": 1.86,
-"end": 2.04
+"start": 2.76,
+"end": 2.98
 },
 {
 "text": "next",
-"start": 2.04,
-"end": 2.18
+"start": 2.98,
+"end": 3.16
 },
 {
 "text": "one!",
-"start": 2.18,
-"end": 2.36
+"start": 3.16,
+"end": 3.36
 }
 ]
 }

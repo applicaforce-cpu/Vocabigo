@@ -3,47 +3,47 @@
 {
 "text": "Some",
 "start": 0.0,
-"end": 0.2
+"end": 0.18
 },
 {
 "text": "people",
-"start": 0.2,
-"end": 0.44
+"start": 0.18,
+"end": 0.42
 },
 {
 "text": "speak",
-"start": 0.44,
-"end": 0.82
+"start": 0.42,
+"end": 0.74
 },
 {
 "text": "five",
-"start": 0.82,
-"end": 1.1
+"start": 0.74,
+"end": 1.04
 },
 {
 "text": "languages.",
-"start": 1.1,
-"end": 1.56
+"start": 1.04,
+"end": 1.58
 },
 {
 "text": "What",
-"start": 2.1,
-"end": 2.26
+"start": 2.12,
+"end": 2.36
 },
 {
 "text": "is",
-"start": 2.26,
-"end": 2.38
+"start": 2.36,
+"end": 2.48
 },
 {
 "text": "their",
-"start": 2.38,
-"end": 2.52
+"start": 2.48,
+"end": 2.64
 },
 {
 "text": "secret?",
-"start": 2.52,
-"end": 2.8
+"start": 2.64,
+"end": 2.92
 }
 ]
 }

@@ -46,7 +46,7 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Your grammar is right. You still sound like a textbook."
   ],
   "tb": [
@@ -57,32 +57,32 @@
   ],
   "n2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Correct English. People rarely talk like that."
   ],
   "n3": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Hear the rhythm!"
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   1.0,
+   0.85,
    "Sorry, did you say fifteen or fifty?"
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "See what you missed."
   ],
   "sh": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Shadow it!"
   ],
   "sh2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Shadow it. Speak right behind me."
   ],
   "good": [
@@ -93,7 +93,7 @@
   ],
   "cta1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "This video can't hear you. Shadowly shows the words you missed."
   ]
  },

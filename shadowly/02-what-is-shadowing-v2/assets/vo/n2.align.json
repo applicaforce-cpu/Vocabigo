@@ -3,62 +3,62 @@
 {
 "text": "Maybe",
 "start": 0.0,
-"end": 0.16
+"end": 0.22
 },
 {
 "text": "you",
-"start": 0.16,
-"end": 0.28
+"start": 0.22,
+"end": 0.44
 },
 {
 "text": "know",
-"start": 0.28,
-"end": 0.42
+"start": 0.44,
+"end": 0.72
 },
 {
 "text": "the",
-"start": 0.42,
-"end": 0.56
+"start": 0.72,
+"end": 0.88
 },
 {
 "text": "words,",
-"start": 0.56,
-"end": 0.82
+"start": 0.88,
+"end": 1.2
 },
 {
 "text": "but",
-"start": 1.26,
-"end": 1.4
+"start": 1.58,
+"end": 1.68
 },
 {
 "text": "you",
-"start": 1.4,
-"end": 1.48
-},
-{
-"text": "don't",
-"start": 1.48,
-"end": 1.7
-},
-{
-"text": "say",
-"start": 1.7,
+"start": 1.68,
 "end": 1.82
 },
 {
-"text": "them",
+"text": "don't",
 "start": 1.82,
-"end": 1.96
+"end": 2.1
+},
+{
+"text": "say",
+"start": 2.1,
+"end": 2.26
+},
+{
+"text": "them",
+"start": 2.26,
+"end": 2.38
 },
 {
 "text": "out",
-"start": 1.96,
-"end": 2.08
+"start": 2.38,
+"end": 2.54
 },
 {
 "text": "loud!",
-"start": 2.08,
-"end": 2.34
+"start": 2.54,
+"end": 2.82
 }
 ]
 }

@@ -8,32 +8,32 @@
 {
 "text": "a",
 "start": 0.2,
-"end": 0.24
+"end": 0.3
 },
 {
 "text": "nice",
-"start": 0.24,
-"end": 0.42
+"start": 0.3,
+"end": 0.52
 },
 {
 "text": "café",
-"start": 0.42,
-"end": 0.78
+"start": 0.52,
+"end": 0.96
 },
 {
 "text": "around",
-"start": 0.78,
-"end": 1.14
+"start": 0.96,
+"end": 1.38
 },
 {
 "text": "the",
-"start": 1.14,
-"end": 1.28
+"start": 1.38,
+"end": 1.54
 },
 {
 "text": "corner.",
-"start": 1.28,
-"end": 1.48
+"start": 1.54,
+"end": 1.84
 }
 ]
 }

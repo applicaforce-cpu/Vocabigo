@@ -3,37 +3,37 @@
 {
 "text": "Stop",
 "start": 0.0,
-"end": 0.18
+"end": 0.2
 },
 {
 "text": "studying",
-"start": 0.18,
-"end": 0.48
+"start": 0.2,
+"end": 0.58
 },
 {
 "text": "the",
-"start": 0.48,
-"end": 0.6
+"start": 0.58,
+"end": 0.72
 },
 {
 "text": "wrong",
-"start": 0.6,
-"end": 0.8
+"start": 0.72,
+"end": 0.92
 },
 {
 "text": "way.",
-"start": 0.8,
-"end": 1.08
+"start": 0.92,
+"end": 1.26
 },
 {
 "text": "Try",
-"start": 1.42,
-"end": 1.74
+"start": 1.66,
+"end": 2.04
 },
 {
 "text": "shadowing!",
-"start": 1.74,
-"end": 2.2
+"start": 2.04,
+"end": 2.56
 }
 ]
 }

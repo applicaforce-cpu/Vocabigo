@@ -3,47 +3,47 @@
 {
 "text": "Your",
 "start": 0.0,
-"end": 0.14
+"end": 0.16
 },
 {
 "text": "IELTS",
-"start": 0.14,
-"end": 0.68
+"start": 0.16,
+"end": 0.8
 },
 {
 "text": "speaking",
-"start": 0.68,
-"end": 0.98
+"start": 0.8,
+"end": 1.16
 },
 {
 "text": "test",
-"start": 0.98,
-"end": 1.4
+"start": 1.16,
+"end": 1.66
 },
 {
 "text": "starts.",
-"start": 1.4,
-"end": 1.9
+"start": 1.66,
+"end": 2.16
 },
 {
 "text": "Your",
-"start": 2.42,
-"end": 2.64
+"start": 2.9,
+"end": 3.08
 },
 {
 "text": "mind",
-"start": 2.64,
-"end": 2.96
+"start": 3.08,
+"end": 3.48
 },
 {
 "text": "goes",
-"start": 2.96,
-"end": 3.3
+"start": 3.48,
+"end": 3.86
 },
 {
 "text": "blank.",
-"start": 3.3,
-"end": 3.62
+"start": 3.86,
+"end": 4.26
 }
 ]
 }

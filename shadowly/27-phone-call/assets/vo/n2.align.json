@@ -3,37 +3,37 @@
 {
 "text": "No",
 "start": 0.0,
-"end": 0.18
+"end": 0.3
 },
 {
 "text": "face.",
-"start": 0.18,
-"end": 0.48
+"start": 0.3,
+"end": 0.66
 },
 {
 "text": "No",
-"start": 0.96,
-"end": 1.1
+"start": 1.36,
+"end": 1.88
 },
 {
 "text": "hands.",
-"start": 1.1,
-"end": 1.46
+"start": 1.88,
+"end": 2.42
 },
 {
 "text": "Only",
-"start": 1.9,
-"end": 2.28
+"start": 2.82,
+"end": 3.22
 },
 {
 "text": "a",
-"start": 2.28,
-"end": 2.44
+"start": 3.22,
+"end": 3.42
 },
 {
 "text": "voice.",
-"start": 2.44,
-"end": 2.66
+"start": 3.42,
+"end": 3.74
 }
 ]
 }

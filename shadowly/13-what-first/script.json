@@ -44,22 +44,22 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Don't start with movies!"
   ],
   "n2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "So what should you shadow first?"
   ],
   "n3": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Short lines you will really say!"
   ],
   "lv": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Pick your level."
   ],
   "bad": [
@@ -70,17 +70,17 @@
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Missed a word? You see it."
   ],
   "s": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Shadow it!"
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   1.0,
+   0.85,
    "Nice to meet you too. I'm Sam."
   ],
   "good": [
@@ -91,17 +91,17 @@
   ],
   "you": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Now you. Say it!"
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "That's it!"
   ],
   "end": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "But what if you speak too slowly? Watch the next one!"
   ]
  },

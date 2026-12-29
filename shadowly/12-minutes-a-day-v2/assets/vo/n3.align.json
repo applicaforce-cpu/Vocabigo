@@ -3,37 +3,37 @@
 {
 "text": "Start",
 "start": 0.0,
-"end": 0.2
+"end": 0.22
 },
 {
 "text": "with",
-"start": 0.2,
-"end": 0.38
+"start": 0.22,
+"end": 0.42
 },
 {
 "text": "just",
-"start": 0.38,
-"end": 0.54
+"start": 0.42,
+"end": 0.64
 },
 {
 "text": "ten.",
-"start": 0.54,
-"end": 0.8
+"start": 0.64,
+"end": 0.98
 },
 {
 "text": "Every",
-"start": 1.18,
-"end": 1.48
+"start": 1.54,
+"end": 1.82
 },
 {
 "text": "single",
-"start": 1.48,
-"end": 1.76
+"start": 1.82,
+"end": 2.1
 },
 {
 "text": "day!",
-"start": 1.76,
-"end": 2.06
+"start": 2.1,
+"end": 2.4
 }
 ]
 }

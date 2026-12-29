@@ -46,7 +46,7 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Running late? Don't just say: sorry, late."
   ],
   "bad": [
@@ -57,27 +57,27 @@
   ],
   "n2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Try this one rescue line."
   ],
   "a": [
    "en-US-Chirp3-HD-Kore",
-   0.95,
+   0.81,
    "I understand your frustration,"
   ],
   "b": [
    "en-US-Chirp3-HD-Kore",
-   0.95,
+   0.81,
    "and I apologize for the delay."
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   1.0,
+   0.85,
    "I understand your frustration, and I apologize for the delay."
   ],
   "sh": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Shadow it!"
   ],
   "good": [
@@ -88,17 +88,17 @@
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Without reading!"
   ],
   "n5": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Save this line!"
   ],
   "cta1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Want to see your mistakes? Try Shadowly."
   ]
  },
@@ -144,15 +144,7 @@
     "a",
     "b"
    ],
-   "y": 200,
-   "step": "1/4"
-  },
-  {
-   "type": "drill",
-   "title": "2/4 \u00b7 Feel the rhythm",
-   "say": [
-    "model"
-   ]
+   "y": 200
   },
   {
    "type": "shadow",

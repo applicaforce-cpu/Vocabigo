@@ -8,17 +8,17 @@
 {
 "text": "you.",
 "start": 0.28,
-"end": 0.56
+"end": 0.64
 },
 {
 "text": "Say",
-"start": 0.88,
-"end": 1.16
+"start": 0.98,
+"end": 1.34
 },
 {
 "text": "it!",
-"start": 1.16,
-"end": 1.34
+"start": 1.34,
+"end": 1.56
 }
 ]
 }

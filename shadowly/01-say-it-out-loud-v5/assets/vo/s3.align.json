@@ -3,22 +3,22 @@
 {
 "text": "Again!",
 "start": 0.0,
-"end": 0.42
+"end": 0.46
 },
 {
 "text": "Copy",
-"start": 0.9,
-"end": 1.32
-},
-{
-"text": "the",
-"start": 1.32,
+"start": 1.1,
 "end": 1.5
 },
 {
-"text": "rhythm!",
+"text": "the",
 "start": 1.5,
-"end": 1.68
+"end": 1.7
+},
+{
+"text": "rhythm!",
+"start": 1.7,
+"end": 1.94
 }
 ]
 }

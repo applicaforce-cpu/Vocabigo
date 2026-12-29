@@ -3,42 +3,42 @@
 {
 "text": "How",
 "start": 0.0,
-"end": 0.1
+"end": 0.14
 },
 {
 "text": "long",
-"start": 0.1,
-"end": 0.26
+"start": 0.14,
+"end": 0.46
 },
 {
 "text": "until",
-"start": 0.26,
-"end": 0.42
+"start": 0.46,
+"end": 0.8
 },
 {
 "text": "you",
-"start": 0.42,
-"end": 0.54
+"start": 0.8,
+"end": 1.04
 },
 {
 "text": "speak",
-"start": 0.54,
-"end": 0.72
+"start": 1.04,
+"end": 1.32
 },
 {
 "text": "fast,",
-"start": 0.72,
-"end": 1.06
+"start": 1.32,
+"end": 1.88
 },
 {
 "text": "fluent",
-"start": 1.06,
-"end": 1.34
+"start": 2.22,
+"end": 2.54
 },
 {
 "text": "English?",
-"start": 1.34,
-"end": 1.62
+"start": 2.54,
+"end": 2.9
 }
 ]
 }

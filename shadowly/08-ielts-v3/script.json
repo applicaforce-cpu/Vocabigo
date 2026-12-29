@@ -44,57 +44,57 @@
  "lines": {
   "n1": [
    "J",
-   0.95,
+   0.81,
    "Your IELTS speaking test starts. Your mind goes blank."
   ],
   "n2": [
    "J",
-   0.98,
+   0.83,
    "Why is it so slow?"
   ],
   "n3": [
    "J",
-   0.98,
+   0.83,
    "Shadow strong answers."
   ],
   "q": [
    "D",
-   0.95,
+   0.81,
    "How has technology changed the way people communicate?"
   ],
   "bad": [
    "C",
-   0.84,
+   0.78,
    "It make contact instant... but conversation is often shallow."
   ],
   "m1": [
    "J",
-   0.98,
+   0.83,
    "See what you missed."
   ],
   "m2": [
    "J",
-   0.98,
+   0.83,
    "Now shadow it."
   ],
   "model": [
    "F",
-   0.86,
+   0.78,
    "It has made contact instant, but conversations are often shallower."
   ],
   "good": [
    "C",
-   0.96,
+   0.82,
    "It has made contact instant, but conversations are often shallower."
   ],
   "n4": [
    "J",
-   0.98,
+   0.83,
    "Much better."
   ],
   "end": [
    "J",
-   0.98,
+   0.83,
    "What if they ask something new? Follow."
   ]
  },
@@ -111,7 +111,6 @@
    "tone": "light",
    "art": "exam",
    "say": [
-    "n2",
     "n3"
    ]
   },
@@ -151,7 +150,6 @@
   },
   {
    "type": "shadow",
-   "say": "m2",
    "model": "model",
    "you": "good"
   },

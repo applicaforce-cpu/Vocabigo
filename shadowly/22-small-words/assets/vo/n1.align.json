@@ -3,37 +3,37 @@
 {
 "text": "Stop!",
 "start": 0.0,
-"end": 0.26
+"end": 0.28
 },
 {
 "text": "You",
-"start": 0.84,
-"end": 0.98
+"start": 0.88,
+"end": 1.08
 },
 {
 "text": "are",
-"start": 0.98,
-"end": 1.06
+"start": 1.08,
+"end": 1.18
 },
 {
 "text": "eating",
-"start": 1.06,
-"end": 1.22
+"start": 1.18,
+"end": 1.36
 },
 {
 "text": "the",
-"start": 1.22,
-"end": 1.38
+"start": 1.36,
+"end": 1.54
 },
 {
 "text": "small",
-"start": 1.38,
-"end": 1.56
+"start": 1.54,
+"end": 1.78
 },
 {
 "text": "words!",
-"start": 1.56,
-"end": 1.84
+"start": 1.78,
+"end": 2.06
 }
 ]
 }

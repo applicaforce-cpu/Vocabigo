@@ -3,67 +3,67 @@
 {
 "text": "But",
 "start": 0.0,
-"end": 0.14
+"end": 0.16
 },
 {
 "text": "can",
-"start": 0.14,
-"end": 0.32
+"start": 0.16,
+"end": 0.36
 },
 {
 "text": "you",
-"start": 0.32,
-"end": 0.46
+"start": 0.36,
+"end": 0.52
 },
 {
 "text": "do",
-"start": 0.46,
-"end": 0.64
+"start": 0.52,
+"end": 0.76
 },
 {
 "text": "this",
-"start": 0.64,
-"end": 0.88
+"start": 0.76,
+"end": 1.02
 },
 {
 "text": "in",
-"start": 0.88,
-"end": 1.06
+"start": 1.02,
+"end": 1.22
 },
 {
 "text": "a",
-"start": 1.06,
-"end": 1.14
+"start": 1.22,
+"end": 1.34
 },
 {
 "text": "speaking",
-"start": 1.14,
-"end": 1.4
+"start": 1.34,
+"end": 1.64
 },
 {
 "text": "exam?",
-"start": 1.4,
-"end": 1.86
+"start": 1.64,
+"end": 2.16
 },
 {
 "text": "Watch",
-"start": 2.3,
-"end": 2.58
+"start": 2.66,
+"end": 3.04
 },
 {
 "text": "the",
-"start": 2.58,
-"end": 2.86
+"start": 3.04,
+"end": 3.36
 },
 {
 "text": "next",
-"start": 2.86,
-"end": 3.1
+"start": 3.36,
+"end": 3.64
 },
 {
 "text": "one.",
-"start": 3.1,
-"end": 3.38
+"start": 3.64,
+"end": 3.98
 }
 ]
 }

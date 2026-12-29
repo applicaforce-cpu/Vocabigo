@@ -3,27 +3,27 @@
 {
 "text": "Meet",
 "start": 0.0,
-"end": 0.2
+"end": 0.22
 },
 {
 "text": "Shadowly.",
-"start": 0.2,
-"end": 0.94
+"start": 0.22,
+"end": 1.08
 },
 {
 "text": "Pick",
-"start": 1.18,
-"end": 1.38
+"start": 1.42,
+"end": 1.64
 },
 {
 "text": "your",
-"start": 1.38,
-"end": 1.6
+"start": 1.64,
+"end": 1.88
 },
 {
 "text": "level.",
-"start": 1.6,
-"end": 1.86
+"start": 1.88,
+"end": 2.2
 }
 ]
 }

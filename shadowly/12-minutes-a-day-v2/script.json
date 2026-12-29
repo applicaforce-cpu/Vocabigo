@@ -44,59 +44,59 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Stop studying for hours, just once a week!"
   ],
   "n2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "So how many minutes a day?"
   ],
   "n3": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Start with just ten. Every single day!"
   ],
   "p": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Two minutes: listen. Five minutes: shadow. Three minutes: play a role."
   ],
   "bad": [
    "tr-TR-Chirp3-HD-Zephyr",
    0.95,
    "I have breakfast... and go... job.",
-   "Ay hev brekf\u0131st... end go... cab."
+   "Ay hev brekfıst... end go... cab."
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Miss a word? The app shows it."
   ],
   "s": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Shadow it!"
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   1.0,
+   0.85,
    "I have breakfast and go to work."
   ],
   "good": [
    "tr-TR-Chirp3-HD-Zephyr",
    1.05,
    "I have breakfast and go to work.",
-   "Ay hev brekf\u0131st end go tu v\u00f6rk."
+   "Ay hev brekfıst end go tu vörk."
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Small steps, every day!"
   ],
   "end": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "But what should you shadow first? Watch the next one!"
   ]
  },

@@ -3,32 +3,32 @@
 {
 "text": "Now",
 "start": 0.0,
-"end": 0.14
+"end": 0.18
 },
 {
 "text": "you",
-"start": 0.14,
-"end": 0.3
+"start": 0.18,
+"end": 0.36
 },
 {
 "text": "can",
-"start": 0.3,
-"end": 0.4
+"start": 0.36,
+"end": 0.5
 },
 {
 "text": "hear",
-"start": 0.4,
-"end": 0.52
+"start": 0.5,
+"end": 0.64
 },
 {
 "text": "the",
-"start": 0.52,
-"end": 0.66
+"start": 0.64,
+"end": 0.8
 },
 {
 "text": "links!",
-"start": 0.66,
-"end": 0.86
+"start": 0.8,
+"end": 1.04
 }
 ]
 }

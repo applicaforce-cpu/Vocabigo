@@ -8,37 +8,37 @@
 {
 "text": "come",
 "start": 0.08,
-"end": 0.26
+"end": 0.28
 },
 {
 "text": "home",
-"start": 0.26,
-"end": 0.5
+"start": 0.28,
+"end": 0.56
 },
 {
 "text": "at",
-"start": 0.5,
-"end": 0.7
+"start": 0.56,
+"end": 0.76
 },
 {
 "text": "six",
-"start": 0.7,
-"end": 0.94
+"start": 0.76,
+"end": 1.02
 },
 {
 "text": "in",
-"start": 0.94,
-"end": 1.14
+"start": 1.02,
+"end": 1.26
 },
 {
 "text": "the",
-"start": 1.14,
-"end": 1.22
+"start": 1.26,
+"end": 1.36
 },
 {
 "text": "evening.",
-"start": 1.22,
-"end": 1.5
+"start": 1.36,
+"end": 1.7
 }
 ]
 }

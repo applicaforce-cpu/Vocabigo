@@ -3,37 +3,37 @@
 {
 "text": "Yes,",
 "start": 0.0,
-"end": 0.24
+"end": 0.26
 },
 {
 "text": "I'd",
-"start": 0.54,
-"end": 0.68
+"start": 0.62,
+"end": 0.8
 },
 {
 "text": "like",
-"start": 0.68,
-"end": 0.82
+"start": 0.8,
+"end": 0.96
 },
 {
 "text": "a",
-"start": 0.82,
-"end": 0.94
+"start": 0.96,
+"end": 1.08
 },
 {
 "text": "chicken",
-"start": 0.94,
-"end": 1.18
+"start": 1.08,
+"end": 1.38
 },
 {
 "text": "salad,",
-"start": 1.18,
-"end": 1.64
+"start": 1.38,
+"end": 1.9
 },
 {
 "text": "please.",
-"start": 1.9,
-"end": 2.12
+"start": 2.2,
+"end": 2.5
 }
 ]
 }

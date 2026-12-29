@@ -3,47 +3,47 @@
 {
 "text": "How",
 "start": 0.0,
-"end": 0.14
+"end": 0.16
 },
 {
 "text": "many",
-"start": 0.14,
-"end": 0.34
+"start": 0.16,
+"end": 0.42
 },
 {
 "text": "minutes",
-"start": 0.34,
-"end": 0.58
+"start": 0.42,
+"end": 0.7
 },
 {
 "text": "a",
-"start": 0.58,
-"end": 0.72
+"start": 0.7,
+"end": 0.88
 },
 {
 "text": "day?",
-"start": 0.72,
-"end": 0.86
+"start": 0.88,
+"end": 1.06
 },
 {
 "text": "Watch",
-"start": 1.18,
-"end": 1.4
-},
-{
-"text": "the",
-"start": 1.4,
-"end": 1.58
-},
-{
-"text": "next",
-"start": 1.58,
+"start": 1.42,
 "end": 1.7
 },
 {
-"text": "one!",
+"text": "the",
 "start": 1.7,
-"end": 1.88
+"end": 1.92
+},
+{
+"text": "next",
+"start": 1.92,
+"end": 2.08
+},
+{
+"text": "one!",
+"start": 2.08,
+"end": 2.3
 }
 ]
 }

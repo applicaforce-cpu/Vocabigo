@@ -3,32 +3,32 @@
 {
 "text": "Copy",
 "start": 0.0,
-"end": 0.26
+"end": 0.24
 },
 {
 "text": "it",
-"start": 0.26,
-"end": 0.46
+"start": 0.24,
+"end": 0.4
 },
 {
 "text": "until",
-"start": 0.46,
-"end": 0.74
+"start": 0.4,
+"end": 0.64
 },
 {
 "text": "it",
-"start": 0.74,
-"end": 0.9
+"start": 0.64,
+"end": 0.82
 },
 {
 "text": "is",
-"start": 0.9,
-"end": 1.02
+"start": 0.82,
+"end": 0.94
 },
 {
 "text": "yours!",
-"start": 1.02,
-"end": 1.24
+"start": 0.94,
+"end": 1.14
 }
 ]
 }

@@ -44,64 +44,64 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.08,
+   0.92,
    "The examiner asks a question you never practiced!"
   ],
   "n2": [
    "en-US-Chirp3-HD-Orus",
-   1.08,
+   0.92,
    "What do you say first?"
   ],
   "n3": [
    "en-US-Chirp3-HD-Orus",
-   1.08,
+   0.92,
    "Don't wait for a perfect idea. Start with a strong phrase!"
   ],
   "q": [
    "en-US-Chirp3-HD-Charon",
-   1.0,
+   0.85,
    "How might education look in fifty years?"
   ],
   "bad": [
    "tr-TR-Chirp3-HD-Zephyr",
    0.9,
    "Um... it will be... more personal.",
-   "Um... it vil bi... mor p\u00f6rsonal."
+   "Um... it vil bi... mor pörsonal."
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
-   1.08,
+   0.92,
    "See what you missed."
   ],
   "m2": [
    "en-US-Chirp3-HD-Orus",
-   1.08,
+   0.92,
    "Now shadow it!"
   ],
   "m3": [
    "en-US-Chirp3-HD-Orus",
-   1.08,
+   0.92,
    "One more time!"
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   0.95,
+   0.81,
    "I suspect it will be far more personalized."
   ],
   "good": [
    "tr-TR-Chirp3-HD-Zephyr",
    1.0,
    "I suspect it will be far more personalized.",
-   "Ay saspekt it vil bi far mor p\u00f6rs\u0131n\u0131layz\u0131d."
+   "Ay saspekt it vil bi far mor pörsınılayzıd."
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",
-   1.08,
+   0.92,
    "Much better!"
   ],
   "end": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "But are you studying the wrong way? Watch the next one!"
   ]
  },
@@ -159,12 +159,6 @@
   {
    "type": "shadow",
    "say": "m2",
-   "model": "model",
-   "you": "good"
-  },
-  {
-   "type": "shadow",
-   "say": "m3",
    "model": "model",
    "you": "good"
   },

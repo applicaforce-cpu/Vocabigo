@@ -3,32 +3,32 @@
 {
 "text": "Small",
 "start": 0.0,
-"end": 0.2
+"end": 0.26
 },
 {
 "text": "mistakes.",
-"start": 0.2,
-"end": 0.5
+"start": 0.26,
+"end": 0.62
 },
 {
 "text": "The",
-"start": 0.9,
-"end": 1.02
+"start": 1.0,
+"end": 1.12
 },
 {
 "text": "app",
-"start": 1.02,
-"end": 1.16
+"start": 1.12,
+"end": 1.32
 },
 {
 "text": "shows",
-"start": 1.16,
-"end": 1.4
+"start": 1.32,
+"end": 1.66
 },
 {
 "text": "them.",
-"start": 1.4,
-"end": 1.6
+"start": 1.66,
+"end": 1.96
 }
 ]
 }

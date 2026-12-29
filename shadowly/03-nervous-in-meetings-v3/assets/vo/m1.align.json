@@ -3,37 +3,37 @@
 {
 "text": "The",
 "start": 0.0,
-"end": 0.26
+"end": 0.3
 },
 {
 "text": "app",
-"start": 0.26,
-"end": 0.46
+"start": 0.3,
+"end": 0.56
 },
 {
 "text": "shows",
-"start": 0.46,
-"end": 0.74
+"start": 0.56,
+"end": 0.9
 },
 {
 "text": "the",
-"start": 0.74,
-"end": 0.98
+"start": 0.9,
+"end": 1.2
 },
 {
 "text": "words",
-"start": 0.98,
-"end": 1.22
+"start": 1.2,
+"end": 1.48
 },
 {
 "text": "you",
-"start": 1.22,
-"end": 1.4
+"start": 1.48,
+"end": 1.7
 },
 {
 "text": "missed.",
-"start": 1.4,
-"end": 1.62
+"start": 1.7,
+"end": 1.98
 }
 ]
 }

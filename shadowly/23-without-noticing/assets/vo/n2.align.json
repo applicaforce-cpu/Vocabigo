@@ -3,27 +3,27 @@
 {
 "text": "How?",
 "start": 0.0,
-"end": 0.18
+"end": 0.2
 },
 {
 "text": "Not",
-"start": 0.48,
-"end": 0.76
+"start": 0.6,
+"end": 0.92
 },
 {
 "text": "with",
-"start": 0.76,
-"end": 0.96
-},
-{
-"text": "more",
-"start": 0.96,
+"start": 0.92,
 "end": 1.18
 },
 {
-"text": "grammar.",
+"text": "more",
 "start": 1.18,
 "end": 1.44
+},
+{
+"text": "grammar.",
+"start": 1.44,
+"end": 1.76
 }
 ]
 }

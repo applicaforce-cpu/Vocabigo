@@ -3,32 +3,32 @@
 {
 "text": "Missed",
 "start": 0.0,
-"end": 0.4
+"end": 0.42
 },
 {
 "text": "lines",
-"start": 0.4,
-"end": 0.66
+"start": 0.42,
+"end": 0.76
 },
 {
 "text": "come",
-"start": 0.66,
-"end": 1.0
+"start": 0.76,
+"end": 1.16
 },
 {
 "text": "back",
-"start": 1.0,
-"end": 1.24
-},
-{
-"text": "for",
-"start": 1.24,
+"start": 1.16,
 "end": 1.44
 },
 {
-"text": "review.",
+"text": "for",
 "start": 1.44,
 "end": 1.7
+},
+{
+"text": "review.",
+"start": 1.7,
+"end": 2.0
 }
 ]
 }

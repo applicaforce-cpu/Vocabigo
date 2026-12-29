@@ -3,22 +3,22 @@
 {
 "text": "See",
 "start": 0.0,
-"end": 0.2
+"end": 0.24
 },
 {
 "text": "what",
-"start": 0.2,
-"end": 0.4
+"start": 0.24,
+"end": 0.48
 },
 {
 "text": "you",
-"start": 0.4,
-"end": 0.56
+"start": 0.48,
+"end": 0.64
 },
 {
 "text": "missed.",
-"start": 0.56,
-"end": 0.9
+"start": 0.64,
+"end": 1.06
 }
 ]
 }

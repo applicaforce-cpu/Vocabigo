@@ -3,36 +3,36 @@
 {
 "text": "Do",
 "start": 0.0,
-"end": 0.08
+"end": 0.06
 },
 {
 "text": "you",
-"start": 0.08,
-"end": 0.18
+"start": 0.06,
+"end": 0.16
 },
 {
 "text": "want",
-"start": 0.18,
-"end": 0.32
+"start": 0.16,
+"end": 0.34
 },
 {
 "text": "to",
-"start": 0.32,
-"end": 0.46
+"start": 0.34,
+"end": 0.44
 },
 {
 "text": "see",
-"start": 0.46,
-"end": 0.62
+"start": 0.44,
+"end": 0.6
 },
 {
 "text": "a",
-"start": 0.62,
-"end": 0.72
+"start": 0.6,
+"end": 0.7
 },
 {
 "text": "movie",
-"start": 0.72,
+"start": 0.7,
 "end": 0.96
 },
 {
@@ -43,7 +43,7 @@
 {
 "text": "Sunday?",
 "start": 1.2,
-"end": 1.52
+"end": 1.56
 }
 ]
 }

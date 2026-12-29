@@ -46,12 +46,12 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Starting a chat is easy. Getting lost halfway is hard."
   ],
   "n2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "They speak fast. You smile and nod. Bad move!"
   ],
   "ok": [
@@ -61,27 +61,27 @@
   ],
   "n3": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Use one repair line instead."
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   0.95,
+   0.81,
    "Let me make sure I understand your question correctly."
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Or say: you lost me at the last part."
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "See what you missed."
   ],
   "sh": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Shadow it!"
   ],
   "good": [
@@ -92,12 +92,12 @@
   ],
   "n5": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Repair fast!"
   ],
   "cta1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "This video can't hear you. Shadowly shows the words you missed."
   ]
  },
@@ -141,16 +141,6 @@
     "model"
    ],
    "y": 200
-  },
-  {
-   "type": "hook",
-   "art": "badge",
-   "items": [
-    "Plan B"
-   ],
-   "say": [
-    "n4"
-   ]
   },
   {
    "type": "screen",

@@ -6,8 +6,7 @@ d = ImageDraw.Draw(img)
 font = ImageFont.truetype("19-drill-01/assets/fonts/pjs-latin.woff2", 46)
 try: font.set_variation_by_name("Bold")
 except Exception: pass
-for y, line, color in ((35, "Practice again and again.", "#ffffff"), (100, "You will surprise yourself!", "#fb9d1a")):
-    d.text((540, y), line, font=font, fill=color, anchor="mm")
+d.text((540, 35), "Practice again and again.", font=font, fill="#ffffff", anchor="mm")
 img.save("final/tail/tail.png")
 for folder in json.load(open("final/videos.json")):
     name = folder.rsplit("-v", 1)[0] if folder.rsplit("-v", 1)[-1].isdigit() else folder
@@ -16,8 +15,7 @@ for folder in json.load(open("final/videos.json")):
     with wave.open(f"{folder}/assets/vo/cta.wav") as w: slogan = w.getnframes() / w.getframerate()
     start = at + 0.15 + slogan + 0.05   # kartın slogan sesi bittikten sonra
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out]))
-    cut, length = "atempo=1.12", 2.36
-    if start + length + 0.1 > 35: cut, length = "atrim=start=1.58,asetpts=PTS-STARTPTS,atempo=1.08", 0.96   # yalnız "You will surprise yourself!"
+    cut, length = "atrim=end=1.56,atempo=0.9", 1.74   # tail.wav'ın ilk cümlesi: "Practice again and again."
     end = min(35.0, max(dur, start + length + 0.15))
     tmp = out + ".tmp.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-i", "final/tail/tail.png", "-i", "final/tail/tail.wav", "-filter_complex",

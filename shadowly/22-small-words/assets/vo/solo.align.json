@@ -3,27 +3,27 @@
 {
 "text": "Your",
 "start": 0.0,
-"end": 0.16
+"end": 0.14
 },
 {
 "text": "turn.",
-"start": 0.16,
-"end": 0.46
+"start": 0.14,
+"end": 0.4
 },
 {
 "text": "Say",
-"start": 0.7,
-"end": 0.94
+"start": 0.76,
+"end": 1.0
 },
 {
 "text": "every",
-"start": 0.94,
-"end": 1.18
+"start": 1.0,
+"end": 1.28
 },
 {
 "text": "word!",
-"start": 1.18,
-"end": 1.4
+"start": 1.28,
+"end": 1.54
 }
 ]
 }

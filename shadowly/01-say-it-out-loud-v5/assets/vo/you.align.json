@@ -3,22 +3,22 @@
 {
 "text": "Your",
 "start": 0.0,
-"end": 0.22
+"end": 0.2
 },
 {
 "text": "turn.",
-"start": 0.22,
-"end": 0.54
+"start": 0.2,
+"end": 0.56
 },
 {
 "text": "Say",
-"start": 0.8,
-"end": 1.06
+"start": 0.86,
+"end": 1.2
 },
 {
 "text": "it!",
-"start": 1.06,
-"end": 1.16
+"start": 1.2,
+"end": 1.42
 }
 ]
 }

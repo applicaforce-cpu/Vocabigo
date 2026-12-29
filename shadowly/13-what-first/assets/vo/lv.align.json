@@ -3,17 +3,17 @@
 {
 "text": "Pick",
 "start": 0.0,
-"end": 0.18
+"end": 0.16
 },
 {
 "text": "your",
-"start": 0.18,
-"end": 0.48
+"start": 0.16,
+"end": 0.4
 },
 {
 "text": "level.",
-"start": 0.48,
-"end": 0.8
+"start": 0.4,
+"end": 0.68
 }
 ]
 }

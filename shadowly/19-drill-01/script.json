@@ -46,47 +46,47 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Thirty second speaking drill. Shadow it. Speak right behind me!"
   ],
   "l": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Listen."
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   1.0,
+   0.85,
    "Can you send it by Friday?"
   ],
   "slow": [
    "en-US-Chirp3-HD-Kore",
-   0.82,
+   0.78,
    "Can you send it by Friday?"
   ],
   "sh": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Shadow it!"
   ],
   "f": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "One more time, faster."
   ],
   "f2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Again! Copy the rhythm."
   ],
   "solo": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Your turn. Solo!"
   ],
   "cta1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "This video can't hear you. Shadowly shows the words you missed."
   ]
  },
@@ -103,7 +103,7 @@
   },
   {
    "type": "screen",
-   "title": "1 \u00b7 Listen",
+   "title": "1 · Listen",
    "img": "loop",
    "say": [
     "l",
@@ -113,7 +113,7 @@
   },
   {
    "type": "drill",
-   "title": "2 \u00b7 Shadow it \u2014 slow",
+   "title": "2 · Shadow it — slow",
    "say": [
     "sh",
     "slow"
@@ -123,22 +123,12 @@
   },
   {
    "type": "drill",
-   "title": "3 \u00b7 Shadow it \u2014 natural",
+   "title": "3 · Shadow it — natural",
    "say": [
     "f",
     "model"
    ],
    "hold": 1.6,
-   "chime": true
-  },
-  {
-   "type": "drill",
-   "title": "4 \u00b7 One more",
-   "say": [
-    "f2",
-    "model"
-   ],
-   "hold": 1.4,
    "chime": true
   },
   {

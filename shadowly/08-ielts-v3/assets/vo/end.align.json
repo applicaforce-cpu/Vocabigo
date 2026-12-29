@@ -3,37 +3,37 @@
 {
 "text": "What",
 "start": 0.0,
-"end": 0.16
+"end": 0.18
 },
 {
 "text": "if",
-"start": 0.16,
-"end": 0.28
+"start": 0.18,
+"end": 0.34
 },
 {
 "text": "they",
-"start": 0.28,
-"end": 0.44
+"start": 0.34,
+"end": 0.54
 },
 {
 "text": "ask",
-"start": 0.44,
-"end": 0.72
+"start": 0.54,
+"end": 0.86
 },
 {
 "text": "something",
-"start": 0.72,
-"end": 1.02
+"start": 0.86,
+"end": 1.22
 },
 {
 "text": "new?",
-"start": 1.02,
-"end": 1.4
+"start": 1.22,
+"end": 1.66
 },
 {
 "text": "Follow.",
-"start": 1.78,
-"end": 2.12
+"start": 2.04,
+"end": 2.46
 }
 ]
 }

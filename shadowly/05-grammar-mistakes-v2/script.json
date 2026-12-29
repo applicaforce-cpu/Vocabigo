@@ -46,12 +46,12 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Always stuck on grammar mistakes?"
   ],
   "n2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Rules are hard to use while you talk."
   ],
   "bad": [
@@ -62,22 +62,22 @@
   ],
   "n3": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Hear the whole sentence."
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   0.95,
+   0.81,
    "Excuse me, my suitcase didn't arrive."
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "The app shows the words you missed."
   ],
   "m2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Don't study the rule. Shadow it!"
   ],
   "good": [
@@ -88,17 +88,17 @@
   ],
   "solo": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Your turn. Say it!"
   ],
   "r": [
    "en-US-Chirp3-HD-Charon",
-   1.0,
+   0.85,
    "Can you describe it for me?"
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "But what if you don't know enough words? Watch the next one!"
   ]
  },
@@ -118,8 +118,7 @@
    "tone": "light",
    "title": "At the airport",
    "say": [
-    "bad",
-    "n2"
+    "bad"
    ],
    "who": [
     [

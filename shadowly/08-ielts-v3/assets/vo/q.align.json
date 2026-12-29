@@ -3,42 +3,42 @@
 {
 "text": "How",
 "start": 0.0,
-"end": 0.1
+"end": 0.12
 },
 {
 "text": "has",
-"start": 0.1,
-"end": 0.28
+"start": 0.12,
+"end": 0.34
 },
 {
 "text": "technology",
-"start": 0.28,
-"end": 0.92
+"start": 0.34,
+"end": 1.08
 },
 {
 "text": "changed",
-"start": 0.92,
-"end": 1.38
+"start": 1.08,
+"end": 1.62
 },
 {
 "text": "the",
-"start": 1.38,
-"end": 1.6
+"start": 1.62,
+"end": 1.88
 },
 {
 "text": "way",
-"start": 1.6,
-"end": 1.74
+"start": 1.88,
+"end": 2.04
 },
 {
 "text": "people",
-"start": 1.74,
-"end": 2.06
+"start": 2.04,
+"end": 2.42
 },
 {
 "text": "communicate?",
-"start": 2.06,
-"end": 2.56
+"start": 2.42,
+"end": 2.96
 }
 ]
 }

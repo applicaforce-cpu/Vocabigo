@@ -3,47 +3,47 @@
 {
 "text": "You",
 "start": 0.0,
-"end": 0.12
+"end": 0.14
 },
 {
 "text": "studied",
-"start": 0.12,
-"end": 0.44
+"start": 0.14,
+"end": 0.54
 },
 {
 "text": "a",
-"start": 0.44,
-"end": 0.64
+"start": 0.54,
+"end": 0.74
 },
 {
 "text": "lot",
-"start": 0.64,
-"end": 0.84
-},
-{
-"text": "of",
-"start": 0.84,
+"start": 0.74,
 "end": 0.96
 },
 {
-"text": "English.",
+"text": "of",
 "start": 0.96,
-"end": 1.24
+"end": 1.14
+},
+{
+"text": "English.",
+"start": 1.14,
+"end": 1.46
 },
 {
 "text": "You",
-"start": 1.84,
-"end": 2.06
+"start": 2.16,
+"end": 2.4
 },
 {
 "text": "still",
-"start": 2.06,
-"end": 2.36
+"start": 2.4,
+"end": 2.78
 },
 {
 "text": "freeze.",
-"start": 2.36,
-"end": 2.74
+"start": 2.78,
+"end": 3.22
 }
 ]
 }

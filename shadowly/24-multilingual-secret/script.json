@@ -44,54 +44,54 @@
  "lines": {
   "n1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Some people speak five languages. What is their secret?"
   ],
   "n2": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Magic talent? Not always!"
   ],
   "n3": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Many of them copy the sounds, out loud, every day!"
   ],
   "bad": [
    "tr-TR-Chirp3-HD-Zephyr",
    0.95,
    "I agree. I start... cycling... work.",
-   "Ay egri, ay start... saykling... v\u00f6rk."
+   "Ay egri, ay start... saykling... vörk."
   ],
   "m1": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Oops. The app shows it."
   ],
   "s": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Shadow it!"
   ],
   "model": [
    "en-US-Chirp3-HD-Kore",
-   1.0,
+   0.85,
    "I agree. I've started cycling to work."
   ],
   "good": [
    "tr-TR-Chirp3-HD-Zephyr",
    1.05,
    "I agree. I've started cycling to work.",
-   "Ay egri. Ay hev start\u0131d saykling tu v\u00f6rk."
+   "Ay egri. Ay hev startıd saykling tu vörk."
   ],
   "n4": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "Copy it until it is yours!"
   ],
   "end": [
    "en-US-Chirp3-HD-Orus",
-   1.12,
+   0.92,
    "So how long until you speak fast? Watch the next one!"
   ]
  },

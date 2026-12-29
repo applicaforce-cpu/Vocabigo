@@ -3,32 +3,32 @@
 {
 "text": "Hello.",
 "start": 0.0,
-"end": 0.22
+"end": 0.28
 },
 {
 "text": "Are",
-"start": 0.66,
-"end": 0.74
+"start": 1.02,
+"end": 1.26
 },
 {
 "text": "you",
-"start": 0.74,
-"end": 0.82
+"start": 1.26,
+"end": 1.4
 },
 {
 "text": "ready",
-"start": 0.82,
-"end": 0.98
+"start": 1.4,
+"end": 1.62
 },
 {
 "text": "to",
-"start": 0.98,
-"end": 1.14
+"start": 1.62,
+"end": 1.82
 },
 {
 "text": "order?",
-"start": 1.14,
-"end": 1.32
+"start": 1.82,
+"end": 2.04
 }
 ]
 }

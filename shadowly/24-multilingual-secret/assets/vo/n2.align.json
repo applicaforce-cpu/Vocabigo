@@ -3,22 +3,22 @@
 {
 "text": "Magic",
 "start": 0.0,
-"end": 0.24
+"end": 0.38
 },
 {
 "text": "talent?",
-"start": 0.24,
-"end": 0.58
+"start": 0.38,
+"end": 0.86
 },
 {
 "text": "Not",
-"start": 1.06,
-"end": 1.32
+"start": 1.18,
+"end": 1.92
 },
 {
 "text": "always!",
-"start": 1.32,
-"end": 1.6
+"start": 1.92,
+"end": 2.32
 }
 ]
 }

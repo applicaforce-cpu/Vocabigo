@@ -7,38 +7,38 @@
 },
 {
 "text": "could",
-"start": 0.92,
-"end": 1.14
+"start": 0.54,
+"end": 0.62
 },
 {
 "text": "I",
-"start": 1.14,
-"end": 1.28
+"start": 0.62,
+"end": 0.72
 },
 {
 "text": "speak",
-"start": 1.28,
-"end": 1.5
+"start": 0.72,
+"end": 0.94
 },
 {
 "text": "to",
-"start": 1.5,
-"end": 1.74
+"start": 0.94,
+"end": 1.18
 },
 {
 "text": "Ms.",
-"start": 1.74,
-"end": 1.86
+"start": 1.18,
+"end": 1.34
 },
 {
 "text": "Lee,",
-"start": 2.0,
-"end": 2.18
+"start": 1.44,
+"end": 1.64
 },
 {
 "text": "please?",
-"start": 2.18,
-"end": 2.5
+"start": 1.84,
+"end": 1.96
 }
 ]
 }

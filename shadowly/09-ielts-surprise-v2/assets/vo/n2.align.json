@@ -3,27 +3,27 @@
 {
 "text": "What",
 "start": 0.0,
-"end": 0.16
+"end": 0.18
 },
 {
 "text": "do",
-"start": 0.16,
-"end": 0.24
+"start": 0.18,
+"end": 0.28
 },
 {
 "text": "you",
-"start": 0.24,
-"end": 0.32
+"start": 0.28,
+"end": 0.4
 },
 {
 "text": "say",
-"start": 0.32,
-"end": 0.52
+"start": 0.4,
+"end": 0.62
 },
 {
 "text": "first?",
-"start": 0.52,
-"end": 0.78
+"start": 0.62,
+"end": 0.96
 }
 ]
 }

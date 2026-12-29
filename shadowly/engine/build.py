@@ -13,6 +13,8 @@ shutil.copy(f"{ref}/hyperframes.json", ROOT); shutil.copy(f"{ref}/assets/gsap.mi
 for f in os.listdir(f"{ref}/assets/fonts"): shutil.copy(f"{ref}/assets/fonts/{f}", f"{ROOT}/assets/fonts/")
 for f in ("cta.js", "appstore.svg", "googleplay.png"): shutil.copy(f"{TOP}/cta/{f}", f"{ROOT}/assets/cta/")
 for ext in ("wav", "align.json") if S.get("cta") else (): shutil.copy(f"{TOP}/cta/vo/{S.get("ctavoice", S["cta"])}.{ext}", f"{ROOT}/assets/vo/cta.{ext}")
+if S.get("cta"):   # kapanış sloganı da yavaş okunsun
+    c = f"{ROOT}/assets/vo/cta.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", c, "-af", "atempo=0.9", "-ar", str(SR), "-ac", "1", c + ".tmp.wav"], check=True); os.replace(c + ".tmp.wav", c)
 # seslendirme (yalnız eksik olanlar).  Satır: [ses, hız, ekranda görünen metin, (isteğe bağlı) sese okutulan yazım]
 # Ses: "J" -> en-US-Neural2-J; tam ad da verilebilir. tr-TR sesi + Türkçe okunuşla yazım = gerçek acemi aksanı.
 groups = {}

@@ -3,37 +3,37 @@
 {
 "text": "They",
 "start": 0.0,
-"end": 0.08
+"end": 0.14
 },
 {
 "text": "link",
-"start": 0.08,
-"end": 0.26
+"start": 0.14,
+"end": 0.44
 },
 {
 "text": "them.",
-"start": 0.26,
-"end": 0.46
+"start": 0.44,
+"end": 0.72
 },
 {
 "text": "Want",
-"start": 0.88,
-"end": 1.06
+"start": 1.14,
+"end": 1.48
 },
 {
 "text": "to",
-"start": 1.06,
-"end": 1.16
+"start": 1.48,
+"end": 1.8
 },
 {
 "text": "becomes",
-"start": 1.16,
-"end": 1.36
+"start": 1.8,
+"end": 2.32
 },
 {
 "text": "wanna!",
-"start": 1.36,
-"end": 1.64
+"start": 2.32,
+"end": 2.98
 }
 ]
 }

@@ -8,37 +8,37 @@
 {
 "text": "studying",
 "start": 0.22,
-"end": 0.62
+"end": 0.68
 },
 {
 "text": "for",
-"start": 0.62,
-"end": 0.82
+"start": 0.68,
+"end": 0.94
 },
 {
 "text": "hours,",
-"start": 0.82,
-"end": 1.14
+"start": 0.94,
+"end": 1.32
 },
 {
 "text": "just",
-"start": 1.48,
-"end": 1.68
+"start": 1.68,
+"end": 1.86
 },
 {
 "text": "once",
-"start": 1.68,
-"end": 2.0
+"start": 1.86,
+"end": 2.14
 },
 {
 "text": "a",
-"start": 2.0,
-"end": 2.16
+"start": 2.14,
+"end": 2.32
 },
 {
 "text": "week!",
-"start": 2.16,
-"end": 2.3
+"start": 2.32,
+"end": 2.48
 }
 ]
 }

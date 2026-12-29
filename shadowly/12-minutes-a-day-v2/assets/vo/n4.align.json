@@ -3,21 +3,21 @@
 {
 "text": "Small",
 "start": 0.0,
-"end": 0.24
+"end": 0.34
 },
 {
 "text": "steps,",
-"start": 0.24,
-"end": 0.56
+"start": 0.34,
+"end": 0.72
 },
 {
 "text": "every",
-"start": 0.56,
-"end": 1.22
+"start": 0.72,
+"end": 1.2
 },
 {
 "text": "day!",
-"start": 1.22,
+"start": 1.2,
 "end": 1.5
 }
 ]

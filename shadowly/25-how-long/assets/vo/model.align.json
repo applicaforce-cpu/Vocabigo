@@ -3,42 +3,42 @@
 {
 "text": "I've",
 "start": 0.0,
-"end": 0.16
+"end": 0.22
 },
 {
 "text": "worked",
-"start": 0.16,
-"end": 0.32
+"start": 0.22,
+"end": 0.44
 },
 {
 "text": "in",
-"start": 0.32,
-"end": 0.46
+"start": 0.44,
+"end": 0.64
 },
 {
 "text": "customer",
-"start": 0.46,
-"end": 0.78
+"start": 0.64,
+"end": 1.02
 },
 {
 "text": "service",
-"start": 0.78,
-"end": 1.24
-},
-{
-"text": "for",
-"start": 1.24,
+"start": 1.02,
 "end": 1.46
 },
 {
-"text": "five",
+"text": "for",
 "start": 1.46,
-"end": 1.76
+"end": 1.66
+},
+{
+"text": "five",
+"start": 1.66,
+"end": 2.04
 },
 {
 "text": "years.",
-"start": 1.76,
-"end": 2.08
+"start": 2.04,
+"end": 2.5
 }
 ]
 }

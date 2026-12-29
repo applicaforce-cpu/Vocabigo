@@ -8,47 +8,47 @@
 {
 "text": "problem",
 "start": 0.06,
-"end": 0.3
+"end": 0.38
 },
 {
 "text": "wasn't",
-"start": 0.3,
-"end": 0.58
+"start": 0.38,
+"end": 0.72
 },
 {
 "text": "my",
-"start": 0.58,
-"end": 0.76
+"start": 0.72,
+"end": 0.88
 },
 {
 "text": "idea.",
-"start": 0.76,
-"end": 1.12
+"start": 0.88,
+"end": 1.22
 },
 {
 "text": "It",
-"start": 1.5,
-"end": 1.56
-},
-{
-"text": "was",
-"start": 1.56,
-"end": 1.72
-},
-{
-"text": "my",
-"start": 1.72,
+"start": 1.82,
 "end": 1.94
 },
 {
-"text": "first",
+"text": "was",
 "start": 1.94,
-"end": 2.22
+"end": 2.1
+},
+{
+"text": "my",
+"start": 2.1,
+"end": 2.26
+},
+{
+"text": "first",
+"start": 2.26,
+"end": 2.56
 },
 {
 "text": "words.",
-"start": 2.22,
-"end": 2.58
+"start": 2.56,
+"end": 2.98
 }
 ]
 }

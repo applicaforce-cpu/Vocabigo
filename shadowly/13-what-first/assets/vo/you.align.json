@@ -3,22 +3,22 @@
 {
 "text": "Now",
 "start": 0.0,
-"end": 0.22
+"end": 0.16
 },
 {
 "text": "you.",
-"start": 0.22,
-"end": 0.54
+"start": 0.16,
+"end": 0.44
 },
 {
 "text": "Say",
-"start": 0.84,
-"end": 1.16
+"start": 0.76,
+"end": 1.1
 },
 {
 "text": "it!",
-"start": 1.16,
-"end": 1.36
+"start": 1.1,
+"end": 1.3
 }
 ]
 }

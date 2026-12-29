@@ -3,17 +3,17 @@
 {
 "text": "Shadow",
 "start": 0.0,
-"end": 0.34
+"end": 0.4
 },
 {
 "text": "strong",
-"start": 0.34,
-"end": 0.72
+"start": 0.4,
+"end": 0.86
 },
 {
 "text": "answers.",
-"start": 0.72,
-"end": 1.16
+"start": 0.86,
+"end": 1.38
 }
 ]
 }
