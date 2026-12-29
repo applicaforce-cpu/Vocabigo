@@ -80,6 +80,8 @@ affect, effect, lie, lay, principle, principal (37 - Karışan çiftler 2, bonus
 phrasal verb, break, break out, break down, break up, break through (39 - Phrasal verb break, bonus)
 inflation, recession, deficit, surplus (40 - Ekonomi kelimeleri, Konuya özel seri 1)
 
+however, therefore, moreover, nevertheless (45 - Cümleyi değiştiren bağlaç, bonus)
+
 ## Konuya özel seri (kelime ezberleme)
 Her video tek bir konunun (ekonomi, küresel ısınma…) 4 kelimesini küçük bir hikâye olarak anlatır. Kanca haber değil SINAV temellidir (bu kelimeler haberde değil YDS/YÖKDİL okuma parçalarında çıkar). Sayı/istatistik yok, yalnızca kavram. Kapanış: konuya özel yorum çağrısı + kaydet + Vokabigo'yu indir.
 | # | Konu | Kelimeler | Durum |
