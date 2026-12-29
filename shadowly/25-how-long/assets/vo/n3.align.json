@@ -1,0 +1,44 @@
+{
+"words": [
+{
+"text": "Try",
+"start": 0.0,
+"end": 0.16
+},
+{
+"text": "ten",
+"start": 0.16,
+"end": 0.44
+},
+{
+"text": "minutes",
+"start": 0.44,
+"end": 0.6
+},
+{
+"text": "a",
+"start": 0.6,
+"end": 0.82
+},
+{
+"text": "day,",
+"start": 0.82,
+"end": 1.02
+},
+{
+"text": "for",
+"start": 1.02,
+"end": 1.26
+},
+{
+"text": "thirty",
+"start": 1.26,
+"end": 1.5
+},
+{
+"text": "days.",
+"start": 1.5,
+"end": 1.74
+}
+]
+}
