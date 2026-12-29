@@ -706,6 +706,8 @@ let levelIdx=Math.min(TOTAL-1,parseInt(store('get')||'0',10)||0); while(levelIdx
 let hintDone=(function(){ try{ return !!localStorage.getItem('bz_hint'); }catch(e){ return false; } })();
 let grid,hp,og,flash,left,spare,idleT=0,state='play',stateT=0,cell=10,parts=[];
 let pipe={x:20,v:0,sq:0}, orbs=[], caps=[], texts=[], bolts=[], movers=[], bm=[], xm=[], fc=[];
+let coins=[];
+const MEDAL={B:{c:'#CD7F32',n:'Bronze',v:200},Sv:{c:'#C9D1D9',n:'Silver',v:500},G:{c:'#FFD700',n:'Gold',v:1500}};
 let aimA=0, aimTouch=false, capsMade=0, fireMade=0;
 let laserT=0, laserCd=0, fireT=0, descT=0, gameT=0, flashA=0;
 let comboPop=0, comboShow=0, score=0, combo=0, trauma=0, shakeLast=performance.now(), freezeUntil=0, paused=false, slowT=0, wideT=0;
@@ -747,7 +749,7 @@ function loadLevel(i){ pkEl.style.display='none'; lvEl.style.display='none'; set
   spare=getLevel(i).balls-1+(hasPk('life')?1:0); parts=[]; pkArm=true;
   document.getElementById('lvl').innerHTML=`${i>=FLAG_BASE?'Flag '+(i-FLAG_BASE+1):'Level '+(i+1)}<br><b>${getLevel(i).name} ▾</b>`;
   best=lb[i]||0; CUR=Object.assign({},getLevel(i).D); { const f=Math.min(fails[i]||0,4); if(f>=2){ CUR.cap=Math.min(0.6,CUR.cap+0.06*f); if(CUR.desc>0) CUR.desc*=1+0.1*f; CUR.speed*=1-0.02*f; } } CUR.pw+=hasPk('wide')?1:0; if(hasPk('cool')) CUR.maxHeat*=0.88; PIPE.base=CUR.pw; lostN=0; PIPE.w=PIPE.base; slowT=0; wideT=0; caps=[]; texts=[]; RULES=new Set(CUR.rules); HOLE=RULES.has('hole')?getLevel(i).hole:null; STRIPS=RULES.has('strip')?getLevel(i).strips:[]; lavas=[]; lavaT=4; regrows=[]; shrinkT=0; iceV=0; { const nm=[...RULES].map(k=>RULE_LABEL[k][0]+' '+RULE_LABEL[k][1]).join(' + '); if(nm) texts.push({x:NX/2,y:NY*0.34,t:2.6,s:nm}); } score=0; combo=0; trauma=0; paused=false;
-  aimA=0; capsMade=0; fireMade=CUR.fireLast?1:0; pipe.x=(NX-PIPE.w)/2; pipe.v=0; pipe.sq=0; resetBall(); setHud(); hideMsg(); state='play';
+  coins=[]; CUR.medals=(i>=115&&i<1000); aimA=0; capsMade=0; fireMade=CUR.fireLast?1:0; pipe.x=(NX-PIPE.w)/2; pipe.v=0; pipe.sq=0; resetBall(); setHud(); hideMsg(); state='play';
 }
 function resetBall(){  orbs=[newOrb(true,pipe.x+PIPE.w/2,PIPE.top-BALL.r-0.01)]; combo=0; }
 function launch(){
@@ -889,6 +891,7 @@ function damage(cx,cy,force){
     if(combo>=5&&combo%5===0){ comboPop=1; flashA=Math.max(flashA,0.2); addTrauma(0.25); burst(cx+0.5,cy+0.5,26,TH.acc2); sfx.combo(); vibrate(30); }
     if(hard){ if(spare<MAX_SPARE){ spare++; texts.push({x:cx+0.5,y:cy-1,t:1,s:'+1 ●'}); } else { score+=500; texts.push({x:cx+0.5,y:cy-1,t:1,s:'MAX +500'}); } sfx.bonus(); addTrauma(0.35); freezeUntil=performance.now()+55; vibrate(25); }
     else if(!isBomb){ sfx.break(combo); addTrauma(0.1); }
+    if(CUR.medals&&orig<7){ const r=Math.random(); const k=r<0.015?'G':r<0.055?'Sv':r<0.16?'B':null; if(k) coins.push({x:cx+0.5,y:cy+0.5,k,ph:Math.random()*6}); }
     if(!CUR.cannon&&orig>=2&&orig<7&&(orig===3||Math.random()<CUR.cap)){ const ks=['W','W','S','S','M','M','L','L','P','P','F']; let k=ks[(Math.random()*ks.length)|0]; if(k==='F'){ if(fireMade>=1) k='M'; else fireMade++; } capsMade++; caps.push({x:cx+0.5,y:cy+0.5,k}); }
     setHud();
     if(isBomb) explode(cx,cy);
@@ -1022,6 +1025,9 @@ function step(dt){
     else { resetBall(); setHud(); }
   }
   // kapsüller
+  for(let i=coins.length-1;i>=0;i--){ const c=coins[i]; c.y+=6*dt; c.ph+=dt*8;
+    if(c.y>NY+1){ coins.splice(i,1); continue; }
+    if(c.y+0.5>=PIPE.top&&c.y-0.5<=PIPE.top+2&&c.x>=pipe.x-0.5&&c.x<=pipe.x+PIPE.w+0.5){ const M=MEDAL[c.k]; coins.splice(i,1); score+=M.v; texts.push({x:c.x,y:PIPE.top-2,t:1.1,s:M.n+' +'+M.v}); sfx.bonus(); vibrate(20); } }
   for(let i=caps.length-1;i>=0;i--){ const c=caps[i]; c.y+=5*dt;
     if(c.y>NY+1){ caps.splice(i,1); continue; }
     if(c.y+0.5>=PIPE.top&&c.y-0.5<=PIPE.top+2&&c.x>=pipe.x-0.5&&c.x<=pipe.x+PIPE.w+0.5){
@@ -1157,6 +1163,7 @@ function draw(now){
   { let low=0; for(let y=PIPE.top-10;y<PIPE.top-2;y++) for(let x=1;x<NX-1;x++) if(grid[y][x]===2) low=Math.max(low,y);
     if(low){ ctx.strokeStyle='rgba(255,70,70,'+(0.3+0.3*Math.sin(now/150))+')'; ctx.setLineDash([cell*0.6,cell*0.4]); ctx.lineWidth=Math.max(1.5,cell*0.12); ctx.beginPath(); ctx.moveTo(cell,(PIPE.top-2)*cell); ctx.lineTo(W-cell,(PIPE.top-2)*cell); ctx.stroke(); ctx.setLineDash([]); } }
   // kapsüller
+  coins.forEach(c=>{ const M=MEDAL[c.k], r=cell*0.55, w=Math.abs(Math.cos(c.ph))*r*0.8+r*0.2; ctx.shadowColor=M.c; ctx.shadowBlur=cell*0.9; ctx.fillStyle=M.c; ctx.beginPath(); ctx.ellipse(c.x*cell,c.y*cell,w,r,0,0,6.283); ctx.fill(); ctx.shadowBlur=0; ctx.strokeStyle='rgba(0,0,0,0.45)'; ctx.lineWidth=Math.max(1,cell*0.1); ctx.beginPath(); ctx.ellipse(c.x*cell,c.y*cell,w*0.6,r*0.6,0,0,6.283); ctx.stroke(); });
   caps.forEach(c=>{ const P=POW[c.k]; ctx.shadowColor=P.c; ctx.shadowBlur=cell*1.1; ctx.fillStyle=P.c; const w=cell*1.7,h=cell*0.95,x=c.x*cell-w/2,y=c.y*cell-h/2; rr(ctx,x,y,w,h,h/2); ctx.fill(); ctx.shadowBlur=0; ctx.fillStyle='#000'; ctx.font='bold '+Math.round(cell*0.8)+'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(P.l,c.x*cell,c.y*cell+1); });
   // parçacıklar
   parts.forEach(q=>{ ctx.fillStyle=q.c; ctx.globalAlpha=Math.min(1,q.life*3); const s=Math.max(2,cell*0.22); ctx.fillRect(q.x*cell-s/2,q.y*cell-s/2,s,s); ctx.globalAlpha=1; });
