@@ -3,47 +3,37 @@
 {
 "text": "Dört.",
 "start": 0.0,
-"end": 0.22
+"end": 0.28
 },
 {
-"text": "Febrik",
-"start": 0.48,
-"end": 1.02
-},
-{
-"text": ".",
-"start": 1.02,
-"end": 1.28
+"text": "fabric.",
+"start": 0.575,
+"end": 1.126
 },
 {
 "text": "Sakın",
-"start": 1.28,
-"end": 1.56
+"start": 1.246,
+"end": 1.586
 },
 {
 "text": "fabrika",
-"start": 1.56,
-"end": 1.92
+"start": 1.586,
+"end": 1.986
 },
 {
-"text": "sanma!",
-"start": 1.92,
-"end": 2.34
+"text": "sanma.",
+"start": 1.986,
+"end": 2.446
 },
 {
-"text": "Anlamı:",
-"start": 2.48,
-"end": 2.94
+"text": "Anlamı",
+"start": 2.906,
+"end": 3.546
 },
 {
-"text": "kumaş",
-"start": 3.12,
-"end": 3.46
-},
-{
-"text": ".",
-"start": 3.46,
-"end": 3.569
+"text": "kumaş.",
+"start": 3.546,
+"end": 3.946
 }
 ]
 }

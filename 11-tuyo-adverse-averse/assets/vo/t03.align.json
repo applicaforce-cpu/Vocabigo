@@ -3,32 +3,32 @@
 {
 "text": "Mesela,",
 "start": 0.0,
-"end": 0.42
+"end": 0.36
 },
 {
-"text": "edvörs",
-"start": 0.42,
-"end": 1.26
+"text": "adverse",
+"start": 0.68,
+"end": 1.119
 },
 {
-"text": "uedır:",
-"start": 1.26,
-"end": 2.1
+"text": "weather:",
+"start": 1.119,
+"end": 1.557
 },
 {
 "text": "olumsuz",
-"start": 2.1,
-"end": 2.64
+"start": 1.677,
+"end": 2.137
 },
 {
 "text": "hava",
-"start": 2.64,
-"end": 2.86
+"start": 2.137,
+"end": 2.397
 },
 {
 "text": "demek.",
-"start": 2.86,
-"end": 3.02
+"start": 2.397,
+"end": 2.557
 }
 ]
 }
