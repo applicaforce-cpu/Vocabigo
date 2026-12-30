@@ -3,72 +3,72 @@
 {
 "text": "Rakiplerin",
 "start": 0.0,
-"end": 0.52
+"end": 0.48
 },
 {
 "text": "hepsi",
-"start": 0.52,
-"end": 0.88
+"start": 0.48,
+"end": 0.82
 },
 {
 "text": "Bot",
-"start": 0.88,
-"end": 1.06
+"start": 0.82,
+"end": 0.98
 },
 {
-"text": "etiketli",
-"start": 1.06,
-"end": 1.58
+"text": "etiketli.",
+"start": 0.98,
+"end": 1.54
 },
 {
-"text": "ama",
-"start": 1.58,
-"end": 1.78
+"text": "Ama",
+"start": 1.54,
+"end": 1.92
 },
 {
 "text": "tablo",
-"start": 1.78,
-"end": 2.22
+"start": 1.92,
+"end": 2.24
 },
 {
 "text": "yine",
-"start": 2.22,
+"start": 2.24,
 "end": 2.38
 },
 {
 "text": "de",
 "start": 2.38,
-"end": 2.54
+"end": 2.52
 },
 {
 "text": "yarıştırıyor.",
-"start": 2.54,
-"end": 3.12
+"start": 2.52,
+"end": 3.06
 },
 {
 "text": "Bir.",
-"start": 3.66,
-"end": 3.94
+"start": 3.4,
+"end": 3.58
 },
 {
 "text": "surpass,",
-"start": 4.178,
-"end": 4.96
+"start": 3.912,
+"end": 4.792
 },
 {
 "text": "geçmek,",
-"start": 4.99,
-"end": 5.39
+"start": 4.912,
+"end": 5.292
 },
 {
 "text": "üstün",
-"start": 5.39,
-"end": 6.15
+"start": 5.292,
+"end": 6.032
 },
 {
 "text": "gelmek.",
-"start": 6.15,
-"end": 6.51
+"start": 6.032,
+"end": 6.372
 }
 ]
 }

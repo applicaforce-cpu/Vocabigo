@@ -3,32 +3,32 @@
 {
 "text": "Gelir",
 "start": 0.0,
-"end": 0.28
+"end": 0.2
 },
 {
 "text": "harcamadan",
-"start": 0.28,
-"end": 0.76
+"start": 0.2,
+"end": 0.64
 },
 {
 "text": "fazlaysa",
-"start": 0.76,
-"end": 1.42
+"start": 0.64,
+"end": 1.24
 },
 {
 "text": "surplus,",
-"start": 1.549,
-"end": 2.383
+"start": 1.508,
+"end": 2.342
 },
 {
 "text": "yani",
-"start": 2.413,
-"end": 2.673
+"start": 2.462,
+"end": 2.702
 },
 {
 "text": "fazla.",
-"start": 2.673,
-"end": 3.073
+"start": 2.702,
+"end": 3.062
 }
 ]
 }

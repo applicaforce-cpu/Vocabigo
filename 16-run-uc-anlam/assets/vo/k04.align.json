@@ -3,52 +3,52 @@
 {
 "text": "Üç.",
 "start": 0.0,
-"end": 0.18
+"end": 0.3
 },
 {
 "text": "run:",
-"start": 0.402,
-"end": 0.9
+"start": 0.56,
+"end": 1.033
 },
 {
 "text": "akmak.",
-"start": 0.93,
-"end": 1.35
+"start": 1.153,
+"end": 1.493
 },
 {
 "text": "Mesela,",
-"start": 1.589,
-"end": 1.969
+"start": 1.789,
+"end": 2.209
 },
 {
 "text": "burnun",
-"start": 1.969,
-"end": 2.529
+"start": 2.209,
+"end": 2.869
 },
 {
 "text": "akıyor.",
-"start": 2.529,
-"end": 2.909
+"start": 2.869,
+"end": 3.289
 },
 {
 "text": "Ya",
-"start": 2.909,
-"end": 3.849
-},
-{
-"text": "da",
-"start": 3.849,
+"start": 3.529,
 "end": 3.989
 },
 {
-"text": "musluk",
+"text": "da",
 "start": 3.989,
-"end": 4.349
+"end": 4.129
+},
+{
+"text": "musluk",
+"start": 4.129,
+"end": 4.469
 },
 {
 "text": "akıyor.",
-"start": 4.349,
-"end": 4.709
+"start": 4.469,
+"end": 4.849
 }
 ]
 }

@@ -6,49 +6,49 @@
 "end": 0.36
 },
 {
-"text": "şimdi!",
+"text": "şimdi.",
 "start": 0.36,
-"end": 0.48
+"end": 0.46
 },
 {
 "text": "Sana",
-"start": 0.647,
-"end": 0.967
+"start": 0.67,
+"end": 0.87
 },
 {
 "text": "tek",
-"start": 0.967,
-"end": 1.147
+"start": 0.87,
+"end": 1.11
 },
 {
 "text": "seferde",
-"start": 1.147,
-"end": 1.687
+"start": 1.11,
+"end": 1.69
 },
 {
 "text": "dört",
-"start": 1.854,
-"end": 2.194
+"start": 1.997,
+"end": 2.277
 },
 {
 "text": "tane",
-"start": 2.194,
-"end": 2.474
+"start": 2.277,
+"end": 2.577
 },
 {
 "text": "phrasal",
-"start": 2.685,
-"end": 3.101
+"start": 2.87,
+"end": 3.457
 },
 {
 "text": "verb",
-"start": 3.101,
-"end": 3.338
+"start": 3.457,
+"end": 3.792
 },
 {
-"text": "öğreteceğim!",
-"start": 3.368,
-"end": 3.968
+"text": "öğreteceğim.",
+"start": 3.912,
+"end": 4.372
 }
 ]
 }
