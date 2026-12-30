@@ -84,9 +84,9 @@ Tanıtım videosundaki (`08-tanitim-avatarli/`) anlatım ve görsel dil kullanı
 | Part 3 | Google Chirp3-HD **tr-TR-Chirp3-HD-Puck** (ElevenLabs'ten çevrildi, hız 1.08, `TTS_GAP=0.12`) | Google Cloud TTS |
 | Part 4 | Google Cloud TTS **tr-TR-Chirp3-HD-Puck**, hız 1,08 (güncellendi: ElevenLabs lisans riski nedeniyle yeniden seslendirildi) | Google Cloud TTS |
 | Part 6 | Google Cloud TTS **tr-TR-Chirp3-HD-Puck**, hız 1,08 (güncellendi: ElevenLabs/Cavit kaldırıldı, yeniden seslendirildi) | Google Cloud TTS |
-| Part 7 ve sonrası | Google Cloud TTS **tr-TR-Wavenet-E** (erkek, doğal Türkçe), hız 1.05 | Google Cloud TTS (`texttospeech.googleapis.com`, ortamda ağ gizli anahtarı) |
+| Tüm videolar (01–46, 08 hariç) | Google Cloud TTS **tr-TR-Chirp3-HD-Puck** (hız ~1.04–1.11, `TTS_GAP=0.12`; 30 Ara'da 01 ve 09–14 Wavenet-E/Piper'dan Puck'a çevrildi) | Google Cloud TTS (`texttospeech.googleapis.com`, ortamda ağ gizli anahtarı) |
 
-Kütüphane sesleri ElevenLabs ücretli planı gerektirir. Part 6 (yeniden seslendirildi) ve Part 7'den itibaren ElevenLabs yerine Google Cloud TTS kullanılır (ücretsiz kota içinde). Kelime zamanları whisper ile çıkarılır.
+ElevenLabs hiçbir videoda kullanılmıyor; tüm sesler Google Cloud TTS'tir (ücretsiz kota içinde). 08 (HeyGen avatarlı) yayınlanmaz. Kelime zamanları whisper ile çıkarılır.
 
 ## Tanıtım: avatar sunuculu video (`08-tanitim-avatarli/`)
 Seriden bağımsız, gerçekçi yapay zekâ sunuculu (HeyGen, "Blue-shirted coffee drinker") tanıtım videosu. Sunucu tam ekran ↔ yuvarlak yüz kamerası olarak değişir; konuşulan özelliğe göre telefonda uygulama kaydı oynar, sağda özellik listesi dolar.
