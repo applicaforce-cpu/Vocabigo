@@ -3,37 +3,37 @@
 {
 "text": "Sınavda",
 "start": 0.0,
-"end": 0.38
+"end": 0.44
 },
 {
 "text": "şıklarda",
-"start": 0.38,
-"end": 0.82
+"start": 0.44,
+"end": 0.94
 },
 {
 "text": "ikisini",
-"start": 0.82,
-"end": 1.24
+"start": 0.94,
+"end": 1.46
 },
 {
 "text": "yan",
-"start": 1.24,
-"end": 1.4
+"start": 1.46,
+"end": 1.66
 },
 {
 "text": "yana",
-"start": 1.4,
-"end": 1.62
+"start": 1.66,
+"end": 1.92
 },
 {
 "text": "görünce",
-"start": 1.62,
-"end": 1.98
+"start": 1.92,
+"end": 2.32
 },
 {
 "text": "duraksama.",
-"start": 1.98,
-"end": 2.5
+"start": 2.32,
+"end": 2.9
 }
 ]
 }

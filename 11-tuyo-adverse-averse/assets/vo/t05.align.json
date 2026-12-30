@@ -3,47 +3,47 @@
 {
 "text": "Yani",
 "start": 0.0,
-"end": 0.2
+"end": 0.18
 },
 {
 "text": "ortada",
-"start": 0.2,
-"end": 0.7
+"start": 0.18,
+"end": 0.74
 },
 {
 "text": "D",
-"start": 0.7,
-"end": 0.82
+"start": 0.74,
+"end": 0.9
 },
 {
 "text": "varsa",
-"start": 0.82,
-"end": 1.18
+"start": 0.9,
+"end": 1.32
 },
 {
 "text": "olumsuz",
-"start": 1.18,
-"end": 1.7
+"start": 1.32,
+"end": 2.02
 },
 {
 "text": "bir",
-"start": 1.7,
-"end": 1.82
+"start": 2.02,
+"end": 2.14
 },
 {
 "text": "durum,",
-"start": 1.82,
-"end": 2.04
+"start": 2.14,
+"end": 2.38
 },
 {
 "text": "yoksa",
-"start": 2.04,
-"end": 2.6
+"start": 2.38,
+"end": 2.96
 },
 {
 "text": "isteksizlik.",
-"start": 2.6,
-"end": 3.22
+"start": 2.96,
+"end": 3.72
 }
 ]
 }

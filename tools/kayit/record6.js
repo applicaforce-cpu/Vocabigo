@@ -21,22 +21,22 @@ const CD = 3.0; // "Sen de dene" sayacı
   t0 = Date.now() / 1000; await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1170, maxHeight: 2079 });
   // giriş + mini ders
   const s1 = say('s01', 0.3);
-  await tap(s1 + wEnd('s01', 'beş!') + 0.15, 'nav', p.getByText('Test', { exact: true }).last());
+  await tap(s1 + wEnd('s01', 'beş.') + 0.15, 'nav', p.getByText('Test', { exact: true }).last());
   await tap(s1 + wEnd('s01', 'infinitive') + 0.1, 'card', p.getByText('Gerund / Infinitive').first());
   await tap(s1 + wEnd('s01', 'fiiller.') - 0.25, 'chip', p.getByText('Anlam değişir', { exact: true }));
   const s2 = say('s02', s1 + dur.s01 + 0.35);
   await tap(s2 + wEnd('s02', 'remember') - 0.1, 'expand', p.getByText('remember', { exact: true }).first());
   const s3 = say('s03', s2 + dur.s02 + 0.3);
-  await tap(s3 + wEnd('s03', 'test!') + 0.05, 'start', p.getByText('Boşluk doldurma testi'));
+  await tap(s3 + wEnd('s03', 'test.') + 0.05, 'start', p.getByText('Boşluk doldurma testi'));
   let c = s3 + dur.s03 + 0.3;
   const opt = (txt) => p.getByRole('button', { name: txt, exact: true });
   const next = async (t, label = 'next') => tap(t, label, p.getByRole('button', { name: /Sonraki soru|Sonucu gör/ }));
   // [soru satırı, (sayaç sonrası satır), çapa kelime, seçilecek şık, tür]
   const plan = [
-    ['s04', 's05', 'meeting!', 'meeting', 'ok'], ['s06', null, 'find!', 'to find', 'ok'], ['s07', null, 'talking', 'talking', 'ok'],
-    ['s08', null, 'lock!', 'to lock', 'ok'], ['s09', null, 'fixing!', 'fixing', 'ok'], ['s10', null, 'taking!', 'taking', 'ok'],
-    ['s11', 's12', 'locking!', 'locking', 'ok'], ['s13', 's14', 'smoking!', 'smoking', 'wrong'], ['s15', null, 'become!', 'to become', 'ok'],
-    ['s16', null, 'missing!', 'missing', 'ok'],
+    ['s04', 's05', 'meeting', 'meeting', 'ok'], ['s06', null, 'find', 'to find', 'ok'], ['s07', null, 'talking', 'talking', 'ok'],
+    ['s08', null, 'lock', 'to lock', 'ok'], ['s09', null, 'fixing', 'fixing', 'ok'], ['s10', null, 'taking', 'taking', 'ok'],
+    ['s11', 's12', 'locking', 'locking', 'ok'], ['s13', 's14', 'smoking', 'smoking', 'wrong'], ['s15', null, 'become', 'to become', 'ok'],
+    ['s16', null, 'missing', 'missing', 'ok'],
   ];
   for (const [k, k2, anchor, pick, kind] of plan) {
     await p.getByRole('button', { name: pick, exact: true }).waitFor({ timeout: 5000 });

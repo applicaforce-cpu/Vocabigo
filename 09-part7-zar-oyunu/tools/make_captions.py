@@ -4,10 +4,10 @@
 import json, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 # okunuş için yazıyla/Türkçe harflerle yazılanlar ekranda doğru yazımla gösterilir
-DISPLAY = {"yedi!": "7!", "yedi,": "7,", "verez.": "whereas.", "Verez...": "whereas...", "Verez!": "whereas!", "vayl!": "while!",
-           "simılırli!": "similarly!", "sekiz'de": "8'de", "Vokabigo'da": "Vocabigo'da", "Vokabigo'dan": "Vocabigo'dan", "whereas": "🔊 whereas"}
+DISPLAY = {"yedi": "7", "Whereas": "whereas", "whereas": "whereas", "while": "while", "Similarly": "similarly",
+           "sekiz'de": "8'de", "Vokabigo'da": "Vocabigo'da", "Vokabigo'dan": "Vocabigo'dan"}
 DISPLAY_BY_LINE = {"z02": {"Bi": "B2", "iki": ""},
-                   "z07": {"Dabılyu,": "W", "eyç,": "H", "i,": "E", "ar,": "R", "ey,": "A", "es.": "S"},
+                   "z06p": {"whereas": "🔊 whereas"},
                    "z08": {"Beşte": "5'te", "beş,": "5,"}}
 LETTERS = "z07"
 place = json.load(open(os.path.join(ROOT, "data", "place.json")))
@@ -22,7 +22,11 @@ for k in sorted(place):
         words = words[:next(i for i, w in enumerate(words) if w["text"].startswith("Part"))]
     for i, w in enumerate(words):
         raw = w["text"].strip()
-        txt = DISPLAY_BY_LINE.get(k, {}).get(raw, DISPLAY.get(raw, raw))
+        base = raw.rstrip(".,!?…:"); tail = raw[len(base):]
+        txt = DISPLAY_BY_LINE.get(k, {}).get(raw) or DISPLAY_BY_LINE.get(k, {}).get(base)
+        if txt is None: txt = DISPLAY.get(base, base) + tail
+        elif txt != "": txt = txt + (tail if not txt.endswith(tuple(".,!?")) else "")
+        if k == "z02" and base == "iki": txt = ""
         if txt == "":
             continue
         cur.append({"t": txt, "s": round(at + w["start"], 3), "e": round(at + w["end"], 3)})

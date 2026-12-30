@@ -3,47 +3,47 @@
 {
 "text": "Üçüncü",
 "start": 0.0,
-"end": 0.12
+"end": 0.34
 },
 {
 "text": "aşama,",
-"start": 0.32,
-"end": 0.789
+"start": 0.34,
+"end": 0.72
 },
 {
 "text": "zıt",
-"start": 0.789,
-"end": 1.257
+"start": 0.72,
+"end": 1.16
 },
 {
 "text": "anlamlısı.",
-"start": 1.257,
-"end": 1.726
+"start": 1.16,
+"end": 2.04
 },
 {
 "text": "Benzer",
-"start": 1.726,
-"end": 2.194
+"start": 2.16,
+"end": 2.58
 },
 {
 "text": "şekilde",
-"start": 2.194,
-"end": 2.663
+"start": 2.58,
+"end": 2.84
 },
 {
 "text": "demek",
-"start": 2.663,
-"end": 3.131
+"start": 2.84,
+"end": 3.18
 },
 {
-"text": "lazım...",
-"start": 3.131,
-"end": 3.6
+"text": "lazım.",
+"start": 3.18,
+"end": 3.64
 },
 {
-"text": "simılırli!",
-"start": 3.84,
-"end": 4.4
+"text": "Similarly.",
+"start": 3.908,
+"end": 4.591
 }
 ]
 }

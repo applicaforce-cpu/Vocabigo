@@ -3,52 +3,47 @@
 {
 "text": "İki.",
 "start": 0.0,
-"end": 0.36
+"end": 0.2
 },
 {
-"text": "İvençuıli",
-"start": 0.36,
-"end": 0.72
-},
-{
-"text": ".",
-"start": 0.72,
-"end": 1.08
+"text": "eventually.",
+"start": 0.514,
+"end": 1.599
 },
 {
 "text": "Sakın",
-"start": 1.26,
-"end": 1.66
+"start": 1.719,
+"end": 2.019
 },
 {
 "text": "eventüel",
-"start": 1.66,
-"end": 2.14
+"start": 2.019,
+"end": 2.479
 },
 {
-"text": "sanma!",
-"start": 2.14,
-"end": 2.56
+"text": "sanma.",
+"start": 2.479,
+"end": 2.899
 },
 {
-"text": "Anlamı:",
-"start": 2.68,
-"end": 3.14
+"text": "Anlamı",
+"start": 3.379,
+"end": 3.859
 },
 {
-"text": "sonunda",
-"start": 3.3,
-"end": 3.68
+"text": "sonunda,",
+"start": 3.859,
+"end": 4.239
 },
 {
-"text": ",",
-"start": 3.68,
-"end": 3.73
+"text": "yani",
+"start": 4.239,
+"end": 4.739
 },
 {
 "text": "nihayet.",
-"start": 3.68,
-"end": 4.2
+"start": 4.739,
+"end": 5.359
 }
 ]
 }

@@ -22,17 +22,17 @@ const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   cdp.on('Page.screencastFrame', f => { frames.push(f.metadata.timestamp); fs.writeFileSync(`${OUT}/f/${String(frames.length - 1).padStart(5, '0')}.jpg`, Buffer.from(f.data, 'base64')); cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {}); });
   t0 = Date.now() / 1000; await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1170, maxHeight: 2079 });
   const s1 = say('t01', 0.3);
-  await tap(s1 + wEnd('t01', 'altı!') + 0.1, 'nav', p.getByText('Yarışma', { exact: true }).last());
+  await tap(s1 + wEnd('t01', 'altı.') + 0.1, 'nav', p.getByText('Yarışma', { exact: true }).last());
   await tap(s1 + wEnd('t01', 'oyunu.') - 0.1, 'ligler', p.getByText('Ligler', { exact: true }).first());
   await scrollTo(s1 + wEnd('t01', 'ligde'), 'me', 'Öğrenci');
   await scrollTo(s1 + wEnd('t01', 'sonuncu.') + 0.5, 'top', 'top');
-  await tap(s1 + wEnd('t01', 'beş!') + 0.1, 'start', p.getByRole('button', { name: /Başla/ }).first());
+  await tap(s1 + wEnd('t01', 'beş.') + 0.1, 'start', p.getByRole('button', { name: /Başla/ }).first());
   let c = s1 + dur.t01 + 0.3;
   const cur = async () => { const L = (await p.innerText('body')).split('\n').map(x => x.trim()).filter(Boolean); const pi = L.findIndex(x => /^\([a-z_ ]+\)$/i.test(x)); if (pi < 0) return null;
     return { word: L[pi + 1], opts: ['A', 'B', 'C', 'D'].map(k => L[L.indexOf(k) + 1]) }; };
   const waitWord = async (w) => { for (let i = 0; i < 80; i++) { const q = await cur(); if (q && q.word === w) return [now(), q]; await p.waitForTimeout(100); } throw new Error('word timeout ' + w + ' got ' + JSON.stringify(await cur())); };
-  const plan = [['t02', 'rob', 'soymak!'], ['t03', 'dynamic', 'dinamik.'], ['t04', 'dismay', 'kırıklığı.'], ['t05', 'pull through', 'mı?', 'wrong'],
-    ['t07', 'landing', 'iniş!'], ['t08', 'highlight', 'vurgulamak.'], ['t09', 'talent', 'yetenek!'], ['t10', 'vicious circle', 'döngü!'], ['t11', 'savanna', 'savan.'], ['t12', 'imitate', 'etmek!']];
+  const plan = [['t02', 'rob', 'soymak.'], ['t03', 'dynamic', 'dinamik.'], ['t04', 'dismay', 'kırıklığı.'], ['t05', 'pull through', 'mı?', 'wrong'],
+    ['t07', 'landing', 'iniş.'], ['t08', 'highlight', 'vurgulamak.'], ['t09', 'talent', 'yetenek.'], ['t10', 'vicious circle', 'döngü.'], ['t11', 'savanna', 'savan.'], ['t12', 'imitate', 'etmek.']];
   for (const [k, word, anchor, kind] of plan) {
     const [ready, q] = await waitWord(word); const st = say(k, Math.max(c, ready + 0.15));
     const right = ANS[word]; const pick = kind === 'wrong' ? q.opts.find(o => /havalanmak/.test(o)) : right;

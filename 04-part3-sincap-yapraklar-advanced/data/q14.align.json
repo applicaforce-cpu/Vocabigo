@@ -1,1 +1,19 @@
-{"characters":[{"text":"P","start":0.06,"end":0.12},{"text":"a","start":0.12,"end":0.16},{"text":"r","start":0.16,"end":0.22},{"text":"t","start":0.22,"end":0.32},{"text":" ","start":0.32,"end":0.36},{"text":"d","start":0.36,"end":0.42},{"text":"ö","start":0.42,"end":0.46},{"text":"r","start":0.46,"end":0.52},{"text":"t","start":0.52,"end":0.62},{"text":"'","start":0.62,"end":0.62},{"text":"t","start":0.64,"end":0.66},{"text":"e","start":0.66,"end":0.76},{"text":" ","start":0.76,"end":0.86},{"text":"g","start":0.86,"end":0.92},{"text":"ö","start":0.92,"end":0.96},{"text":"r","start":0.96,"end":1.0},{"text":"ü","start":1.0,"end":1.1},{"text":"ş","start":1.1,"end":1.12},{"text":"ü","start":1.14,"end":1.22},{"text":"r","start":1.22,"end":1.24},{"text":"ü","start":1.24,"end":1.32},{"text":"z","start":1.32,"end":1.5},{"text":"!","start":1.5,"end":1.5}],"words":[{"text":"Part","start":0.06,"end":0.32,"loss":0.6202683448791504},{"text":" ","start":0.32,"end":0.36,"loss":0.5774860382080078},{"text":"dört'te","start":0.36,"end":0.76,"loss":0.5733776092529297},{"text":" ","start":0.76,"end":0.86,"loss":0.6274890899658203},{"text":"görüşürüz!","start":0.86,"end":1.5,"loss":0.5915971755981445}],"loss":0.5919853708018428}
+{
+"words": [
+{
+"text": "Part",
+"start": 0.0,
+"end": 0.14
+},
+{
+"text": "dört'te",
+"start": 0.14,
+"end": 0.56
+},
+{
+"text": "görüşürüz.",
+"start": 0.56,
+"end": 1.08
+}
+]
+}

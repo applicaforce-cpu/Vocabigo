@@ -3,47 +3,37 @@
 {
 "text": "Bir.",
 "start": 0.0,
-"end": 0.367
+"end": 0.18
 },
 {
-"text": "Ekçuıli",
-"start": 0.367,
-"end": 0.733
-},
-{
-"text": ".",
-"start": 0.733,
-"end": 1.1
+"text": "actually.",
+"start": 0.494,
+"end": 1.143
 },
 {
 "text": "Sakın",
-"start": 1.16,
-"end": 1.52
+"start": 1.263,
+"end": 1.603
 },
 {
 "text": "aktüel",
-"start": 1.52,
-"end": 1.89
+"start": 1.603,
+"end": 2.043
 },
 {
-"text": "sanma!",
-"start": 1.89,
-"end": 2.26
+"text": "sanma.",
+"start": 2.043,
+"end": 2.423
 },
 {
-"text": "Anlamı:",
-"start": 2.4,
-"end": 2.9
+"text": "Anlamı",
+"start": 2.903,
+"end": 3.303
 },
 {
-"text": "aslında",
-"start": 3.04,
-"end": 3.36
-},
-{
-"text": ".",
-"start": 3.36,
-"end": 3.61
+"text": "aslında.",
+"start": 3.303,
+"end": 3.543
 }
 ]
 }

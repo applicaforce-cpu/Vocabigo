@@ -1,14 +1,14 @@
-q01	[excited] Part üç! Bugün Advanced seviye. Bakalım sincap dayanacak mı.
-q02	Expedite... [hesitant] hmm, bu zor bir kelime... hızlandırmak olmalı.
-q03	Eş anlamlısı, accelerate.
-q04	Zıt anlamlısı... delay. [excited] Zıpla!
-q05	[laughs] İlki tamam!
-q06	Crucial, hayati.
-q07	Vital.
-q08	Minor! Bu kolaydı.
-q09	[excited] İki yaprak!
-q10	Corroborate?! [laughs] Bunu hiç duymadım. Dur... doğrulamak, desteklemek... bu olmalı.
-q11	[relieved] Oh be! Eş anlamlısı... confirm.
-q12	Zıt anlamlısı... refute. [nervous] Lütfen doğru olsun...
-q13	[excited] Evet! Sincap dayandı! Advanced'da üç yaprak!
-q14	[excited] Part dört'te görüşürüz!
+q01	Part üç. Bugün {{Advanced}} seviye. Bakalım sincap dayanacak mı.
+q02	{{Expedite}}. Hmm, bu zor bir kelime. Hızlandırmak olmalı.
+q03	Eş anlamlısı, {{accelerate}}.
+q04	Zıt anlamlısı, {{delay}}. Zıpla.
+q05	İlki tamam.
+q06	{{Crucial}}, hayati.
+q07	{{Vital}}.
+q08	{{Minor}}. Bu kolaydı.
+q09	İki yaprak.
+q10	{{Corroborate}}? Bunu hiç duymadım. Dur, doğrulamak, desteklemek. Bu olmalı.
+q11	Oh be. Eş anlamlısı, {{confirm}}.
+q12	Zıt anlamlısı, {{refute}}. Lütfen doğru olsun.
+q13	Evet. Sincap dayandı. {{Advanced}} seviyede üç yaprak.
+q14	Part dört'te görüşürüz.

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF;
+      }
+      
+      :root { --font: "Plus Jakarta Sans", sans-serif; --ink: #f4f0ff; --hl: #fbbf24; --cy: #5eead4; --pk: #f472b6; --lm: #a3e635; --bg: #140d2e; --glass: rgba(255,255,255,.09); --line: rgba(255,255,255,.2); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: var(--bg); color: var(--ink); }
+      .clip { position: absolute; inset: 0; }
+      #bg { position: absolute; inset: 0; background: radial-gradient(700px 700px at 10% 8%, rgba(244,114,182,.35), transparent 70%), radial-gradient(800px 800px at 95% 40%, rgba(94,234,212,.22), transparent 70%), radial-gradient(900px 900px at 20% 95%, rgba(124,92,255,.4), transparent 70%), linear-gradient(180deg, #1a1040, #0f0a24); }
+      #bg::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.14) 2px, transparent 2.5px); background-size: 60px 60px; }
+      #banner { position: absolute; left: 50px; right: 50px; top: 80px; height: 80px; opacity: 0; display: flex; align-items: center; gap: 18px; }
+      #banner .a { font-size: 38px; font-weight: 800; letter-spacing: .18em; color: var(--cy); }
+      #banner .b { font-size: 30px; font-weight: 800; background: linear-gradient(90deg, var(--pk), #c4b5fd); color: #140d2e; padding: 8px 26px; border-radius: 40px; }
+      #banner .c { margin-left: auto; font-size: 28px; font-weight: 700; color: #b8aee0; }
+
+      .glass { background: var(--glass); border: 2px solid var(--line); border-radius: 44px; box-shadow: 0 24px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25); }
+      #pass { position: absolute; left: 50px; width: 980px; top: 185px; padding: 24px 42px 28px; font-size: 35px; line-height: 2.1; font-weight: 600; opacity: 0; z-index: 2; color: #e9e3ff; }
+      #pass .pw { position: relative; display: inline-block; font-weight: 800; color: #fff; border-bottom: 5px solid var(--cy); line-height: 1.2; padding: 0 6px; border-radius: 8px; }
+      #pass .pw .bd { position: absolute; left: 50%; top: -38px; width: 40px; height: 40px; margin-left: -20px; border-radius: 50%; background: var(--pk); color: #fff; font-size: 28px; font-weight: 800; text-align: center; line-height: 40px; opacity: 0; }
+      #pass .pw .bd.n { background: var(--cy); color: #140d2e; }
+
+      #stage { position: absolute; left: 50px; width: 980px; top: 745px; height: 400px; opacity: 0; z-index: 2; overflow: hidden; background: rgba(8,5,24,.55); }
+      #stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #stage text { font-family: var(--font); font-weight: 800; }
+
+      .wc { position: absolute; left: 50px; width: 980px; top: 1170px; height: 300px; opacity: 0; z-index: 2; background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.05)); border: 2px solid var(--line); border-radius: 44px; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+      .wc .wd { position: absolute; left: 48px; top: 30px; font-size: 104px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; opacity: 0; white-space: nowrap; color: #fff; text-shadow: 0 0 40px var(--glow, #a78bfa); }
+      .wc .wm { position: absolute; left: 48px; top: 150px; font-size: 62px; font-weight: 800; color: var(--hl); opacity: 0; white-space: nowrap; }
+      .wc .wm small { font-size: 30px; color: #c9bff0; font-weight: 700; margin-left: 14px; }
+      .wc .we { position: absolute; left: 48px; top: 232px; font-size: 32px; font-weight: 600; font-style: italic; color: #d8d0f5; opacity: 0; white-space: nowrap; }
+      .fl { position: absolute; left: 0; top: 0; font-size: 37px; font-weight: 800; line-height: 1; white-space: nowrap; transform-origin: 0 0; opacity: 0; z-index: 6; color: #fff; text-shadow: 0 0 20px #a78bfa; }
+
+      #chips { position: absolute; left: 50px; width: 780px; top: 1500px; height: 80px; z-index: 2; }
+      #chips span { position: absolute; top: 0; height: 76px; line-height: 76px; font-size: 30px; font-weight: 800; border-radius: 40px; opacity: 0; white-space: nowrap; text-align: center; color: #140d2e; }
+
+      #result { position: absolute; left: 60px; width: 960px; top: 330px; padding: 56px 36px; text-align: center; opacity: 0; z-index: 4; background: rgba(30,18,72,.88); }
+      #result .q { font-size: 62px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; opacity: 0; }
+      #result .q em { font-style: normal; color: #140d2e; background: var(--cy); padding: 0 14px; border-radius: 16px; }
+      #result .s2 { margin-top: 24px; font-size: 44px; font-weight: 700; color: #c9bff0; opacity: 0; }
+      #result .sv { margin-top: 34px; display: inline-block; padding: 14px 40px; font-size: 52px; font-weight: 800; background: linear-gradient(90deg, var(--pk), var(--hl)); color: #140d2e; border-radius: 50px; opacity: 0; }
+
+      #caps { position: absolute; left: 40px; width: 780px; top: 1630px; height: 170px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; }
+      .cap .w { display: inline-block; margin: 0 6px; font-size: 62px; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em; color: #ffffff; -webkit-text-stroke: 14px #140d2e; paint-order: stroke fill; }
+
+      #avs { position: absolute; left: 848px; top: 1500px; width: 400px; height: 500px; transform: scale(0.52); transform-origin: 0 0; }
+      #av { position: absolute; left: 0; top: 0; width: 400px; height: 500px; border-radius: 200px; overflow: hidden; border: 8px solid var(--cy); background: linear-gradient(180deg, #ffffff, #e7e0ff); box-shadow: 0 0 50px rgba(94,234,212,.5); }
+      #av .face { position: absolute; left: -80px; top: 0; width: 560px; height: 560px; transform-origin: 50% 90%; }
+      #av img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+      #av img.m0 { opacity: 1; }
+      .hand { position: absolute; width: 142px; height: 234px; transform: translateY(300px); transform-origin: 50% 85%; }
+      .hand svg { display: block; width: 100%; height: 100%; }
+      #hR { left: 232px; top: 276px; }
+      #hL { left: 20px; top: 288px; }
+      #hL svg { transform: scaleX(-1); }
+
+      #endcard { background: linear-gradient(180deg, #1a1040, #0f0a24); }
+      #endcard .sheet { position: absolute; left: 80px; right: 120px; top: 440px; background: #fff; border-radius: 56px; padding: 56px 52px; box-shadow: 0 0 80px rgba(167,139,250,.6); }
+      #endcard .rw { display: flex; align-items: center; gap: 32px; }
+      #endcard .icon { width: 160px; height: 160px; border-radius: 46px; background: #202327 url(assets/endcard/icon.png) center/cover no-repeat; flex: none; }
+      #endcard h1 { font-size: 100px; font-weight: 800; letter-spacing: -0.045em; color: #2a1708; line-height: 1; }
+      #endcard h1 b { color: #ff7a1a; font-weight: 800; }
+      #endcard p { margin-top: 12px; white-space: nowrap; font-size: 28px; font-weight: 600; color: #6b625b; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 880px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .next { position: absolute; top: 1090px; left: 60px; right: 140px; text-align: center; }
+      #endcard .next span { display: inline-block; background: linear-gradient(90deg, var(--pk), var(--hl)); color: #140d2e; font-size: 40px; font-weight: 800; padding: 14px 40px; border-radius: 50px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35.78" data-width="1080" data-height="1920">
+      <div id="bg"></div>
+
+      <div id="main-scene" class="clip" data-start="0" data-duration="32.63" data-track-index="0">
+        <div id="banner" data-layout-allow-safe-zone><span class="a">SINAV</span><span class="b">OKUMA PARÇASI</span><span class="c">örnek parça · psikoloji</span></div>
+        <div id="pass" class="glass" data-layout-allow-safe-zone>Our <span style="white-space:nowrap"><span class="pw" id="pw0"><i class="bd q" style="font-style:normal">?</i><i class="bd n" style="font-style:normal">1</i>perception</span></span> of the world depends on how the mind interprets what we see. A threatening situation may cause <span style="white-space:nowrap"><span class="pw" id="pw1"><i class="bd q" style="font-style:normal">?</i><i class="bd n" style="font-style:normal">2</i>anxiety</span></span>, while <span style="white-space:nowrap"><span class="pw" id="pw2"><i class="bd q" style="font-style:normal">?</i><i class="bd n" style="font-style:normal">3</i>motivation</span></span> drives people to act. Researchers study these <span style="white-space:nowrap"><span class="pw" id="pw3"><i class="bd q" style="font-style:normal">?</i><i class="bd n" style="font-style:normal">4</i>cognitive</span></span> processes carefully.</div>
+        <div id="stage" class="glass">
+        <svg viewBox="0 0 980 400" xmlns="http://www.w3.org/2000/svg">
+          <!-- 1 perception: göz -> cisim, zihin yorumlar -->
+          <g id="g1" style="opacity:0" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+            <g id="eye1" stroke="#5eead4"><path d="M70 230 Q150 150 230 230 Q150 310 70 230 Z" fill="rgba(94,234,212,.15)" /><circle cx="150" cy="230" r="28" fill="#5eead4" stroke="none" /><circle cx="160" cy="220" r="9" fill="#140d2e" stroke="none" /></g>
+            <path id="beam" d="M240 230 L520 230" stroke="#fbbf24" stroke-dasharray="14 14" />
+            <g id="obj" stroke="#f472b6"><rect x="540" y="180" width="100" height="100" rx="22" fill="rgba(244,114,182,.25)" /></g>
+            <g id="mind1" stroke="#a78bfa" style="opacity:0"><path d="M690 120 a40 40 0 0 1 20 -70 a56 56 0 0 1 104 -6 a46 46 0 0 1 36 80 a40 40 0 0 1 -60 24 a44 44 0 0 1 -62 -10 a34 34 0 0 1 -38 -18 Z" fill="rgba(167,139,250,.22)" /><text x="760" y="104" font-size="40" fill="#fff" stroke="none" text-anchor="middle">yorum</text></g>
+            <path id="thk" d="M650 200 L700 150" stroke="#a78bfa" style="opacity:0" stroke-dasharray="6 12" />
+            <text id="lb1" x="150" y="365" font-size="38" fill="#5eead4" stroke="none" text-anchor="middle" style="opacity:0">gözün gördüğü</text>
+          </g>
+          <!-- 2 anxiety: baş + kıvrılan gerginlik -->
+          <g id="g2" style="opacity:0" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+            <g id="hd" stroke="#c4b5fd"><circle cx="330" cy="210" r="120" fill="rgba(196,181,253,.12)" /><circle cx="290" cy="190" r="10" fill="#fff" stroke="none" /><circle cx="370" cy="190" r="10" fill="#fff" stroke="none" /><path d="M285 270 Q330 245 375 270" /></g>
+            <path id="scr" d="M560 90 C660 40 720 140 620 160 C520 180 560 280 680 250 C790 220 760 340 650 330 C560 320 600 250 700 290" stroke="#f472b6" stroke-width="9" />
+            <path id="scr2" d="M590 360 L610 330 L630 360 L650 330 L670 360 L690 330" stroke="#fbbf24" style="opacity:0" />
+            <text id="lb2" x="740" y="120" font-size="38" fill="#f472b6" stroke="none" text-anchor="middle" style="opacity:0">huzursuzluk</text>
+          </g>
+          <!-- 3 motivation: enerji -> hedef -->
+          <g id="g3" style="opacity:0" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+            <circle id="eng" cx="170" cy="260" r="90" stroke="#fbbf24" fill="rgba(251,191,36,.15)" />
+            <path id="bolt" d="M185 190 L135 270 L175 270 L155 335 L215 245 L172 245 Z" fill="#fbbf24" stroke="none" />
+            <path id="rd" d="M270 260 C400 260 450 120 600 120" stroke="#a3e635" stroke-dasharray="16 14" />
+            <circle id="dot" cx="270" cy="260" r="14" fill="#a3e635" stroke="none" />
+            <g id="flag"><line x1="700" y1="60" x2="700" y2="190" stroke="#fff" /><path d="M700 60 L800 90 L700 120 Z" fill="#f472b6" stroke="none" /><ellipse cx="700" cy="196" rx="60" ry="14" fill="rgba(255,255,255,.25)" stroke="none" /></g>
+            <text id="lb3" x="520" y="340" font-size="38" fill="#a3e635" stroke="none" text-anchor="middle" style="opacity:0">iç itici güç</text>
+          </g>
+          <!-- 4 cognitive: düşünme, hatırlama, öğrenme -->
+          <g id="g4" style="opacity:0" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+            <g stroke="rgba(255,255,255,.45)"><path id="cl0" d="M490 200 L220 120" /><path id="cl1" d="M490 200 L220 290" /><path id="cl2" d="M490 200 L780 120" /><path id="cl3" d="M490 200 L780 290" /></g>
+            <circle id="core" cx="490" cy="200" r="64" stroke="#5eead4" fill="rgba(94,234,212,.2)" />
+            <text x="490" y="214" font-size="36" fill="#fff" stroke="none" text-anchor="middle">zihin</text>
+            <g id="nd0"><rect x="80" y="72" width="200" height="76" rx="38" stroke="#fbbf24" fill="rgba(255,255,255,.1)" /><text x="180" y="121" font-size="32" fill="#fff" stroke="none" text-anchor="middle">düşünmek</text></g>
+            <g id="nd1"><rect x="80" y="262" width="200" height="76" rx="38" stroke="#f472b6" fill="rgba(255,255,255,.1)" /><text x="180" y="311" font-size="32" fill="#fff" stroke="none" text-anchor="middle">hatırlamak</text></g>
+            <g id="nd2"><rect x="720" y="72" width="200" height="76" rx="38" stroke="#a3e635" fill="rgba(255,255,255,.1)" /><text x="820" y="121" font-size="32" fill="#fff" stroke="none" text-anchor="middle">öğrenmek</text></g>
+            <g id="nd3"><rect x="720" y="262" width="200" height="76" rx="38" stroke="#a78bfa" fill="rgba(255,255,255,.1)" /><text x="820" y="311" font-size="32" fill="#fff" stroke="none" text-anchor="middle">dikkat</text></g>
+          </g>
+        </svg>
+        </div>
+        <div id="cards"></div>
+        <div id="flies"></div>
+        <div id="chips"></div>
+        <div id="result" class="glass"><div class="q">Psikoloji metninde <em>hangi kelimede</em> takılıyorsun?</div><div class="s2">Yoruma yaz, birlikte bakalım</div><div class="sv">🔖 Kaydet</div></div>
+      </div>
+
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="35.78" data-track-index="1" data-volume="1"></audio>
+
+      <div id="endcard" class="clip" data-start="32.63" data-duration="3.15" data-track-index="2">
+        <div class="sheet">
+          <div class="rw">
+            <div class="icon"></div>
+            <div><h1>Voca<b>bigo</b></h1><p>Easy to Learn. Fast to Grow. Fun to Play.</p></div>
+          </div>
+        </div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="next"><span>İndir ve sen de oyna</span></div>
+      </div>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="32.83" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
+
+      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="35.78" data-track-index="4" data-layout-allow-safe-zone>
+        <div id="avs"><div id="av">
+          <div class="face" id="face">
+            <img class="m0" src="assets/avatar/m0.png" alt="" /><img class="m1" src="assets/avatar/m1.png" alt="" /><img class="m2" src="assets/avatar/m2.png" alt="" /><img class="m3" src="assets/avatar/m3.png" alt="" />
+          </div>
+          <div class="hand" id="hL"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+          <div class="hand" id="hR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+        </div></div>
+      </div>
+
+      <div id="capsw" class="clip" data-start="0" data-duration="35.78" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const S = window.T.S, WS = S.W;
+      const $ = (s) => document.querySelector(s);
+      const W = [
+        ["perception", "= algı <small>zihnin yorumu</small>", "Light can change our perception of color.", "#5eead4"],
+        ["anxiety", "= kaygı <small>huzursuzluk</small>", "Many students feel anxiety before an exam.", "#f472b6"],
+        ["motivation", "= güdü, motivasyon", "Motivation helps people work toward a goal.", "#a3e635"],
+        ["cognitive", "= bilişsel <small>sıfat</small>", "Memory and attention are cognitive processes.", "#fbbf24"],
+      ];
+      $("#cards").innerHTML = W.map((w, i) => `<div class="wc" id="wc${i}"><div class="wd" id="wd${i}" style="--glow:${w[3]}">${w[0]}</div><div class="wm" id="wm${i}">${w[1]}</div><div class="we" id="we${i}">${w[2]}</div></div>`).join("");
+      $("#flies").innerHTML = W.map((w, i) => `<div class="fl" id="fl${i}">${w[0]}</div>`).join("");
+      const chipX = [0, 226, 410, 636];
+      const chipW = [212, 172, 214, 172];
+      $("#chips").innerHTML = W.map((w, i) => `<span id="ch${i}" style="left:${chipX[i]}px;width:${chipW[i]}px;background:${w[3]}">${w[0]}</span>`).join("");
+      const rootBox = () => $("#root").getBoundingClientRect();
+      const ctr = (el) => { const r = el.getBoundingClientRect(), o = rootBox(); return [r.left - o.left + r.width / 2, r.top - o.top + r.height / 2]; };
+      const show = (sel, t, y = 14) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, t);
+      const len = (id) => document.getElementById(id).getTotalLength();
+      const gin = (g, t) => tl.to(g, { opacity: 1, duration: 0.3 }, t);
+      const gout = (g, t) => tl.to(g, { opacity: 0, duration: 0.25 }, t);
+      const pop = (sel, t, o = "50% 50%") => tl.fromTo(sel, { opacity: 0, scale: 0.3, transformOrigin: o }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)", immediateRender: false }, t);
+
+      // === Açılış ===
+      tl.fromTo("#banner", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, 0.05);
+      tl.fromTo("#pass", { opacity: 0, y: 60, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, 0.15);
+      tl.fromTo("#pass .bd.q", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.14, ease: "back.out(3)", immediateRender: false }, S.q - 0.1);
+      [0, 1, 2, 3].forEach((i) => tl.fromTo("#pw" + i, { rotation: 0 }, { rotation: i % 2 ? 2.5 : -2.5, duration: 0.1, yoyo: true, repeat: 3, immediateRender: false }, S.q2 + i * 0.12));
+      tl.to("#pass .bd.q", { opacity: 0, scale: 0.4, duration: 0.2 }, S.story - 0.1);
+      tl.fromTo("#pass .bd.n", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.14, ease: "back.out(3)", immediateRender: false }, S.story);
+      tl.fromTo("#stage", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, immediateRender: false }, WS[0].draw - 0.25);
+
+      // 1) perception
+      gin("#g1", WS[0].draw - 0.05);
+      pop("#eye1", WS[0].draw, "150px 230px");
+      { const L = len("beam"); tl.fromTo("#beam", { strokeDashoffset: 0, opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, WS[0].draw + 0.4); }
+      tl.fromTo("#beam", { strokeDashoffset: 0 }, { strokeDashoffset: -140, duration: 2.4, ease: "none" }, WS[0].draw + 0.4);
+      pop("#obj", WS[0].draw + 0.6, "590px 230px");
+      tl.fromTo("#lb1", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, WS[0].draw + 0.5);
+      tl.fromTo("#thk", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, WS[0].fly);
+      pop("#mind1", WS[0].m - 0.1, "760px 90px");
+      tl.to("#obj", { rotation: 12, transformOrigin: "590px 230px", duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, WS[0].m);
+      // 2) anxiety
+      gout("#g1", WS[1].draw - 0.05); gin("#g2", WS[1].draw);
+      pop("#hd", WS[1].draw + 0.05, "330px 210px");
+      { const L = len("scr"); tl.set("#scr", { strokeDasharray: L, strokeDashoffset: L }, 0); tl.to("#scr", { strokeDashoffset: 0, duration: 1.5, ease: "power1.inOut" }, WS[1].draw + 0.3); }
+      tl.fromTo("#hd", { x: 0 }, { x: 5, duration: 0.06, yoyo: true, repeat: 15, ease: "none", immediateRender: false }, WS[1].fly);
+      tl.fromTo("#scr2", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, WS[1].fly + 0.2);
+      tl.fromTo("#lb2", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, WS[1].m);
+      // 3) motivation
+      gout("#g2", WS[2].draw - 0.05); gin("#g3", WS[2].draw);
+      pop("#eng", WS[2].draw + 0.05, "170px 260px"); pop("#bolt", WS[2].draw + 0.2, "170px 260px");
+      tl.to("#eng", { scale: 1.08, transformOrigin: "170px 260px", duration: 0.35, yoyo: true, repeat: 7, ease: "sine.inOut" }, WS[2].draw + 0.4);
+      tl.fromTo("#rd", { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, WS[2].draw + 0.4);
+      tl.fromTo("#dot", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, WS[2].fly);
+      tl.fromTo("#dot", { x: 0, y: 0 }, { x: 330, y: -140, duration: 1.4, ease: "power2.inOut", immediateRender: false }, WS[2].fly);
+      pop("#flag", WS[2].fly + 0.3, "700px 190px");
+      tl.fromTo("#lb3", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, WS[2].m);
+      // 4) cognitive
+      gout("#g3", WS[3].draw - 0.05); gin("#g4", WS[3].draw);
+      pop("#core", WS[3].draw + 0.05, "490px 200px");
+      [0, 1, 2, 3].forEach((i) => { pop("#nd" + i, WS[3].draw + 0.3 + i * 0.4, [180, 180, 820, 820][i] + "px " + [110, 300, 110, 300][i] + "px"); tl.fromTo("#cl" + i, { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, WS[3].draw + 0.4 + i * 0.4); });
+      tl.to("#core", { scale: 1.1, transformOrigin: "490px 200px", duration: 0.4, yoyo: true, repeat: 5, ease: "sine.inOut" }, WS[3].fly);
+
+      // kelime kartları
+      W.forEach((w, n) => {
+        const d = WS[n], FS = 104 / 37;
+        const lnd = d.fly + 0.6;
+        tl.fromTo("#wc" + n, { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, d.fly - 0.05);
+        tl.set("#pw" + n, { backgroundColor: w[3], color: "#140d2e" }, d.fly);
+        tl.set("#fl" + n, { opacity: 1 }, d.fly);
+        tl.fromTo("#fl" + n, { x: () => { const c = ctr($("#pw" + n)), f = $("#fl" + n); return c[0] - f.offsetWidth / 2; }, y: () => { const c = ctr($("#pw" + n)), f = $("#fl" + n); return c[1] - f.offsetHeight / 2; }, scale: 1 },
+          { x: () => { const c = ctr($("#wd" + n)), f = $("#fl" + n); return c[0] - f.offsetWidth * FS / 2; }, y: () => { const c = ctr($("#wd" + n)), f = $("#fl" + n); return c[1] - f.offsetHeight * FS / 2; }, scale: FS, duration: 0.6, ease: "power3.inOut", immediateRender: false }, d.fly);
+        tl.set("#fl" + n, { opacity: 0 }, lnd);
+        tl.set("#wd" + n, { opacity: 1 }, lnd);
+        tl.fromTo("#wd" + n, { scale: 1.12, transformOrigin: "0 50%" }, { scale: 1, duration: 0.25, ease: "back.out(3)", immediateRender: false }, lnd);
+        show("#wm" + n, d.m); show("#we" + n, d.ex);
+        const out = n < 3 ? WS[n + 1].fly - 0.05 : S.recap + 1.6;
+        tl.to("#wc" + n, { opacity: 0, y: 20, duration: 0.2 }, out);
+        tl.fromTo("#ch" + n, { opacity: 0, scale: 0.5, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2.5)", immediateRender: false }, out + 0.05);
+      });
+
+      // === Sonuç ===
+      tl.to(["#pass", "#stage"], { opacity: 0.1, duration: 0.3 }, S.recap);
+      tl.fromTo("#result", { opacity: 0, y: 120, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, S.recap + 0.1);
+      tl.fromTo("#result .q", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, S.comment);
+      tl.fromTo("#result .s2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, S.comment + 0.6);
+      tl.fromTo("#result .sv", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false }, S.save);
+
+      const capsEl = document.getElementById("caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        c.words.forEach((w, j) => { const s = document.createElement("span"); s.className = "w"; s.id = `cap${i}w${j}`; s.textContent = w.t; el.appendChild(s); });
+        capsEl.appendChild(el);
+        tl.fromTo(el, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, c.start);
+        tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, j) => {
+          tl.set(`#cap${i}w${j}`, { color: "#5eead4" }, w.s);
+          if (j < c.words.length - 1) tl.set(`#cap${i}w${j}`, { color: "#ffffff" }, c.words[j + 1].s);
+        });
+      });
+
+      // Avatar
+      const imgs = [0, 1, 2, 3].map((k) => "#av .m" + k);
+      window.T.mouth.forEach(([t, v]) => { if (t === 0) return; imgs.forEach((sel, k) => tl.set(sel, { opacity: k === v ? 1 : 0 }, t)); });
+      tl.fromTo("#av", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 0.05);
+      const bobs = Math.floor(S.end / 1.4);
+      for (let k = 0; k < bobs; k++) tl.to("#face", { rotation: k % 2 ? -1.5 : 1.5, y: k % 2 ? 2 : -4, duration: 1.4, ease: "sine.inOut" }, k * 1.4);
+      const DOWN = 300;
+      const up = (h, t, o = {}) => tl.fromTo(h, { y: DOWN, x: 0, rotation: 0 }, { y: 40, x: 0, rotation: 0, duration: 0.2, ease: "power2.out", immediateRender: false, ...o }, t);
+      const down = (h, t) => tl.to(h, { y: DOWN, x: 0, rotation: 0, duration: 0.25, ease: "power2.in" }, t);
+      window.T.gest.forEach(([t, g]) => {
+        if (g === "beatL" || g === "beatR") {
+          const h = g === "beatL" ? "#hL" : "#hR", r = g === "beatL" ? -1 : 1;
+          up(h, t, { y: 70, rotation: 6 * r });
+          tl.to(h, { y: 95, rotation: -2 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.22);
+          tl.to(h, { y: 65, rotation: 5 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.4);
+          down(h, t + 0.6);
+        } else if (g === "both") {
+          ["#hL", "#hR"].forEach((h, i) => {
+            const r = i ? 1 : -1;
+            up(h, t, { y: 25, rotation: 10 * r });
+            tl.to(h, { rotation: -6 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.2);
+            tl.to(h, { rotation: 8 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.32);
+            down(h, t + 0.62);
+          });
+        } else if (g === "wave") {
+          up("#hR", t, { y: 10, rotation: -12 });
+          for (let k = 0; k < 5; k++) tl.to("#hR", { rotation: k % 2 ? -14 : 16, duration: 0.16, ease: "sine.inOut" }, t + 0.2 + k * 0.16);
+          down("#hR", t + 1.05);
+        }
+      });
+
+      tl.from("#endcard .sheet", { y: -400, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, S.end + 0.05);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, S.end + 0.2);
+      tl.from("#endcard .next", { scale: 0.6, opacity: 0, duration: 0.3, ease: "back.out(2)" }, S.end + 0.1);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

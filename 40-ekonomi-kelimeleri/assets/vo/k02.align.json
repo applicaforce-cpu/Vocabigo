@@ -3,57 +3,57 @@
 {
 "text": "Hikâye",
 "start": 0.0,
-"end": 0.32
+"end": 0.36
 },
 {
 "text": "şöyle.",
-"start": 0.32,
-"end": 0.5
+"start": 0.36,
+"end": 0.56
 },
 {
 "text": "Önce",
-"start": 0.82,
-"end": 0.96
+"start": 0.96,
+"end": 1.18
 },
 {
 "text": "fiyatlar",
-"start": 0.96,
-"end": 1.42
+"start": 1.18,
+"end": 1.64
 },
 {
 "text": "sürekli",
-"start": 1.42,
-"end": 1.76
+"start": 1.64,
+"end": 2.02
 },
 {
 "text": "yükseliyor.",
-"start": 1.76,
-"end": 2.16
+"start": 2.02,
+"end": 2.48
 },
 {
 "text": "Buna",
-"start": 2.3,
-"end": 2.44
+"start": 2.8,
+"end": 3.04
 },
 {
 "text": "inflation",
-"start": 2.44,
-"end": 2.78
+"start": 3.04,
+"end": 3.42
 },
 {
 "text": "diyoruz,",
-"start": 2.78,
-"end": 3.32
+"start": 3.42,
+"end": 3.94
 },
 {
 "text": "yani",
-"start": 3.44,
-"end": 3.66
+"start": 4.12,
+"end": 4.28
 },
 {
 "text": "enflasyon.",
-"start": 3.66,
-"end": 4.36
+"start": 4.28,
+"end": 4.6
 }
 ]
 }

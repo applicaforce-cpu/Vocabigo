@@ -3,87 +3,67 @@
 {
 "text": "İki.",
 "start": 0.0,
-"end": 0.16
+"end": 0.2
 },
 {
-"text": "Sensıbıl",
-"start": 0.4,
-"end": 0.84
+"text": "sensible",
+"start": 0.514,
+"end": 1.229
 },
 {
 "text": "ve",
-"start": 0.84,
-"end": 1.1
+"start": 1.349,
+"end": 1.409
 },
 {
-"text": "Sensıtiv.",
-"start": 1.1,
-"end": 1.475
+"text": "sensitive.",
+"start": 1.549,
+"end": 2.233
 },
 {
-"text": "Sensıbıl",
-"start": 1.475,
-"end": 1.85
-},
-{
-"text": ",",
-"start": 1.85,
-"end": 2.225
+"text": "sensible,",
+"start": 2.353,
+"end": 2.958
 },
 {
 "text": "sens,",
-"start": 2.225,
-"end": 2.6
+"start": 3.078,
+"end": 3.338
 },
 {
 "text": "yani",
-"start": 2.86,
-"end": 3.12
+"start": 3.638,
+"end": 3.738
 },
 {
 "text": "akıl:",
-"start": 3.12,
-"end": 3.48
+"start": 3.738,
+"end": 4.138
 },
 {
-"text": "mantıklı,",
-"start": 3.62,
-"end": 4.06
+"text": "mantıklı.",
+"start": 4.438,
+"end": 4.958
 },
 {
-"text": "makul.",
-"start": 4.2,
-"end": 4.6
-},
-{
-"text": "Sensıtiv",
-"start": 4.86,
-"end": 5.36
-},
-{
-"text": "ise",
-"start": 5.36,
-"end": 5.64
+"text": "sensitive,",
+"start": 5.2,
+"end": 5.806
 },
 {
 "text": "hisleri",
-"start": 5.64,
-"end": 6.04
+"start": 5.926,
+"end": 6.306
 },
 {
 "text": "olan:",
-"start": 6.04,
-"end": 6.24
+"start": 6.306,
+"end": 6.586
 },
 {
-"text": "hassas,",
-"start": 6.54,
-"end": 6.9
-},
-{
-"text": "duygusal.",
-"start": 7.08,
-"end": 7.36
+"text": "hassas.",
+"start": 6.966,
+"end": 7.546
 }
 ]
 }

@@ -1,0 +1,59 @@
+{
+"words": [
+{
+"text": "Yorum",
+"start": 0.0,
+"end": 0.3
+},
+{
+"text": "tehdit",
+"start": 0.3,
+"end": 0.7
+},
+{
+"text": "gibi",
+"start": 0.7,
+"end": 0.84
+},
+{
+"text": "gelirse",
+"start": 0.84,
+"end": 1.38
+},
+{
+"text": "içini",
+"start": 1.38,
+"end": 1.78
+},
+{
+"text": "huzursuzluk",
+"start": 1.78,
+"end": 2.4
+},
+{
+"text": "sarar.",
+"start": 2.4,
+"end": 2.76
+},
+{
+"text": "Bu",
+"start": 2.76,
+"end": 3.58
+},
+{
+"text": "anxiety,",
+"start": 3.7,
+"end": 4.937
+},
+{
+"text": "yani",
+"start": 5.057,
+"end": 5.357
+},
+{
+"text": "kaygı.",
+"start": 5.357,
+"end": 5.797
+}
+]
+}

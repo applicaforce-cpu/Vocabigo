@@ -8,32 +8,32 @@
 {
 "text": "karıştırıyordun?",
 "start": 0.4,
-"end": 1.28
+"end": 1.24
 },
 {
 "text": "Kaydet,",
-"start": 1.64,
-"end": 2.2
+"start": 2.28,
+"end": 2.86
 },
 {
-"text": "Vokabigo'da!",
-"start": 2.459,
-"end": 3.119
+"text": "Vokabigo'da",
+"start": 3.163,
+"end": 3.803
 },
 {
 "text": "daha",
-"start": 3.333,
-"end": 3.513
+"start": 4.08,
+"end": 4.28
 },
 {
 "text": "fazlası",
-"start": 3.513,
-"end": 4.093
+"start": 4.28,
+"end": 4.78
 },
 {
-"text": "var!",
-"start": 4.093,
-"end": 4.233
+"text": "var.",
+"start": 4.78,
+"end": 4.94
 }
 ]
 }
