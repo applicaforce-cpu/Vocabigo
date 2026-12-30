@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "I'll",
+"start": 0.0,
+"end": 0.255
+},
+{
+"text": "never",
+"start": 0.255,
+"end": 0.574
+},
+{
+"text": "forget",
+"start": 0.574,
+"end": 0.957
+},
+{
+"text": "boşluk",
+"start": 1.077,
+"end": 1.437
+},
+{
+"text": "the",
+"start": 1.696,
+"end": 1.929
+},
+{
+"text": "queen.",
+"start": 1.929,
+"end": 2.318
+},
+{
+"text": "Sen",
+"start": 2.438,
+"end": 2.818
+},
+{
+"text": "de",
+"start": 2.818,
+"end": 2.978
+},
+{
+"text": "dene.",
+"start": 2.978,
+"end": 3.118
+}
+]
+}

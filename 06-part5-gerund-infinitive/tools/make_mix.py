@@ -1,4 +1,4 @@
-"""Part 5 ses karışımı: ElevenLabs seslendirme + uygulamanın kendi sesleri (Gerund / Infinitive testi) + "Sen de dene" sayaç tıkları.
+"""Part 5 ses karışımı: Google TTS (tr-TR-Chirp3-HD-Puck) seslendirme + uygulamanın kendi sesleri (Gerund / Infinitive testi) + "Sen de dene" sayaç tıkları.
 
 Oyun sesleri VocaBigo audio modülündeki Web Audio tasarımının aynısıdır:
 doğru şık (r: 523→659→784 Hz süzülme), yaprak atlama (x: arpej), suya düşme (s: üçgen ton + su sıçraması),
