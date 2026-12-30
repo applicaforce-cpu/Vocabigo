@@ -751,6 +751,8 @@ function loadLevel(i){ pkEl.style.display='none'; lvEl.style.display='none'; set
   best=lb[i]||0; CUR=Object.assign({},getLevel(i).D); { const f=Math.min(fails[i]||0,4); if(f>=2){ CUR.cap=Math.min(0.6,CUR.cap+0.06*f); if(CUR.desc>0) CUR.desc*=1+0.1*f; CUR.speed*=1-0.02*f; } } CUR.pw+=hasPk('wide')?1:0; if(hasPk('cool')) CUR.maxHeat*=0.88; PIPE.base=CUR.pw; lostN=0; PIPE.w=PIPE.base; slowT=0; wideT=0; caps=[]; texts=[]; RULES=new Set(CUR.rules); HOLE=RULES.has('hole')?getLevel(i).hole:null; STRIPS=RULES.has('strip')?getLevel(i).strips:[]; lavas=[]; lavaT=4; regrows=[]; shrinkT=0; iceV=0; { const nm=[...RULES].map(k=>RULE_LABEL[k][0]+' '+RULE_LABEL[k][1]).join(' + '); if(nm) texts.push({x:NX/2,y:NY*0.34,t:2.6,s:nm}); } score=0; combo=0; trauma=0; paused=false;
   coins=[]; CUR.medals=(i>=115&&i<1000); aimA=0; capsMade=0; fireMade=CUR.fireLast?1:0; pipe.x=(NX-PIPE.w)/2; pipe.v=0; pipe.sq=0; resetBall(); setHud(); hideMsg(); state='play';
 }
+// +1: sahaya yeni bir top ekler; yedek top (yanılma hakkı) sayısına dokunmaz
+function extraBall(tx,ty){ if(orbs.length>=8) return false; const a=(Math.random()-0.5)*0.7, sp=CUR.speed; orbs.push(newOrb(false,pipe.x+PIPE.w/2,PIPE.top-BALL.r-0.2,Math.sin(a)*sp,-Math.cos(a)*sp)); texts.push({x:tx,y:ty,t:1,s:'+1 ball'}); return true; }
 function resetBall(){  orbs=[newOrb(true,pipe.x+PIPE.w/2,PIPE.top-BALL.r-0.01)]; combo=0; }
 function launch(){
   if(state!=='play'||paused) return;
@@ -889,7 +891,7 @@ function damage(cx,cy,force){
     const gain=orig===7?0:orig*10*Math.max(1,Math.floor(combo/3)+1); score+=gain;
     burst(cx+0.5,cy+0.5,hard?18:8,isBomb?'#FFB300':(fc[cy][cx]||brickColor(cy,orig)));
     if(combo>=5&&combo%5===0){ comboPop=1; flashA=Math.max(flashA,0.2); addTrauma(0.25); burst(cx+0.5,cy+0.5,26,TH.acc2); sfx.combo(); vibrate(30); }
-    if(hard){ if(spare<MAX_SPARE){ spare++; texts.push({x:cx+0.5,y:cy-1,t:1,s:'+1 ●'}); } else { score+=500; texts.push({x:cx+0.5,y:cy-1,t:1,s:'MAX +500'}); } sfx.bonus(); addTrauma(0.35); freezeUntil=performance.now()+55; vibrate(25); }
+    if(hard){ if(!extraBall(cx+0.5,cy-1)){ score+=500; texts.push({x:cx+0.5,y:cy-1,t:1,s:'MAX +500'}); } sfx.bonus(); addTrauma(0.35); freezeUntil=performance.now()+55; vibrate(25); }
     else if(!isBomb){ sfx.break(combo); addTrauma(0.1); }
     if(CUR.medals&&orig<7){ const r=Math.random(); const k=r<0.015?'G':r<0.055?'Sv':r<0.16?'B':null; if(k) coins.push({x:cx+0.5,y:cy+0.5,k,ph:Math.random()*6}); }
     if(!CUR.cannon&&orig>=2&&orig<7&&(orig===3||Math.random()<CUR.cap)){ const ks=['W','W','S','S','M','M','L','L','P','P','F']; let k=ks[(Math.random()*ks.length)|0]; if(k==='F'){ if(fireMade>=1) k='M'; else fireMade++; } capsMade++; caps.push({x:cx+0.5,y:cy+0.5,k}); }
@@ -1036,7 +1038,7 @@ function step(dt){
       else if(c.k==='S') slowT=4;
       else if(c.k==='L') laserT=3;
       else if(c.k==='F') fireT=2.5;
-      else if(c.k==='P'){ if(spare<MAX_SPARE){ spare++; texts.push({x:c.x,y:PIPE.top-2,t:1,s:'+1 ●'}); setHud(); } else { score+=500; texts.push({x:c.x,y:PIPE.top-2,t:1,s:'MAX +500'}); } sfx.bonus(); }
+      else if(c.k==='P'){ if(!extraBall(c.x,PIPE.top-2)){ score+=500; texts.push({x:c.x,y:PIPE.top-2,t:1,s:'MAX +500'}); } sfx.bonus(); }
       else if(c.k==='M'){ const src=orbs.find(o=>!o.on); if(src&&orbs.length<5){ for(let j=-1;j<=1;j+=2){ const sp=Math.hypot(src.vx,src.vy), a=j*0.4; orbs.push(newOrb(false,src.x,src.y,Math.sin(a)*sp+src.vx*0.2,-Math.abs(Math.cos(a)*sp),src.m)); } } }
     }
   }
