@@ -1,0 +1,64 @@
+{
+"words": [
+{
+"text": "Önce",
+"start": 0.0,
+"end": 0.3
+},
+{
+"text": "yönü",
+"start": 0.3,
+"end": 0.62
+},
+{
+"text": "bul.",
+"start": 0.62,
+"end": 0.78
+},
+{
+"text": "Sonra",
+"start": 1.04,
+"end": 1.44
+},
+{
+"text": "seçeneği",
+"start": 1.44,
+"end": 2.02
+},
+{
+"text": "işaretle.",
+"start": 2.02,
+"end": 2.68
+},
+{
+"text": "Hangi",
+"start": 3.04,
+"end": 3.44
+},
+{
+"text": "bağlaç",
+"start": 3.44,
+"end": 3.82
+},
+{
+"text": "sende",
+"start": 3.82,
+"end": 4.12
+},
+{
+"text": "karışıyor,",
+"start": 4.12,
+"end": 4.62
+},
+{
+"text": "yoruma",
+"start": 4.78,
+"end": 5.14
+},
+{
+"text": "yaz.",
+"start": 5.14,
+"end": 5.34
+}
+]
+}
