@@ -3,52 +3,52 @@
 {
 "text": "Ters",
 "start": 0.0,
-"end": 0.2
+"end": 0.24
 },
 {
 "text": "köşe",
-"start": 0.2,
-"end": 0.54
+"start": 0.24,
+"end": 0.6
 },
 {
 "text": "şu:",
-"start": 0.54,
-"end": 0.66
+"start": 0.6,
+"end": 0.76
 },
 {
 "text": "yukarı",
-"start": 1.06,
-"end": 1.3
+"start": 1.1,
+"end": 1.38
 },
 {
 "text": "çıkaran",
-"start": 1.3,
-"end": 1.64
+"start": 1.38,
+"end": 1.78
 },
 {
 "text": "hız",
-"start": 1.64,
-"end": 1.9
+"start": 1.78,
+"end": 2.12
 },
 {
 "text": "değil,",
-"start": 1.9,
-"end": 2.08
+"start": 2.12,
+"end": 2.32
 },
 {
 "text": "kelimeyi",
-"start": 2.4,
-"end": 2.76
-},
-{
-"text": "gerçekten",
-"start": 2.76,
+"start": 2.64,
 "end": 3.08
 },
 {
-"text": "tanımak.",
+"text": "gerçekten",
 "start": 3.08,
-"end": 3.68
+"end": 3.46
+},
+{
+"text": "tanımak.",
+"start": 3.46,
+"end": 4.14
 }
 ]
 }
