@@ -3,52 +3,52 @@
 {
 "text": "Bu",
 "start": 0.0,
-"end": 0.1
+"end": 0.16
 },
 {
 "text": "ayrımı",
-"start": 0.1,
-"end": 0.44
+"start": 0.16,
+"end": 0.6
 },
 {
 "text": "zihnine",
-"start": 0.44,
-"end": 0.82
+"start": 0.6,
+"end": 1.08
 },
 {
 "text": "kazımak",
-"start": 0.82,
-"end": 1.2
+"start": 1.08,
+"end": 1.5
 },
 {
 "text": "için",
-"start": 1.2,
-"end": 1.4
+"start": 1.5,
+"end": 1.74
 },
 {
-"text": "kaydet,",
-"start": 1.4,
-"end": 1.78
+"text": "kaydet.",
+"start": 1.74,
+"end": 2.2
 },
 {
 "text": "Vokabigo'da",
-"start": 1.96,
-"end": 2.52
+"start": 2.6,
+"end": 3.46
 },
 {
 "text": "kendi",
-"start": 2.52,
-"end": 2.74
+"start": 3.46,
+"end": 3.66
 },
 {
 "text": "hızında",
-"start": 2.74,
-"end": 3.18
+"start": 3.66,
+"end": 4.24
 },
 {
-"text": "pekiştir!",
-"start": 3.18,
-"end": 3.62
+"text": "pekiştir.",
+"start": 4.24,
+"end": 4.78
 }
 ]
 }

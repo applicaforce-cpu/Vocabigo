@@ -21,10 +21,10 @@ def wt(k, w, d=0.0, n=0, which="start"):
 
 # sahne anları (kelime zamanlarından)
 S = {
-    "title": pl["t01"], "pair": wt("t01", "Edvörs", -0.1),
+    "title": pl["t01"], "pair": wt("t01", "adverse", -0.1),
     "adv": pl["t02"], "dmark": wt("t02", "D", -0.05), "dusman": wt("t02", "Düşmanı", -0.05), "olumsuz": wt("t02", "olumsuz", -0.05),
-    "advEx": wt("t03", "edvörs", -0.1),
-    "ave": pl["t04"] - 0.15, "isteksiz": wt("t04", "isteksiz", -0.05), "aveEx": wt("t04", "evörs", -0.1, 1),
+    "advEx": wt("t03", "adverse", -0.1),
+    "ave": pl["t04"] - 0.15, "isteksiz": wt("t04", "isteksiz", -0.05), "aveEx": wt("t04", "averse", -0.1, 1),
     "rule": pl["t05"] - 0.1, "ruleD": wt("t05", "D", -0.05), "ruleNo": wt("t05", "yoksa", -0.05),
     "save": wt("t06", "kaydet", -0.1), "brand": wt("t06", "Vokabigo", -0.1), "end": end,
 }
@@ -57,7 +57,7 @@ for i, v in enumerate(lv):
 
 # el hareketleri
 gest = [[wt("t01", "tüyo", -0.25), "both"], [wt("t02", "D", -0.2), "beatR"], [wt("t02", "Düşmanı", -0.2), "both"],
-        [wt("t03", "Mesela", 0.0), "beatL"], [wt("t04", "Diğeri", 0.0), "beatR"], [wt("t04", "evörs", -0.2, 1), "beatL"],
+        [wt("t03", "Mesela", 0.0), "beatL"], [wt("t04", "Diğeri", 0.0), "beatR"], [wt("t04", "averse", -0.2, 1), "beatL"],
         [wt("t05", "Yani", -0.1), "both"], [wt("t06", "kaydet", -0.25), "beatR"], [wt("t06", "Vokabigo", -0.1), "wave"]]
 
 T = {"S": S, "mouth": mouth, "gest": gest}
@@ -65,8 +65,7 @@ open("data/timing.js", "w").write("window.T = " + json.dumps(T, ensure_ascii=Fal
 json.dump(pl, open("data/place.json", "w"), indent=1)
 
 # altyazı: okunuşla yazılanlar doğru yazımla
-DISPLAY = {"Edvörs": "Adverse", "Evörs.": "Averse.", "Evörs": "Averse", "edvörs": "adverse", "uedır:": "weather:", "evörs": "averse",
-           "tu": "to", "Vokabigo'da": "Vocabigo'da", "Düşmanı": "Düşmanı"}
+DISPLAY = {"Vokabigo'da": "Vocabigo'da"}  # seslendirmede fonetik yazım, altyazıda doğru yazım
 chunks = []
 for k in KEYS:
     cur = []; words = al(k)

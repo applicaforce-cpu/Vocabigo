@@ -25,7 +25,7 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i
 def wt(k, w, d=0.0, n=0):
     xs = [x for x in al(k) if x["text"].lower().startswith(w.lower())]
     return round(pl[k] + xs[n]["start"] + d, 3)
-S = {"tuzak": wt("s01", "tuzağına", -0.05), "pair": wt("s01", "inhirınt", -0.05),
+S = {"tuzak": wt("s01", "tuzağına", -0.05), "pair": wt("s01", "inherent", -0.05),
      "phone": pl["s02"] - 0.05, "notes": wt("s02", "aynı", -0.05), "neq": wt("s02", "bambaşka", -0.05),
      "p1": pl["p1"], "e1": pl["e1"] - 0.1, "e1End": pl["e1"] + dur("e1") + 0.5,
      "p2": pl["p2"], "e2": pl["e2"] - 0.1, "e2End": pl["s05"] + dur("s05") + 0.2,
@@ -66,7 +66,7 @@ T = {"S": S, "mouth": mouth, "gest": gest}
 open("data/timing.js", "w").write("window.T = " + json.dumps(T, ensure_ascii=False) + ";\n")
 
 # altyazı: anlatıcı satırları; İngilizce örnekler ekrandaki kartta yazılı
-DISPLAY = {"inhirınt": "inherent", "Vokabigo'da": "Vocabigo'da"}
+DISPLAY = {"Vokabigo'da": "Vocabigo'da"}
 chunks = []
 for k in sorted(NARR):
     if k == "s05": continue  # çevirisi örnek kartında yazılı
