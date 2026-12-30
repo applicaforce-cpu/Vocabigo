@@ -7,38 +7,38 @@
 },
 {
 "text": "aşama,",
-"start": 0.44,
-"end": 0.989
+"start": 0.42,
+"end": 0.8
 },
 {
 "text": "sesli",
-"start": 0.989,
-"end": 1.537
+"start": 1.04,
+"end": 1.44
 },
 {
 "text": "söyleme.",
-"start": 1.537,
-"end": 2.086
+"start": 1.44,
+"end": 1.9
 },
 {
 "text": "Önce",
-"start": 2.086,
-"end": 2.634
+"start": 2.3,
+"end": 2.82
 },
 {
 "text": "Vokabigo'dan",
-"start": 2.634,
-"end": 3.183
+"start": 2.82,
+"end": 3.6
 },
 {
 "text": "telaffuzu",
-"start": 3.183,
-"end": 3.731
+"start": 3.6,
+"end": 4.08
 },
 {
 "text": "dinliyorum.",
-"start": 3.731,
-"end": 4.28
+"start": 4.08,
+"end": 4.48
 }
 ]
 }

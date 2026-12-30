@@ -3,107 +3,77 @@
 {
 "text": "Bir.",
 "start": 0.0,
-"end": 0.16
+"end": 0.06
 },
 {
-"text": "Emınınt",
-"start": 0.56,
-"end": 0.88
+"text": "eminent",
+"start": 0.2,
+"end": 0.776
 },
 {
 "text": "ve",
-"start": 0.88,
-"end": 1.02
+"start": 0.896,
+"end": 0.956
 },
 {
-"text": "İminınt.",
-"start": 1.02,
-"end": 1.387
+"text": "imminent.",
+"start": 1.096,
+"end": 1.729
 },
 {
-"text": "Emınınt",
-"start": 1.387,
-"end": 1.753
-},
-{
-"text": ",",
-"start": 1.753,
-"end": 2.12
+"text": "eminent,",
+"start": 1.849,
+"end": 2.448
 },
 {
 "text": "E",
-"start": 2.12,
-"end": 2.26
+"start": 2.568,
+"end": 2.688
 },
 {
 "text": "ile:",
-"start": 2.26,
-"end": 2.48
+"start": 2.688,
+"end": 2.988
 },
 {
-"text": "Eşsiz,",
-"start": 2.48,
-"end": 3.1
+"text": "eşsiz,",
+"start": 2.988,
+"end": 3.928
 },
 {
-"text": "seçkin",
-"start": 3.1,
-"end": 3.58
+"text": "seçkin.",
+"start": 3.928,
+"end": 4.628
 },
 {
-"text": "demek.",
-"start": 3.58,
-"end": 3.78
-},
-{
-"text": "İminınt",
-"start": 4.14,
-"end": 4.36
-},
-{
-"text": ",",
-"start": 4.36,
-"end": 4.58
+"text": "imminent,",
+"start": 4.868,
+"end": 5.501
 },
 {
 "text": "İ",
-"start": 4.58,
-"end": 4.8
+"start": 5.621,
+"end": 5.781
 },
 {
 "text": "ile:",
-"start": 4.8,
-"end": 5.06
+"start": 5.781,
+"end": 6.021
 },
 {
-"text": "İşte",
-"start": 5.06,
-"end": 5.44
+"text": "işte",
+"start": 6.461,
+"end": 6.641
 },
 {
-"text": "geliyor!",
-"start": 5.44,
-"end": 5.8
-},
-{
-"text": "Yani",
-"start": 6.2,
-"end": 6.48
-},
-{
-"text": "eli",
-"start": 6.48,
-"end": 6.72
-},
-{
-"text": "kulağında,",
-"start": 6.72,
-"end": 7.24
+"text": "geliyor,",
+"start": 6.641,
+"end": 7.081
 },
 {
 "text": "yaklaşan.",
-"start": 7.24,
-"end": 7.94
+"start": 7.381,
+"end": 7.901
 }
 ]
 }

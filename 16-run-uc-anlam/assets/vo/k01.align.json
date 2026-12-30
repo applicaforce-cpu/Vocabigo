@@ -3,87 +3,87 @@
 {
 "text": "Run,",
 "start": 0.0,
-"end": 0.557
+"end": 0.482
 },
 {
 "text": "sana",
-"start": 0.587,
-"end": 0.727
+"start": 0.602,
+"end": 0.822
 },
 {
 "text": "sadece",
-"start": 0.727,
-"end": 1.007
+"start": 0.822,
+"end": 1.182
 },
 {
 "text": "koşmak",
-"start": 1.007,
-"end": 1.487
+"start": 1.182,
+"end": 1.682
 },
 {
 "text": "gibi",
-"start": 1.487,
-"end": 1.647
+"start": 1.682,
+"end": 1.862
 },
 {
 "text": "geliyor,",
-"start": 1.647,
-"end": 1.887
+"start": 1.862,
+"end": 2.202
 },
 {
 "text": "değil",
-"start": 1.887,
-"end": 1.887
+"start": 2.202,
+"end": 2.402
 },
 {
 "text": "mi?",
-"start": 1.887,
-"end": 2.247
+"start": 2.402,
+"end": 2.562
 },
 {
-"text": "Yanılıyorsun!",
-"start": 2.371,
-"end": 2.971
+"text": "Yanılıyorsun.",
+"start": 2.803,
+"end": 3.483
 },
 {
 "text": "Bak",
-"start": 3.201,
-"end": 3.401
+"start": 3.778,
+"end": 3.878
 },
 {
 "text": "şimdi,",
-"start": 3.401,
-"end": 3.641
+"start": 3.878,
+"end": 4.158
 },
 {
 "text": "tek",
-"start": 3.641,
-"end": 4.201
+"start": 4.158,
+"end": 4.918
 },
 {
 "text": "kelimeyle",
-"start": 4.201,
-"end": 4.841
+"start": 4.918,
+"end": 5.558
 },
 {
 "text": "üç",
-"start": 4.841,
-"end": 5.041
+"start": 5.558,
+"end": 5.778
 },
 {
 "text": "farklı",
-"start": 5.041,
-"end": 5.401
+"start": 5.778,
+"end": 6.138
 },
 {
 "text": "anlam",
-"start": 5.401,
-"end": 5.801
+"start": 6.138,
+"end": 6.398
 },
 {
-"text": "öğreteceğim!",
-"start": 5.801,
-"end": 6.261
+"text": "öğreteceğim.",
+"start": 6.398,
+"end": 7.038
 }
 ]
 }

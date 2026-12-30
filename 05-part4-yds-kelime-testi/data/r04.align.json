@@ -1,1 +1,19 @@
-{"characters":[{"text":"H","start":0.06,"end":0.12},{"text":"i","start":0.12,"end":0.16},{"text":"e","start":0.16,"end":0.24},{"text":"r","start":0.24,"end":0.3},{"text":"a","start":0.3,"end":0.34},{"text":"r","start":0.34,"end":0.38},{"text":"c","start":0.38,"end":0.44},{"text":"h","start":0.44,"end":0.52},{"text":"y","start":0.54,"end":0.62},{"text":"?","start":0.62,"end":0.62},{"text":" ","start":0.62,"end":0.62},{"text":"H","start":1.7,"end":1.74},{"text":"i","start":1.74,"end":1.8},{"text":"y","start":1.8,"end":1.84},{"text":"e","start":1.84,"end":1.9},{"text":"r","start":1.9,"end":1.96},{"text":"a","start":1.96,"end":2.02},{"text":"r","start":2.02,"end":2.14},{"text":"ş","start":2.14,"end":2.18},{"text":"i","start":2.18,"end":2.32},{"text":"!","start":2.32,"end":2.32},{"text":" ","start":2.32,"end":2.32},{"text":"K","start":3.08,"end":3.12},{"text":"o","start":3.12,"end":3.18},{"text":"l","start":3.18,"end":3.22},{"text":"a","start":3.26,"end":3.3},{"text":"y","start":3.3,"end":3.4},{"text":"m","start":3.4,"end":3.42},{"text":"ı","start":3.42,"end":3.56},{"text":"ş","start":3.56,"end":3.66},{"text":".","start":3.66,"end":3.66}],"words":[{"text":"Hierarchy?","start":0.06,"end":0.62,"loss":0.7904075622558594},{"text":" ","start":0.62,"end":0.621,"loss":0.9187412261962891},{"text":"Hiyerarşi!","start":1.7,"end":2.32,"loss":0.6490169525146484},{"text":" ","start":2.32,"end":2.3209999999999997,"loss":1.893533706665039},{"text":"Kolaymış.","start":3.08,"end":3.66,"loss":0.7194400363498263}],"loss":0.7639187228295111}
+{
+"words": [
+{
+"text": "Hierarchy?",
+"start": 0.0,
+"end": 0.76
+},
+{
+"text": "Hiyerarşi.",
+"start": 0.88,
+"end": 1.54
+},
+{
+"text": "Kolaymış.",
+"start": 1.98,
+"end": 2.54
+}
+]
+}

@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "Hayır",
+"start": 0.0,
+"end": 0.2
+},
+{
+"text": "ya.",
+"start": 0.2,
+"end": 0.5
+},
+{
+"text": "Cevap",
+"start": 0.88,
+"end": 1.36
+},
+{
+"text": "to",
+"start": 1.505,
+"end": 1.685
+},
+{
+"text": "smoke.",
+"start": 1.685,
+"end": 2.136
+},
+{
+"text": "Sigara",
+"start": 2.256,
+"end": 2.696
+},
+{
+"text": "içmek",
+"start": 2.696,
+"end": 3.036
+},
+{
+"text": "için",
+"start": 3.036,
+"end": 3.316
+},
+{
+"text": "durmuş.",
+"start": 3.316,
+"end": 3.716
+}
+]
+}

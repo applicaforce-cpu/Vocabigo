@@ -1,1 +1,24 @@
-{"characters":[{"text":"R","start":0.04,"end":0.08},{"text":"e","start":0.08,"end":0.18},{"text":"g","start":0.18,"end":0.28},{"text":"i","start":0.28,"end":0.38},{"text":"m","start":0.38,"end":0.42},{"text":"e","start":0.5,"end":0.58},{"text":".","start":0.58,"end":0.58},{"text":".","start":0.58,"end":0.58},{"text":".","start":0.58,"end":0.58},{"text":" ","start":0.58,"end":0.58},{"text":"r","start":1.18,"end":1.2},{"text":"e","start":1.2,"end":1.32},{"text":"j","start":1.32,"end":1.44},{"text":"i","start":1.44,"end":1.56},{"text":"m","start":1.56,"end":1.7},{"text":"!","start":1.7,"end":1.7},{"text":" ","start":1.7,"end":1.74},{"text":"B","start":3.14,"end":3.18},{"text":"u","start":3.18,"end":3.34},{"text":" ","start":3.34,"end":3.78},{"text":"b","start":3.78,"end":3.82},{"text":"e","start":3.82,"end":3.9},{"text":"d","start":3.92,"end":4.0},{"text":"a","start":4.0,"end":4.08},{"text":"v","start":4.08,"end":4.16},{"text":"a","start":4.16,"end":4.3},{"text":".","start":4.3,"end":4.3}],"words":[{"text":"Regime...","start":0.04,"end":0.58,"loss":0.7636901007758247},{"text":" ","start":0.58,"end":0.581,"loss":2.721843719482422},{"text":"rejim!","start":1.18,"end":1.7,"loss":0.7882035573323568},{"text":" ","start":1.7,"end":1.74,"loss":1.2901744842529297},{"text":"Bu","start":3.14,"end":3.34,"loss":0.6322727203369141},{"text":" ","start":3.34,"end":3.78,"loss":0.5388374328613281},{"text":"bedava.","start":3.78,"end":4.3,"loss":0.7369343893868583}],"loss":0.8361620019983362}
+{
+"words": [
+{
+"text": "Regime...",
+"start": 0.0,
+"end": 0.685
+},
+{
+"text": "rejim.",
+"start": 0.805,
+"end": 1.185
+},
+{
+"text": "Bu",
+"start": 1.585,
+"end": 1.765
+},
+{
+"text": "bedava.",
+"start": 1.765,
+"end": 2.165
+}
+]
+}

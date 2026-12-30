@@ -3,52 +3,52 @@
 {
 "text": "Son",
 "start": 0.0,
-"end": 0.393
+"end": 0.22
 },
 {
 "text": "aşama,",
-"start": 0.393,
-"end": 0.787
+"start": 0.22,
+"end": 0.6
 },
 {
 "text": "yazma.",
-"start": 0.787,
-"end": 1.18
+"start": 0.6,
+"end": 1.26
 },
 {
-"text": "Dabılyu,",
-"start": 1.44,
-"end": 2.19
+"text": "W,",
+"start": 1.495,
+"end": 2.03
 },
 {
-"text": "eyç,",
-"start": 2.19,
-"end": 2.94
+"text": "H,",
+"start": 2.15,
+"end": 3.169
 },
 {
-"text": "i,",
-"start": 3.28,
-"end": 3.6
+"text": "E,",
+"start": 3.289,
+"end": 3.919
 },
 {
-"text": "ar,",
-"start": 3.9,
-"end": 4.08
+"text": "R,",
+"start": 4.039,
+"end": 4.508
 },
 {
-"text": "i,",
-"start": 4.42,
-"end": 4.56
+"text": "E,",
+"start": 4.628,
+"end": 5.082
 },
 {
-"text": "ey,",
-"start": 4.82,
-"end": 5.09
+"text": "A,",
+"start": 5.202,
+"end": 5.512
 },
 {
-"text": "es.",
-"start": 5.09,
-"end": 5.36
+"text": "S.",
+"start": 5.632,
+"end": 6.154
 }
 ]
 }

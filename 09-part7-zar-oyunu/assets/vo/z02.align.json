@@ -3,37 +3,37 @@
 {
 "text": "Bağlaç",
 "start": 0.0,
-"end": 0.27
+"end": 0.48
 },
 {
 "text": "ve",
-"start": 0.27,
-"end": 0.54
+"start": 0.48,
+"end": 0.6
 },
 {
 "text": "Bi",
-"start": 0.54,
-"end": 0.74
+"start": 0.6,
+"end": 1.01
 },
 {
 "text": "iki",
-"start": 0.74,
-"end": 0.94
+"start": 1.01,
+"end": 1.42
 },
 {
 "text": "geldi.",
-"start": 0.94,
-"end": 1.547
+"start": 1.42,
+"end": 1.74
 },
 {
 "text": "Kelimemiz:",
-"start": 1.547,
-"end": 2.153
+"start": 2.6,
+"end": 3.6
 },
 {
-"text": "verez.",
-"start": 2.153,
-"end": 2.76
+"text": "whereas.",
+"start": 3.848,
+"end": 4.681
 }
 ]
 }

@@ -80,6 +80,8 @@ affect, effect, lie, lay, principle, principal (37 - Karışan çiftler 2, bonus
 phrasal verb, break, break out, break down, break up, break through (39 - Phrasal verb break, bonus)
 inflation, recession, deficit, surplus (40 - Ekonomi kelimeleri, Konuya özel seri 1)
 
+however, therefore, moreover, nevertheless (45 - Cümleyi değiştiren bağlaç, bonus)
+
 ## Konuya özel seri (kelime ezberleme)
 Her video tek bir konunun (ekonomi, küresel ısınma…) 4 kelimesini küçük bir hikâye olarak anlatır. Kanca haber değil SINAV temellidir (bu kelimeler haberde değil YDS/YÖKDİL okuma parçalarında çıkar). Sayı/istatistik yok, yalnızca kavram. Kapanış: konuya özel yorum çağrısı + kaydet + Vokabigo'yu indir.
 | # | Konu | Kelimeler | Durum |
@@ -88,10 +90,14 @@ Her video tek bir konunun (ekonomi, küresel ısınma…) 4 kelimesini küçük 
 | 2 | Küresel ısınma | emission, greenhouse, drought, renewable | yapıldı (41-kuresel-isinma) |
 | 3 | Sağlık | symptom, diagnose, chronic, contagious | yapıldı (42-saglik-kelimeleri) |
 | 4 | Bilim | hypothesis, phenomenon, evidence, conduct | yapıldı (43-bilim-kelimeleri) |
-| 5 | (sıradaki konu: eğitim, teknoloji vb.) | | bekliyor |
+| 5 | Psikoloji | perception, anxiety, motivation, cognitive | yapıldı (44-psikoloji-kelimeleri) |
+| 6 | Eğitim | curriculum, literacy, assessment, scholarship | yapıldı (46-egitim-kelimeleri) |
+| 7 | (sıradaki konu: teknoloji vb.) | | bekliyor |
 emission, greenhouse, drought, renewable (41 - Küresel ısınma kelimeleri, Konuya özel seri 2)
 symptom, diagnose, chronic, contagious (42 - Sağlık kelimeleri, Konuya özel seri 3)
 hypothesis, phenomenon, evidence, conduct (43 - Bilim kelimeleri, Konuya özel seri 4)
+perception, anxiety, motivation, cognitive (44 - Psikoloji kelimeleri, Konuya özel seri 5)
+curriculum, literacy, assessment, scholarship (46 - Eğitim kelimeleri, Konuya özel seri 6)
 
 ## Ses kuralı (kullanıcı geri bildirimi, 25 Ara)
 - "ama/fakat" ile bağlanan karşıt cümleleri İKİ cümleye böl ("…tanıyorsun. Ama anlamını hatırlayamıyorsun."): tek cümlede TTS son kelimeyi "devam edecek" gibi okuyor. Kullanıcı bu okunuşu seçti.

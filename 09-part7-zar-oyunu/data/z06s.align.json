@@ -3,22 +3,22 @@
 {
 "text": "Şimdi",
 "start": 0.0,
-"end": 0.353
+"end": 0.16
 },
 {
 "text": "ben",
-"start": 0.353,
-"end": 0.707
+"start": 0.16,
+"end": 0.38
 },
 {
 "text": "söylüyorum:",
-"start": 0.707,
-"end": 1.06
+"start": 0.38,
+"end": 0.86
 },
 {
-"text": "Verez!",
-"start": 1.06,
-"end": 1.675
+"text": "whereas.",
+"start": 1.103,
+"end": 1.663
 }
 ]
 }

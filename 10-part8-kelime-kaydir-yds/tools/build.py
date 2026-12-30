@@ -28,6 +28,8 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i
 CARDS = [("subject to", "tabi olmak"), ("adversely affect", "olumsuz etkilemek"), ("arise", "ortaya çıkmak"),
          ("comprehensive", "kapsamlı"), ("absorb", "emmek, özümsemek"), ("accordingly", "buna göre")]
 hw = al("h01")
+if [w["text"] for w in hw[:3]] == ["Ye", "De", "Se"]:  # seslendirmede "Ye De Se", ekranda YDS
+    hw = [{"text": "YDS", "start": hw[0]["start"], "end": hw[2]["end"]}] + hw[3:]
 cards = []
 for i, (w, m) in enumerate(CARDS):
     sw = next((t, n) for t, n in ev if n.startswith("swipe:") and n.endswith(":" + w))
