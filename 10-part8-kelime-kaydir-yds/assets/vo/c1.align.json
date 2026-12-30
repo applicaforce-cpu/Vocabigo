@@ -3,32 +3,32 @@
 {
 "text": "Tabi",
 "start": 0.0,
-"end": 0.26
+"end": 0.34
 },
 {
 "text": "olmak,",
-"start": 0.26,
-"end": 0.52
+"start": 0.34,
+"end": 0.64
 },
 {
 "text": "maruz",
-"start": 0.78,
-"end": 1.06
+"start": 1.04,
+"end": 1.34
 },
 {
 "text": "kalmak.",
-"start": 1.06,
-"end": 1.48
+"start": 1.34,
+"end": 1.8
 },
 {
 "text": "Biliyorum,",
-"start": 1.68,
-"end": 2.2
+"start": 1.94,
+"end": 2.44
 },
 {
-"text": "sağa!",
-"start": 2.42,
-"end": 2.74
+"text": "sağa.",
+"start": 2.44,
+"end": 2.94
 }
 ]
 }

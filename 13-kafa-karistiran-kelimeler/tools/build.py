@@ -29,10 +29,10 @@ def wt(k, w, n=0, d=0.0):
 
 # çift başına sahne anları: show = kelime kartı, chip = ipucu, mean = anlam
 ANCH = {
-    "k02": dict(aShow=("Emınınt", 0), aChip=("E", 0), aMean=("seçkin", 0), bShow=("İminınt", 0), bChip=("İ", 0), bMean=("yaklaşan", 0)),
-    "k03": dict(aShow=("Sensıbıl", 0), aChip=("sens", 0), aMean=("mantıklı", 0), bShow=("Sensıtiv", 0), bChip=("hisleri", 0), bMean=("hassas", 0)),
-    "k04": dict(aShow=("prinsipıl", 0), aChip=("pal", 0), aMean=("müdür", 0), bShow=("prinsipıl", 1), bChip=("le", 0), bMean=("ilke", 0)),
-    "k05": dict(aShow=("komplımınt", 0), aChip=("E", 0), aMean=("eklenen", 0), bShow=("komplımınt", 1), bChip=("İ", 0), bMean=("iltifat", 0)),
+    "k02": dict(aShow=("eminent", 0), aChip=("E", 0), aMean=("seçkin", 0), bShow=("imminent", 0), bChip=("İ", 0), bMean=("yaklaşan", 0)),
+    "k03": dict(aShow=("sensible", 0), aChip=("sens", 0), aMean=("mantıklı", 0), bShow=("sensitive", 0), bChip=("hisleri", 0), bMean=("hassas", 0)),
+    "k04": dict(aShow=("principal", 0), aChip=("pal", 0), aMean=("müdür", 0), bShow=("principle", 0), bChip=("le", 0), bMean=("ilke", 0)),
+    "k05": dict(aShow=("complement", 0), aChip=("E", 0), aMean=("eklenen", 0), bShow=("compliment", 0), bChip=("İ", 0), bMean=("iltifat", 0)),
 }
 S = {"hook": pl["k01"], "hookPair": wt("k01", "kelime", 0, -0.1), "end": end}
 P = []
@@ -83,16 +83,13 @@ gest = g2
 open("data/timing.js", "w").write("window.T = " + json.dumps({"S": S, "mouth": mouth, "gest": gest}, ensure_ascii=False) + ";\n")
 json.dump(pl, open("data/place.json", "w"), indent=1)
 
-# altyazı: okunuşla yazılanlar doğru yazımla (sıraya göre ezmeler)
-GEN = {"emınınt": "Eminent", "iminınt": "Imminent", "sensıbıl": "Sensible", "sensıtiv": "Sensitive", "vokabigo": "Vocabigo", "rule": "rule"}
-POS = {("k04", "prinsipıl", 0): "Principal", ("k04", "prinsipıl", 1): "principle", ("k04", "prinsipal", 0): "Principal", ("k04", "prinsipıl", 2): "Principle",
-       ("k05", "komplımınt", 0): "Complement", ("k05", "komplımınt", 1): "compliment", ("k05", "komplımınt", 2): "complement", ("k05", "komplımınt", 3): "compliment"}
+# altyazı: ses metni doğru yazımla olduğundan yalnızca büyük harf ve marka adı düzeltilir
+CAP = {"eminent": "Eminent", "imminent": "Imminent", "sensible": "Sensible", "sensitive": "Sensitive", "principal": "Principal",
+       "principle": "Principle", "complement": "Complement", "compliment": "Compliment"}
 def disp(k, w, seen):
-    key = trl(w["text"]); n = seen.get(key, 0); seen[key] = n + 1
-    txt = w["text"]; pun = re.search(r"[^\wçğıöşü']+$", txt); pun = pun.group(0) if pun else ""
-    name = POS.get((k, key, n)) or GEN.get(key.replace("'", "")) or (GEN.get(key[:8]) if key.startswith("vokabigo") else None)
+    key = trl(w["text"]); txt = w["text"]; pun = re.search(r"[^\wçğıöşü']+$", txt); pun = pun.group(0) if pun else ""
     if key.startswith("vokabigo"): return "Vocabigo'da" + pun
-    return (name + pun) if name else txt
+    return (CAP[key] + pun) if key in CAP else txt
 chunks = []
 for k in KEYS:
     cur = []; seen = {}; words = AL[k]
