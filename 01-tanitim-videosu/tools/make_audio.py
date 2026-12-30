@@ -1,6 +1,6 @@
-"""VocaBigo tanıtım videosu için müzik ve efektleri sentezler (telifsiz, deterministik).
+"""VocaBigo tanıtım videosu için müzik ve efektleri sentezler (telifsiz, deterministik). Sahne zamanları index.html ve tools/make_voice.py ile aynıdır.
 
-Çıktı: ../assets/audio/music.wav ve ../assets/audio/sfx.wav (44.1 kHz, stereo, 24 sn)
+Çıktı: ../assets/audio/music.wav ve ../assets/audio/sfx.wav (44.1 kHz, stereo, DUR sn)
 Kullanım: python3 tools/make_audio.py
 """
 import os
@@ -9,7 +9,9 @@ import wave
 import numpy as np
 
 SR = 44100
-DUR = 24.0
+DUR = 25.4
+# sahne başlangıçları (sn) — Puck seslendirmesine göre, index.html ile aynı
+S2, LOGO, CAP1, CAP2, CAP3, CAP4, CTA = 3.77, 6.47, 8.45, 13.53, 15.4, 18.06, 20.54
 N = int(SR * DUR)
 BPM = 120
 BEAT = 60 / BPM
@@ -171,12 +173,12 @@ prog = [
 arp_pat = [0, 1, 2, 1, 2, 1, 0, 2]  # sekizlik arpej
 
 bar = 0
-t0 = -0.4  # ölçüler 5.6 sn'deki logo vuruşuna hizalı (1.6 + 2k)
+t0 = LOGO - 8.0  # ölçüler logo vuruşuna hizalı (2 sn'lik ölçüler)
 while t0 < DUR - 0.01:
     root, chord = prog[bar % 4]
-    full = 5.5 <= t0 < 21.0
-    cta = t0 >= 21.0
-    intro = t0 < 3.4
+    full = LOGO - 0.1 <= t0 < CTA - 0.2
+    cta = t0 >= CTA - 0.2
+    intro = t0 < S2
 
     # pad: her zaman
     add(music, pad(chord, 2.0), t0, 0.7 if intro else 0.28)
@@ -212,32 +214,32 @@ while t0 < DUR - 0.01:
     t0 += 4 * BEAT
 
 # girişte yükselen ses, logoda vuruş, son akorda tını
-add(music, riser(2.2), 1.2, 0.5)  # 1.2–3.4 arası yükselen ses
-add(music, impact(), 5.6, 0.9)
-add(music, impact(), 21.2, 0.7)
-add(music, pad([60, 64, 67, 72], 1.5), 22.5, 0.4)
+add(music, riser(2.2), S2 - 2.2, 0.5)  # girişte yükselen ses
+add(music, impact(), LOGO, 0.9)
+add(music, impact(), CTA, 0.7)
+add(music, pad([60, 64, 67, 72], 1.5), CTA + 2.3, 0.4)
 
 # bitişte yumuşak sönüm
 fade = np.ones(N)
-fade[int(23.0 * SR) :] = np.linspace(1, 0, N - int(23.0 * SR))
+fade[int((DUR - 1.0) * SR) :] = np.linspace(1, 0, N - int((DUR - 1.0) * SR))
 music *= fade[:, None]
 
 # ---------------- efektler ----------------
 sfx = np.zeros((N, 2))
-for at in (3.35, 7.85, 12.3, 15.7, 18.9, 21.1):
+for at in (S2 - 0.1, CAP1 - 0.1, CAP2 - 0.1, CAP3 - 0.1, CAP4 - 0.1, CTA - 0.1):
     add(sfx, whoosh(0.45), at - 0.1, 0.55)
-add(sfx, whoosh(0.3, up=False), 4.28, 0.45)  # "sende" üstü çizilirken
-add(sfx, chime([523.25, 659.25, 783.99, 1046.5]), 5.95, 0.8)  # logo
-add(sfx, pop(700), 8.9, 0.8)  # sayaç rozeti
+add(sfx, whoosh(0.3, up=False), 4.48, 0.45)  # "sende" üstü çizilirken
+add(sfx, chime([523.25, 659.25, 783.99, 1046.5]), LOGO + 0.2, 0.8)  # logo
+add(sfx, pop(700), CAP1 + 0.85, 0.8)  # sayaç rozeti
 for i in range(16):  # sayaç tıkları
-    add(sfx, tick(), 9.0 + i * 0.1 * (1 + i * 0.04), 0.7)
-for at, f in ((12.9, 800), (13.15, 950), (13.4, 1100)):
+    add(sfx, tick(), CAP1 + 0.95 + i * 0.1 * (1 + i * 0.04), 0.7)
+for at, f in ((CAP2 + 0.4, 800), (CAP2 + 0.65, 950), (CAP2 + 0.9, 1100)):
     add(sfx, pop(f), at, 0.75)
-for at, f in ((16.3, 850), (16.7, 1000)):
+for at, f in ((CAP3 + 0.5, 850), (CAP3 + 0.9, 1000)):
     add(sfx, pop(f), at, 0.7)
-for at, f in ((19.3, 700), (19.5, 850), (19.7, 1000), (19.9, 1200)):
+for at, f in ((CAP4 + 0.34, 700), (CAP4 + 0.54, 850), (CAP4 + 0.74, 1000), (CAP4 + 0.94, 1200)):
     add(sfx, pop(f), at, 0.7)
-add(sfx, chime([587.33, 783.99, 987.77, 1174.66], step=0.09, last=0.45), 22.5, 0.8)  # buton
+add(sfx, chime([587.33, 783.99, 987.77, 1174.66], step=0.09, last=0.45), CTA + 2.96, 0.8)  # buton
 
 
 def write(path, x, peak_db=-1.0):

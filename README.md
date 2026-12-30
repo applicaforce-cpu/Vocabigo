@@ -8,7 +8,7 @@ Hazır videoların dosya adları üretim sırasına göre numaralıdır (01 Tan�
 
 - `uygulama-build/` — claude.ai artifact'ında yayınlanan uygulamanın derlenmiş (build) dosyaları. Kaynak kod değildir. Yerelde çalıştırmak için: `python3 -m http.server --directory uygulama-build` ve tarayıcıda `http://localhost:8000`.
   - Not: Yayınlanan sürümde Test, Defterim listesi, Oyunlar, Ligler, Arkadaşlar ve Tamamlama ekranlarının kod parçaları (`QuizScreen-CC_QBkmg.js` vb.) eksik; bu ekranlar açılmaz. `fonts/` klasörü sonradan eklendi (Plus Jakarta Sans, @fontsource).
-- `01-tanitim-videosu/` — [HyperFrames](https://hyperframes.heygen.com) ile hazırlanan dikey (1080x1920, 24 sn) Reels tanıtım videosu.
+- `01-tanitim-videosu/` — [HyperFrames](https://hyperframes.heygen.com) ile hazırlanan dikey (1080x1920, 25,4 sn) Reels tanıtım videosu. Ses: Google Chirp3-HD Puck (`TTS_GAP=0.12 python3 tools/tts_google.py 01-tanitim-videosu/data/lines.tsv 01-tanitim-videosu/assets/vo tr-TR-Chirp3-HD-Puck 1.06`, ardından klasörde `python3 tools/make_audio.py && python3 tools/make_voice.py`); sahneler kendi cümlesiyle hizalı, "Vokabigo" fonetik, ekranda VocaBigo.
   - Hazır video: `01-tanitim-videosu/01 - Tanıtım videosu.mp4`
   - Yeniden render: `cd 01-tanitim-videosu && npx hyperframes render -o "01 - Tanıtım videosu.mp4"`
 - `02-part1-kart-dagitim-oyunu/` — "Vocabigo ile kelime ezberliyoruz • Part 1": Kart Dağıtım Oyunu'nun gerçek oynanış kaydı (42,3 sn, 1080x1920), Google Cloud TTS seslendirmesi (Chirp3-HD Puck, hız 1.08, TTS_GAP=0.12; ElevenLabs lisans riski nedeniyle yeniden seslendirildi) ve kelime kelime altyazı.
