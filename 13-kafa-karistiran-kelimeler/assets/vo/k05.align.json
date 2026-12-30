@@ -3,97 +3,72 @@
 {
 "text": "Dört.",
 "start": 0.0,
-"end": 0.24
+"end": 0.26
 },
 {
-"text": "Komplımınt",
-"start": 0.62,
-"end": 1.08
+"text": "complement",
+"start": 0.516,
+"end": 1.061
 },
 {
 "text": "ve",
-"start": 1.08,
-"end": 1.22
+"start": 1.181,
+"end": 1.241
 },
 {
-"text": "komplımınt.",
-"start": 1.22,
-"end": 1.86
+"text": "compliment.",
+"start": 1.381,
+"end": 2.13
 },
 {
-"text": "Yine",
-"start": 2.04,
-"end": 2.26
-},
-{
-"text": "aynı",
-"start": 2.26,
-"end": 2.48
-},
-{
-"text": "okunuş!",
-"start": 2.48,
-"end": 2.96
+"text": "complement,",
+"start": 2.25,
+"end": 3.015
 },
 {
 "text": "E",
-"start": 3.18,
-"end": 3.32
+"start": 3.135,
+"end": 3.275
 },
 {
-"text": "ile",
-"start": 3.32,
-"end": 3.5
-},
-{
-"text": "komplımınt",
-"start": 3.5,
-"end": 3.83
-},
-{
-"text": ":",
-"start": 3.83,
-"end": 4.16
+"text": "ile:",
+"start": 3.275,
+"end": 3.515
 },
 {
 "text": "eklenen,",
-"start": 4.16,
-"end": 4.76
+"start": 3.515,
+"end": 4.335
 },
 {
 "text": "tamamlayan.",
-"start": 4.76,
-"end": 5.42
+"start": 4.335,
+"end": 5.375
+},
+{
+"text": "compliment,",
+"start": 5.595,
+"end": 6.177
 },
 {
 "text": "İ",
-"start": 5.68,
-"end": 5.88
+"start": 6.297,
+"end": 6.437
 },
 {
-"text": "ile",
-"start": 5.88,
-"end": 6.1
-},
-{
-"text": "komplımınt",
-"start": 6.1,
-"end": 6.43
-},
-{
-"text": ":",
-"start": 6.43,
-"end": 6.76
+"text": "ile:",
+"start": 6.437,
+"end": 6.717
 },
 {
 "text": "iltifat,",
-"start": 6.76,
-"end": 7.42
+"start": 6.717,
+"end": 7.717
 },
 {
 "text": "övgü.",
-"start": 7.42,
-"end": 7.8
+"start": 7.717,
+"end": 8.217
 }
 ]
 }

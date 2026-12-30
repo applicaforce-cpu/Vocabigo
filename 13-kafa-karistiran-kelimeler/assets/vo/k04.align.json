@@ -6,119 +6,84 @@
 "end": 0.16
 },
 {
-"text": "Prinsipıl",
-"start": 0.62,
-"end": 0.96
+"text": "principal",
+"start": 0.518,
+"end": 1.029
 },
 {
 "text": "ve",
-"start": 0.96,
-"end": 1.12
+"start": 1.149,
+"end": 1.309
 },
 {
-"text": "prinsipıl.",
-"start": 1.12,
-"end": 1.73
+"text": "principle.",
+"start": 1.596,
+"end": 2.159
 },
 {
-"text": "Okunuşu",
-"start": 1.73,
-"end": 2.34
-},
-{
-"text": "aynı,",
-"start": 2.34,
-"end": 2.56
-},
-{
-"text": "yazılışı",
-"start": 2.9,
-"end": 3.32
-},
-{
-"text": "farklı!",
-"start": 3.32,
-"end": 3.58
-},
-{
-"text": "Prinsipal",
-"start": 4.06,
-"end": 4.33
-},
-{
-"text": ",",
-"start": 4.33,
-"end": 4.6
+"text": "principal,",
+"start": 2.279,
+"end": 2.79
 },
 {
 "text": "içinde",
-"start": 4.6,
-"end": 4.76
+"start": 2.91,
+"end": 3.21
 },
 {
 "text": "pal",
-"start": 4.76,
-"end": 5.16
+"start": 3.21,
+"end": 3.45
 },
 {
 "text": "var:",
-"start": 5.16,
-"end": 5.38
+"start": 3.45,
+"end": 3.67
 },
 {
 "text": "arkadaş",
-"start": 5.6,
-"end": 5.88
+"start": 3.83,
+"end": 4.17
 },
 {
 "text": "gibi",
-"start": 5.88,
-"end": 6.14
+"start": 4.17,
+"end": 4.47
 },
 {
-"text": "müdür,",
-"start": 6.14,
-"end": 6.54
+"text": "müdür.",
+"start": 4.47,
+"end": 4.87
 },
 {
-"text": "asıl.",
-"start": 6.56,
-"end": 6.88
-},
-{
-"text": "Prinsipıl",
-"start": 7.22,
-"end": 7.49
-},
-{
-"text": ",",
-"start": 7.49,
-"end": 7.76
+"text": "principle,",
+"start": 5.111,
+"end": 5.691
 },
 {
 "text": "sonu",
-"start": 7.76,
-"end": 8.08
+"start": 5.811,
+"end": 6.111
 },
 {
 "text": "le:",
-"start": 8.08,
-"end": 8.2
+"start": 6.111,
+"end": 6.191
 },
 {
 "text": "rule",
-"start": 8.4,
-"end": 8.72
+"start": 6.437,
+"end": 6.933
 },
 {
 "text": "gibi,",
-"start": 8.72,
-"end": 8.84
+"start": 7.053,
+"end": 7.333
 },
 {
 "text": "ilke.",
-"start": 8.84,
-"end": 9.32
+"start": 7.333,
+"end": 7.953
 }
 ]
 }
