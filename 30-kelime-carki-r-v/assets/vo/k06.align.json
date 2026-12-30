@@ -3,37 +3,37 @@
 {
 "text": "V",
 "start": 0.0,
-"end": 0.16
+"end": 0.2
 },
 {
 "text": "harfi,",
-"start": 0.16,
-"end": 0.64
+"start": 0.2,
+"end": 0.7
 },
 {
 "text": "ipucu",
-"start": 0.64,
-"end": 1.46
+"start": 0.7,
+"end": 1.36
 },
 {
 "text": "çok",
-"start": 1.46,
-"end": 1.66
+"start": 1.36,
+"end": 1.5
 },
 {
 "text": "yönlü.",
-"start": 1.66,
-"end": 2.1
+"start": 1.5,
+"end": 1.9
 },
 {
 "text": "versatile,",
-"start": 2.213,
-"end": 2.933
+"start": 2.179,
+"end": 2.918
 },
 {
 "text": "doğru.",
-"start": 2.963,
-"end": 3.343
+"start": 3.038,
+"end": 3.338
 }
 ]
 }
