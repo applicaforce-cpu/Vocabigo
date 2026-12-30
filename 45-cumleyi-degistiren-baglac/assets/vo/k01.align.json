@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "Sınavda",
+"start": 0.0,
+"end": 0.42
+},
+{
+"text": "bağlaç",
+"start": 0.42,
+"end": 0.9
+},
+{
+"text": "sorusunu",
+"start": 0.9,
+"end": 1.36
+},
+{
+"text": "yanlış",
+"start": 1.36,
+"end": 1.58
+},
+{
+"text": "işaretliyorsun.",
+"start": 1.58,
+"end": 2.36
+},
+{
+"text": "Çünkü",
+"start": 2.36,
+"end": 2.72
+},
+{
+"text": "bağlacı",
+"start": 2.72,
+"end": 3.26
+},
+{
+"text": "değil",
+"start": 3.26,
+"end": 3.42
+},
+{
+"text": "yönü",
+"start": 3.52,
+"end": 3.72
+},
+{
+"text": "kaçırıyorsun.",
+"start": 3.72,
+"end": 4.22
+}
+]
+}

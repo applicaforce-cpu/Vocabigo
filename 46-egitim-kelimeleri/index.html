@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="data/captions.js"></script>
+    <script src="data/timing.js"></script>
+    <style>
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 200 800;
+        src: url(assets/fonts/pjs-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF;
+      }
+      
+            :root { --font: "Plus Jakarta Sans", sans-serif; --ink: #14213d; --yel: #ffd23f; --pk: #ff5d8f; --bl: #3a86ff; --gr: #2ec27e; --or: #ff8c42; --wh: #fffdf5; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--yel); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font); background: var(--yel); color: var(--ink); }
+      .clip { position: absolute; inset: 0; }
+      #bg { position: absolute; inset: 0; background: linear-gradient(180deg, #ffe27a, #ffd23f 55%, #ffc21a); }
+      #bg::after { content: ""; position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, rgba(20,33,61,.07) 0 3px, transparent 3px 64px); }
+      #banner { position: absolute; left: 50px; right: 50px; top: 80px; height: 80px; opacity: 0; display: flex; align-items: center; gap: 18px; }
+      #banner .a { font-size: 34px; font-weight: 800; letter-spacing: .16em; color: var(--wh); background: var(--ink); padding: 8px 24px; border-radius: 14px; }
+      #banner .b { font-size: 30px; font-weight: 800; background: var(--pk); color: var(--ink); border: 4px solid var(--ink); padding: 4px 24px; border-radius: 14px; }
+      #banner .c { margin-left: auto; font-size: 28px; font-weight: 800; color: var(--ink); }
+
+      .glass { background: var(--wh); border: 6px solid var(--ink); border-radius: 30px; box-shadow: 12px 12px 0 var(--ink); }
+      #pass { position: absolute; left: 50px; width: 970px; top: 185px; padding: 24px 42px 28px; font-size: 35px; line-height: 2.1; font-weight: 700; opacity: 0; z-index: 2; color: var(--ink); }
+      #pass .pw { position: relative; display: inline-block; font-weight: 800; color: var(--ink); border-bottom: 6px solid var(--pk); line-height: 1.2; padding: 0 6px; border-radius: 8px; }
+      #pass .pw .bd { position: absolute; left: 50%; top: -40px; width: 42px; height: 42px; margin-left: -21px; border-radius: 50%; background: var(--pk); border: 3px solid var(--ink); color: var(--ink); font-size: 28px; font-weight: 800; text-align: center; line-height: 36px; opacity: 0; }
+      #pass .pw .bd.n { background: var(--bl); color: #fff; }
+
+      #stage { position: absolute; left: 50px; width: 970px; top: 745px; height: 400px; opacity: 0; z-index: 2; overflow: hidden; background: #e8f1ff; }
+      #stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #stage text { font-family: var(--font); font-weight: 800; }
+
+      .wc { position: absolute; left: 50px; width: 970px; top: 1170px; height: 300px; opacity: 0; z-index: 2; background: var(--wh); border: 6px solid var(--ink); border-radius: 30px; box-shadow: 12px 12px 0 var(--ink); }
+      .wc .wd { position: absolute; left: 44px; top: 30px; font-size: 104px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; opacity: 0; white-space: nowrap; color: var(--ink); text-shadow: 5px 5px 0 var(--glow, #ff5d8f); }
+      .wc .wm { position: absolute; left: 44px; top: 150px; font-size: 62px; font-weight: 800; color: var(--ink); opacity: 0; white-space: nowrap; }
+      .wc .wm small { font-size: 30px; color: #4a5a80; font-weight: 800; margin-left: 14px; }
+      .wc .we { position: absolute; left: 44px; top: 232px; font-size: 32px; font-weight: 700; font-style: italic; color: #33426b; opacity: 0; white-space: nowrap; }
+      .fl { position: absolute; left: 0; top: 0; font-size: 37px; font-weight: 800; line-height: 1; white-space: nowrap; transform-origin: 0 0; opacity: 0; z-index: 6; color: var(--ink); }
+
+      #chips { position: absolute; left: 50px; width: 780px; top: 1500px; height: 80px; z-index: 2; }
+      #chips span { position: absolute; top: 0; height: 72px; line-height: 64px; font-size: 28px; font-weight: 800; border-radius: 16px; border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); opacity: 0; white-space: nowrap; text-align: center; color: var(--ink); }
+
+      #result { position: absolute; left: 60px; width: 950px; top: 330px; padding: 56px 36px; text-align: center; opacity: 0; z-index: 4; }
+      #result .q { font-size: 60px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; opacity: 0; }
+      #result .q em { font-style: normal; color: var(--ink); background: var(--yel); padding: 0 14px; border-radius: 12px; }
+      #result .s2 { margin-top: 24px; font-size: 42px; font-weight: 700; color: #33426b; opacity: 0; }
+      #result .sv { margin-top: 34px; display: inline-block; padding: 14px 40px; font-size: 50px; font-weight: 800; background: var(--pk); color: var(--ink); border: 5px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); border-radius: 20px; opacity: 0; }
+
+      #caps { position: absolute; left: 40px; width: 780px; top: 1630px; height: 170px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; }
+      .cap .w { display: inline-block; margin: 0 6px; font-size: 62px; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em; color: #ffffff; -webkit-text-stroke: 14px #14213d; paint-order: stroke fill; }
+
+      #avs { position: absolute; left: 848px; top: 1500px; width: 400px; height: 500px; transform: scale(0.52); transform-origin: 0 0; }
+      #av { position: absolute; left: 0; top: 0; width: 400px; height: 500px; border-radius: 200px; overflow: hidden; border: 10px solid var(--ink); background: linear-gradient(180deg, #ffffff, #cfe3ff); box-shadow: 14px 14px 0 var(--ink); }
+      #av .face { position: absolute; left: -80px; top: 0; width: 560px; height: 560px; transform-origin: 50% 90%; }
+      #av img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+      #av img.m0 { opacity: 1; }
+      .hand { position: absolute; width: 142px; height: 234px; transform: translateY(300px); transform-origin: 50% 85%; }
+      .hand svg { display: block; width: 100%; height: 100%; }
+      #hR { left: 232px; top: 276px; }
+      #hL { left: 20px; top: 288px; }
+      #hL svg { transform: scaleX(-1); }
+
+      #endcard { background: var(--ink); }
+      #endcard .sheet { position: absolute; left: 80px; right: 120px; top: 440px; background: #fff; border-radius: 56px; padding: 56px 52px; border: 6px solid var(--yel); box-shadow: 14px 14px 0 var(--yel); }
+      #endcard .rw { display: flex; align-items: center; gap: 32px; }
+      #endcard .icon { width: 160px; height: 160px; border-radius: 46px; background: #202327 url(assets/endcard/icon.png) center/cover no-repeat; flex: none; }
+      #endcard h1 { font-size: 100px; font-weight: 800; letter-spacing: -0.045em; color: #2a1708; line-height: 1; }
+      #endcard h1 b { color: #e8650c; font-weight: 800; }
+      #endcard p { margin-top: 12px; white-space: nowrap; font-size: 28px; font-weight: 600; color: #6b625b; }
+      #endcard .badges { position: absolute; left: 0; right: 0; top: 880px; display: flex; gap: 22px; justify-content: center; }
+      #endcard .as { width: 440px; height: 146px; display: block; }
+      #endcard .gp { width: 420px; height: 146px; border-radius: 18px; border: 3px solid #a6a6a6; background: #000 url(assets/endcard/googleplay.png) center/contain no-repeat; }
+      #endcard .next { position: absolute; top: 1090px; left: 60px; right: 140px; text-align: center; }
+      #endcard .next span { display: inline-block; background: var(--yel); color: var(--ink); font-size: 40px; font-weight: 800; padding: 14px 40px; border-radius: 20px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="36.11" data-width="1080" data-height="1920">
+      <div id="bg"></div>
+
+      <div id="main-scene" class="clip" data-start="0" data-duration="32.62" data-track-index="0">
+        <div id="banner" data-layout-allow-safe-zone><span class="a">SINAV</span><span class="b">OKUMA PARÇASI</span><span class="c">örnek parça · eğitim</span></div>
+        <div id="pass" class="glass" data-layout-allow-safe-zone>The school <span style="white-space:nowrap"><span class="pw" id="pw0"><i class="bd q" style="font-style:normal">?</i><i class="bd n" style="font-style:normal">1</i>curriculum</span></span> decides what children learn. Basic <span style="white-space:nowrap"><span class="pw" id="pw1"><i class="bd q" style="font-style:normal">?</i><i class="bd n" style="font-style:normal">2</i>literacy</span></span> is its first goal. Regular <span style="white-space:nowrap"><span class="pw" id="pw2"><i class="bd q" style="font-style:normal">?</i><i class="bd n" style="font-style:normal">3</i>assessment</span></span> shows who needs help, and a <span style="white-space:nowrap"><span class="pw" id="pw3"><i class="bd q" style="font-style:normal">?</i><i class="bd n" style="font-style:normal">4</i>scholarship</span></span> rewards the strongest students.</div>
+        <div id="stage" class="glass">
+        <svg viewBox="0 0 970 400" xmlns="http://www.w3.org/2000/svg">
+          <g id="g1" style="opacity:0" fill="none" stroke="#14213d" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+            <g id="clip1"><rect x="330" y="46" width="310" height="330" rx="22" fill="#fffdf5" /><rect x="420" y="26" width="130" height="48" rx="14" fill="#ff5d8f" /></g>
+            <g id="r0"><rect x="362" y="106" width="42" height="42" rx="8" fill="#fff" /><path d="M370 128 L381 139 L399 114" stroke="#2ec27e" stroke-width="8" /><rect x="420" y="106" width="190" height="42" rx="12" fill="#8ecbff" /></g>
+            <g id="r1"><rect x="362" y="186" width="42" height="42" rx="8" fill="#fff" /><path d="M370 208 L381 219 L399 194" stroke="#2ec27e" stroke-width="8" /><rect x="420" y="186" width="190" height="42" rx="12" fill="#ff9fc0" /></g>
+            <g id="r2"><rect x="362" y="266" width="42" height="42" rx="8" fill="#fff" /><path d="M370 288 L381 299 L399 274" stroke="#2ec27e" stroke-width="8" /><rect x="420" y="266" width="190" height="42" rx="12" fill="#8be3b0" /></g>
+            <g id="cal1"><rect x="720" y="110" width="180" height="190" rx="18" fill="#fffdf5" /><rect x="720" y="110" width="180" height="46" rx="18" fill="#ff8c42" /><g fill="#14213d" stroke="none"><circle cx="760" cy="190" r="9"/><circle cx="810" cy="190" r="9"/><circle cx="860" cy="190" r="9"/><circle cx="760" cy="235" r="9"/><circle cx="810" cy="235" r="9"/><circle cx="860" cy="235" r="9"/><circle cx="760" cy="278" r="9"/><circle cx="810" cy="278" r="9"/></g></g>
+            <text id="lb1" x="160" y="190" font-size="40" fill="#14213d" stroke="none" text-anchor="middle" style="opacity:0">ne öğretilecek,<tspan x="160" dy="52">ne zaman?</tspan></text>
+          </g>
+          <g id="g2" style="opacity:0" fill="none" stroke="#14213d" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+            <g id="book"><path d="M485 150 Q385 118 280 150 L280 328 Q385 296 485 328 Z" fill="#fffdf5" /><path d="M485 150 Q585 118 690 150 L690 328 Q585 296 485 328 Z" fill="#fffdf5" /><path d="M485 150 L485 328" /><path d="M320 190 Q385 176 450 190 M320 228 Q385 214 450 228 M320 266 Q385 252 450 266" stroke="#8ecbff" stroke-width="6" /></g>
+            <path id="wr" d="M520 190 Q585 176 650 190 M520 228 Q585 214 650 228 M520 266 Q570 254 610 262" stroke="#ff5d8f" stroke-width="7" />
+            <text id="lA" x="340" y="100" font-size="72" fill="#3a86ff" stroke="none" text-anchor="middle" style="opacity:0">A</text>
+            <text id="lB" x="485" y="86" font-size="72" fill="#d6336c" stroke="none" text-anchor="middle" style="opacity:0">B</text>
+            <text id="lC" x="630" y="100" font-size="72" fill="#17805a" stroke="none" text-anchor="middle" style="opacity:0">C</text>
+            <g id="pen"><g transform="translate(790 300) rotate(35)"><rect x="-16" y="-120" width="32" height="150" rx="6" fill="#ffd23f" /><path d="M-16 30 L16 30 L0 66 Z" fill="#ffe0b0" /><path d="M-7 52 L7 52 L0 66 Z" fill="#14213d" /><rect x="-16" y="-136" width="32" height="22" rx="6" fill="#ff5d8f" /></g></g>
+            <text id="lb2" x="130" y="215" font-size="40" fill="#14213d" stroke="none" text-anchor="middle" style="opacity:0">okumak<tspan x="130" dy="52">+ yazmak</tspan></text>
+          </g>
+          <g id="g3" style="opacity:0" fill="none" stroke="#14213d" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+            <rect id="sheet" x="290" y="36" width="320" height="330" rx="18" fill="#fffdf5" />
+            <path d="M330 100 L570 100 M330 180 L570 180 M330 260 L570 260" stroke="#c7d4ee" stroke-width="6" />
+            <path id="ck0" d="M330 84 L348 102 L380 62" stroke="#2ec27e" stroke-width="10" />
+            <path id="ck1" d="M330 164 L348 182 L380 142" stroke="#2ec27e" stroke-width="10" />
+            <path id="ck2" d="M334 224 L374 264 M374 224 L334 264" stroke="#ff5d8f" stroke-width="10" />
+            <path id="sc" d="M330 320 L450 320" stroke="#14213d" stroke-width="6" />
+            <g id="stamp"><circle cx="740" cy="190" r="92" fill="rgba(255,93,143,.15)" stroke="#ff5d8f" stroke-width="12" /><text x="740" y="222" font-size="100" fill="#ff5d8f" stroke="none" text-anchor="middle">A</text></g>
+            <g id="mag"><circle cx="190" cy="190" r="56" fill="rgba(142,203,255,.35)" /><path d="M230 232 L274 276" stroke-width="12" /></g>
+            <text id="lb3" x="150" y="316" font-size="38" fill="#14213d" stroke="none" text-anchor="middle" style="opacity:0">ne kadar<tspan x="150" dy="46">öğrendi?</tspan></text>
+          </g>
+          <g id="g4" style="opacity:0" fill="none" stroke="#14213d" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+            <g id="cap"><path d="M485 80 L690 150 L485 220 L280 150 Z" fill="#14213d" /><path d="M370 192 L370 262 Q485 316 600 262 L600 192 L485 232 Z" fill="#3a86ff" /><path d="M690 150 L690 258" stroke="#ffc46b" stroke-width="8" /><circle cx="690" cy="268" r="14" fill="#ffc46b" /></g>
+            <g id="coins"><circle cx="150" cy="270" r="62" fill="#ffc46b" /><circle cx="150" cy="270" r="40" /><path d="M150 244 L158 262 L178 264 L163 277 L168 297 L150 287 L132 297 L137 277 L122 264 L142 262 Z" fill="#fff" stroke-width="4" /></g>
+            <g id="star1"><path d="M820 120 L829 142 L853 144 L835 160 L841 183 L820 171 L799 183 L805 160 L787 144 L811 142 Z" fill="#ffd23f" /></g>
+            <g id="star2"><path d="M870 260 L876 274 L892 276 L880 286 L884 301 L870 293 L856 301 L860 286 L848 276 L864 274 Z" fill="#ff9fc0" stroke-width="5" /></g>
+            <text id="lb4" x="485" y="372" font-size="38" fill="#14213d" stroke="none" text-anchor="middle" style="opacity:0">başarıya ödül</text>
+          </g>
+        </svg>
+        </div>
+        <div id="cards"></div>
+        <div id="flies"></div>
+        <div id="chips"></div>
+        <div id="result" class="glass"><div class="q">Eğitim metninde <em>hangi kelime</em> sende karışıyor?</div><div class="s2">Yoruma yaz, sıradaki videoda ona bakalım</div><div class="sv">🔖 Kaydet</div></div>
+      </div>
+
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="36.11" data-track-index="1" data-volume="1"></audio>
+
+      <div id="endcard" class="clip" data-start="32.62" data-duration="3.49" data-track-index="2">
+        <div class="sheet">
+          <div class="rw">
+            <div class="icon"></div>
+            <div><h1>Voca<b>bigo</b></h1><p>Easy to Learn. Fast to Grow. Fun to Play.</p></div>
+          </div>
+        </div>
+        <div class="badges"><img class="as" src="assets/endcard/appstore.svg" alt="App Store" /><div class="gp" role="img" aria-label="Google Play"></div></div>
+        <div class="next"><span>İndir ve sen de oyna</span></div>
+      </div>
+      <audio id="endsfx" src="assets/audio/endcard.wav" data-start="32.82" data-duration="0.8" data-track-index="3" data-volume="0.8"></audio>
+
+      <div id="avwrap" data-layout-allow-occlusion class="clip" data-start="0" data-duration="36.11" data-track-index="4" data-layout-allow-safe-zone>
+        <div id="avs"><div id="av">
+          <div class="face" id="face">
+            <img class="m0" src="assets/avatar/m0.png" alt="" /><img class="m1" src="assets/avatar/m1.png" alt="" /><img class="m2" src="assets/avatar/m2.png" alt="" /><img class="m3" src="assets/avatar/m3.png" alt="" />
+          </div>
+          <div class="hand" id="hL"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+          <div class="hand" id="hR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 280" width="142" height="234"> <path d="M34 182 Q32 280 40 280 L132 280 Q140 280 138 182 Z" fill="#292f51"/> <path d="M118 186 L124 280 L134 280 L130 186 Z" fill="#ff6a1a"/> <rect x="30" y="170" width="112" height="24" rx="12" fill="#22284a"/> <rect x="30" y="178" width="112" height="6" fill="#ff6a1a"/> <g fill="#feb995"> <rect x="44" y="40" width="21" height="80" rx="10.5"/> <rect x="66" y="22" width="21" height="96" rx="10.5"/> <rect x="88" y="30" width="21" height="90" rx="10.5"/> <rect x="110" y="52" width="19" height="72" rx="9.5"/> <rect x="40" y="82" width="92" height="96" rx="38"/> <rect x="14" y="96" width="22" height="66" rx="11" transform="rotate(-28 25 129)"/> </g> <g fill="none" stroke="#e8936f" stroke-width="3" stroke-linecap="round"> <path d="M65 76 L65 104"/><path d="M87 70 L87 104"/><path d="M109 80 L109 106"/> <path d="M60 150 Q86 164 116 146" opacity=".6"/> </g> </svg></div>
+        </div></div>
+      </div>
+
+      <div id="capsw" class="clip" data-start="0" data-duration="36.11" data-track-index="5" data-layout-allow-safe-zone><div id="caps"></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const S = window.T.S, WS = S.W;
+      const $ = (s) => document.querySelector(s);
+      const W = [
+        ["curriculum", "= müfredat <small>ders planı</small>", "The new curriculum includes more science.", "#8ecbff"],
+        ["literacy", "= okuryazarlık", "Literacy is the ability to read and write.", "#ff9fc0"],
+        ["assessment", "= değerlendirme", "Teachers use assessment to track progress.", "#8be3b0"],
+        ["scholarship", "= burs <small>başarıya ödül</small>", "She won a scholarship to study abroad.", "#ffc46b"],
+      ];
+      $("#cards").innerHTML = W.map((w, i) => `<div class="wc" id="wc${i}"><div class="wd" id="wd${i}" style="--glow:${w[3]}">${w[0]}</div><div class="wm" id="wm${i}">${w[1]}</div><div class="we" id="we${i}">${w[2]}</div></div>`).join("");
+      $("#flies").innerHTML = W.map((w, i) => `<div class="fl" id="fl${i}">${w[0]}</div>`).join("");
+      const chipX = [0, 202, 364, 566];
+      const chipW = [190, 150, 190, 200];
+      $("#chips").innerHTML = W.map((w, i) => `<span id="ch${i}" style="left:${chipX[i]}px;width:${chipW[i]}px;background:${w[3]}">${w[0]}</span>`).join("");
+      const rootBox = () => $("#root").getBoundingClientRect();
+      const ctr = (el) => { const r = el.getBoundingClientRect(), o = rootBox(); return [r.left - o.left + r.width / 2, r.top - o.top + r.height / 2]; };
+      const show = (sel, t, y = 14) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, t);
+      const gin = (g, t) => tl.to(g, { opacity: 1, duration: 0.3 }, t);
+      const gout = (g, t) => tl.to(g, { opacity: 0, duration: 0.25 }, t);
+      const pop = (sel, t, o = "50% 50%") => tl.fromTo(sel, { opacity: 0, scale: 0.3, transformOrigin: o }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)", immediateRender: false }, t);
+      const drawPath = (id, t, d = 0.6) => { const L = document.getElementById(id).getTotalLength(); tl.set("#" + id, { strokeDasharray: L, strokeDashoffset: L }, 0); tl.to("#" + id, { strokeDashoffset: 0, duration: d, ease: "power1.inOut" }, t); };
+
+      // === Açılış ===
+      tl.fromTo("#banner", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, 0.05);
+      tl.fromTo("#pass", { opacity: 0, y: 60, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, 0.15);
+      tl.fromTo("#pass .bd.q", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.14, ease: "back.out(3)", immediateRender: false }, S.q - 0.1);
+      [0, 1, 2, 3].forEach((i) => tl.fromTo("#pw" + i, { rotation: 0 }, { rotation: i % 2 ? 2.5 : -2.5, duration: 0.1, yoyo: true, repeat: 3, immediateRender: false }, S.q2 + i * 0.12));
+      tl.to("#pass .bd.q", { opacity: 0, scale: 0.4, duration: 0.2 }, S.story - 0.1);
+      tl.fromTo("#pass .bd.n", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.14, ease: "back.out(3)", immediateRender: false }, S.story);
+      tl.fromTo("#stage", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, immediateRender: false }, WS[0].draw - 0.25);
+
+      // 1) curriculum: ders planı panosu
+      gin("#g1", WS[0].draw - 0.05);
+      pop("#clip1", WS[0].draw, "485px 200px");
+      [0, 1, 2].forEach((i) => pop("#r" + i, WS[0].draw + 0.35 + i * 0.4, "480px " + (127 + i * 80) + "px"));
+      pop("#cal1", WS[0].fly, "810px 205px");
+      tl.fromTo("#lb1", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, WS[0].draw + 0.6);
+      tl.to("#clip1", { rotation: 2, transformOrigin: "485px 200px", duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, WS[0].m);
+      // 2) literacy: kitap + harfler
+      gout("#g1", WS[1].draw - 0.05); gin("#g2", WS[1].draw);
+      pop("#book", WS[1].draw + 0.05, "485px 240px");
+      ["A", "B", "C"].forEach((l, i) => { tl.fromTo("#l" + l, { opacity: 0, y: 30, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2.5)", immediateRender: false }, WS[1].draw + 0.5 + i * 0.35); });
+      pop("#pen", WS[1].fly - 0.1, "790px 300px");
+      drawPath("wr", WS[1].fly, 1.6);
+      tl.to("#pen", { x: -60, y: -8, duration: 1.6, ease: "power1.inOut" }, WS[1].fly);
+      tl.fromTo("#lb2", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, WS[1].m - 0.2);
+      // 3) assessment: sınav kâğıdı + not
+      gout("#g2", WS[2].draw - 0.05); gin("#g3", WS[2].draw);
+      pop("#sheet", WS[2].draw + 0.05, "450px 200px");
+      drawPath("ck0", WS[2].draw + 0.4, 0.4); drawPath("ck1", WS[2].draw + 0.85, 0.4); drawPath("ck2", WS[2].fly - 0.1, 0.4);
+      pop("#mag", WS[2].fly, "190px 190px");
+      tl.to("#mag", { x: 8, y: -6, duration: 0.3, yoyo: true, repeat: 5, ease: "sine.inOut" }, WS[2].fly + 0.4);
+      tl.fromTo("#stamp", { opacity: 0, scale: 2.2, rotation: -14, transformOrigin: "740px 190px" }, { opacity: 1, scale: 1, rotation: -8, duration: 0.35, ease: "power3.in", immediateRender: false }, WS[2].m);
+      tl.fromTo("#lb3", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, WS[2].draw + 0.5);
+      // 4) scholarship: mezuniyet kepi + madalya
+      gout("#g3", WS[3].draw - 0.05); gin("#g4", WS[3].draw);
+      tl.fromTo("#cap", { opacity: 0, y: -160, rotation: -10, transformOrigin: "485px 150px" }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "bounce.out", immediateRender: false }, WS[3].draw + 0.05);
+      pop("#coins", WS[3].fly, "150px 270px");
+      tl.to("#coins", { y: -10, duration: 0.3, yoyo: true, repeat: 5, ease: "sine.inOut" }, WS[3].fly + 0.4);
+      pop("#star1", WS[3].m - 0.1, "820px 150px"); pop("#star2", WS[3].m + 0.15, "870px 280px");
+      tl.to(["#star1", "#star2"], { rotation: 18, duration: 0.4, yoyo: true, repeat: 5, ease: "sine.inOut", transformOrigin: "50% 50%" }, WS[3].m + 0.4);
+      tl.fromTo("#lb4", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, WS[3].draw + 0.6);
+
+      // kelime kartları
+      W.forEach((w, n) => {
+        const d = WS[n], FS = 104 / 37;
+        const lnd = d.fly + 0.6;
+        tl.fromTo("#wc" + n, { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, d.fly - 0.05);
+        tl.set("#pw" + n, { backgroundColor: w[3] }, d.fly);
+        tl.set("#fl" + n, { opacity: 1 }, d.fly);
+        tl.fromTo("#fl" + n, { x: () => { const c = ctr($("#pw" + n)), f = $("#fl" + n); return c[0] - f.offsetWidth / 2; }, y: () => { const c = ctr($("#pw" + n)), f = $("#fl" + n); return c[1] - f.offsetHeight / 2; }, scale: 1 },
+          { x: () => { const c = ctr($("#wd" + n)), f = $("#fl" + n); return c[0] - f.offsetWidth * FS / 2; }, y: () => { const c = ctr($("#wd" + n)), f = $("#fl" + n); return c[1] - f.offsetHeight * FS / 2; }, scale: FS, duration: 0.6, ease: "power3.inOut", immediateRender: false }, d.fly);
+        tl.set("#fl" + n, { opacity: 0 }, lnd);
+        tl.set("#wd" + n, { opacity: 1 }, lnd);
+        tl.fromTo("#wd" + n, { scale: 1.12, transformOrigin: "0 50%" }, { scale: 1, duration: 0.25, ease: "back.out(3)", immediateRender: false }, lnd);
+        show("#wm" + n, d.m); show("#we" + n, d.ex);
+        const out = n < 3 ? WS[n + 1].fly - 0.05 : S.recap + 1.6;
+        tl.to("#wc" + n, { opacity: 0, y: 20, duration: 0.2 }, out);
+        tl.fromTo("#ch" + n, { opacity: 0, scale: 0.5, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2.5)", immediateRender: false }, out + 0.05);
+      });
+
+      // === Sonuç ===
+      tl.to(["#pass", "#stage"], { opacity: 0.1, duration: 0.3 }, S.recap);
+      tl.fromTo("#result", { opacity: 0, y: 120, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, S.recap + 0.1);
+      tl.fromTo("#result .q", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, S.comment);
+      tl.fromTo("#result .s2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, S.yorum);
+      tl.fromTo("#result .sv", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false }, S.save);
+
+      const capsEl = document.getElementById("caps");
+      window.CAPTIONS.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        c.words.forEach((w, j) => { const s = document.createElement("span"); s.className = "w"; s.id = `cap${i}w${j}`; s.textContent = w.t; el.appendChild(s); });
+        capsEl.appendChild(el);
+        tl.fromTo(el, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, c.start);
+        tl.set(el, { opacity: 0 }, c.end);
+        c.words.forEach((w, j) => {
+          tl.set(`#cap${i}w${j}`, { color: "#ff5d8f" }, w.s);
+          if (j < c.words.length - 1) tl.set(`#cap${i}w${j}`, { color: "#ffffff" }, c.words[j + 1].s);
+        });
+      });
+
+      // Avatar
+      const imgs = [0, 1, 2, 3].map((k) => "#av .m" + k);
+      window.T.mouth.forEach(([t, v]) => { if (t === 0) return; imgs.forEach((sel, k) => tl.set(sel, { opacity: k === v ? 1 : 0 }, t)); });
+      tl.fromTo("#av", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 0.05);
+      const bobs = Math.floor(S.end / 1.4);
+      for (let k = 0; k < bobs; k++) tl.to("#face", { rotation: k % 2 ? -1.5 : 1.5, y: k % 2 ? 2 : -4, duration: 1.4, ease: "sine.inOut" }, k * 1.4);
+      const DOWN = 300;
+      const up = (h, t, o = {}) => tl.fromTo(h, { y: DOWN, x: 0, rotation: 0 }, { y: 40, x: 0, rotation: 0, duration: 0.2, ease: "power2.out", immediateRender: false, ...o }, t);
+      const down = (h, t) => tl.to(h, { y: DOWN, x: 0, rotation: 0, duration: 0.25, ease: "power2.in" }, t);
+      window.T.gest.forEach(([t, g]) => {
+        if (g === "beatL" || g === "beatR") {
+          const h = g === "beatL" ? "#hL" : "#hR", r = g === "beatL" ? -1 : 1;
+          up(h, t, { y: 70, rotation: 6 * r });
+          tl.to(h, { y: 95, rotation: -2 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.22);
+          tl.to(h, { y: 65, rotation: 5 * r, duration: 0.18, ease: "sine.inOut" }, t + 0.4);
+          down(h, t + 0.6);
+        } else if (g === "both") {
+          ["#hL", "#hR"].forEach((h, i) => {
+            const r = i ? 1 : -1;
+            up(h, t, { y: 25, rotation: 10 * r });
+            tl.to(h, { rotation: -6 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.2);
+            tl.to(h, { rotation: 8 * r, duration: 0.12, ease: "sine.inOut" }, t + 0.32);
+            down(h, t + 0.62);
+          });
+        } else if (g === "wave") {
+          up("#hR", t, { y: 10, rotation: -12 });
+          for (let k = 0; k < 5; k++) tl.to("#hR", { rotation: k % 2 ? -14 : 16, duration: 0.16, ease: "sine.inOut" }, t + 0.2 + k * 0.16);
+          down("#hR", t + 1.05);
+        }
+      });
+
+      tl.from("#endcard .sheet", { y: -400, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, S.end + 0.05);
+      tl.from("#endcard .badges > *", { y: 80, opacity: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, S.end + 0.2);
+      tl.from("#endcard .next", { scale: 0.6, opacity: 0, duration: 0.3, ease: "back.out(2)" }, S.end + 0.1);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

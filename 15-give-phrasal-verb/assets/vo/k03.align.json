@@ -3,52 +3,52 @@
 {
 "text": "İki.",
 "start": 0.0,
-"end": 0.18
+"end": 0.16
 },
 {
 "text": "give",
-"start": 0.431,
-"end": 0.847
+"start": 0.497,
+"end": 1.119
 },
 {
 "text": "in:",
-"start": 0.847,
-"end": 1.055
+"start": 1.119,
+"end": 1.43
 },
 {
 "text": "ısrara",
-"start": 1.085,
-"end": 1.565
+"start": 1.55,
+"end": 2.03
 },
 {
 "text": "boyun",
-"start": 1.565,
-"end": 1.965
+"start": 2.03,
+"end": 2.35
 },
 {
 "text": "eğmek.",
-"start": 1.965,
-"end": 2.325
+"start": 2.35,
+"end": 2.63
 },
 {
 "text": "Kapıyı",
-"start": 2.492,
-"end": 2.732
+"start": 2.901,
+"end": 3.221
 },
 {
 "text": "açıp",
-"start": 2.732,
-"end": 2.972
+"start": 3.221,
+"end": 3.621
 },
 {
 "text": "içeri",
-"start": 2.972,
-"end": 3.192
+"start": 3.621,
+"end": 3.981
 },
 {
 "text": "alıyorsun.",
-"start": 3.192,
-"end": 3.532
+"start": 3.981,
+"end": 4.361
 }
 ]
 }

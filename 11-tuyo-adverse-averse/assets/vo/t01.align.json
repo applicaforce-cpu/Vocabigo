@@ -3,67 +3,67 @@
 {
 "text": "Sınavda",
 "start": 0.0,
-"end": 0.4
+"end": 0.44
 },
 {
 "text": "şu",
-"start": 0.4,
-"end": 0.56
+"start": 0.44,
+"end": 0.6
 },
 {
 "text": "iki",
-"start": 0.56,
-"end": 0.74
+"start": 0.6,
+"end": 0.8
 },
 {
 "text": "kelimeyi",
-"start": 0.74,
-"end": 1.1
+"start": 0.8,
+"end": 1.28
 },
 {
 "text": "karıştırıp",
-"start": 1.1,
-"end": 1.6
+"start": 1.28,
+"end": 1.82
 },
 {
 "text": "duruyorsan,",
-"start": 1.6,
-"end": 2.2
+"start": 1.82,
+"end": 2.46
 },
 {
 "text": "küçük",
-"start": 2.38,
-"end": 2.54
+"start": 2.46,
+"end": 2.8
 },
 {
 "text": "bir",
-"start": 2.54,
-"end": 2.78
+"start": 2.8,
+"end": 3.1
 },
 {
 "text": "tüyo",
-"start": 2.78,
-"end": 3.06
+"start": 3.1,
+"end": 3.38
 },
 {
 "text": "vereyim:",
-"start": 3.06,
-"end": 3.36
+"start": 3.38,
+"end": 3.72
 },
 {
-"text": "Edvörs",
-"start": 3.36,
-"end": 3.78
+"text": "adverse",
+"start": 3.959,
+"end": 4.788
 },
 {
 "text": "ve",
-"start": 3.78,
-"end": 4.16
+"start": 4.908,
+"end": 5.108
 },
 {
-"text": "Evörs.",
-"start": 4.16,
-"end": 4.44
+"text": "averse.",
+"start": 5.358,
+"end": 6.064
 }
 ]
 }

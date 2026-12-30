@@ -1,1 +1,49 @@
-{"characters":[{"text":"A","start":0.12,"end":0.2},{"text":"l","start":0.2,"end":0.3},{"text":"t","start":0.3,"end":0.34},{"text":"ı","start":0.34,"end":0.38},{"text":" ","start":0.38,"end":0.48},{"text":"k","start":0.48,"end":0.54},{"text":"e","start":0.54,"end":0.58},{"text":"l","start":0.58,"end":0.62},{"text":"i","start":0.62,"end":0.68},{"text":"m","start":0.68,"end":0.74},{"text":"e","start":0.74,"end":0.82},{"text":"d","start":0.82,"end":0.84},{"text":"e","start":0.84,"end":0.92},{"text":" ","start":0.92,"end":1.04},{"text":"b","start":1.04,"end":1.1},{"text":"e","start":1.1,"end":1.22},{"text":"ş","start":1.22,"end":1.26},{"text":" ","start":1.26,"end":1.32},{"text":"d","start":1.32,"end":1.38},{"text":"o","start":1.38,"end":1.42},{"text":"ğ","start":1.42,"end":1.5},{"text":"r","start":1.5,"end":1.54},{"text":"u","start":1.54,"end":1.6},{"text":",","start":1.6,"end":1.6},{"text":" ","start":1.6,"end":1.74},{"text":"f","start":1.74,"end":1.78},{"text":"e","start":1.78,"end":1.86},{"text":"n","start":1.86,"end":1.94},{"text":"a","start":1.94,"end":2.02},{"text":" ","start":2.02,"end":2.08},{"text":"d","start":2.08,"end":2.14},{"text":"e","start":2.14,"end":2.18},{"text":"ğ","start":2.18,"end":2.22},{"text":"i","start":2.22,"end":2.32},{"text":"l","start":2.32,"end":2.38},{"text":"!","start":2.38,"end":2.38},{"text":" ","start":2.38,"end":2.38},{"text":"P","start":3.16,"end":3.22},{"text":"a","start":3.22,"end":3.26},{"text":"r","start":3.26,"end":3.3},{"text":"t","start":3.3,"end":3.36},{"text":" ","start":3.36,"end":3.4},{"text":"b","start":3.4,"end":3.46},{"text":"e","start":3.46,"end":3.52},{"text":"ş","start":3.52,"end":3.56},{"text":"'","start":3.56,"end":3.56},{"text":"t","start":3.6,"end":3.62},{"text":"e","start":3.62,"end":3.68},{"text":" ","start":3.68,"end":3.72},{"text":"g","start":3.72,"end":3.76},{"text":"ö","start":3.76,"end":3.8},{"text":"r","start":3.8,"end":3.84},{"text":"ü","start":3.84,"end":3.92},{"text":"ş","start":3.92,"end":3.98},{"text":"ü","start":3.98,"end":4.04},{"text":"r","start":4.04,"end":4.059},{"text":"ü","start":4.059,"end":4.22},{"text":"z","start":4.22,"end":4.26},{"text":"!","start":4.26,"end":4.26}],"words":[{"text":"Altı","start":0.12,"end":0.38,"loss":0.6181955337524414},{"text":" ","start":0.38,"end":0.48,"loss":0.7982826232910156},{"text":"kelimede","start":0.48,"end":0.92,"loss":0.4901740550994873},{"text":" ","start":0.92,"end":1.04,"loss":0.8309478759765625},{"text":"beş","start":1.04,"end":1.26,"loss":0.6513067881266276},{"text":" ","start":1.26,"end":1.32,"loss":0.7480087280273438},{"text":"doğru,","start":1.32,"end":1.6,"loss":0.6166871388753256},{"text":" ","start":1.6,"end":1.74,"loss":0.5696048736572266},{"text":"fena","start":1.74,"end":2.02,"loss":0.548525333404541},{"text":" ","start":2.02,"end":2.08,"loss":0.5948276519775391},{"text":"değil!","start":2.08,"end":2.38,"loss":0.6798114776611328},{"text":" ","start":2.38,"end":2.381,"loss":2.930692672729492},{"text":"Part","start":3.16,"end":3.36,"loss":0.520998477935791},{"text":" ","start":3.36,"end":3.4,"loss":0.3770637512207031},{"text":"beş'te","start":3.4,"end":3.68,"loss":0.5097014109293619},{"text":" ","start":3.68,"end":3.72,"loss":0.39333343505859375},{"text":"görüşürüz!","start":3.72,"end":4.26,"loss":0.5345369338989258}],"loss":0.6110427339198226}
+{
+"words": [
+{
+"text": "Altı",
+"start": 0.0,
+"end": 0.293
+},
+{
+"text": "kelimede",
+"start": 0.293,
+"end": 0.587
+},
+{
+"text": "beş",
+"start": 0.587,
+"end": 0.88
+},
+{
+"text": "doğru,",
+"start": 0.88,
+"end": 1.12
+},
+{
+"text": "fena",
+"start": 1.3,
+"end": 1.56
+},
+{
+"text": "değil.",
+"start": 1.56,
+"end": 1.76
+},
+{
+"text": "Part",
+"start": 2.16,
+"end": 2.38
+},
+{
+"text": "beş'te",
+"start": 2.38,
+"end": 2.78
+},
+{
+"text": "görüşürüz.",
+"start": 2.78,
+"end": 3.28
+}
+]
+}

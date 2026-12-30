@@ -1,4 +1,4 @@
-"""Seslendirme hizalamasından (ElevenLabs forced-alignment) kelime kelime altyazı üretir.
+"""Seslendirme hizalamasından (Google TTS + whisper kelime zamanları) kelime kelime altyazı üretir.
 Çıktı: data/captions.js  ->  window.CAPTIONS = [{start, end, words: [{t, s, e}]}]
 Kullanım: python3 tools/make_captions.py
 """
@@ -7,7 +7,7 @@ import os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 # ekranda farklı yazılacak kelimeler (seslendirmede okunuşu için yazıyla yazıldı)
-DISPLAY = {"üç!": "3!", "dört'te": "4'te", "Ye": "YDS", "De": "", "Se": ""}
+DISPLAY = {"üç.": "3.", "üç": "3", "dört'te": "4'te"}
 place = json.load(open(os.path.join(ROOT, "data", "place.json")))
 
 chunks = []

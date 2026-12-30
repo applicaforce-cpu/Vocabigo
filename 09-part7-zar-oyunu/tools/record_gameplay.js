@@ -34,7 +34,7 @@ const wAt = (k, word, which = 'e') => { const base = word.toLowerCase(); const w
   let c = Math.max(s1 + dur.z01 + 0.35, now() + 0.6);
 
   // 1–3. aşamalar: çoktan seçmeli
-  const stages = [['z02', null], ['z03', 'oysaki, halbuki', 'halbuki'], ['z04', 'while', 'vayl'], ['z05', 'similarly', 'simılırli']];
+  const stages = [['z02', null], ['z03', 'oysaki, halbuki', 'halbuki'], ['z04', 'while', 'while'], ['z05', 'similarly', 'similarly']];
   for (const [k, pick, anchor] of stages) {
     const st = say(k, c);
     if (!pick) { c = st + dur[k] + 0.25; continue; }
@@ -53,8 +53,8 @@ const wAt = (k, word, which = 'e') => { const base = word.toLowerCase(); const w
   // 5. aşama: yazma (harfler seslendirmeyle birlikte)
   const s7 = say('z07', c);
   await glide(s7 + 0.1, 'write', p.getByText(/İngilizce Yazılışı/).first());
-  const letters = [['Dabılyu', 'w'], ['eyç', 'h'], ['i', 'e'], ['ar', 'r'], ['i', 'e'], ['ey', 'a'], ['es', 's']];
-  const lw = W.z07.slice(W.z07.findIndex(w => w.t.startsWith('Dabılyu')));
+  const letters = ['w', 'h', 'e', 'r', 'e', 'a', 's'].map(x => [x.toUpperCase(), x]);
+  const lw = W.z07.slice(-7);
   for (let i = 0; i < letters.length; i++) { await at(s7 + lw[i].s + 0.05); mark('key:' + letters[i][1]); await p.keyboard.type(letters[i][1]); }
   await tap(s7 + dur.z07 + 0.25, 'check', p.getByRole('button', { name: /Kontrol Et/ }).first());
   await p.getByText(/Ustası Oldun/).waitFor({ timeout: 6000 }); mark('done');

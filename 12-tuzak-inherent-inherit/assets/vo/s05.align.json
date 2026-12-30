@@ -3,27 +3,27 @@
 {
 "text": "Yatırımda",
 "start": 0.0,
-"end": 0.48
+"end": 0.52
 },
 {
 "text": "risk,",
-"start": 0.48,
-"end": 0.7
+"start": 0.52,
+"end": 0.76
 },
 {
 "text": "doğası",
-"start": 0.92,
-"end": 1.26
+"start": 0.76,
+"end": 1.46
 },
 {
 "text": "gereği",
-"start": 1.26,
-"end": 1.6
+"start": 1.46,
+"end": 1.82
 },
 {
 "text": "vardır.",
-"start": 1.6,
-"end": 1.76
+"start": 1.82,
+"end": 2.02
 }
 ]
 }
