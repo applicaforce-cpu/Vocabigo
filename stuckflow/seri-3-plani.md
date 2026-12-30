@@ -17,7 +17,7 @@ Videolar `k01`, `k02`... klasörlerinde tutulur. Bu seri bitince Seri 4 (bilimse
 | # | Kavram | Gizlilik | Durum |
 |---|---|---|---|
 | 1 | Task Paralysis | Tier 1 | YAPILDI: k01, 34,6 sn, Achird, Magic Split + Start now |
-| 2 | Executive Dysfunction | | |
+| 2 | Executive Dysfunction | Tier 1 | YAPILDI: k02, 33,1 sn, Aoede, Today adım sırası (Next step) |
 | 3 | Waiting Mode | | |
 | 4 | Transition Friction | | |
 | 5 | Perfectionism Paralysis | | |

@@ -974,3 +974,31 @@ Türkçe karşılığı:
 - Görünen tek bir adım. Geri kalan her şey, gözden uzak.
 - Daha fazla motivasyona ihtiyacın yok. Daha küçük bir kapıya ihtiyacın var.
 ```
+
+## k02: Executive Dysfunction
+
+```
+StuckFlow seri 3 için 9:16 dikey kısa video (k02), 30–35 sn, Tier 1.
+Kavram: Executive Dysfunction (yürütücü işlev tıkanması)
+Başlık: Knowing What to Do ≠ Being Able to Start
+Sessiz arayüz: Today > adımlı görev > "Next step" > adımı işaretle, sıradaki adım gelir
+Ses: Google Chirp3-HD Aoede, 1.18
+Kapanış: "Starting just needs a shorter path." + sessiz logo kartı
+Kapak: son karede (k02/kapak/)
+
+İngilizce seslendirme:
+- If you're stressed about not starting, it's not laziness. Laziness doesn't care. It's a bottleneck.
+- Between knowing and doing, your brain has to plan, sequence, and hit start. Any one of those can jam.
+- So you know exactly what to do, and still sit there. Then you blame yourself, and that drains the fuel you needed.
+- Try this. Write the first three steps while you're calm. When it's time, read only the top one.
+- The order is already decided. Your only job is the next step.
+- Knowing was never the problem. Starting just needs a shorter path.
+
+Türkçe karşılığı:
+- Başlayamadığın için stres yapıyorsan, bu tembellik değil. Tembellik umursamaz. Bu bir darboğaz.
+- Bilmekle yapmak arasında beynin plan yapmak, sıraya koymak ve başlat'a basmak zorunda. Bunlardan herhangi biri tıkanabilir.
+- Yani ne yapacağını çok iyi biliyorsun ama yine de oturuyorsun. Sonra kendini suçluyorsun ve bu, başlamak için ihtiyaç duyduğun yakıtı tüketiyor.
+- Şunu dene. Sakinken ilk üç adımı yaz. Zamanı geldiğinde yalnızca en üsttekini oku.
+- Sıra zaten belli. Tek işin bir sonraki adım.
+- Sorun hiçbir zaman bilmek değildi. Başlamak sadece daha kısa bir yola ihtiyaç duyuyor.
+```

@@ -1,0 +1,79 @@
+{
+"words": [
+{
+"text": "If",
+"start": 0.0,
+"end": 0.08
+},
+{
+"text": "you're",
+"start": 0.08,
+"end": 0.2
+},
+{
+"text": "stressed",
+"start": 0.2,
+"end": 0.4
+},
+{
+"text": "about",
+"start": 0.4,
+"end": 0.66
+},
+{
+"text": "not",
+"start": 0.66,
+"end": 0.88
+},
+{
+"text": "starting,",
+"start": 0.88,
+"end": 1.26
+},
+{
+"text": "it's",
+"start": 1.76,
+"end": 1.94
+},
+{
+"text": "not",
+"start": 1.94,
+"end": 2.1
+},
+{
+"text": "laziness.",
+"start": 2.1,
+"end": 2.6
+},
+{
+"text": "Laziness",
+"start": 2.98,
+"end": 3.38
+},
+{
+"text": "doesn't",
+"start": 3.38,
+"end": 3.68
+},
+{
+"text": "care.",
+"start": 3.68,
+"end": 3.88
+},
+{
+"text": "It's",
+"start": 4.36,
+"end": 4.52
+},
+{
+"text": "a",
+"start": 4.52,
+"end": 4.56
+},
+{
+"text": "bottleneck.",
+"start": 4.56,
+"end": 5.08
+}
+]
+}

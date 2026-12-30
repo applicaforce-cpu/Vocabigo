@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<style>
+@font-face { font-family: "Inter"; font-weight: 700; src: url(../assets/fonts/Inter-Bold.otf) format("opentype"); }
+@font-face { font-family: "Inter"; font-weight: 800; src: url(../assets/fonts/Inter-ExtraBold.otf) format("opentype"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url(../assets/fonts/Inter-SemiBold.otf) format("opentype"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Inter", sans-serif; color: #DCE6E4; background: radial-gradient(ellipse at 50% 25%, #0f1a1b 0%, #0B1012 65%); overflow: hidden; position: relative; }
+.lg { position: absolute; display: flex; align-items: center; gap: 18px; font-weight: 800; letter-spacing: -0.04em; }
+.lg i { display: block; border-radius: 22%; background: url(../assets/endcard/logo.png) center/cover; box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+.lg b { color: #F4A261; font-weight: 800; }
+.tag { position: absolute; padding: 10px 26px; border-radius: 16px; background: rgba(244,162,97,.16); color: #F4A261; font-weight: 800; }
+h1 { position: absolute; font-weight: 800; line-height: .98; letter-spacing: -0.05em; }
+h1 em { font-style: normal; color: #F4A261; }
+.sub { position: absolute; font-weight: 700; color: #8A9A98; letter-spacing: -0.02em; }
+.sub b { color: #DCE6E4; font-weight: 800; }
+.pl { position: absolute; border-radius: 28px; background: #131C1E; border: 2px solid #22302f; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.rw { position: absolute; border-radius: 14px; background: rgba(239,232,214,.05); display: flex; align-items: center; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.rw i { border-radius: 8px; border: 3px solid #8A9A98; flex: none; }
+.rw.on { background: rgba(244,162,97,.14); box-shadow: 0 0 0 3px #F4A261; }
+.rw.dim { opacity: .35; }
+.rw u { text-decoration: none; margin-left: auto; padding: 2px 12px; border-radius: 8px; color: #0B1012; font-weight: 800; letter-spacing: .06em; }
+</style></head>
+<body>
+<div class="lg"><i></i><span>Stuck<b>Flow</b></span></div>
+<div class="tag">Executive dysfunction</div>
+<h1></h1>
+<div class="sub">Why you know what to do <b>and still can't.</b></div>
+<div class="pl"></div>
+<script>
+const M = location.hash.slice(1), $ = s => document.querySelector(s);
+const HL = "Knowing<br/><em>≠</em> starting.";
+const L = {
+  v:  { W:1080,H:1920, lg:[90,290,70,52], tag:[90,410,38], h1:[90,500,140,HL], sub:[90,930,60], pl:[90,1050,900,500], f:36 },
+  ig: { W:1080,H:1440, lg:[90,70,66,48], tag:[90,180,36], h1:[90,265,124,HL], sub:[90,640,54], pl:[90,750,900,560], f:36 },
+  yt: { W:1280,H:720,  lg:[60,46,56,40], tag:[60,140,28], h1:[60,200,104,HL], sub:[60,545,44], pl:[680,150,570,420], f:22 },
+}[M];
+document.body.style.width = L.W + "px"; document.body.style.height = L.H + "px";
+const pos = (el, x, y) => { el.style.left = x + "px"; el.style.top = y + "px"; };
+let e = $(".lg"); pos(e, L.lg[0], L.lg[1]); e.style.fontSize = L.lg[3] + "px"; e.querySelector("i").style.width = e.querySelector("i").style.height = L.lg[2] + "px";
+e = $(".tag"); pos(e, L.tag[0], L.tag[1]); e.style.fontSize = L.tag[2] + "px";
+e = $("h1"); pos(e, L.h1[0], L.h1[1]); e.style.fontSize = L.h1[2] + "px"; e.innerHTML = L.h1[3];
+e = $(".sub"); pos(e, L.sub[0], L.sub[1]); e.style.fontSize = L.sub[2] + "px";
+const [px, py, pw, ph] = L.pl, pl = $(".pl"); pos(pl, px, py); pl.style.width = pw + "px"; pl.style.height = ph + "px";
+const f = L.f;
+pl.style.background = "transparent"; pl.style.border = "none"; pl.style.boxShadow = "none";
+const sc = Math.min(pw / 600, ph / 620) * 0.95, W = 600 * sc, H = 620 * sc;
+pl.innerHTML = `<div style="position:absolute;left:${(pw-W)/2}px;top:${(ph-H)/2}px;width:600px;height:620px;transform:scale(${sc});transform-origin:0 0"><svg viewBox="0 0 600 620" width="600" height="620"><path d="M60,40 L540,40 L340,400 L340,600 M260,600 L260,400 L60,40" fill="none" stroke="#DCE6E4" stroke-opacity=".35" stroke-width="7" stroke-linejoin="round"/><g fill="#2DD4BF">${[[200,110],[300,90],[400,120],[250,180],[350,170],[300,240]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="20"/>`).join("")}</g><g fill="#F4A261">${[[275,370],[300,370],[325,370],[287,342],[313,342],[300,315],[262,342],[338,342]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16"/>`).join("")}</g><line x1="260" y1="400" x2="340" y2="400" stroke="#F4A261" stroke-width="9"/></svg></div>`;
+</script></body></html>
