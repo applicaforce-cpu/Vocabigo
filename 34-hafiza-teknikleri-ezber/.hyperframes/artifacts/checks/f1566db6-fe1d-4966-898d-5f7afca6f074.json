@@ -1,0 +1,1291 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_css_transform_conflict",
+        "severity": "error",
+        "message": "\"#avs\" has CSS `transform: scale(0.52)` and a GSAP tween animates x/y/scale. GSAP will overwrite the full CSS transform, discarding any translateX(-50%) centering or CSS scale value.",
+        "selector": "#avs",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/Vocabigo/34-hafiza-teknikleri-ezber/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Remove `transform: scale(0.52)` from CSS and replace with GSAP properties: scale: 0.52. Example: tl.fromTo('#avs', { scale: 0.52 }, { scale: 0.52, ...yourAnimation }). tl.fromTo is exempt from this rule."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 4 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/Vocabigo/34-hafiza-teknikleri-ezber/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"main-scene\"> is a timeline element that contains nested <div id=\"intro\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#main-scene",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/Vocabigo/34-hafiza-teknikleri-ezber/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"main-scene\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"endcard\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#endcard",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/Vocabigo/34-hafiza-teknikleri-ezber/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"endcard\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"avwrap\"> is a timeline element that contains nested <div id=\"avs\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#avwrap",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/Vocabigo/34-hafiza-teknikleri-ezber/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"avwrap\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"capsw\"> is a timeline element that contains nested <div id=\"caps\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#capsw",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/Vocabigo/34-hafiza-teknikleri-ezber/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"capsw\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 18,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 2.404,
+        "selector": "#bg > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -300,
+          "top": 300,
+          "right": 1380,
+          "bottom": 1980,
+          "width": 1680,
+          "height": 1680
+        },
+        "containerSelector": "#bg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 300,
+          "right": 300,
+          "bottom": 60
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -300,
+          "y": 300,
+          "width": 1680,
+          "height": 1680
+        },
+        "firstSeen": 2.404,
+        "lastSeen": 40.876,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.404,
+          7.213,
+          12.022,
+          16.831,
+          21.64,
+          26.449,
+          31.258,
+          36.067,
+          40.876
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 2.404,
+        "selector": "div.rings.r2",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -60,
+          "top": 540,
+          "right": 1140,
+          "bottom": 1740,
+          "width": 1200,
+          "height": 1200
+        },
+        "containerSelector": "#bg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 60,
+          "right": 60
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -60,
+          "y": 540,
+          "width": 1200,
+          "height": 1200
+        },
+        "firstSeen": 2.404,
+        "lastSeen": 40.876,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.404,
+          7.213,
+          12.022,
+          16.831,
+          21.64,
+          26.449,
+          31.258,
+          36.067,
+          40.876
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 2.404,
+        "selector": "#hL",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 782.4,
+          "top": 1988.8,
+          "right": 896,
+          "bottom": 2176,
+          "width": 113.6,
+          "height": 187.2
+        },
+        "containerSelector": "#av",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 760,
+          "top": 1512,
+          "right": 1080,
+          "bottom": 1912,
+          "width": 320,
+          "height": 400
+        },
+        "overflow": {
+          "bottom": 264
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 782.4,
+          "y": 1988.8,
+          "width": 113.6,
+          "height": 187.2
+        },
+        "firstSeen": 2.404,
+        "lastSeen": 40.876,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.404,
+          7.213,
+          12.022,
+          16.831,
+          21.64,
+          26.449,
+          31.258,
+          36.067,
+          40.876
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 2.404,
+        "selector": "#hR",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 952,
+          "top": 1979.2,
+          "right": 1065.6,
+          "bottom": 2166.4,
+          "width": 113.6,
+          "height": 187.2
+        },
+        "containerSelector": "#av",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 760,
+          "top": 1512,
+          "right": 1080,
+          "bottom": 1912,
+          "width": 320,
+          "height": 400
+        },
+        "overflow": {
+          "bottom": 254.4
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 952,
+          "y": 1979.2,
+          "width": 113.6,
+          "height": 187.2
+        },
+        "firstSeen": 2.404,
+        "lastSeen": 40.876,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.404,
+          7.213,
+          12.022,
+          16.831,
+          21.64,
+          26.449,
+          31.258,
+          36.067,
+          40.876
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "warning",
+        "time": 2.404,
+        "selector": "#hL",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 782.4,
+          "top": 1988.8,
+          "right": 896,
+          "bottom": 2176,
+          "width": 113.6,
+          "height": 187.2
+        },
+        "containerSelector": "#av",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 760,
+          "top": 1512,
+          "right": 1080,
+          "bottom": 1912,
+          "width": 320,
+          "height": 400
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 782.4,
+          "y": 1988.8,
+          "width": 113.6,
+          "height": 187.2
+        },
+        "firstSeen": 2.404,
+        "lastSeen": 40.876,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          2.404,
+          7.213,
+          12.022,
+          16.831,
+          21.64,
+          26.449,
+          31.258,
+          40.876
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "warning",
+        "time": 2.404,
+        "selector": "#hR",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 952,
+          "top": 1979.2,
+          "right": 1065.6,
+          "bottom": 2166.4,
+          "width": 113.6,
+          "height": 187.2
+        },
+        "containerSelector": "#av",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 760,
+          "top": 1512,
+          "right": 1080,
+          "bottom": 1912,
+          "width": 320,
+          "height": 400
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 952,
+          "y": 1979.2,
+          "width": 113.6,
+          "height": 187.2
+        },
+        "firstSeen": 2.404,
+        "lastSeen": 7.213,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.404,
+          7.213
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "warning",
+        "time": 2.404,
+        "selector": "div.rings.r2",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -60,
+          "top": 540,
+          "right": 1140,
+          "bottom": 1740,
+          "width": 1200,
+          "height": 1200
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 60,
+          "right": 60
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -60,
+          "y": 540,
+          "width": 1200,
+          "height": 1200
+        },
+        "firstSeen": 2.404,
+        "lastSeen": 40.876,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.404,
+          7.213,
+          12.022,
+          16.831,
+          21.64,
+          26.449,
+          31.258,
+          36.067,
+          40.876
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 16.831,
+        "selector": "#face",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 803.75,
+          "top": 1501.48,
+          "right": 1102.47,
+          "bottom": 1800.2,
+          "width": 298.72,
+          "height": 298.72
+        },
+        "containerSelector": "#av",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 848,
+          "top": 1500,
+          "right": 1056,
+          "bottom": 1760,
+          "width": 208,
+          "height": 260
+        },
+        "overflow": {
+          "left": 44.25,
+          "right": 46.47,
+          "bottom": 40.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 803.75,
+          "y": 1501.48,
+          "width": 298.72,
+          "height": 298.72
+        },
+        "firstSeen": 2.404,
+        "lastSeen": 40.876,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.404,
+          7.213,
+          12.022,
+          16.831,
+          21.64,
+          26.449,
+          31.258,
+          36.067,
+          40.876
+        ]
+      },
+      {
+        "selector": "div.head",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 148.27,
+          "y": 93,
+          "width": 783.45,
+          "height": 98
+        },
+        "time": 2.404,
+        "rect": {
+          "left": 148.27,
+          "top": 93,
+          "right": 931.72,
+          "bottom": 191,
+          "width": 783.45,
+          "height": 98
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ezberledin, ama silindi",
+        "message": "<div> \"Ezberledin, ama silindi\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.404,
+        "lastSeen": 7.213,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.404,
+          7.213
+        ]
+      },
+      {
+        "selector": "#rw0 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 311.64,
+          "y": 286,
+          "width": 324.7,
+          "height": 78
+        },
+        "time": 2.404,
+        "rect": {
+          "left": 311.64,
+          "top": 286,
+          "right": 636.34,
+          "bottom": 364,
+          "width": 324.7,
+          "height": 78
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "mandatory",
+        "message": "<div> \"mandatory\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.404,
+        "lastSeen": 7.213,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.404,
+          7.213
+        ]
+      },
+      {
+        "selector": "div.ask",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 236.66,
+          "y": 1130,
+          "width": 606.67,
+          "height": 212
+        },
+        "time": 7.213,
+        "rect": {
+          "left": 236.66,
+          "top": 1130,
+          "right": 843.33,
+          "bottom": 1342,
+          "width": 606.67,
+          "height": 212
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Peki bunu ? nasıl durduracaksın",
+        "message": "<div> \"Peki bunu ? nasıl durduracaksın\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.213,
+        "lastSeen": 7.213,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.213
+        ]
+      },
+      {
+        "selector": "#qm0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 840.44,
+          "y": 262,
+          "width": 61.11,
+          "height": 126
+        },
+        "time": 7.213,
+        "rect": {
+          "left": 840.44,
+          "top": 262,
+          "right": 901.55,
+          "bottom": 388,
+          "width": 61.11,
+          "height": 126
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "?",
+        "message": "<div> \"?\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.213,
+        "lastSeen": 7.213,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.213
+        ]
+      },
+      {
+        "selector": "#qm1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 840.44,
+          "y": 422,
+          "width": 61.11,
+          "height": 126
+        },
+        "time": 7.213,
+        "rect": {
+          "left": 840.44,
+          "top": 422,
+          "right": 901.55,
+          "bottom": 548,
+          "width": 61.11,
+          "height": 126
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "?",
+        "message": "<div> \"?\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.213,
+        "lastSeen": 7.213,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.213
+        ]
+      },
+      {
+        "selector": "#qm2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 840.44,
+          "y": 582,
+          "width": 61.11,
+          "height": 126
+        },
+        "time": 7.213,
+        "rect": {
+          "left": 840.44,
+          "top": 582,
+          "right": 901.55,
+          "bottom": 708,
+          "width": 61.11,
+          "height": 126
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "?",
+        "message": "<div> \"?\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.213,
+        "lastSeen": 7.213,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.213
+        ]
+      },
+      {
+        "selector": "#qm3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 840.44,
+          "y": 742,
+          "width": 61.11,
+          "height": 126
+        },
+        "time": 7.213,
+        "rect": {
+          "left": 840.44,
+          "top": 742,
+          "right": 901.55,
+          "bottom": 868,
+          "width": 61.11,
+          "height": 126
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "?",
+        "message": "<div> \"?\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.213,
+        "lastSeen": 7.213,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.213
+        ]
+      },
+      {
+        "selector": "#qm4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 840.44,
+          "y": 902,
+          "width": 61.11,
+          "height": 126
+        },
+        "time": 7.213,
+        "rect": {
+          "left": 840.44,
+          "top": 902,
+          "right": 901.55,
+          "bottom": 1028,
+          "width": 61.11,
+          "height": 126
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "?",
+        "message": "<div> \"?\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.213,
+        "lastSeen": 7.213,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.213
+        ]
+      },
+      {
+        "selector": "div.x",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 193.72,
+          "y": 214.2,
+          "width": 26.14,
+          "height": 39
+        },
+        "time": 12.022,
+        "rect": {
+          "left": 193.72,
+          "top": 214.2,
+          "right": 219.86,
+          "bottom": 253.2,
+          "width": 26.14,
+          "height": 39
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "✕",
+        "message": "<div> \"✕\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.022,
+        "lastSeen": 36.067,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          12.022,
+          16.831,
+          21.64,
+          26.449,
+          31.258,
+          36.067
+        ]
+      },
+      {
+        "selector": "div.nm",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 256.2,
+          "y": 209,
+          "width": 190.31,
+          "height": 52
+        },
+        "time": 12.022,
+        "rect": {
+          "left": 256.2,
+          "top": 209,
+          "right": 446.51,
+          "bottom": 261,
+          "width": 190.31,
+          "height": 52
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Voca Bigo",
+        "message": "<div> \"Voca Bigo\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.022,
+        "lastSeen": 36.067,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          12.022,
+          16.831,
+          21.64,
+          26.449,
+          31.258,
+          36.067
+        ]
+      }
+    ],
+    "duration": 43.28,
+    "samples": [
+      2.404,
+      7.213,
+      12.022,
+      16.831,
+      21.64,
+      26.449,
+      31.258,
+      36.067,
+      40.876
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 18,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.61:1; WCAG AA requires 3:1.",
+        "text": "bigo",
+        "fg": "rgb(255,122,26)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 2.61,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(237,113,24)",
+        "large": true,
+        "selector": "div > div:nth-of-type(3) > div:nth-of-type(1) > div > div:nth-of-type(2) > h1 > b",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 556.703125,
+          "y": 489.5,
+          "width": 203,
+          "height": 126
+        },
+        "time": 40.876,
+        "times": [
+          40.876
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.404,
+      12.022,
+      21.64,
+      31.258,
+      40.876
+    ],
+    "checked": 57,
+    "passed": 56
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"2 · ÖN EK\" (3 words) is on screen 0.77 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "2 · ÖN EK",
+        "selector": "#pills > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 479.58,
+          "y": 1255.31,
+          "width": 159.83999999999997,
+          "height": 45
+        },
+        "time": 9.635,
+        "words": 3,
+        "seconds": 0.771,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 9.354,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.479,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.604,
+            "opacity": 0.4,
+            "heightPx": 45
+          },
+          {
+            "time": 9.729,
+            "opacity": 1,
+            "heightPx": 45
+          },
+          {
+            "time": 9.853,
+            "opacity": 1,
+            "heightPx": 45
+          },
+          {
+            "time": 9.978,
+            "opacity": 1,
+            "heightPx": 45
+          },
+          {
+            "time": 10.103,
+            "opacity": 1,
+            "heightPx": 45
+          },
+          {
+            "time": 10.228,
+            "opacity": 1,
+            "heightPx": 45
+          },
+          {
+            "time": 10.352,
+            "opacity": 0.74,
+            "heightPx": 45
+          },
+          {
+            "time": 10.477,
+            "opacity": 0.17,
+            "heightPx": 45
+          },
+          {
+            "time": 10.602,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.726,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Bir,\" (1 word) is on screen 0.20 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Bir,",
+        "selector": "#cap10",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 382.19,
+          "y": 1627.44,
+          "width": 95.59999999999997,
+          "height": 75.17000000000007
+        },
+        "time": 10.469,
+        "words": 1,
+        "seconds": 0.203,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 10.103,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.228,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.352,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.477,
+            "opacity": 0.76,
+            "heightPx": 75
+          },
+          {
+            "time": 10.602,
+            "opacity": 1,
+            "heightPx": 78
+          },
+          {
+            "time": 10.726,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.851,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.976,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"Hafıza teknikleri\" at 23 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Hafıza teknikleri",
+        "selector": "div.ss",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 236.8,
+          "y": 422.3,
+          "width": 165.02,
+          "height": 28.83
+        },
+        "time": 10.477,
+        "times": [
+          10.477,
+          10.602,
+          18.709,
+          27.315
+        ],
+        "fontPx": 22.56,
+        "floorPx": 28,
+        "seconds": 24.946,
+        "elements": [
+          {
+            "selector": "div.ss",
+            "text": "Hafıza teknikleri",
+            "fontPx": 22.56,
+            "time": 10.477,
+            "seconds": 24.946
+          },
+          {
+            "selector": "#qs0 > div:nth-of-type(3) > h4:nth-of-type(1)",
+            "text": "HAFIZA İPUCU",
+            "fontPx": 26,
+            "time": 10.602,
+            "seconds": 8.107
+          },
+          {
+            "selector": "#qs1 > div:nth-of-type(3) > h4:nth-of-type(1)",
+            "text": "HAFIZA İPUCU",
+            "fontPx": 26,
+            "time": 18.709,
+            "seconds": 8.606
+          },
+          {
+            "selector": "#qs2 > div:nth-of-type(3) > h4:nth-of-type(1)",
+            "text": "HAFIZA İPUCU",
+            "fontPx": 26,
+            "time": 27.315,
+            "seconds": 7.858
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Hafıza teknikleri\" (2 words) is on screen 0.16 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Hafıza teknikleri",
+        "selector": "div.ss",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 241.18,
+          "y": 344.32,
+          "width": 172.07,
+          "height": 30.060000000000002
+        },
+        "time": 10.641,
+        "words": 2,
+        "seconds": 0.163,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 10.352,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.477,
+            "opacity": 0.54,
+            "heightPx": 29
+          },
+          {
+            "time": 10.602,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 10.726,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 10.851,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 10.976,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 11.101,
+            "opacity": 1,
+            "heightPx": 30
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"yoldanöğren.\" (1 word) is on screen 1.31 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "yoldanöğren.",
+        "selector": "#cap43",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 219.54,
+          "y": 1625.32,
+          "width": 420.9200000000001,
+          "height": 79.33999999999992
+        },
+        "time": 41.971,
+        "words": 1,
+        "seconds": 1.313,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 41.659,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 41.783,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 41.908,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 42.033,
+            "opacity": 1,
+            "heightPx": 79
+          },
+          {
+            "time": 42.157,
+            "opacity": 1,
+            "heightPx": 78
+          },
+          {
+            "time": 42.282,
+            "opacity": 1,
+            "heightPx": 78
+          },
+          {
+            "time": 42.407,
+            "opacity": 1,
+            "heightPx": 78
+          },
+          {
+            "time": 42.781,
+            "opacity": 1,
+            "heightPx": 78
+          },
+          {
+            "time": 42.906,
+            "opacity": 1,
+            "heightPx": 78
+          },
+          {
+            "time": 43.031,
+            "opacity": 1,
+            "heightPx": 78
+          },
+          {
+            "time": 43.155,
+            "opacity": 1,
+            "heightPx": 78
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 347
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

@@ -3,42 +3,42 @@
 {
 "text": "Çarkta",
 "start": 0.0,
-"end": 0.34
+"end": 0.32
 },
 {
 "text": "son",
-"start": 0.34,
-"end": 0.52
+"start": 0.32,
+"end": 0.5
 },
 {
 "text": "dört",
-"start": 0.52,
-"end": 0.8
+"start": 0.5,
+"end": 0.72
 },
 {
 "text": "harf",
-"start": 0.8,
-"end": 1.06
+"start": 0.72,
+"end": 1.02
 },
 {
 "text": "kaldı.",
-"start": 1.06,
-"end": 1.48
+"start": 1.02,
+"end": 1.4
 },
 {
 "text": "Orada",
-"start": 1.76,
-"end": 2.07
+"start": 1.62,
+"end": 1.94
 },
 {
 "text": "ne",
-"start": 2.07,
-"end": 2.38
+"start": 1.94,
+"end": 2.06
 },
 {
 "text": "çıkacak?",
-"start": 2.38,
-"end": 2.98
+"start": 2.06,
+"end": 2.36
 }
 ]
 }
