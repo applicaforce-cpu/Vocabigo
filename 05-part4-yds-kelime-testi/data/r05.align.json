@@ -1,1 +1,44 @@
-{"characters":[{"text":"X","start":0.08,"end":0.14},{"text":"e","start":0.14,"end":0.2},{"text":"n","start":0.2,"end":0.26},{"text":"o","start":0.26,"end":0.38},{"text":"p","start":0.38,"end":0.42},{"text":"h","start":0.42,"end":0.5},{"text":"o","start":0.5,"end":0.62},{"text":"b","start":0.62,"end":0.68},{"text":"i","start":0.68,"end":0.72},{"text":"a","start":0.78,"end":0.92},{"text":".","start":0.92,"end":0.92},{"text":".","start":0.92,"end":0.92},{"text":".","start":0.92,"end":0.92},{"text":" ","start":0.92,"end":0.92},{"text":"a","start":1.82,"end":1.86},{"text":"a","start":1.86,"end":2.0},{"text":",","start":2.0,"end":2.0},{"text":" ","start":2.0,"end":2.32},{"text":"b","start":2.32,"end":2.34},{"text":"u","start":2.34,"end":2.4},{"text":"n","start":2.4,"end":2.44},{"text":"u","start":2.44,"end":2.52},{"text":" ","start":2.52,"end":2.54},{"text":"b","start":2.54,"end":2.58},{"text":"i","start":2.58,"end":2.6},{"text":"r","start":2.6,"end":2.62},{"text":" ","start":2.62,"end":2.66},{"text":"y","start":2.66,"end":2.72},{"text":"e","start":2.72,"end":2.76},{"text":"r","start":2.78,"end":2.84},{"text":"d","start":2.84,"end":2.86},{"text":"e","start":2.86,"end":2.94},{"text":" ","start":2.94,"end":3.0},{"text":"g","start":3.0,"end":3.06},{"text":"ö","start":3.06,"end":3.12},{"text":"r","start":3.12,"end":3.2},{"text":"d","start":3.2,"end":3.24},{"text":"ü","start":3.24,"end":3.32},{"text":"m","start":3.32,"end":3.38},{"text":".","start":3.38,"end":3.38},{"text":".","start":3.38,"end":3.38},{"text":".","start":3.38,"end":3.38},{"text":" ","start":3.38,"end":3.38},{"text":"y","start":4.28,"end":4.32},{"text":"a","start":4.32,"end":4.38},{"text":"b","start":4.38,"end":4.44},{"text":"a","start":4.44,"end":4.5},{"text":"n","start":4.5,"end":4.56},{"text":"c","start":4.56,"end":4.58},{"text":"ı","start":4.58,"end":4.64},{"text":" ","start":4.64,"end":4.7},{"text":"d","start":4.7,"end":4.74},{"text":"ü","start":4.74,"end":4.82},{"text":"ş","start":4.82,"end":4.9},{"text":"m","start":4.92,"end":4.98},{"text":"a","start":4.98,"end":5.02},{"text":"n","start":5.02,"end":5.12},{"text":"l","start":5.12,"end":5.14},{"text":"ı","start":5.14,"end":5.22},{"text":"ğ","start":5.22,"end":5.28},{"text":"ı","start":5.28,"end":5.34},{"text":"!","start":5.34,"end":5.34}],"words":[{"text":"Xenophobia...","start":0.08,"end":0.92,"loss":0.752392842219426},{"text":" ","start":0.92,"end":0.921,"loss":3.5299530029296875},{"text":"aa,","start":1.82,"end":2.0,"loss":0.7803033192952474},{"text":" ","start":2.0,"end":2.32,"loss":0.5650482177734375},{"text":"bunu","start":2.32,"end":2.52,"loss":0.42189502716064453},{"text":" ","start":2.52,"end":2.54,"loss":0.38007545471191406},{"text":"bir","start":2.54,"end":2.62,"loss":0.5076573689778646},{"text":" ","start":2.62,"end":2.66,"loss":0.49581336975097656},{"text":"yerde","start":2.66,"end":2.94,"loss":0.6031192779541016},{"text":" ","start":2.94,"end":3.0,"loss":0.4645729064941406},{"text":"gördüm...","start":3.0,"end":3.38,"loss":0.5708058675130209},{"text":" ","start":3.38,"end":3.381,"loss":1.567850112915039},{"text":"yabancı","start":4.28,"end":4.64,"loss":0.4655461992536272},{"text":" ","start":4.64,"end":4.7,"loss":0.5214176177978516},{"text":"düşmanlığı!","start":4.7,"end":5.34,"loss":0.6540761427445845}],"loss":0.6687711285006616}
+{
+"words": [
+{
+"text": "Xenophobia...",
+"start": 0.0,
+"end": 0.85
+},
+{
+"text": "aa,",
+"start": 0.97,
+"end": 1.67
+},
+{
+"text": "bunu",
+"start": 1.67,
+"end": 2.01
+},
+{
+"text": "bir",
+"start": 2.01,
+"end": 2.17
+},
+{
+"text": "yerde",
+"start": 2.17,
+"end": 2.41
+},
+{
+"text": "gördüm...",
+"start": 2.41,
+"end": 3.01
+},
+{
+"text": "yabancı",
+"start": 3.15,
+"end": 3.63
+},
+{
+"text": "düşmanlığı.",
+"start": 3.63,
+"end": 4.19
+}
+]
+}
