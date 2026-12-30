@@ -8,42 +8,42 @@
 {
 "text": "küresel",
 "start": 0.4,
-"end": 0.86
+"end": 0.8
 },
 {
 "text": "ısınma",
-"start": 0.86,
-"end": 1.2
+"start": 0.8,
+"end": 1.08
 },
 {
 "text": "parçasında",
-"start": 1.2,
-"end": 1.76
+"start": 1.08,
+"end": 1.66
 },
 {
 "text": "hangi",
-"start": 1.76,
-"end": 2.14
+"start": 1.66,
+"end": 2.26
 },
 {
 "text": "kelimede",
-"start": 2.14,
-"end": 2.5
+"start": 2.26,
+"end": 2.58
 },
 {
 "text": "takılıyorsun,",
-"start": 2.5,
-"end": 3.12
+"start": 2.58,
+"end": 3.16
 },
 {
 "text": "yoruma",
-"start": 3.3,
-"end": 3.58
+"start": 3.44,
+"end": 3.74
 },
 {
 "text": "yaz.",
-"start": 3.58,
-"end": 3.76
+"start": 3.74,
+"end": 3.92
 }
 ]
 }

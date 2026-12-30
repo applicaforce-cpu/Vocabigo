@@ -3,77 +3,77 @@
 {
 "text": "Sınavda",
 "start": 0.0,
-"end": 0.38
+"end": 0.46
 },
 {
 "text": "küresel",
-"start": 0.38,
+"start": 0.46,
 "end": 0.9
 },
 {
 "text": "ısınma",
 "start": 0.9,
-"end": 1.22
+"end": 1.18
 },
 {
 "text": "parçası",
-"start": 1.22,
+"start": 1.18,
 "end": 1.62
 },
 {
 "text": "çıkınca",
 "start": 1.62,
-"end": 2.02
+"end": 2.0
 },
 {
 "text": "kelimeleri",
-"start": 2.02,
-"end": 2.46
+"start": 2.0,
+"end": 2.44
 },
 {
-"text": "tanıyorsun",
-"start": 2.46,
-"end": 2.9
+"text": "tanıyorsun.",
+"start": 2.44,
+"end": 2.86
 },
 {
-"text": "ama",
-"start": 2.9,
-"end": 3.18
+"text": "Ama",
+"start": 2.86,
+"end": 3.68
 },
 {
 "text": "anlamını",
-"start": 3.18,
-"end": 3.64
+"start": 3.68,
+"end": 4.24
 },
 {
 "text": "hatırlayamıyorsun.",
-"start": 3.64,
-"end": 4.44
+"start": 4.24,
+"end": 5.0
 },
 {
 "text": "Çünkü",
-"start": 4.84,
-"end": 5.02
+"start": 5.0,
+"end": 5.62
 },
 {
 "text": "hepsi",
-"start": 5.02,
-"end": 5.52
+"start": 5.62,
+"end": 6.06
 },
 {
 "text": "aynı",
-"start": 5.52,
-"end": 5.74
-},
-{
-"text": "zincirin",
-"start": 5.74,
+"start": 6.06,
 "end": 6.26
 },
 {
-"text": "halkası.",
+"text": "zincirin",
 "start": 6.26,
-"end": 6.7
+"end": 6.72
+},
+{
+"text": "halkası.",
+"start": 6.72,
+"end": 7.14
 }
 ]
 }

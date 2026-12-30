@@ -3,57 +3,57 @@
 {
 "text": "Kelimeyi",
 "start": 0.0,
-"end": 0.34
+"end": 0.42
 },
 {
-"text": "ezberledin",
-"start": 0.34,
-"end": 0.92
+"text": "ezberledin.",
+"start": 0.42,
+"end": 1.14
 },
 {
-"text": "ama",
-"start": 0.92,
-"end": 1.08
+"text": "Ama",
+"start": 1.54,
+"end": 1.96
 },
 {
 "text": "iki",
-"start": 1.08,
-"end": 1.26
+"start": 1.96,
+"end": 2.14
 },
 {
 "text": "gün",
-"start": 1.26,
-"end": 1.42
+"start": 2.14,
+"end": 2.34
 },
 {
 "text": "sonra",
-"start": 1.42,
-"end": 1.64
+"start": 2.34,
+"end": 2.66
 },
 {
 "text": "silindi.",
-"start": 1.64,
-"end": 2.1
+"start": 2.66,
+"end": 3.08
 },
 {
 "text": "Peki",
-"start": 2.54,
-"end": 2.72
+"start": 3.66,
+"end": 3.88
 },
 {
 "text": "bunu",
-"start": 2.72,
-"end": 2.9
+"start": 3.88,
+"end": 4.14
 },
 {
 "text": "nasıl",
-"start": 2.9,
-"end": 3.1
+"start": 4.14,
+"end": 4.38
 },
 {
 "text": "durduracaksın?",
-"start": 3.1,
-"end": 3.72
+"start": 4.38,
+"end": 5.0
 }
 ]
 }
