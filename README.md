@@ -14,7 +14,7 @@ Hazır videoların dosya adları üretim sırasına göre numaralıdır (01 Tan�
 - `02-part1-kart-dagitim-oyunu/` — "Vocabigo ile kelime ezberliyoruz • Part 1": Kart Dağıtım Oyunu'nun gerçek oynanış kaydı (40 sn, 1080x1920), ElevenLabs seslendirmesi (yapay ses) ve kelime kelime altyazı.
   - Hazır video: `02-part1-kart-dagitim-oyunu/02 - Vocabigo ile kelime ezberliyoruz Part 1.mp4`
   - Oynanış kaydı: `02-part1-kart-dagitim-oyunu/tools/record_gameplay.js`, ses karışımı: `tools/make_mix.py`, altyazı: `tools/make_captions.py`
-- `03-part2-sincap-yapraklar/` — "Vocabigo ile kelime ezberliyoruz • Part 2": Sincap ve Yapraklar oyununun gerçek oynanışı (59,7 sn), sincabın suya düşüp kurtarıldığı bölüm. Yapı Part 1 ile aynı (`tools/record_gameplay.js`, `tools/make_mix.py`, `tools/make_captions.py`).
+- `03-part2-sincap-yapraklar/` — "Vocabigo ile kelime ezberliyoruz • Part 2": Sincap ve Yapraklar oyununun gerçek oynanışı (56,7 sn; Google TTS Chirp3-HD Puck seslendirmesi, oyun kaydı `tools/retime.py` ile yeni ses sürelerine göre yeniden zamanlandı), sincabın suya düşüp kurtarıldığı bölüm. Yapı Part 1 ile aynı (`tools/record_gameplay.js`, `tools/make_mix.py`, `tools/make_captions.py`).
   - Hazır video: `03-part2-sincap-yapraklar/03 - Vocabigo ile kelime ezberliyoruz Part 2.mp4`
 - Oyun videolarının sonunda 3,2 sn'lik kapanış kartı var (`assets/endcard/`): logo, Vocabigo yazısı, App Store ve Google Play rozetleri. Rozet dosyalarını değiştirmek için `assets/endcard/appstore.svg` ve `assets/endcard/googleplay.png` dosyalarını resmî yeni sürümleriyle değiştirip yeniden render etmek yeterli.
 - `04-part3-sincap-yapraklar-advanced/` — "Vocabigo ile kelime ezberliyoruz • Part 3": Sincap ve Yapraklar, Advanced (C1–C2) seviye; sincap bu kez düşmüyor (55,6 sn). Hazır video: `04-part3-sincap-yapraklar-advanced/04 - Vocabigo ile kelime ezberliyoruz Part 3.mp4`
@@ -78,7 +78,8 @@ Tanıtım videosundaki (`08-tanitim-avatarli/`) anlatım ve görsel dil kullanı
 
 | Bölüm | Ses | ElevenLabs ses kimliği |
 |---|---|---|
-| Part 1–5 | Will (premade) | `bIHbv24MWmeRgasZH58o` |
+| Part 2 (03) | Google Cloud TTS **tr-TR-Chirp3-HD-Puck**, hız 1.08, `TTS_GAP=0.12` (25 Ara'da ElevenLabs'ten yeniden seslendirildi, lisans riski) | `tools/tts_google.py` |
+| Part 1, 3–5 | Will (premade) — henüz ElevenLabs, ticari lisans riski nedeniyle sırayla Google TTS'e çevrilecek | `bIHbv24MWmeRgasZH58o` |
 | Part 6 | Cavit (kütüphane, Türkçe, öğretmen tarzı metin) | `lxZLq5dcyw12UangGJgN` |
 | Part 7 ve sonrası | Google Cloud TTS **tr-TR-Wavenet-E** (erkek, doğal Türkçe), hız 1.05 | Google Cloud TTS (`texttospeech.googleapis.com`, ortamda ağ gizli anahtarı) |
 

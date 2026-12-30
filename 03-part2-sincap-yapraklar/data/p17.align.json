@@ -1,1 +1,24 @@
-{"characters":[{"text":"K","start":0.06,"end":0.1},{"text":"u","start":0.1,"end":0.14},{"text":"r","start":0.14,"end":0.22},{"text":"t","start":0.22,"end":0.32},{"text":"a","start":0.32,"end":0.36},{"text":"r","start":0.36,"end":0.4},{"text":"d","start":0.44,"end":0.46},{"text":"ı","start":0.46,"end":0.6},{"text":"k","start":0.6,"end":0.64},{"text":"!","start":0.64,"end":0.64},{"text":" ","start":0.64,"end":1.3},{"text":"P","start":1.3,"end":1.36},{"text":"a","start":1.36,"end":1.42},{"text":"r","start":1.42,"end":1.48},{"text":"t","start":1.48,"end":1.56},{"text":" ","start":1.56,"end":1.6},{"text":"ü","start":1.6,"end":1.66},{"text":"ç","start":1.66,"end":1.7},{"text":"'","start":1.7,"end":1.7},{"text":"t","start":1.74,"end":1.78},{"text":"e","start":1.78,"end":1.84},{"text":" ","start":1.84,"end":1.88},{"text":"g","start":1.88,"end":1.92},{"text":"ö","start":1.94,"end":1.96},{"text":"r","start":1.96,"end":2.0},{"text":"ü","start":2.0,"end":2.08},{"text":"ş","start":2.08,"end":2.12},{"text":"ü","start":2.12,"end":2.2},{"text":"r","start":2.2,"end":2.22},{"text":"ü","start":2.22,"end":2.3},{"text":"z","start":2.38,"end":2.44},{"text":"!","start":2.44,"end":2.44}],"words":[{"text":"Kurtardık!","start":0.06,"end":0.64,"loss":0.6021156311035156},{"text":" ","start":0.64,"end":1.3,"loss":0.41631126403808594},{"text":"Part","start":1.3,"end":1.56,"loss":0.678429126739502},{"text":" ","start":1.56,"end":1.6,"loss":0.4740180969238281},{"text":"üç'te","start":1.6,"end":1.84,"loss":0.4536094665527344},{"text":" ","start":1.84,"end":1.88,"loss":0.3561420440673828},{"text":"görüşürüz!","start":1.88,"end":2.44,"loss":0.5963741302490234}],"loss":0.5691604018211365}
+{
+"words": [
+{
+"text": "Kurtardık.",
+"start": 0.0,
+"end": 0.54
+},
+{
+"text": "Part",
+"start": 1.0,
+"end": 1.4
+},
+{
+"text": "üç'te",
+"start": 1.4,
+"end": 1.56
+},
+{
+"text": "görüşürüz.",
+"start": 1.56,
+"end": 2.04
+}
+]
+}
