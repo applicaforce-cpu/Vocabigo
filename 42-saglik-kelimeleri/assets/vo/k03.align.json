@@ -8,11 +8,11 @@
 {
 "text": "belirtilere",
 "start": 0.36,
-"end": 0.84
+"end": 0.82
 },
 {
 "text": "bakıp",
-"start": 0.84,
+"start": 0.82,
 "end": 1.1
 },
 {
@@ -23,32 +23,32 @@
 {
 "text": "buluyor.",
 "start": 1.52,
-"end": 1.84
+"end": 1.86
 },
 {
 "text": "Bu",
-"start": 2.42,
-"end": 2.84
+"start": 1.86,
+"end": 2.985
 },
 {
 "text": "diagnose,",
-"start": 2.992,
-"end": 3.781
+"start": 3.105,
+"end": 4.325
 },
 {
 "text": "yani",
-"start": 3.811,
-"end": 4.011
+"start": 4.445,
+"end": 4.605
 },
 {
 "text": "teşhis",
-"start": 4.011,
-"end": 4.431
+"start": 4.605,
+"end": 5.005
 },
 {
 "text": "koymak.",
-"start": 4.431,
-"end": 4.711
+"start": 5.005,
+"end": 5.305
 }
 ]
 }
