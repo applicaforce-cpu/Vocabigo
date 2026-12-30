@@ -11,7 +11,7 @@ Hazır videoların dosya adları üretim sırasına göre numaralıdır (01 Tan�
 - `01-tanitim-videosu/` — [HyperFrames](https://hyperframes.heygen.com) ile hazırlanan dikey (1080x1920, 24 sn) Reels tanıtım videosu.
   - Hazır video: `01-tanitim-videosu/01 - Tanıtım videosu.mp4`
   - Yeniden render: `cd 01-tanitim-videosu && npx hyperframes render -o "01 - Tanıtım videosu.mp4"`
-- `02-part1-kart-dagitim-oyunu/` — "Vocabigo ile kelime ezberliyoruz • Part 1": Kart Dağıtım Oyunu'nun gerçek oynanış kaydı (40 sn, 1080x1920), ElevenLabs seslendirmesi (yapay ses) ve kelime kelime altyazı.
+- `02-part1-kart-dagitim-oyunu/` — "Vocabigo ile kelime ezberliyoruz • Part 1": Kart Dağıtım Oyunu'nun gerçek oynanış kaydı (42,3 sn, 1080x1920), Google Cloud TTS seslendirmesi (Chirp3-HD Puck, hız 1.08, TTS_GAP=0.12; ElevenLabs lisans riski nedeniyle yeniden seslendirildi) ve kelime kelime altyazı.
   - Hazır video: `02-part1-kart-dagitim-oyunu/02 - Vocabigo ile kelime ezberliyoruz Part 1.mp4`
   - Oynanış kaydı: `02-part1-kart-dagitim-oyunu/tools/record_gameplay.js`, ses karışımı: `tools/make_mix.py`, altyazı: `tools/make_captions.py`
 - `03-part2-sincap-yapraklar/` — "Vocabigo ile kelime ezberliyoruz • Part 2": Sincap ve Yapraklar oyununun gerçek oynanışı (59,7 sn), sincabın suya düşüp kurtarıldığı bölüm. Yapı Part 1 ile aynı (`tools/record_gameplay.js`, `tools/make_mix.py`, `tools/make_captions.py`).
@@ -78,7 +78,8 @@ Tanıtım videosundaki (`08-tanitim-avatarli/`) anlatım ve görsel dil kullanı
 
 | Bölüm | Ses | ElevenLabs ses kimliği |
 |---|---|---|
-| Part 1–5 | Will (premade) | `bIHbv24MWmeRgasZH58o` |
+| Part 1 | Google Cloud TTS **tr-TR-Chirp3-HD-Puck**, hız 1.08 (ElevenLabs'ten yeniden seslendirildi) | Google Cloud TTS |
+| Part 2–5 | Will (premade) | `bIHbv24MWmeRgasZH58o` |
 | Part 6 | Cavit (kütüphane, Türkçe, öğretmen tarzı metin) | `lxZLq5dcyw12UangGJgN` |
 | Part 7 ve sonrası | Google Cloud TTS **tr-TR-Wavenet-E** (erkek, doğal Türkçe), hız 1.05 | Google Cloud TTS (`texttospeech.googleapis.com`, ortamda ağ gizli anahtarı) |
 
