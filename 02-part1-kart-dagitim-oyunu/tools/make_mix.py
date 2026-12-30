@@ -1,4 +1,4 @@
-"""Part 1 ses karışımı: ElevenLabs seslendirme satırları + uygulamanın kendi oyun sesleri.
+"""Part 1 ses karışımı: Google Cloud TTS (Chirp3-HD Puck) seslendirme satırları + uygulamanın kendi oyun sesleri.
 
 Oyun sesleri VocaBigo'nun audio modülündeki Web Audio tasarımının aynısıdır
 (doğru cevap arpeji, yanlış cevap tonu, kart karıştırma sesi, tuş tıkı).
@@ -14,7 +14,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 SR = 44100
-DUR = 40.2
+DUR = 39.1
 rng = np.random.default_rng(3)
 
 

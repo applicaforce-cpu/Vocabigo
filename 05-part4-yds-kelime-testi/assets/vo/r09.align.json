@@ -1,0 +1,49 @@
+{
+"words": [
+{
+"text": "Altı",
+"start": 0.0,
+"end": 0.293
+},
+{
+"text": "kelimede",
+"start": 0.293,
+"end": 0.587
+},
+{
+"text": "beş",
+"start": 0.587,
+"end": 0.88
+},
+{
+"text": "doğru,",
+"start": 0.88,
+"end": 1.12
+},
+{
+"text": "fena",
+"start": 1.3,
+"end": 1.56
+},
+{
+"text": "değil.",
+"start": 1.56,
+"end": 1.76
+},
+{
+"text": "Part",
+"start": 2.16,
+"end": 2.38
+},
+{
+"text": "beş'te",
+"start": 2.38,
+"end": 2.78
+},
+{
+"text": "görüşürüz.",
+"start": 2.78,
+"end": 3.28
+}
+]
+}

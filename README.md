@@ -11,16 +11,16 @@ Hazır videoların dosya adları üretim sırasına göre numaralıdır (01 Tan�
 - `01-tanitim-videosu/` — [HyperFrames](https://hyperframes.heygen.com) ile hazırlanan dikey (1080x1920, 24 sn) Reels tanıtım videosu.
   - Hazır video: `01-tanitim-videosu/01 - Tanıtım videosu.mp4`
   - Yeniden render: `cd 01-tanitim-videosu && npx hyperframes render -o "01 - Tanıtım videosu.mp4"`
-- `02-part1-kart-dagitim-oyunu/` — "Vocabigo ile kelime ezberliyoruz • Part 1": Kart Dağıtım Oyunu'nun gerçek oynanış kaydı (40 sn, 1080x1920), ElevenLabs seslendirmesi (yapay ses) ve kelime kelime altyazı.
+- `02-part1-kart-dagitim-oyunu/` — "Vocabigo ile kelime ezberliyoruz • Part 1": Kart Dağıtım Oyunu'nun gerçek oynanış kaydı (42,3 sn, 1080x1920), Google Cloud TTS seslendirmesi (Chirp3-HD Puck, hız 1.08, TTS_GAP=0.12; ElevenLabs lisans riski nedeniyle yeniden seslendirildi) ve kelime kelime altyazı.
   - Hazır video: `02-part1-kart-dagitim-oyunu/02 - Vocabigo ile kelime ezberliyoruz Part 1.mp4`
   - Oynanış kaydı: `02-part1-kart-dagitim-oyunu/tools/record_gameplay.js`, ses karışımı: `tools/make_mix.py`, altyazı: `tools/make_captions.py`
-- `03-part2-sincap-yapraklar/` — "Vocabigo ile kelime ezberliyoruz • Part 2": Sincap ve Yapraklar oyununun gerçek oynanışı (59,7 sn), sincabın suya düşüp kurtarıldığı bölüm. Yapı Part 1 ile aynı (`tools/record_gameplay.js`, `tools/make_mix.py`, `tools/make_captions.py`).
+- `03-part2-sincap-yapraklar/` — "Vocabigo ile kelime ezberliyoruz • Part 2": Sincap ve Yapraklar oyununun gerçek oynanışı (56,7 sn; Google TTS Chirp3-HD Puck seslendirmesi, oyun kaydı `tools/retime.py` ile yeni ses sürelerine göre yeniden zamanlandı), sincabın suya düşüp kurtarıldığı bölüm. Yapı Part 1 ile aynı (`tools/record_gameplay.js`, `tools/make_mix.py`, `tools/make_captions.py`).
   - Hazır video: `03-part2-sincap-yapraklar/03 - Vocabigo ile kelime ezberliyoruz Part 2.mp4`
 - Oyun videolarının sonunda 3,2 sn'lik kapanış kartı var (`assets/endcard/`): logo, Vocabigo yazısı, App Store ve Google Play rozetleri. Rozet dosyalarını değiştirmek için `assets/endcard/appstore.svg` ve `assets/endcard/googleplay.png` dosyalarını resmî yeni sürümleriyle değiştirip yeniden render etmek yeterli.
-- `04-part3-sincap-yapraklar-advanced/` — "Vocabigo ile kelime ezberliyoruz • Part 3": Sincap ve Yapraklar, Advanced (C1–C2) seviye; sincap bu kez düşmüyor (55,6 sn). Hazır video: `04-part3-sincap-yapraklar-advanced/04 - Vocabigo ile kelime ezberliyoruz Part 3.mp4`
-- `05-part4-yds-kelime-testi/` — "Vocabigo ile kelime ezberliyoruz • Part 4": YDS / YÖKDİL kelime testi (1881 kelime, karıştırılmış), altı kelimede beş doğru (69 sn). Seslendirmede "YDS" Türkçe okunsun diye "Ye De Se" yazılır.
-- `06-part5-gerund-infinitive/` — "Vocabigo ile kelime ezberliyoruz • Part 5": Gerund / Infinitive, anlamı değişen fiiller (remember, forget, try, stop…). Farklı tarz: "Sen de dene" 3-2-1 sayacı, kutulu altyazı, eğik çıkartma başlık, sonuçta konfeti, ortalanmış koyu kapanış kartı. 10 soruda 9 doğru (68 sn). Ses: Google Chirp3-HD Puck (yeniden seslendirildi; ElevenLabs lisans riski nedeniyle). Oyun kaydı `tools/kayit/record6.js` ile seslendirme sürelerine göre yeniden çekildi.
-- `07-part6-lig-turnuvasi/` — "Vocabigo ile kelime ezberliyoruz • Part 6": Lig turnuvası (Bilgi Yarışması, 10 kelime). Bronz ligde 11. sıradan (sonuncu) başlayıp 9 doğruyla 5. sıraya çıkış. Farklı tarz: yarış göstergesi (kronometre, doğru/yanlış sayacı), lime altyazı kutusu, soldan kayan başlık, "#11 → #5" çıkartması, üstten inen kapanış kartı (60 sn). Rakipler uygulamada "Bot" etiketli; seslendirmede gerçek kişi gibi anlatılmaz.
+- `04-part3-sincap-yapraklar-advanced/` — "Vocabigo ile kelime ezberliyoruz • Part 3": Sincap ve Yapraklar, Advanced (C1–C2) seviye; sincap bu kez düşmüyor (46,9 sn; ses: Google Chirp3-HD Puck, oyun kaydı yeni seslendirmeye göre yeniden çekildi). Hazır video: `04-part3-sincap-yapraklar-advanced/04 - Vocabigo ile kelime ezberliyoruz Part 3.mp4`
+- `05-part4-yds-kelime-testi/` — "Vocabigo ile kelime ezberliyoruz • Part 4": YDS / YÖKDİL kelime testi (1881 kelime, karıştırılmış), altı kelimede beş doğru (50 sn). Ses: Google Chirp3-HD Puck (`tools/tts_google.py`, hız 1,08, `TTS_GAP=0.12`; ElevenLabs'ten lisans riski nedeniyle geçildi, oyun kaydı yeni sese göre yeniden çekildi). Seslendirmede "YDS" Türkçe okunsun diye "Ye De Se" yazılır.
+- `06-part5-gerund-infinitive/` — "Vocabigo ile kelime ezberliyoruz • Part 5": Gerund / Infinitive, anlamı değişen fiiller (remember, forget, try, stop…). Farklı tarz: "Sen de dene" 3-2-1 sayacı, kutulu altyazı, eğik çıkartma başlık, sonuçta konfeti, ortalanmış koyu kapanış kartı. 10 soruda 9 doğru (68 sn). Ses: Google Chirp3-HD Puck (ElevenLabs'ten yeniden seslendirildi).
+- `07-part6-lig-turnuvasi/` — "Vocabigo ile kelime ezberliyoruz • Part 6": Lig turnuvası (Bilgi Yarışması, 10 kelime). Bronz ligde 11. sıradan (sonuncu) başlayıp 9 doğruyla 5. sıraya çıkış. Farklı tarz: yarış göstergesi (kronometre, doğru/yanlış sayacı), lime altyazı kutusu, soldan kayan başlık, "#11 → #5" çıkartması, üstten inen kapanış kartı (49 sn). Rakipler uygulamada "Bot" etiketli; seslendirmede gerçek kişi gibi anlatılmaz. Ses: Google Chirp3-HD Puck (`TTS_GAP=0.12 python3 tools/tts_google.py 07-part6-lig-turnuvasi/data/lines.tsv 07-part6-lig-turnuvasi/assets/vo tr-TR-Chirp3-HD-Puck 1.08`; hizalama `data/tNN.align.json`), eski ElevenLabs sesi kaldırıldı; oyun kaydı yeni ses süreleriyle `tools/record_gameplay.js` ile yeniden çekildi.
 - `09-part7-zar-oyunu/` — "Vocabigo ile kelime ezberliyoruz • Part 7": Zar Atma Oyunu (Tam Zar, A1–C2). Zarlar Bağlaç · B2 getirir, "whereas" için 5 aşama (anlam, eş anlam, zıt anlam, sesli söyleme, yazma) 5/5 (45 sn). Açılışta kanca: "Zar hangi kelimeyi seçerse, 5 aşamada ezberlemek zorundayım!" (seslendirmede Vocabigo da geçer). Yeni avatarsız tarz: yeşil oyun masası zemini, telefon çerçevesinde kayıt, sağda zarlar + aşama listesi + puan, beyaz konturlu altyazı. Ses: Google TTS Wavenet-E (`tools/tts_google.py`).
 - `10-part8-kelime-kaydir-yds/` — "Vocabigo ile kelime ezberliyoruz • Part 8": Kelime Kaydır → Sınava Göre Listeler → YDS / YÖKDİL. Uygulamadaki ilk 6 kart (subject to, adversely affect, arise, comprehensive, absorb, accordingly): her kartta 🔊 telaffuz butonu, sonra sağa (Öğrenildi) / sola (Öğrenilmedi) kaydırma (37 sn). Lacivert-turuncu tema, sağda YDS sayacı + kelime listesi, sağ altta çerçeveli dikdörtgen kartta (telefonun köşesine binen) ağzı seslendirmeyle senkron çizgi avatar (`assets/avatar/m0–m3`, `tools/make_mouths.py`, eller `assets/avatar/hand.svg`; ağız ve el zamanlaması `tools/build.py`). Ses: Wavenet-E + SSML (rate 115%, pitch +1.5st; kancada +3st/120%).
 - `11-tuyo-adverse-averse/` — Tüyo videosu (seri dışı, 30 sn): "adverse / averse" karıştırma tüyosu; referans: Gemini taslak videosu. Telefon ekranında başlık → Adverse kartı (D halkası, D = Düşman) → Averse kartı (+TO) → kural kartı; beyaz kartta dekupe avatar (`tools/cutout.py`), ağız/el senkronu Part 8 yöntemiyle (`tools/build.py`).
@@ -62,7 +62,7 @@ Her bölüm farklı görsel tarz ve akışla yapılır; sonunda yalnızca "Bir s
 ## Part 7'den itibaren anlatım tarzı (avatarsız)
 
 Tanıtım videosundaki (`08-tanitim-avatarli/`) anlatım ve görsel dil kullanılır, ama **avatar yok** (HeyGen maliyetli):
-- Anlatıcı sesi (ElevenLabs) konuşur; ekranda sunucu yerine telefon çerçevesinde gerçek uygulama kaydı oynar.
+- Anlatıcı sesi (Google TTS) konuşur; ekranda sunucu yerine telefon çerçevesinde gerçek uygulama kaydı oynar.
 - Yanda o an yapılan adım/özellik listesi dolar (aktif madde turuncu yanar), altta logo.
 - Kelime kelime beyaz, kalın siyah konturlu altyazı (konuşulan kelime sarı), platform güvenli alanında.
 - Açılışta kısa merak uyandıran yazı, sonda App Store / Google Play rozetli kapanış kartı ve yalnızca "Bir sonraki bölümde görüşmek üzere".
@@ -78,12 +78,15 @@ Tanıtım videosundaki (`08-tanitim-avatarli/`) anlatım ve görsel dil kullanı
 
 | Bölüm | Ses | ElevenLabs ses kimliği |
 |---|---|---|
-| Part 1–4 | Will (premade) | `bIHbv24MWmeRgasZH58o` |
-| Part 5 | Google Cloud TTS **tr-TR-Chirp3-HD-Puck**, hız 1.08, `TTS_GAP=0.12` (ElevenLabs'ten geçirildi) | Google Cloud TTS |
-| Part 6 | Cavit (kütüphane, Türkçe, öğretmen tarzı metin) | `lxZLq5dcyw12UangGJgN` |
+| Part 1 | Google Cloud TTS **tr-TR-Chirp3-HD-Puck**, hız 1.08 (ElevenLabs'ten yeniden seslendirildi) | Google Cloud TTS |
+| Part 2 | Google Cloud TTS **tr-TR-Chirp3-HD-Puck** (ElevenLabs'ten çevrildi, hız 1.08, `TTS_GAP=0.12`; oyun kaydı `tools/retime.py` ile yeni sürelere göre yeniden zamanlandı) | Google Cloud TTS |
+| Part 5 | Google Cloud TTS **tr-TR-Chirp3-HD-Puck**, hız 1.08, `TTS_GAP=0.12` (ElevenLabs'ten yeniden seslendirildi; oyun kaydı `tools/kayit/record6.js` ile yeni sürelere göre yeniden çekildi) | Google Cloud TTS |
+| Part 3 | Google Chirp3-HD **tr-TR-Chirp3-HD-Puck** (ElevenLabs'ten çevrildi, hız 1.08, `TTS_GAP=0.12`) | Google Cloud TTS |
+| Part 4 | Google Cloud TTS **tr-TR-Chirp3-HD-Puck**, hız 1,08 (güncellendi: ElevenLabs lisans riski nedeniyle yeniden seslendirildi) | Google Cloud TTS |
+| Part 6 | Google Cloud TTS **tr-TR-Chirp3-HD-Puck**, hız 1,08 (güncellendi: ElevenLabs/Cavit kaldırıldı, yeniden seslendirildi) | Google Cloud TTS |
 | Part 7 ve sonrası | Google Cloud TTS **tr-TR-Wavenet-E** (erkek, doğal Türkçe), hız 1.05 | Google Cloud TTS (`texttospeech.googleapis.com`, ortamda ağ gizli anahtarı) |
 
-Kütüphane sesleri ElevenLabs ücretli planı gerektirir. Part 7'den itibaren ElevenLabs yerine Google Cloud TTS kullanılır (ücretsiz kota içinde). Kelime zamanları whisper ile çıkarılır.
+Kütüphane sesleri ElevenLabs ücretli planı gerektirir. Part 6 (yeniden seslendirildi) ve Part 7'den itibaren ElevenLabs yerine Google Cloud TTS kullanılır (ücretsiz kota içinde). Kelime zamanları whisper ile çıkarılır.
 
 ## Tanıtım: avatar sunuculu video (`08-tanitim-avatarli/`)
 Seriden bağımsız, gerçekçi yapay zekâ sunuculu (HeyGen, "Blue-shirted coffee drinker") tanıtım videosu. Sunucu tam ekran ↔ yuvarlak yüz kamerası olarak değişir; konuşulan özelliğe göre telefonda uygulama kaydı oynar, sağda özellik listesi dolar.

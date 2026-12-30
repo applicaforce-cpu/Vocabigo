@@ -1,4 +1,4 @@
-"""Seslendirme hizalamasından (ElevenLabs forced-alignment) kelime kelime altyazı üretir.
+"""Seslendirme hizalamasından (tts_google.py whisper hizalaması) kelime kelime altyazı üretir.
 Çıktı: data/captions.js  ->  window.CAPTIONS = [{start, end, words: [{t, s, e}]}]
 Kullanım: python3 tools/make_captions.py
 """
