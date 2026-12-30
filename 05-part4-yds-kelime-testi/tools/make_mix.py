@@ -1,4 +1,4 @@
-"""Part 4 ses karışımı: ElevenLabs seslendirme + uygulamanın kendi sesleri (YDS kelime testi).
+"""Part 4 ses karışımı: Google TTS seslendirme (Chirp3-HD Puck) + uygulamanın kendi sesleri (YDS kelime testi).
 
 Oyun sesleri VocaBigo audio modülündeki Web Audio tasarımının aynısıdır:
 doğru şık (r: 523→659→784 Hz süzülme), yaprak atlama (x: arpej), suya düşme (s: üçgen ton + su sıçraması),

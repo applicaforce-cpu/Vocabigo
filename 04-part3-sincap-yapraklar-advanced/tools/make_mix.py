@@ -1,4 +1,4 @@
-"""Part 3 ses karışımı: ElevenLabs seslendirme + uygulamanın kendi oyun sesleri (sincap oyunu).
+"""Part 3 ses karışımı: Google TTS (Chirp3-HD Puck) seslendirme + uygulamanın kendi oyun sesleri (sincap oyunu).
 
 Oyun sesleri VocaBigo audio modülündeki Web Audio tasarımının aynısıdır:
 doğru şık (r: 523→659→784 Hz süzülme), yaprak atlama (x: arpej), suya düşme (s: üçgen ton + su sıçraması),
