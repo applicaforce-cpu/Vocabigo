@@ -1,4 +1,4 @@
-"""Seslendirme hizalamasından (ElevenLabs forced-alignment) kelime kelime altyazı üretir.
+"""Seslendirme hizalamasından (Google TTS + whisper, tools/tts_google.py) kelime kelime altyazı üretir.
 Çıktı: data/captions.js  ->  window.CAPTIONS = [{start, end, words: [{t, s, e}]}]
 Kullanım: python3 tools/make_captions.py
 """
@@ -17,6 +17,13 @@ chunks = []
 for k in sorted(place):
     at = place[k]
     words = [w for w in json.load(open(os.path.join(ROOT, "data", f"{k}.align.json")))["words"] if w["text"].strip()]
+    merged = []
+    for w in words:  # "verb" + "'ler" gibi ayrılmış ekleri önceki kelimeye yapıştır
+        if merged and w["text"].strip().startswith("'"):
+            merged[-1] = {"text": merged[-1]["text"].strip() + w["text"].strip(), "start": merged[-1]["start"], "end": w["end"]}
+        else:
+            merged.append(w)
+    words = merged
     cur = []
     for i, w in enumerate(words):
         raw = w["text"].strip()
@@ -24,7 +31,7 @@ for k in sorted(place):
         if txt == "":
             continue
         cur.append({"t": txt, "s": round(at + w["start"], 3), "e": round(at + w["end"], 3)})
-        brk = txt.endswith((".", "!", "?", ",", "…")) or len(cur) >= 3
+        brk = (txt.endswith((".", "!", "?", ",", "…")) and len(cur) >= 2) or len(cur) >= 3
         if brk or i == len(words) - 1:
             chunks.append(cur)
             cur = []

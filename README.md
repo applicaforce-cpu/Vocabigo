@@ -18,7 +18,7 @@ Hazır videoların dosya adları üretim sırasına göre numaralıdır (01 Tan�
   - Hazır video: `03-part2-sincap-yapraklar/03 - Vocabigo ile kelime ezberliyoruz Part 2.mp4`
 - Oyun videolarının sonunda 3,2 sn'lik kapanış kartı var (`assets/endcard/`): logo, Vocabigo yazısı, App Store ve Google Play rozetleri. Rozet dosyalarını değiştirmek için `assets/endcard/appstore.svg` ve `assets/endcard/googleplay.png` dosyalarını resmî yeni sürümleriyle değiştirip yeniden render etmek yeterli.
 - `04-part3-sincap-yapraklar-advanced/` — "Vocabigo ile kelime ezberliyoruz • Part 3": Sincap ve Yapraklar, Advanced (C1–C2) seviye; sincap bu kez düşmüyor (55,6 sn). Hazır video: `04-part3-sincap-yapraklar-advanced/04 - Vocabigo ile kelime ezberliyoruz Part 3.mp4`
-- `05-part4-yds-kelime-testi/` — "Vocabigo ile kelime ezberliyoruz • Part 4": YDS / YÖKDİL kelime testi (1881 kelime, karıştırılmış), altı kelimede beş doğru (69 sn). Seslendirmede "YDS" Türkçe okunsun diye "Ye De Se" yazılır.
+- `05-part4-yds-kelime-testi/` — "Vocabigo ile kelime ezberliyoruz • Part 4": YDS / YÖKDİL kelime testi (1881 kelime, karıştırılmış), altı kelimede beş doğru (50 sn). Ses: Google Chirp3-HD Puck (`tools/tts_google.py`, hız 1,08, `TTS_GAP=0.12`; ElevenLabs'ten lisans riski nedeniyle geçildi, oyun kaydı yeni sese göre yeniden çekildi). Seslendirmede "YDS" Türkçe okunsun diye "Ye De Se" yazılır.
 - `06-part5-gerund-infinitive/` — "Vocabigo ile kelime ezberliyoruz • Part 5": Gerund / Infinitive, anlamı değişen fiiller (remember, forget, try, stop…). Farklı tarz: "Sen de dene" 3-2-1 sayacı, kutulu altyazı, eğik çıkartma başlık, sonuçta konfeti, ortalanmış koyu kapanış kartı. 10 soruda 9 doğru (78 sn).
 - `07-part6-lig-turnuvasi/` — "Vocabigo ile kelime ezberliyoruz • Part 6": Lig turnuvası (Bilgi Yarışması, 10 kelime). Bronz ligde 11. sıradan (sonuncu) başlayıp 9 doğruyla 5. sıraya çıkış. Farklı tarz: yarış göstergesi (kronometre, doğru/yanlış sayacı), lime altyazı kutusu, soldan kayan başlık, "#11 → #5" çıkartması, üstten inen kapanış kartı (60 sn). Rakipler uygulamada "Bot" etiketli; seslendirmede gerçek kişi gibi anlatılmaz.
 - `09-part7-zar-oyunu/` — "Vocabigo ile kelime ezberliyoruz • Part 7": Zar Atma Oyunu (Tam Zar, A1–C2). Zarlar Bağlaç · B2 getirir, "whereas" için 5 aşama (anlam, eş anlam, zıt anlam, sesli söyleme, yazma) 5/5 (45 sn). Açılışta kanca: "Zar hangi kelimeyi seçerse, 5 aşamada ezberlemek zorundayım!" (seslendirmede Vocabigo da geçer). Yeni avatarsız tarz: yeşil oyun masası zemini, telefon çerçevesinde kayıt, sağda zarlar + aşama listesi + puan, beyaz konturlu altyazı. Ses: Google TTS Wavenet-E (`tools/tts_google.py`).
@@ -62,7 +62,7 @@ Her bölüm farklı görsel tarz ve akışla yapılır; sonunda yalnızca "Bir s
 ## Part 7'den itibaren anlatım tarzı (avatarsız)
 
 Tanıtım videosundaki (`08-tanitim-avatarli/`) anlatım ve görsel dil kullanılır, ama **avatar yok** (HeyGen maliyetli):
-- Anlatıcı sesi (ElevenLabs) konuşur; ekranda sunucu yerine telefon çerçevesinde gerçek uygulama kaydı oynar.
+- Anlatıcı sesi (Google TTS) konuşur; ekranda sunucu yerine telefon çerçevesinde gerçek uygulama kaydı oynar.
 - Yanda o an yapılan adım/özellik listesi dolar (aktif madde turuncu yanar), altta logo.
 - Kelime kelime beyaz, kalın siyah konturlu altyazı (konuşulan kelime sarı), platform güvenli alanında.
 - Açılışta kısa merak uyandıran yazı, sonda App Store / Google Play rozetli kapanış kartı ve yalnızca "Bir sonraki bölümde görüşmek üzere".
@@ -78,7 +78,8 @@ Tanıtım videosundaki (`08-tanitim-avatarli/`) anlatım ve görsel dil kullanı
 
 | Bölüm | Ses | ElevenLabs ses kimliği |
 |---|---|---|
-| Part 1–5 | Will (premade) | `bIHbv24MWmeRgasZH58o` |
+| Part 1–3, 5 | Will (premade) | `bIHbv24MWmeRgasZH58o` |
+| Part 4 | Google Cloud TTS **tr-TR-Chirp3-HD-Puck**, hız 1,08 (güncellendi: ElevenLabs lisans riski nedeniyle yeniden seslendirildi) | Google Cloud TTS |
 | Part 6 | Cavit (kütüphane, Türkçe, öğretmen tarzı metin) | `lxZLq5dcyw12UangGJgN` |
 | Part 7 ve sonrası | Google Cloud TTS **tr-TR-Wavenet-E** (erkek, doğal Türkçe), hız 1.05 | Google Cloud TTS (`texttospeech.googleapis.com`, ortamda ağ gizli anahtarı) |
 
