@@ -3,47 +3,47 @@
 {
 "text": "Bir.",
 "start": 0.0,
-"end": 0.06
+"end": 0.18
 },
 {
 "text": "run:",
-"start": 0.11,
-"end": 0.64
+"start": 0.494,
+"end": 0.967
 },
 {
 "text": "koşmak.",
-"start": 0.67,
-"end": 1.03
+"start": 1.087,
+"end": 1.467
 },
 {
 "text": "Mesela,",
-"start": 1.189,
-"end": 1.509
+"start": 1.823,
+"end": 2.223
 },
 {
 "text": "maraton",
-"start": 1.509,
-"end": 2.109
+"start": 2.483,
+"end": 3.003
 },
 {
 "text": "koşmak.",
-"start": 2.109,
-"end": 2.589
+"start": 3.003,
+"end": 3.503
 },
 {
 "text": "Bunu",
-"start": 2.829,
-"end": 3.029
+"start": 3.683,
+"end": 3.863
 },
 {
 "text": "zaten",
-"start": 3.029,
-"end": 3.269
+"start": 3.863,
+"end": 4.123
 },
 {
 "text": "biliyordun.",
-"start": 3.269,
-"end": 3.849
+"start": 4.123,
+"end": 4.843
 }
 ]
 }

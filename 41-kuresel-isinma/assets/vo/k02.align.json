@@ -3,62 +3,62 @@
 {
 "text": "Zincir",
 "start": 0.0,
-"end": 0.4
+"end": 0.44
 },
 {
 "text": "şöyle.",
-"start": 0.4,
-"end": 0.68
+"start": 0.44,
+"end": 0.66
 },
 {
 "text": "Fabrikalar",
-"start": 1.26,
-"end": 1.86
+"start": 1.12,
+"end": 1.7
 },
 {
 "text": "ve",
-"start": 1.86,
-"end": 1.96
+"start": 1.7,
+"end": 1.8
 },
 {
 "text": "araçlar",
-"start": 1.96,
-"end": 2.44
+"start": 1.8,
+"end": 2.2
 },
 {
 "text": "gaz",
-"start": 2.44,
-"end": 2.62
+"start": 2.2,
+"end": 2.42
 },
 {
 "text": "salıyor.",
-"start": 2.62,
-"end": 3.02
+"start": 2.42,
+"end": 2.78
 },
 {
 "text": "Buna",
-"start": 3.42,
-"end": 3.66
+"start": 3.04,
+"end": 3.28
 },
 {
 "text": "emission",
-"start": 3.66,
-"end": 4.1
+"start": 3.28,
+"end": 3.7
 },
 {
 "text": "diyoruz,",
-"start": 4.1,
-"end": 4.52
+"start": 3.7,
+"end": 4.1
 },
 {
 "text": "yani",
-"start": 4.68,
-"end": 4.8
+"start": 4.22,
+"end": 4.32
 },
 {
 "text": "salım.",
-"start": 4.8,
-"end": 5.2
+"start": 4.32,
+"end": 4.76
 }
 ]
 }

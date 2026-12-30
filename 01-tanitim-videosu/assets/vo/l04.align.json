@@ -1,0 +1,74 @@
+{
+"words": [
+{
+"text": "A",
+"start": 0.0,
+"end": 0.16
+},
+{
+"text": "bir",
+"start": 0.26,
+"end": 0.38
+},
+{
+"text": "seviyesinden",
+"start": 0.38,
+"end": 1.02
+},
+{
+"text": "C",
+"start": 1.02,
+"end": 1.4
+},
+{
+"text": "iki",
+"start": 1.5,
+"end": 1.66
+},
+{
+"text": "seviyesine,",
+"start": 1.66,
+"end": 2.36
+},
+{
+"text": "tam",
+"start": 2.36,
+"end": 2.76
+},
+{
+"text": "altı",
+"start": 2.76,
+"end": 2.917
+},
+{
+"text": "bin",
+"start": 2.917,
+"end": 3.073
+},
+{
+"text": "dokuz",
+"start": 3.073,
+"end": 3.23
+},
+{
+"text": "yüz",
+"start": 3.23,
+"end": 3.387
+},
+{
+"text": "doksan",
+"start": 3.387,
+"end": 3.543
+},
+{
+"text": "altı",
+"start": 3.543,
+"end": 3.7
+},
+{
+"text": "kelime.",
+"start": 3.7,
+"end": 4.72
+}
+]
+}
