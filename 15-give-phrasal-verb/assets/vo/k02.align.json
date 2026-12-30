@@ -3,52 +3,52 @@
 {
 "text": "Bir.",
 "start": 0.0,
-"end": 0.06
+"end": 0.2
 },
 {
 "text": "give",
-"start": 0.11,
-"end": 0.397
+"start": 0.504,
+"end": 0.879
 },
 {
 "text": "up:",
-"start": 0.397,
-"end": 0.54
+"start": 0.879,
+"end": 1.066
 },
 {
 "text": "vazgeçmek,",
-"start": 0.57,
-"end": 1.19
+"start": 1.186,
+"end": 1.746
 },
 {
 "text": "bırakmak.",
-"start": 1.394,
-"end": 1.954
+"start": 2.03,
+"end": 2.53
 },
 {
 "text": "Elini",
-"start": 2.354,
-"end": 2.734
+"start": 2.71,
+"end": 3.23
 },
 {
 "text": "havaya",
-"start": 2.734,
-"end": 3.114
+"start": 3.23,
+"end": 3.55
 },
 {
 "text": "kaldırıp",
-"start": 3.114,
-"end": 3.554
+"start": 3.55,
+"end": 4.01
 },
 {
 "text": "pes",
-"start": 3.554,
-"end": 3.754
+"start": 4.01,
+"end": 4.27
 },
 {
 "text": "ediyorsun.",
-"start": 3.754,
-"end": 4.194
+"start": 4.27,
+"end": 4.73
 }
 ]
 }
