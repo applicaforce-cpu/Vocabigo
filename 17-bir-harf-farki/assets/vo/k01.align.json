@@ -3,82 +3,82 @@
 {
 "text": "Yeter",
 "start": 0.0,
-"end": 0.28
+"end": 0.22
 },
 {
 "text": "artık",
-"start": 0.28,
-"end": 0.6
+"start": 0.22,
+"end": 0.48
 },
 {
 "text": "şu",
-"start": 0.6,
-"end": 0.82
+"start": 0.48,
+"end": 0.66
 },
 {
 "text": "kelimeleri",
-"start": 0.82,
-"end": 1.32
+"start": 0.66,
+"end": 1.08
 },
 {
 "text": "karıştırıp",
-"start": 1.32,
-"end": 1.92
+"start": 1.08,
+"end": 1.64
 },
 {
-"text": "durma!",
-"start": 1.92,
-"end": 2.32
+"text": "durma.",
+"start": 1.64,
+"end": 1.96
 },
 {
 "text": "Sadece",
-"start": 2.62,
-"end": 3.2
+"start": 2.24,
+"end": 2.62
 },
 {
 "text": "bir",
-"start": 3.2,
-"end": 3.58
+"start": 2.62,
+"end": 2.94
 },
 {
 "text": "harf",
-"start": 3.58,
-"end": 3.94
+"start": 2.94,
+"end": 3.26
 },
 {
 "text": "farkla",
-"start": 3.94,
-"end": 4.28
+"start": 3.26,
+"end": 3.52
 },
 {
 "text": "anlamı",
-"start": 4.28,
-"end": 4.74
+"start": 3.52,
+"end": 3.96
 },
 {
 "text": "tamamen",
-"start": 4.74,
-"end": 5.28
+"start": 3.96,
+"end": 4.44
 },
 {
 "text": "değişen",
-"start": 5.28,
-"end": 5.74
+"start": 4.44,
+"end": 4.84
 },
 {
 "text": "dört",
-"start": 5.74,
-"end": 6.04
+"start": 4.84,
+"end": 5.1
 },
 {
 "text": "çift",
-"start": 6.04,
-"end": 6.32
+"start": 5.1,
+"end": 5.34
 },
 {
-"text": "var!",
-"start": 6.32,
-"end": 6.54
+"text": "var.",
+"start": 5.34,
+"end": 5.56
 }
 ]
 }

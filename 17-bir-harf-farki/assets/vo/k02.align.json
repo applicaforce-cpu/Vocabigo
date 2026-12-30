@@ -3,67 +3,67 @@
 {
 "text": "Bir.",
 "start": 0.0,
-"end": 0.18
+"end": 0.2
 },
 {
 "text": "accept,",
-"start": 0.429,
-"end": 0.79
+"start": 0.488,
+"end": 1.57
 },
 {
 "text": "kabul",
-"start": 0.82,
-"end": 1.06
+"start": 1.69,
+"end": 1.95
 },
 {
 "text": "etmek.",
-"start": 1.06,
-"end": 1.38
+"start": 1.95,
+"end": 2.21
 },
 {
 "text": "except",
-"start": 1.586,
-"end": 2.12
+"start": 2.556,
+"end": 3.186
 },
 {
 "text": "ise",
-"start": 2.15,
-"end": 2.31
+"start": 3.306,
+"end": 3.466
 },
 {
 "text": "hariç",
-"start": 2.31,
-"end": 2.81
+"start": 3.466,
+"end": 3.926
 },
 {
 "text": "demek.",
-"start": 2.81,
-"end": 3.01
+"start": 3.926,
+"end": 4.146
 },
 {
 "text": "Ex,",
-"start": 3.29,
-"end": 3.53
+"start": 4.906,
+"end": 5.366
 },
 {
 "text": "yani",
-"start": 3.53,
-"end": 3.95
+"start": 5.366,
+"end": 5.866
 },
 {
 "text": "dışarı.",
-"start": 3.95,
-"end": 4.47
+"start": 5.866,
+"end": 6.366
 },
 {
 "text": "Dışarıda",
-"start": 4.75,
-"end": 5.27
+"start": 6.786,
+"end": 7.286
 },
 {
 "text": "bırakır.",
-"start": 5.27,
-"end": 5.65
+"start": 7.286,
+"end": 7.626
 }
 ]
 }
