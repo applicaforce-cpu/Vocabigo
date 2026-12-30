@@ -17,7 +17,7 @@ Hazır videoların dosya adları üretim sırasına göre numaralıdır (01 Tan�
 - `03-part2-sincap-yapraklar/` — "Vocabigo ile kelime ezberliyoruz • Part 2": Sincap ve Yapraklar oyununun gerçek oynanışı (59,7 sn), sincabın suya düşüp kurtarıldığı bölüm. Yapı Part 1 ile aynı (`tools/record_gameplay.js`, `tools/make_mix.py`, `tools/make_captions.py`).
   - Hazır video: `03-part2-sincap-yapraklar/03 - Vocabigo ile kelime ezberliyoruz Part 2.mp4`
 - Oyun videolarının sonunda 3,2 sn'lik kapanış kartı var (`assets/endcard/`): logo, Vocabigo yazısı, App Store ve Google Play rozetleri. Rozet dosyalarını değiştirmek için `assets/endcard/appstore.svg` ve `assets/endcard/googleplay.png` dosyalarını resmî yeni sürümleriyle değiştirip yeniden render etmek yeterli.
-- `04-part3-sincap-yapraklar-advanced/` — "Vocabigo ile kelime ezberliyoruz • Part 3": Sincap ve Yapraklar, Advanced (C1–C2) seviye; sincap bu kez düşmüyor (55,6 sn). Hazır video: `04-part3-sincap-yapraklar-advanced/04 - Vocabigo ile kelime ezberliyoruz Part 3.mp4`
+- `04-part3-sincap-yapraklar-advanced/` — "Vocabigo ile kelime ezberliyoruz • Part 3": Sincap ve Yapraklar, Advanced (C1–C2) seviye; sincap bu kez düşmüyor (46,9 sn; ses: Google Chirp3-HD Puck, oyun kaydı yeni seslendirmeye göre yeniden çekildi). Hazır video: `04-part3-sincap-yapraklar-advanced/04 - Vocabigo ile kelime ezberliyoruz Part 3.mp4`
 - `05-part4-yds-kelime-testi/` — "Vocabigo ile kelime ezberliyoruz • Part 4": YDS / YÖKDİL kelime testi (1881 kelime, karıştırılmış), altı kelimede beş doğru (69 sn). Seslendirmede "YDS" Türkçe okunsun diye "Ye De Se" yazılır.
 - `06-part5-gerund-infinitive/` — "Vocabigo ile kelime ezberliyoruz • Part 5": Gerund / Infinitive, anlamı değişen fiiller (remember, forget, try, stop…). Farklı tarz: "Sen de dene" 3-2-1 sayacı, kutulu altyazı, eğik çıkartma başlık, sonuçta konfeti, ortalanmış koyu kapanış kartı. 10 soruda 9 doğru (78 sn).
 - `07-part6-lig-turnuvasi/` — "Vocabigo ile kelime ezberliyoruz • Part 6": Lig turnuvası (Bilgi Yarışması, 10 kelime). Bronz ligde 11. sıradan (sonuncu) başlayıp 9 doğruyla 5. sıraya çıkış. Farklı tarz: yarış göstergesi (kronometre, doğru/yanlış sayacı), lime altyazı kutusu, soldan kayan başlık, "#11 → #5" çıkartması, üstten inen kapanış kartı (60 sn). Rakipler uygulamada "Bot" etiketli; seslendirmede gerçek kişi gibi anlatılmaz.
@@ -78,7 +78,8 @@ Tanıtım videosundaki (`08-tanitim-avatarli/`) anlatım ve görsel dil kullanı
 
 | Bölüm | Ses | ElevenLabs ses kimliği |
 |---|---|---|
-| Part 1–5 | Will (premade) | `bIHbv24MWmeRgasZH58o` |
+| Part 1–2, 4–5 | Will (premade) | `bIHbv24MWmeRgasZH58o` |
+| Part 3 | Google Chirp3-HD **tr-TR-Chirp3-HD-Puck** (ElevenLabs'ten çevrildi, hız 1.08, `TTS_GAP=0.12`) | Google Cloud TTS |
 | Part 6 | Cavit (kütüphane, Türkçe, öğretmen tarzı metin) | `lxZLq5dcyw12UangGJgN` |
 | Part 7 ve sonrası | Google Cloud TTS **tr-TR-Wavenet-E** (erkek, doğal Türkçe), hız 1.05 | Google Cloud TTS (`texttospeech.googleapis.com`, ortamda ağ gizli anahtarı) |
 
