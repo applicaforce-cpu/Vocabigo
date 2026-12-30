@@ -3,32 +3,32 @@
 {
 "text": "Birinci",
 "start": 0.0,
-"end": 0.453
+"end": 0.1
 },
 {
 "text": "aşama,",
-"start": 0.453,
-"end": 0.907
+"start": 0.32,
+"end": 0.72
 },
 {
 "text": "anlamı.",
-"start": 0.907,
-"end": 1.36
+"start": 0.96,
+"end": 1.48
 },
 {
-"text": "Verez...",
-"start": 1.5,
-"end": 1.94
+"text": "Whereas,",
+"start": 1.74,
+"end": 2.544
 },
 {
 "text": "oysaki,",
-"start": 2.16,
-"end": 2.69
+"start": 2.664,
+"end": 3.084
 },
 {
-"text": "halbuki!",
-"start": 2.69,
-"end": 3.22
+"text": "halbuki.",
+"start": 3.084,
+"end": 3.684
 }
 ]
 }
