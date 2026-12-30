@@ -1,4 +1,4 @@
-"""Part 6 ses karışımı: ElevenLabs seslendirme + uygulamanın kendi sesleri (lig turnuvası) + sıralama yükselme sesi.
+"""Part 6 ses karışımı: Google TTS (Chirp3-HD Puck) seslendirme + uygulamanın kendi sesleri (lig turnuvası) + sıralama yükselme sesi.
 
 Oyun sesleri VocaBigo audio modülündeki Web Audio tasarımının aynısıdır:
 doğru şık (r: 523→659→784 Hz süzülme), yaprak atlama (x: arpej), suya düşme (s: üçgen ton + su sıçraması),
