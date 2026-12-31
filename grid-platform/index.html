@@ -627,27 +627,54 @@ const _hsl=(h,s,l)=>'hsl('+Math.round(h)+','+Math.round(s)+'%,'+Math.round(Math.
 // küre aydınlatması: sol-üstten ışık; (c,r) hücre merkezi, (cx,cy) merkez, R yarıçap
 const _sph=(c,r,cx,cy,R)=>{ const x=(c+0.5-cx)/R, y=(r+0.5-cy)/R, d=x*x+y*y; if(d>1) return null; const z=Math.sqrt(1-d), lt=Math.max(0,Math.min(1,0.5*(-x)+0.5*(-y)+0.7*z)); return {x,y,z,d,lt}; };
 const _ell=(c,r,cx,cy,a,b,rot)=>{ const dx=c+0.5-cx, dy=r+0.5-cy, co=Math.cos(rot||0), si=Math.sin(rot||0), u=(dx*co+dy*si)/a, v=(-dx*si+dy*co)/b; return u*u+v*v; };
+// ortografik ters izdüşüm: hücre -> enlem/boylam (derece). lat0/lon0 = bakış merkezi
+const _geo=(q,lat0,lon0)=>{ const rho=Math.hypot(q.x,-q.y); const D=Math.PI/180, p0=lat0*D, xx=q.x, yy=-q.y; if(rho<1e-6) return {lat:lat0,lon:lon0}; const cc=Math.asin(Math.min(1,rho)); const lat=Math.asin(Math.cos(cc)*Math.sin(p0)+yy*Math.sin(cc)*Math.cos(p0)/rho); const lon=lon0*D+Math.atan2(xx*Math.sin(cc),rho*Math.cos(p0)*Math.cos(cc)-yy*Math.sin(p0)*Math.sin(cc)); let L=lon/D; while(L>180)L-=360; while(L<-180)L+=360; return {lat:lat/D,lon:L}; };
+const _pip=(lon,lat,poly)=>{ let ins=false; for(let i=0,j=poly.length-1;i<poly.length;j=i++){ const xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1]; if(((yi>lat)!==(yj>lat))&&(lon<(xj-xi)*(lat-yi)/(yj-yi)+xi)) ins=!ins; } return ins; };
+const _gd=(g,lat,lon)=>{ const D=Math.PI/180; return Math.acos(Math.max(-1,Math.min(1,Math.sin(g.lat*D)*Math.sin(lat*D)+Math.cos(g.lat*D)*Math.cos(lat*D)*Math.cos((g.lon-lon)*D))))/D; };   // büyük daire uzaklığı (derece)
+const LAND={
+ na:[[-166,64],[-156,71],[-125,70],[-95,72],[-80,70],[-62,60],[-56,52],[-66,45],[-71,41],[-76,35],[-81,30],[-80,25],[-84,30],[-90,29],[-97,27],[-97,21],[-90,21],[-87,21],[-88,16],[-83,15],[-83,9],[-78,8],[-80,7],[-86,11],[-92,15],[-100,17],[-105,20],[-110,24],[-115,30],[-118,34],[-124,40],[-124,48],[-135,58],[-150,60],[-165,60]],
+ gl:[[-73,78],[-60,82],[-30,83],[-20,78],[-20,70],[-30,67],[-43,60],[-50,64],[-55,70],[-68,76]],
+ sa:[[-78,8],[-72,12],[-62,10],[-52,5],[-50,0],[-35,-5],[-35,-9],[-39,-14],[-41,-22],[-48,-26],[-53,-34],[-58,-38],[-65,-41],[-65,-46],[-68,-52],[-72,-54],[-74,-50],[-73,-40],[-71,-30],[-70,-18],[-76,-14],[-81,-6],[-80,0],[-77,4]],
+ af:[[-17,21],[-13,28],[-6,35],[10,37],[20,33],[32,31],[35,28],[43,12],[51,12],[40,-3],[40,-15],[35,-24],[32,-29],[20,-35],[18,-33],[12,-18],[13,-8],[9,-1],[9,4],[-8,4],[-16,12]],
+ eu:[[-9,37],[-9,43],[-2,44],[-5,48],[2,51],[8,54],[10,58],[5,62],[15,69],[25,71],[40,68],[60,70],[100,77],[140,72],[170,66],[135,50],[122,40],[120,30],[110,20],[100,8],[104,1],[95,15],[80,10],[73,20],[60,25],[52,28],[44,38],[36,36],[30,45],[28,41],[22,36],[15,38],[12,44],[3,43],[-1,37]],
+ ar:[[35,28],[43,30],[48,29],[56,25],[59,22],[52,16],[43,12]],
+ gb:[[-6,50],[2,51],[-2,58],[-6,58]], ic:[[-24,64],[-14,64],[-14,66],[-24,66]], au:[[114,-22],[130,-12],[142,-11],[153,-26],[146,-39],[135,-35],[115,-34]]
+};
+const _land=g=>{ for(const k in LAND) if(_pip(g.lon,g.lat,LAND[k])) return k; return null; };
 const PLANETS=[
- {n:'Sun',fire:15,f(c,r,rg){ const q=_sph(c,r,11,11,10.4); if(!q) return null; const gr=rg()<0.25; return {col:_hsl(48-q.d*26+(gr?-4:0),100,60-q.d*14-(gr?8:0)+q.lt*6),hp:q.d<0.25?3:q.d<0.6?2:1}; }},
- {n:'Mercury',f(c,r,rg){ const q=_sph(c,r,11,11,7); if(!q) return null; const cr=[[-2,-2,1.6],[2.5,1,2],[-1,3.5,1.3],[3,-3.2,1.1],[-3.5,1.5,1]].some(k=>Math.hypot(q.x*7-k[0],q.y*7-k[1])<k[2]); return {col:_hsl(30,6+(cr?0:4),(cr?26:46)+q.lt*22),hp:cr?2:1,bomb:false}; }},
- {n:'Venus',f(c,r,rg){ const q=_sph(c,r,11,11,9); if(!q) return null; const sw=Math.sin(r*0.75+c*0.35+Math.sin(c*0.5)*1.4); return {col:_hsl(42+sw*5,55+sw*10,52+sw*8+q.lt*14-q.d*8),hp:sw>0.55?2:1}; }},
- {n:'Earth',cloud:true,f(c,r,rg){ const q=_sph(c,r,11,11,9.6); if(!q) return null; const X=c+0.5-11, Y=r+0.5-11;
-    const land=_ell(c,r,11-4.2,11-3.8,3.6,2.9,0.5)<1||_ell(c,r,11-2.6,11-1.0,1.6,1.1,0.2)<1||_ell(c,r,11-6.2,11-5.2,1.2,1.0,0)<1||_ell(c,r,11-1.9,11+3.9,1.9,4.2,-0.35)<1||_ell(c,r,11+3.4,11-4.4,2.3,1.5,0)<1||_ell(c,r,11+4.8,11+1.6,2.5,4.0,0.15)<1||_ell(c,r,11+7.0,11-2.6,1.2,1.2,0)<1;
-    const ice=Y<-7.4||Y>7.6; if(ice) return {col:_hsl(200,30,88-q.d*8),hp:1}; if(land) return {col:_hsl(88-q.d*20+(Math.sin(c*1.7+r)*8),48,28+q.lt*20),hp:2};
-    return {col:_hsl(214,78,26+q.lt*26),hp:1}; }},
- {n:'Moon',bombs:6,f(c,r,rg){ const q=_sph(c,r,11,11,8); if(!q) return null; const cr=[[-3,-3,1.8],[3,-1,2.3],[-1,3.5,1.6],[2.5,4.5,1.3],[-4.5,1.5,1.2],[0.5,-5,1.2]].some(k=>Math.hypot(q.x*8-k[0],q.y*8-k[1])<k[2]); const mare=_ell(c,r,9,8,3.2,2.4,0.3)<1; return {col:_hsl(220,4,(cr?34:mare?42:62)+q.lt*20),hp:cr||mare?2:1}; }},
- {n:'Mars',f(c,r,rg){ const q=_sph(c,r,11,11,8.8); if(!q) return null; const Y=r+0.5-11; if(Y<-6.3) return {col:_hsl(200,20,90-q.d*10),hp:1}; const dk=_ell(c,r,12.5,10,3.2,2.0,0.4)<1||_ell(c,r,9,12.5,2.6,1.1,0.1)<1||(Y>-1&&Y<0.8&&c+0.5>8&&c+0.5<16)||_ell(c,r,7.5,8,1.4,1.4,0)<1; return {col:_hsl(dk?10:17,dk?42:64,(dk?24:42)+q.lt*20),hp:dk?2:1}; }},
- {n:'Jupiter',gb:3,f(c,r,rg){ const q=_sph(c,r,11,11,10.2); if(!q) return null; const bands=[[28,60,78],[24,66,52],[30,55,70],[18,60,40],[34,52,72],[22,62,48],[30,50,66],[20,58,44],[32,50,74],[26,56,58],[28,50,70]]; const b=bands[Math.min(bands.length-1,Math.floor((q.y+1)/2*bands.length))];
-    const spot=_ell(c,r,14.2,14.6,2.9,1.9,0)<1; if(spot) return {col:_hsl(10,72,44+q.lt*10),hp:3}; return {col:_hsl(b[0],b[1],b[2]*0.62+q.lt*24-q.d*6),hp:1}; }},
- {n:'Saturn',f(c,r,rg){ const q=_sph(c,r,11,11,4.9); const rot=-0.3, e=_ell(c,r,11,11,10.8,4.4,rot), ein=_ell(c,r,11,11,6.6,2.7,rot); const ring=e<1&&ein>1; const gap=ring&&e>0.64&&e<0.72;
+ {n:'Sun',fire:15,f(c,r,rg){ const q=_sph(c,r,11,11,10.4); const X=c+0.5-11,Y=r+0.5-11,rr=Math.hypot(X,Y);
+    if(!q){ // koronadan fışkıran kırmızı protüberanslar
+      const pr=[[-0.9,1.12,0.22],[0.45,1.16,0.18],[2.4,1.1,0.16]].some(k=>{ const ang=Math.atan2(Y,X); return Math.abs(Math.atan2(Math.sin(ang-k[0]),Math.cos(ang-k[0])))<k[2]&&rr>10.4&&rr<10.4+ (k[1]-1)*60; }); return pr&&rr<12.2?{col:_hsl(8,92,52),hp:1}:null; }
+    const spot=[[-3,-2,1.1],[4,2.5,1.3],[-1,5,0.9],[2.5,-4.5,0.8]].some(k=>Math.hypot(X-k[0],Y-k[1])<k[2]); if(spot) return {col:_hsl(18,70,24),hp:3};
+    const gr=(Math.sin(c*2.3)*Math.cos(r*1.9)>0.55); return {col:_hsl(54-q.d*34,100,64-q.d*26+(gr?-5:3)),hp:q.d<0.3?2:1}; }},
+ {n:'Mercury',f(c,r,rg){ const q=_sph(c,r,11,11,6.8); if(!q) return null; const g=_geo(q,0,0); const cal=_gd(g,30,160-180)<16; const crs=[[-30,-60,9],[10,20,7],[-10,70,6],[40,-30,8],[-50,40,6],[20,-80,5]]; let cr=crs.some(k=>_gd(g,k[0],k[1])<k[2]*0.55); const ray=crs.some(k=>_gd(g,k[0],k[1])<k[2]);
+    return {col:_hsl(28,8+(ray&&!cr?6:0),(cr?24:ray?58:44)+q.lt*22-(ray?0:2)),hp:cr?2:1}; }},
+ {n:'Venus',f(c,r,rg){ const q=_sph(c,r,11,11,9.2); if(!q) return null; const g=_geo(q,0,0); const sw=Math.sin(g.lat*0.09+Math.sin(g.lon*0.05)*2.2)*0.5+0.5; const y=Math.abs(g.lat)<35&&Math.abs(Math.sin(g.lon*0.08+g.lat*0.14))<0.18;
+    return {col:_hsl(46-q.d*6+sw*6,62+sw*10-q.d*14,(y?62:72)-q.d*20+q.lt*10),hp:1}; }},
+ {n:'Earth',cloud:true,f(c,r,rg){ const q=_sph(c,r,11,11,9.6); if(!q) return null; const g=_geo(q,18,-32); const k=_land(g);
+    const night=q.lt<0.22; let col,hp=1;
+    if(g.lat<-66||g.lat>80||(g.lat>72&&k==='gl')) col=_hsl(205,22,90-q.d*14);
+    else if(k){ const dsr=(k==='af'&&g.lat>8&&g.lat<30)||k==='ar'||(k==='na'&&g.lat<34&&g.lon<-102&&g.lat>20)||k==='au'; const jun=(k==='af'||k==='sa')&&Math.abs(g.lat)<8; col=dsr?_hsl(38,48,54+q.lt*14):jun?_hsl(112,48,24+q.lt*14):k==='gl'||k==='ic'?_hsl(200,20,86):_hsl(92-(Math.abs(g.lat)>50?10:0),40,(Math.abs(g.lat)>56?30:32)+q.lt*16); hp=2; }
+    else col=_hsl(214,70+q.lt*10,(g.lat>-4&&g.lat<10?20:24)+q.lt*28-q.d*6);
+    return {col:night?col.replace(/,(\d+)%\)$/,(m,l)=>','+Math.max(8,Math.round(l*0.7))+'%)'):col,hp:hp}; }},
+ {n:'Moon',bombs:5,f(c,r,rg){ const q=_sph(c,r,11,11,8.2); if(!q) return null; const g=_geo(q,0,0); const M=[[33,-17,12],[28,18,9],[8,31,9],[17,-52,15],[-20,-15,8],[17,59,6],[-5,51,6],[-5,-8,8],[44,-60,10]]; const mare=M.some(m=>_gd(g,m[0],m[1])<m[2]);
+    const tycho=_gd(g,-43,-11)<3.2, cop=_gd(g,10,-20)<2.6, ray=_gd(g,-43,-11)<14&&Math.abs(Math.sin((g.lon+11)*0.9))>0.85;
+    return {col:_hsl(215,4,(mare?34:tycho||cop?86:ray?72:62)+q.lt*20),hp:mare?2:1}; }},
+ {n:'Mars',f(c,r,rg){ const q=_sph(c,r,11,11,9.0); if(!q) return null; const g=_geo(q,12,-75); if(g.lat>76||g.lat<-82) return {col:_hsl(200,15,92-q.d*10),hp:1};
+    const D=[[9,69,11],[47,-20,13],[-5,-90,6],[-25,70,9],[-12,-140,4],[-41,70,0],[30,-40,9],[-58,-180,7]]; const dk=D.some(m=>_gd(g,m[0],m[1])<m[2]); const vm=Math.abs(g.lat+12)<3.2&&g.lon>-100&&g.lon<-45; const oly=_gd(g,18,-134)<5; const hel=_gd(g,-42,70)<9;
+    const h=dk||vm?12:oly?28:18; return {col:_hsl(h,dk?32:vm?38:hel?42:62,(dk||vm?26:hel?64:46)+q.lt*20-(oly?0:0)),hp:dk||vm?2:1}; }},
+ {n:'Jupiter',gb:3,f(c,r,rg){ const q=_sph(c,r,11,11,10.2); if(!q) return null; const sinlat=-q.y; const B=[[-1,-0.9,[28,14,36]],[-0.9,-0.8,[26,28,46]],[-0.8,-0.68,[30,40,62]],[-0.68,-0.55,[24,44,44]],[-0.55,-0.42,[36,40,72]],[-0.42,-0.34,[24,46,48]],[-0.34,-0.2,[22,58,36]],[-0.2,-0.08,[40,52,78]],[-0.08,0.04,[46,56,82]],[0.04,0.14,[40,52,78]],[0.14,0.28,[18,52,36]],[0.28,0.4,[36,44,70]],[0.4,0.52,[22,50,46]],[0.52,0.66,[34,36,66]],[0.66,0.8,[28,30,52]],[0.8,1.01,[26,16,36]]];
+    const bd=B.find(b=>sinlat>=b[0]&&sinlat<b[1])||B[0]; const X=c+0.5-11, Y=r+0.5-11; const grs=_ell(c,r,11+3.6,11+4.7,2.9,1.8,0)<1; if(grs) return {col:_hsl(8,76,42+q.lt*8),hp:3};
+    const oval=_ell(c,r,11+1.5,11+6.4,0.9,0.7,0)<1||_ell(c,r,11-4,11+5.2,0.9,0.7,0)<1; if(oval) return {col:_hsl(40,20,88),hp:2};
+    const wav=Math.sin(c*1.3+r*0.4)*3; return {col:_hsl(bd[2][0],bd[2][1],bd[2][2]*0.7+q.lt*22-q.d*10+wav),hp:1}; }},
+ {n:'Saturn',f(c,r,rg){ const R=4.3, q=_sph(c,r,11,11,R); const rot=-0.32, tilt=0.46; const e=_ell(c,r,11,11,R,R*tilt,rot), rho=Math.sqrt(e); const ring=rho>1.24&&rho<2.27&&!(rho>1.96&&rho<2.04);
     const dx=c+0.5-11, dy=r+0.5-11, side=-dx*Math.sin(rot)+dy*Math.cos(rot);
-    if(ring&&!gap&&(!q||side>0)){ const t=Math.sqrt(e); return {col:_hsl(38,30+t*18,(t>0.86?66:50)+(c%2?3:0)),hp:2}; }
-    if(q&&!(gap&&side>0)){ const b=Math.floor((q.y+1)*3.2); return {col:_hsl(42+(b%2)*5,50,(b%2?60:70)*0.7+q.lt*22),hp:1}; } return null; }},
- {n:'Uranus',f(c,r,rg){ const q=_sph(c,r,11,11,6.6); const e=Math.sqrt(_ell(c,r,11,11,4.0,10.6,0.08)), e2=Math.sqrt(_ell(c,r,11,11,4.6,10.9,0.08)); const ring=Math.abs(e-1)<0.13||Math.abs(e2-1)<0.05;
-    const front=(c+0.5)>11;
-    if(ring&&(front||!q)) return {col:_hsl(190,16,78),hp:3}; if(q) return {col:_hsl(184,52,52+q.lt*26-q.d*6),hp:1}; return null; }},
- {n:'Neptune',f(c,r,rg){ const q=_sph(c,r,11,11,8.8); if(!q) return null; const spot=_ell(c,r,8.6,13,2.0,1.3,0.3)<1, streak=_ell(c,r,13.5,13.6,2.6,0.55,-0.25)<1||_ell(c,r,8.4,9,1.8,0.5,0.2)<1;
-    if(spot) return {col:_hsl(232,82,20+q.lt*8),hp:3}; if(streak) return {col:_hsl(210,30,90),hp:1,x:true}; return {col:_hsl(222,78,30+q.lt*28-q.d*8),hp:1}; }}
+    if(ring&&(!q||side>0)){ const col=rho<1.53?_hsl(30,18,36):rho<1.96?_hsl(40,40,76-(rho-1.53)*10):_hsl(36,26,60); return {col:col,hp:rho<1.53?1:2}; }
+    if(q){ const b=Math.floor((q.y+1)*5); return {col:_hsl(44+(b%2)*3,46+(b%2)*6,(b%2?62:70)*0.72+q.lt*22),hp:1}; } return null; }},
+ {n:'Uranus',f(c,r,rg){ const q=_sph(c,r,11,11,6.8); const e=Math.sqrt(_ell(c,r,11,11,3.9,10.8,0.06)), e2=Math.sqrt(_ell(c,r,11,11,4.5,11.0,0.06)); const ring=Math.abs(e-1)<0.12||Math.abs(e2-1)<0.05;
+    if(ring&&((c+0.5)>11||!q)) return {col:_hsl(196,14,78),hp:3}; if(q) return {col:_hsl(182,50,56+q.lt*20-q.d*10),hp:1}; return null; }},
+ {n:'Neptune',f(c,r,rg){ const q=_sph(c,r,11,11,8.8); if(!q) return null; const spot=_ell(c,r,8.8,12.8,2.1,1.3,0.3)<1, streak=_ell(c,r,13.2,13.6,2.8,0.5,-0.2)<1||_ell(c,r,8.6,16,1.8,0.45,0.1)<1;
+    if(spot) return {col:_hsl(228,80,18+q.lt*8),hp:3}; if(streak) return {col:_hsl(205,22,92),hp:1}; return {col:_hsl(218,76,36+q.lt*26-q.d*10),hp:1}; }}
 ];
 function planetLevel(k){
   const D=diffOf(100); D.desc=0; D.rules=[]; D.cap=0.3; D.wind=0; if(PLANETS[k].fire) D.fireLast=PLANETS[k].fire;
